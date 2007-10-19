@@ -1,0 +1,55 @@
+Version 0.1.1, 08.04.2007:
+  - updated for DrPython 165.
+
+Version 0.1.0, 15.02.2005:
+  - Adapted Changes from DrPython of drpython 3.10.4 
+  - no need to overwrite onopen anymore
+
+Version 0.0.9, 24.01.2005:
+  - updated to DrPython 3.9.3
+
+Version 0.0.8, 21.01.2005:
+  - updated to DrPython 3.9.1
+    (replaced homedirectory with userpreferencesdirectory,  .Finder with txtDocument.Finder)
+
+Version 0.0.7, 07.01.2005:
+  - updated to DrPython 3.8.3
+
+Version 0.0.6, 20.12.2004:
+  - inserted recent Changes from drpython.py for the init area, openfile,
+    and OnNew. Should be correspond with DrPython 3.7.8.
+
+Version 0.0.5, 24.10.2004:
+  - adapted new changes in def OpenFile in drypthon.py
+    take care to load as one of the first plugins.
+    Configure Plugins, Edit indexes =>Plugin as Index:
+    It must be placed before (above) Sessions, if Sessions is in the list
+    you can control this, if you open plugins/default.idx also
+
+Version 0.0.4:
+  - line endings linux
+
+Version 0.0.3 by Franz Steinhaeusler, 11.10.2004
+  - bugfix (forgot to Replace DrText with DrMacroText
+
+Version 0.0.2 by Franz Steinhaeusler, until 02.10.2004
+  - No idx file
+  - OnHelp (shows nothing yet)
+  - OnNew changes from core into macro code
+
+Version 0.0.1 by Franz Steinhaeusler, until 28.09.2004
+  - added: option "extended" (load/save/show) under Preferences
+  - Macros can now be loaded and saved (in the macros directory)
+      if loaded, a macro selection dialog appear.
+  - added function Show Macro Name
+  - reordered source
+  - if macro is recorded, in the status line, there is a blinking message
+  - if another macro is loaded, first there is a query, if a temporaer macro should be saved
+
+Version 0.0.0 by Franz Steinhaeusler, 26.09.2004
+  - Thanks to Dan Pozmanter, who gave me tips start with this plugin
+  - the commands are in edit menu (start/stop recording is one command
+      replay the other)
+  - awkward code to prevent recursion, if macro recording is stopped with hotkeys
+  - works even, if you change the document
+  - please load it as one of the firsts plugins

@@ -1,0 +1,7 @@
+Version: 0.0.1: 
+  update for wxPython 2.8 and DrPython 1.65.
+
+Version 0.0.0, 10.01.2005:
+	- Scroll to begin
+  - Scroll to end
+  - Scroll to middle

@@ -1,0 +1,48 @@
+CTags:
+Changelog:
+Version 0.0.3, until 08.04.2007:
+  - Warning, if no word is under cursor
+  - added Search for Tag manually
+  - update for wxPython 2.8 and DrPython 1.65.
+
+Version 0.0.2, until 21.01.2005:
+  - Message, if no tags file was found
+  - Message, if ctags.exe file is not found
+  - LastPos is now saved properly
+  - updated for DrPython 3.9.1
+    (replaced homedirectory with userpreferencesdirectory,  .Finder with txtDocument.Finder)
+  
+Version 0.0.1, until 28.09.2004:
+	- added: cancel button for Multiple Tags Dialog
+			if cancelled => return
+	- checked, if the tag was really found
+
+Version 0.0.0
+(21.08.2004)
+  - ctags -R -N --sort=yes (erster buchstabe, findstring
+  - tested with exuberant ctags 554,
+  - GetCurrent Word
+  - Search in tags file, search in files the entry of the tags file (regex)
+  - jump to the file and line: if not opened alreay, open it.
+(22.08.2004)
+  - no tag found message
+  - no no text found message
+23.08.2004:
+  - functions searchtagbackward and searchtagforward (stack)
+  - zurück und vorwärts im stack springen können
+        mit stack (ctrl-shift w, ctrl-shift-b)
+  - multiple occurences: select with dialog
+      entries formated
+  - preferences: ctagsfile and ctagsexefile
+  - refresh tags file and reload it
+  - size of dialog changed
+  - changed query of tags file (for example #defines weren't found)
+  - dialog more user friendly (return => immediatly selected)
+  - loading tags file at runtime (not stressing startup time)
+
+Annotations:
+  You should at first adjust in preference Ctags exe location and the tags file.
+  Use slashes (backslashes and os.path.split isn't working always
+    example c:\app\source\tags  splits in 'c:\app' and 'source\tags'
+  If someone is interested, has suggestions or bug report, I will continue
+    on this plugin.

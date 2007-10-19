@@ -1,0 +1,11 @@
+Version: 0.0.4: 
+  Added Toolbarsupport by Ruben Perez; thanks for the patch!
+
+Version: 0.0.3: 
+  update for wxPython 2.8 and DrPython 1.65.
+
+Version: 0.0.2: 
+  Peter Schott's Bug Report has been fixed.
+  Uses the updated ExecuteWithPython function.
+  Uses DrFrame.ShowMessage.
+  Now has its own menu item, instead of overriding OnRun.

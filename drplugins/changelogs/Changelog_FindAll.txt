@@ -1,0 +1,38 @@
+For Version 0.1.1:
+  - by Antonio : Shows entire line now.
+  
+For Version 0.1.0:
+  by Franz Steinhaeusler (02/19/2007).
+  (update to run with wxPython 2.8)
+
+For Version 0.0.9:
+  by Franz Steinhaeusler (07/14/2005).
+
+For Version 0.0.8:
+  ---
+
+For Version 0.0.7:
+Bugs Fixed:
+Always Shows the panel after a find.
+
+For Version 0.0.6:
+Changes:
+Updated for drpython 3.5.0.
+Changed About Dialog String.
+
+For Version 0.0.5:
+Bug Fixed:
+import error (bug-report with fix, thanks Franz Steinhausler).
+
+For Version 0.0.4:
+Updated Find History to use new drFindTextControl method.
+
+For Version 0.0.3:
+Changes:
+Added PopUpMenu Entries.
+Updates to drFindTextControl, Find History.
+Add to Search Menu instead of Edit Menu
+
+For Version 0.0.2:
+Bugfix:
+Now allows one pane for each document.

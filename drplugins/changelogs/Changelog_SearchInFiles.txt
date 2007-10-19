@@ -1,0 +1,387 @@
+Thanks:
+  Dan Pozmanter: 
+    * advising for extending SearchInFiles
+    * for the initial version 1.0.0
+    * 1 feature request (save last results)
+    * 6 bug reports
+      - SetSizerAndFit for Linux
+      - Statusbar isn't displayed initially (in Linux)
+      - SetSizerAndFit for Preferences dialog  
+      - Ensure visible: query for -1 in listctrl 
+      - typo evtSize
+      - query for os.path.exists in ReloadOccurances
+    * Version 1.3.0: three new options
+    * bugreport in wxmsw-unicode (but I didn't find a solution)
+
+Version: 1.3.3: 
+  - update for wxPython 2.8 and DrPython 1.65.
+  - used default height of buttons, so on gtk they are also wholly visible.
+  - used raise in gtk to bring that window to foreground again on gtk.
+
+Version 1.3.2, until 14.07.2005:
+  (Changes by Franz Steinhaeusler)
+  - Patch from Master_Jaf, for 1.3.2, 14.07.2005:
+    Search in currently open files, thanks
+    Added in Edit => Currently open files a hotkey Alt-O for faster access
+  - simplified OnDetail
+  - fixed: Position problem in Right Down in Listctrl fixed
+  - fixed: OnBtn Browse (should now jump by default to the last entered dir in the dirbox)
+  - changed and fixed: in quick view details, the Button next/previous occurances
+      were not shown accordingly; changed to Disable and Enable Button.
+  - Should now show menu identifier (example Search In Files Ctrl-Shift-F)
+
+Version 1.3.1, until 15.02.2005:
+  (Changes by Franz Steinhaeusler)
+  - removed unnecessary comments and german words
+  - renamed some variables, removed unneeded (pychecker)
+  - fixed bug in savedialogsizeposcolumn
+  - fixed bug in onrightdown
+  - now possible to select several files
+  
+Version 1.3.0, until 24.01.2005:
+  (Changes by Franz Steinhaeusler)
+  - new option: option to record search text also in normal find
+  - new option: use find history
+  - new option: btn browse replace/append path
+  - removed Create/Destroyrectentfilemenu
+  - remove double added to history for replace
+    
+Version 1.2.9, until 21.01.2005:
+  (Changes by Franz Steinhaeusler)
+  - updated for DrPython 3.9.1
+      (replaced GetPluginDirectory with GetPluginsDirectory and with homedirectory with userpreferencesdirectory,
+       prefs.tabwidth with txtDocument.tabwidth, .Finder with txtDocument.Finder)
+  - Background Color for listctrl and textctrls (easier disctinction to other dialogs)
+  - small change in UpdateExpandedStatusText and OnRightDown
+  - search string is now also added to "Find text" history
+
+
+Version 1.2.8, until 13.11.2004:
+  (Changes by Franz Steinhaeusler)
+  - I was not inclined to change to much anymore, but after working with it, in the practice, it crystallize, that some
+      changes would be nice for the everyday working.
+  - new: With marking a word or if not, the word under cursor can be used to quickly start a new search ('f' key or button 'Find')
+  - new: Set Current Path of active document for the directory path (via menu or alt-a)
+      I didn't include a button for this, because the panel is almost overfilled by now already
+  - the middle field of the statusbar was unused after searching: 
+      if now an item of the resultslist is selected, the whole path+filename
+      is shown in the statusbar
+  - after new search is started, the results listbox is cleared immediatly.
+      and the directory paths are exchanged to forward slashes automatically.
+  - history length increased to 20 (pattern, searchfor and directory)
+      
+Version 1.2.7, until 01.11.2004:
+  (Changes by Franz Steinhaeusler)
+  - bug report with fix (thanks Dan Pozmanter, 01.11.2004)
+      query for os.path.exists in ReloadOccurances
+
+Version 1.2.6, until 30.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - bug in oncheckbox (event.Skip was missing)
+  - bug in expanded view fixed (selected line was after the last founded one or before first founded one: 
+      didn't find the next/previous line
+  - minor: diplay status bar and title bar corrected.
+  - minor: bug LoadDialogSizeAndPosition (ShowMessage)
+  - extended help 
+
+Version 1.2.5 beta, until 26.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - bug fixed: wrong linenr from expanded view.
+  - also start quick view with 'e' key
+  - now focus with listbox "wanders" with advancing in the quickview
+  - if save sort is off, there is now no sorting as default.
+  - onsize and listctrl columnwidth should be ok now (with and without scrollbar)
+  - preferences: number of occurances  (restart after changing this setting)
+  - rearranged classes 
+  - bug: after close, focus was not on the doc. fixed.
+  - made extra class for OnViewDlg
+  - in save results also number of occurances now
+  - bug: if save sorting was adjusted and the dialog was called first, the first item was not selected, but
+      another one. fixed.
+  - occurances on the last column and this can also be sorted.
+  - changed runDir and runDirEe to collect occurances.
+  - Now the disk symbole icons from DrPython are used. Loaded and Modified.
+  - The reason of making occurances is speed.
+    Interesting is that search a simple string (without wildcards) is faster if Regex is on (10%)
+      I compared searching without RegEx: about 14% more time with occurances on 
+                 searching with    RegEx: about 40% more time with occurances on 
+                 searching with    RegEx (wildcard string): about 80% more time with occurances on 
+
+Version 1.2.4 beta, until 23.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - new option: save sorting settings in preferences
+    if this is on, every time, the sorting (ascended or descended and the sorting column is saved)
+  - also in load last results, the last results are sorted according the sort settings above.  
+  - in the Quick view, the last line is removed, if it is empty.
+  - bug in expanded view: the current line wasn't retrieved correct.
+  - changed text "next occurance" and "previous occurance" to 
+      "next find" and "previous find". this is shorter and all buttons have the same size.
+  - also on close dialog, the history is saved now.
+  - if you change the checkbox entries via hotkeys (alt-r regular expressions, the focus
+      is then on button "search" now.
+  - the buttons are a little broader now (so every button should have the same width)
+  - in "save last results", also state of the comboboxes is saved now (regex, match case and subdir)
+      and will setted accordingly after next time, when the results are loaded.
+  - improved sorting:
+    sorts also after path and then filename, if sort after extension or "L" (loaded)
+    in path: sorts also after filename then
+    in filename: sorts also after path then
+
+Version 1.2.3 beta, until 23.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - new: with 'e' in "quick view", you can now change between 'filtered view' and 'expanded view'
+    advantage: one sees quickly, what happens before and after a certain line: 
+      this could be powerful for example copy part from the found document
+  - removed 'strip' from quick view
+  - added "show visible line" for both expanded view and filtered view.
+  - in expanded view, the line with the search string is marked in blue color.
+  - in expanded view, with the keys alt-down and alt-up, the next/previous occurance is found.
+      (also displayed in status bar)
+  - in quick view: added to title bar the filename
+  - added in uninstall: viewstcsizepos remove
+  - removed: Single Instance Preference (now always single instance, because there were problems with 
+      viewstc; and at all makes no much sense).
+  - added: buttons in quick view
+  - Possibility to save size/pos of quick view
+  - changed: columnpercent: now in 0.1% steps (more accurate) and the last columnsize is 
+      calculated clientsize-size of n-1 columns (easier to adjust now)
+  - Checked Source for unix line endings
+  - Tabs in quickview: took the prefs tab settings to initialize the stc
+  - linenumber margin in quickview, different color in filtered view and extended 
+      (to better distinguish, which view is currently open)
+  - button next/previous occurance
+      
+Version 1.2.2, until 20.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - create regular expression dialog derived:
+      problem was before: if you leave the regex dialog with ESC, the whole SearchInFiles dialog was closed.
+  - put image data inside class
+  - file should have unix line endings now (saw problem with downloading plugin with the new 3.6.0 version
+
+Version 1.2.1, until 17.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - ran pychecker (some code cleaned and corrected)
+  - bug report (thanks Dan Pozmanter) (typo evtSize)
+  - bug fixed: quick view with alt-right/left: didn't open the right file.
+  - try/except for set icon in frame
+
+Version 1.2.0, until 16.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - reordered source code, cleaned superflous comments and print statements
+
+Version 1.1.9.2 beta, until 15.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - Added Statusbar to Quickview: Filename, item/nr of items, lines found, occurances found
+     (that the statusbar could also be positioned with sizer, this idea i had afterwards firstly)
+  - list empty: (suppress call on Quickview (otherwise error)
+  - uninstall script should be ok: removed also preferences and shortcuts file from plugin directory,
+      and SearchInFilesHistory and sizeposcolumn file from homedir)
+  - New feature: you can quickly view the files one after the other with 
+      pressing alt-right (next file) and alt-left (previous file)
+
+Version 1.1.9.1 beta, until 14.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - Quick View: pressing again 'v' ord Alt 'd' closes the "Quick View" (toggle function)
+  - Ensure visible: query for -1 (bug report, thanks Dan Pozmanter)
+  - SetSizerAndFit for Preferences dialog (bug report, thanks Dan Pozmanter)
+  - Statusbar isn't displayed initially (only after manuell resize) (bug report, thanks Dan Pozmanter)
+      (not sure, if this is a fix)
+  
+Version 1.1.9 beta, until 12.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - Date/Time format: no easy way to query the format. 
+      GTK, there is a nl_locale variable, but now for MSW.
+      so i queried the locale.getdefaultlocale()
+      for german, there is the date format (dd.mm.yyyy), as I use this in this Changelog file.
+  - focus listctrl => 'v' (View Details)
+  - if a new search is completed, the old sorting settings remains now.
+  - doubleclick or enter key in "View Details" opens the file and jumps to that line
+
+Version 1.1.8 beta, until 12.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - new: Columnsize of filelistctr is now adjustable.
+      It is saved as the size/pos (no, auto, manuell)
+      if absolut is adjusted, initially the column size is set with the saved values
+      If percent, the columns are aligned according to this, and always to 100%.
+        this means, the rest area is used for the last column.
+        (every time, the dialog is resized, the new calculated widths are set.
+  - Preferences and Menu Entries for Columnsize    
+  - bug fix: directory combobox is now accesible via Alt-y      
+  - now there is a ignore mask for directories beginning with -:
+    example: C:/drpython;-/bitmaps
+  - Detail is "Alt-D"; before it was Alt-a (Alt-a is also create regular expressions button
+
+Version 1.1.7 beta, until 10.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - Prompt on Replace: 
+    shows linenumber and current line with "GetLineAndNumber".
+    before: showed fileposition and findstring:
+      (how should I know, if I should replace for example Pos:532)
+  - Quick View: (take care, if regular expressions are off or on; also case setting
+  - Quick View: Quick exit with ESC Key now, display only slashes on the frame title
+  - Button for Detail (Quick View)
+  - New: Right Click Menu on the filelistctrl: Select and Detail
+  - Search now with re.MULTILINE: "^.*$" for example wasn't handled right
+  - If a string was not found after search, the focus is now again on the search combobox.
+  - small bug in rundir fixed (if y is not none)
+  - if dialog was already open, and it is called via shortcut or menu,
+      the focus is now on the search combobox.
+    if it gets again focus (via task switch), the focus stays unchanged.
+
+Version 1.1.6 beta, until 10.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - new feature "Details". it is a kind of preview.
+    advantage: it's concise to inspect the founded text,
+      and you don't need to open the file and leave the SearchInFiles Dialog.
+      I use a stc (also for coloring the sound string); 
+      advantage also: copy text
+      SearchInFiles Dialog is visible
+  - Some menu entries (help, about, details, save settings now and preferences)
+    you don't have to leave the dialog to have access to the other plugin functions.
+  - Preferences: SaveSizePos: 
+      no saving (as before) (if this is adust, and a sizefile exist, the user is asked to delete it or not.
+      save auto (as before)
+      save manually (new: dialog settings are saved, after you adjust your dialog
+        as you want, and then the settings are not overwritten inadvertent.
+      (SaveManully is in the Menu)
+  - Preferences: Case Sensitive, if you sort the listctrl items.
+      (in Windows, usually nobody cares about lower or uppercase in filename, but
+      in linux, it is. So let the user decide, how to sort. 
+  - Now all buttons, checkboxes and comboboxes should be reached by shortcuts
+  - if last results are loaded, the default button is now the Select button.
+  - there were bugs: 
+    * if there is no searchstring (this makes sense to search more quick
+      all the files in the current dir and subdir), the found was erronous.
+      Now no find happens, if search string is empty; after select, the cursor
+      is on the top of the file.
+    * bug fix (self.filelist wasn't initialized always.
+    * sorting didn't work. it was a kind of "last-minute-changes-bug" :)
+    * replace: there was a bug, because the runDirReplaceRe should always return a tuple.
+    * if the dialog was invoked as replace, and opened again, it opened a second instance.
+      Should work now as if opened as Search Dialog.
+  - Improved:Button Browse. Drpython takes always Unix sort of directories.
+      Ok. So after directory select, they are changed to forward slashes on Windows,
+      so there is no mix. it appends (not replace the whole combobox), if a entry
+      alread exist, and appends a semicolon also.
+  - you don't have to fill out the pattern box, then you look for all the files.
+      leave it empty and the plugin assumes ('*'). I find it convenient.
+  
+Version 1.1.5 beta, until 09.10.2004:
+  (Changes by Franz Steinhaeusler)
+  - listctrl (before it was a listbox) with the file attribut columns 
+    loaded, name, path, ext, size, date, attributes
+      (windows read only, linux permissions)
+    - size display with separator
+  - date/time format
+  - accelerator keys (alt-l for listbox), others are with "Alt" and underlined character
+  - sort column icons
+  - image for changed file
+  - Function keys (f1, f2.. f7 to sort columns) 
+  - yield again in onsearch (if non-thread)
+  - last results: file not exist anymore => remove from list
+
+Version 1.1.4 beta, until 02.10.2004
+  (Changes by Franz Steinhaeusler)
+  - added a frame icon (so it is easier to discern in the tasklist); 
+    changed uninstall function and install file
+  - replace has now a "quit" and a "skip file" button
+  - search is in a thread now (options): 
+      advantage:
+        - you can work further on the document, you are not delayed
+        - easy to stop the current search process
+        - if you mistyped (example c:/ for path), you could only quit the task
+      if search is going on, the label of the search button is changed to "Stop". 	
+  - internal changes: 
+    -	splitted functions for do the search/replace
+    (- restructured sourcode)
+    - replaced all scrolledmessages with DrFrame's ShowMessage.
+    - replaced some id's for comboboxes (former -1)
+    - loading history file (forgot f.close()). fixed.
+    - inserted OnIdle (when searching in thread, the listbox curor keys weren't working as expected)
+    - removed some unnecessare comments
+  - bug-report (thanks Dan Pozmanter)
+      replace dialog was to small on linux; added SetSizerAndFit
+      replace dialog is more than 50 pixel higher now (problem in linux)
+  - feature request (thanks Dan Pozmanter)
+    Option to save the size/position of the dialog
+    Option to store the last search result
+  - save "last results" has a higher priority than word under cursor.
+      if this option is on, the first activating (opening, if dialog don't exist),
+      the last saved results are loaded. otherwise, if "word under cursor" is on,
+        the word under cursor is put into the "search for" combobox.
+  - save "last results" only in search. in replace, it would make no sense.
+  - replaced in preferences self.ID_CLOSE with wx.ID_CANCEL to quit with ESC key.
+      same applies to ID_OK (enter key).
+
+Version 1.1.3, 28.09.2004
+  (Changes by Franz Steinhaeusler)
+  - Option: put "word under cursor" to search for combobox
+  - after call "Searchinfiles" again (before it was open),
+      focus is set to listbox and "select" button 
+    or, if option word under cursor
+      was enabled, and another string is set in searchfor
+      combobox, focus is set to "search field" and "search button"
+  
+Version 1.1.2
+  (Changes by Franz Steinhaeusler)
+  - restructured source (no globals anymore, wrapped functions into class drFindReplaceInFilesPanel)
+  - bug in replacefiles fixed. (which i have built in in 1.1.0)
+  - Single Instance option
+  - Multiple Instances open: ther was a "PyDeadObject" bug. fixed.
+
+Version 1.1.1
+  (Changes by Franz Steinhaeusler)
+  12.09.2004:
+  - traceback appeard, if there was no history file. fixed.
+  - some issues with filename lowercase. removed.
+  - small bug of find text. fixed.
+
+
+Version 1.1.0 
+  (Changes by Franz Steinhaeusler)
+
+  10.09.2004:
+    - bug: find was not called, when file was selected, which was already in the documents list.
+    - simplified OnActivate.
+    - Renamed to SearchInFiles again.
+  
+  07.09.2004:
+    - avoid loading a file two times (compare with lowercase)
+    - filename: C:/-- ('C' always uppercase)
+
+  04.09.2004:
+    - callafter (workaround for wxpython bug, so that not all comboboxes appear selected)
+    - &Search and S&elect
+    - take care of "nothing found" and "nothing selected"
+    - setfocus to findlist after search
+    - focus in findlist: call select, else call search (MyListBox)
+  
+  01.09.2004:
+    - Tab order corrected
+    - put search button upward, close button downward
+    - esc (to close dialog)
+    - warnings global variables fixed.
+    - store history file after search
+
+  before:
+    - uses comboboxes now
+    - buttons on the right side of the dialog
+    - search and replace positon on the top, then file pattern and directory
+    - use other sizers
+    - directory don't exist: not included to history (anyway most times this is a mistyped word)
+    - word under cursor makes sense especially in SearchInFiles
+    - history for ext, path, search, replace
+    - search (selection and under cursor) (only really useful, if it is called first time)
+      - (normally the search in files stays open, so let things, as they were)
+    - able to save history entries for all three comboboxes and load
+    - findstring empty: looks only for files
+    - new select file button
+    - several extensions possible (example: I(Franz) use often "*.cpp;*.h")
+    - several directories possible (example: I(Franz) use often drpython homepath (with the plugins)
+        and drpython "c:/drpython;c:/eigene Dateien/python/drpython"))
+    - wrong dir: not append to history, scrolledmessagebox only for that directory
+    - statusbar better information
+    - bug in replace with disabled RegEx checkbox fixed
+
+Version 1.0.0
+  Initial version by Daniel Pozmanter

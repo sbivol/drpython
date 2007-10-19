@@ -1,0 +1,28 @@
+Version: 0.0.6: 
+  update for wxPython 2.8 and DrPython 1.65.
+
+Version: 0.0.5, 20.10.2004:			
+  - line endings linux
+
+Version: 0.0.4, 25.09.2004:			
+	- simplified, quickmarker rewritten (took some code from postitionmarker)
+	- bug: if text was pasted, marker was moved, but not the linenumber. fixed. 
+
+Version: 0.0.3, 07.08.2004:			
+	- quickmarker for every document with dictionary, where the keyvalue is the filename
+	- so every document has it's own quickmarker
+	- if it changes filename or change from untitled to filename, the quickmarker is lost
+	- but this can be neglected
+
+Version: 0.0.2: 
+  - Added Popup function
+  - packed in subdir
+
+Version: 0.0.1:         
+  - no global variables, new DrFrame member variables in form of DrFrame.<PluginNme>_var
+  - took care to use unix line endings
+
+Version: 0.0.0:
+Initial Version: 
+
+This plugin allows to quick set and retrieve a textpostion. 

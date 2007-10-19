@@ -1,0 +1,3 @@
+Version 1.0.1:
+  - superfluous print statement removed. 
+  - updated to wxPyhton 2.8 unicode and Drpython 1.65.

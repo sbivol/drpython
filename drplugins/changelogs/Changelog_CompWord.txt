@@ -1,0 +1,16 @@
+Version 0.0.2:, 07.04.2007:
+update for wxPython 2.8 and DrPython 1.65.
+
+Version 0.0.1, 13.01.2005:
+	- simplified
+	- only unique entries
+	- more information in the statusline
+	- compword list to select
+
+
+Version 0.0.0, 03.11.2004:
+  is a simplified or another solution of findandcomplete
+  advantage: often, the word, you want to complete, is in the direct neighborhood,
+   and you see it; you come much more faster to the word as in findandcomplete
+  - finds the next or previous fitting word 
+  - if you don't like any word, simply press delete

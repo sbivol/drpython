@@ -1,0 +1,7 @@
+Version 1.0.3:
+  Updated for DrPython 1.65 and wxPython 2.8.
+  fixed small bug.
+
+Version 1.0.1:
+  Bugs Fixed:
+  superfluous print statement removed. 

@@ -1,0 +1,129 @@
+Version 0.1.0, 08.04.2007:
+  update for wxPython 2.8 and DrPython 1.65.
+
+Version: 0.0.9, 21.01.2005:
+  - updated for DrPython 3.9.1
+    (replaced homedirectory with userpreferencesdirectory)
+  - Background Color for listctrl and textctrls (easier disctinction to other dialogs)
+  - small bug fixed: if DrFrame.FindFiles_AllFiles[l][0] == DrFrame.DirectoryHistory[0]: line 505
+  - try except for invalid re pattern in "Filename"
+  - new: '=dir' (filters directory)
+
+Version: 0.0.8, 23.11.2004:
+  - possibility to open several files at once by multiple selection
+
+Version: 0.0.7, 27.10.2004:
+  - bug in diplay icon: fixed.
+
+Version: 0.0.6, 26.10.2004:
+  - added drpython modified and unmodified icons
+  - focus on doc after close dialog (after task change, it was not=
+
+Version: 0.0.5, until  20.10.2004:
+  - major update (I want, that people like to use it, so I focused also on be able to reach all functions fast with the keyboard)
+  - I have adopted several things from SearchInFiles Plugin.
+  - put image data inside class
+  - file should have unix line endings now (saw problem with downloading plugin with the new 3.6.0 version
+  - list was filled after refresh two times. fixed.
+  - arrow up and down in textctrl: moved also left or right in textctrl. fixed.
+  - added from mixins.listctrl the "last column sizer" (always fill the space left)
+  - in preferences save size (no, manually, automatically)
+  - buttons new: Browse, Edit, Save Size, Preferences, About, Help
+  - new "&Browse Button" (adds Directories with '/' and appends with ';' separator
+  - dir ComboBox: if hit Enter, the first file was selected and the dialog was closed. fixed.
+  - now, the focus is in the filename control afterwards.
+  - if the focus change to "Browse", now no (unwanted) refresh happens.
+  - extended: cursor up down selected in the filename field the listctr, without losing the focus.
+      now also page up, page down and ctrl-pos1 and ctrl-end.
+  - Now Edit Dialog: Edit Filter and Edit history entries (you can delete unneeded entries)!
+  - Now, also the columns can be sorted and sorted with the hotkeys f2 and f3.
+  - ignore directories: example ;-/cvs
+  - hotkeys for all controls in the dialog
+  - now also s*.py in the filelist is possible
+  
+
+Version 0.0.4, 11.10.2004:
+	- fixed an error, if there was no history file
+		(thanks Dan Pozmanter for bug report)
+
+Version 0.0.3, 03.10.2004:
+  - renamed FindFilesHistoryOrder to FindFilesHistory
+  - added: option "subdir"
+  - added: option "use filter" for file extensions
+  - these two options are saved directly into FindFilesHistory file; so they are remembered
+  - Button to set the filter 
+      (example (without quotes): 'cpp;h;py;pyw;txt;log;bat;dat'
+  - Button order slightly changed
+  - 'Cancel' is now 'Close'
+  - bug: compare the stored directory to the current. fixed.
+  - Cleaned up source code
+  - WriteHistory file also in OnItemSelected
+
+Version 0.0.2, 28.09.2004:
+	- added: focus in filename textctrl. with cursor up/down,
+	    the files listctrl can be scrolled without losing focus of
+			the textctrl; enter key loads the current selected file
+	- default button is the button "ok"
+
+Version 0.0.1
+04.09.2004:
+  - better sizer 
+	- sizehints
+  - renamed history file from txt to log
+  - in filename, textctrl is sufficient
+  - query to no list in listctrl
+  - query to nothing selected in listctrl
+  - exchanged positions of refresh and select
+  - select button
+  - position of select und refresh button exchanged
+  - after refresh again select first element in listbox 
+  - set focus to search: 
+      gleiche problematich wie in searchinfiles =Y> callafer
+  - fixed problem, that a file appears two times in the doclist
+  - historyorder file available? no: default history, otherwise readin
+  - save history file ondirectory select
+  - update on kill focus of the combobox
+  - only refresh, if directory has changed
+  - history file not existed => traceback => fixed
+  - max history entries also ok now
+  - nothing found: not added to filelist and history
+
+Version 0.0.0
+21.08.2004:
+  - made dialog
+  - listDir Function
+  - put filenames to listctrl
+  - typing keys in filename field: looks for possible completions in
+      listctrl and display only these.
+  - store the filenames (faster access)
+22.08.2004:
+  - load the (history) not until runtime; matter of performance
+  - data struct
+  - save file
+  - data struct
+    r = [[['dir'],[['temp1'], ['temp2']]], [['dir2'],[['temp3'], ['temp4']]]]
+  - load file
+  - refresh button: reread directory and stores it into the history file.
+  - load Historyes and save
+  - update history and listctrl filenames without restarting the plugin
+  - cancel with esc key
+23.08.2004:
+  - query a * wildcard at the beginning (until extension)
+  - mixed in file / and \ (all /) and in history comboboxes (normpath)
+  - two file search paths separated through ';' getrennt (saved as one unit)
+  - pressing ok: dialog will be destroyed after
+  - evt_combobox (to update the listctrl)
+  - tab order (changed the order of controls)
+  - set first item selected in listctrl
+
+Why I wrote this:
+  I see this as additional alternative to file open dialog.
+  Especially for bigger projects, it is suited quite good.
+  Here you have really fast access to the files in my preferred directories.
+    (also through "dynamical search" by typing in the filenames field)
+  There is also a visual studio add-on, which behaves like this way.
+  much more faster than search files (only scanning directories once and
+    load from history file)
+  alternative zu file open (umständlich)
+  If someone is interested, has suggestions or bug report, I will continue
+    on this plugin.

@@ -1,0 +1,26 @@
+Version 1.1.1:
+updated to wxPyhton 2.8 unicode and Drpython 1.65
+
+For Version: 1.0.1:
+Changes:
+Updates for drFindTextCtrl
+Add to Search Menu instead of Edit Menu
+
+1.1.0:
+Updates for 3.10.6
+Dialog fixes/tweaks.
+Now works in the prompt as well.
+Moved html into a text dialog.
+
+For Version 1.0.4:
+Changes:
+Updated install/uninstall, toolbar for drpython 3.3.0
+
+For Version 1.0.3:
+Changes:
+Updated Find History to use new drFindTextControl method.
+
+For Version: 1.0.2:
+Changes:
+Added History Support.
+Added Menu Button.

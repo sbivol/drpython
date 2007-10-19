@@ -1,0 +1,13 @@
+Version 1.1.1, 07.04.2007:
+update for wxPython 2.8 and DrPython 1.65.
+
+For Version 1.0.2:
+Changes:
+version update. Bugreport (Thanks Jens, Franz).
+Updated dialogs.
+
+For Version 1.0.1:
+Changes:
+Updated for DrPython 3.4.0
+
+

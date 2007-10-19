@@ -1,0 +1,21 @@
+Version 0.0.4, 08.04.2007:
+  - small bug fix.
+  
+Version 0.0.3, 24.02.2005:
+  - updated for DrPython 3.10.10
+  
+Version 0.0.2, 22.02.2005:
+  - updated for DrPython 3.10.8
+  - simplified the plugin thanks to simplication in the core
+  - removed unnecessary comments
+  - changed homedirectory with userpreferencesdirectory
+  - added menu shortcuts label
+
+Version 0.0.1, 11.01.2005:
+  - modified GetShortcuts to get the plugin name for the pluginfunction
+  - export as csv
+
+Version 0.0.0, 10.01.2005:
+  - different color for Standard, Text Ctrl, DrScript and Plugin
+  - Sorting in Assigned (Shift, Ctrl, Alt)
+  - used keyname table from wxPython Demo.

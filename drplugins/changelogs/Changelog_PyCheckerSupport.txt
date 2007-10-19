@@ -1,0 +1,5 @@
+Version: 0.0.3: 
+  Added Toolbarsupport by Ruben Perez; thanks for the patch!
+
+Version: 0.0.2: 
+  update for wxPython 2.8 and DrPython 1.65.

@@ -1,0 +1,15 @@
+Version: 0.0.3: 
+  update for wxPython 2.8 and DrPython 1.65.
+
+Version: 0.0.2: 
+   - Added Popup function
+	 - packed in subdir
+
+Version: 0.0.1:         
+   - no global variables, new DrFrame member variables in form of DrFrame.<PluginNme>_var
+   - took care to use unix line endings
+
+Version: 0.0.0:
+Initial Version: 
+
+This plugin allows to to set, clear, goto next, goto previous and clear all position markers.

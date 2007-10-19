@@ -1,0 +1,6 @@
+Version 0.0.1, 08.04.2007:
+  - workaround for wxPython 2.8.
+  
+Version 0.0.0, 23.01.2005:
+	- initial version
+	- Indicator, marker, column or xpos position remembered

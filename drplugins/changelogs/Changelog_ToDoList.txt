@@ -1,0 +1,12 @@
+Version 0.2.1:
+  updated to wxPyhton 2.8 unicode and Drpython 1.65
+
+Version 0.2.0, 2004-02-12, Christoph Zwerschke
+  - compatibility with DrPython 3.10.1
+  - nearly completely rewritten
+  - priority, sorting, highlighting
+  - preferences configurable
+  - code scanning accelerated
+
+Version 0.0.1, 2004-07-21, Nathan Jones
+   - Initial version

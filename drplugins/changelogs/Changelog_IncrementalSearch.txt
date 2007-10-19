@@ -1,0 +1,11 @@
+Version 0.0.2, 08.04.2007:
+  - some fixes for gtk.
+
+Version 0.0.1, 21.01.2005, Franz Steinhaeusler:
+  - removed Finder variables, replaced them with local variables
+  - updated for DrPython 3.9.1
+      (replaced homedirectory with userpreferencesdirectory)
+  - lies now in the status bar (before it sometimes hid text)
+  
+Version 0.0.0, 15.12.2004, Franz Steinhaeusler:
+  - Initial Version with Help

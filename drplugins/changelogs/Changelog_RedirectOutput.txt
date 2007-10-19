@@ -1,0 +1,10 @@
+Version: 0.0.2: 
+  update for wxPython 2.8 and DrPython 1.65.
+
+For Version 0.0.1:
+Bugs Fixed:
+Fixed error with function name.
+quote removed from about string.
+
+Changes:
+Added an index file.
