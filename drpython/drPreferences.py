@@ -272,9 +272,7 @@ class drPreferences:
         self.vieweol = 1
         self.checkeol = 1
         self.pythonargs = ""
-        #The default open and save location is always /usr/share/drpython. It should be the user's home
-        #self.defaultdirectory = programdirectory
-        self.defaultdirectory = os.path.expanduser('~') #19.06.2007, thanks to Stijn Polfliet for that patch
+        self.defaultdirectory = programdirectory
         self.enablefeedback = 1
         self.alwayspromptonexit = 0
         self.backupfileonsave = 1

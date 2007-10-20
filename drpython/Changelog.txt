@@ -1,6 +1,5 @@
 <Release Number=166>
   - add notes from the next release here.
-  - added __init__.py with __version__="166" (thanks to Jürgen Urner)
 </Release>
 <Release Number=165>
 (FS) ... Franz Steinhauesler

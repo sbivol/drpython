@@ -44,7 +44,11 @@ class drFinder:
             self.findtext = finder.findtext
             self.findflags = finder.findflags
             self.backwards = finder.backwards
+            #Franz:  Bug Report with Fix
             self.RE = finder.RE
+            #Moved here by Dan.
+            #Edited by Dan
+            #(Bug Report, Franz.)
             #copy old finder limodou 2004/04/19
             self.docEnd = self.stc.GetTextLength()
             self.SetTargetRange(0, self.docEnd)
@@ -69,7 +73,7 @@ class drFinder:
             endpos = self.targetStart
         else:
             endpos = self.targetEnd
-            
+
         self.findpos = self.stc.FindText(self.findpos, endpos, findtext, findflags)
 
         if self.findpos == -1:
@@ -203,7 +207,7 @@ class drFinder:
             textlength = self.stc.GetTextLength()
             if textlength != self.docEnd:
                 self.docEnd = textlength
-                self.SetTargetRange(0, self.docEnd) #franz, 22.04.2007
+                self.SetTargetRange(self.docEnd, 0)
         self.findpos = self.stc.GetCurrentPos()
         if not self.RE:
             if (self.findpos == self.lastposition) and not self.rectanglefind:
@@ -656,7 +660,7 @@ class drFinder:
 
     def SetTargetRange(self, start, end, backwards = 0):
         self.docEnd = self.stc.GetTextLength()
-        self.inselection = (start > 0 and start < self.docEnd) or (end > 0 and end < self.docEnd) #franz, 22.04.2007
+        self.inselection = (start > 0) | (end < self.docEnd)
 
         self.findpos = start
         if backwards:

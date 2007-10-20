@@ -143,7 +143,6 @@ class DrPrompt(drSTC.DrStyledTextControl):
             except:
                 print 'Error Encoding Text'
                 return
-            #here is the error with cp1252, wenn running pyhton prompt
             self.outputstream.write(etext)
             self.GotoPos(self.GetLength())
             wx.stc.StyledTextCtrl.AddText(self, etext)

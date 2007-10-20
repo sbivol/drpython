@@ -511,10 +511,7 @@ class drDocNotebook(drNotebook):
         self.oldselection = i
 
         self.grandparent.txtDocumentArray[i].IsActive = True
-        #important, otherwise on gtk a segmentation fault occurs. workaround?
-        #valid at least for wxPython 2.8.1.1 on gtk unicode build
-        if not self.grandparent.IsBeingDeleted():
-            self.grandparent.txtDocumentArray[i].OnModified(None)
+        self.grandparent.txtDocumentArray[i].OnModified(None)
 
         if event is not None:
             event.Skip()

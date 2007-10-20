@@ -6,8 +6,6 @@ Some random remarks:
 by Franz Steinhaeusler:
 
 Priority 1 (highest):
-
-  - "Repair" Fonts sections for Mac OSX (Help Forum https://sourceforge.net/forum/forum.php?thread_id=1740090&forum_id=283803).
   - test on linux ("segmentation fault" happens often on program exit)
   - make some controls more userfriendly, as in windows on gtk.
       listctrl, listbox, combobox should have more keyboard support.

@@ -213,20 +213,7 @@ plugins (sorted by creators):
       for example also ComboBox.SetBackgroundColor is not working...
 
 
-  drscripts:
-
------------------------------------------------------
-In case of problems running DrPython:
------------------------------------------------------
-
-  * Please ask in our project page.
-      You can enter a bug report or post in one of our forums (Drpython version, platform,
-        wxPython version (versionnumber and ansi/unicode information), optional Python version)
-  * Try to have the last wxPython release.
-  * Is the demo working? Especially in "More Windows/Controls" => StyledTextCtrl_1 and StyledTextCtrl_2?
-  * Do you get a traceback by calling python drpyhton.py?
-
-  * If you encounter a problem and find a fix, please let us know! ;)
+  drscrips:
 
 ===========================================================================================================
 
