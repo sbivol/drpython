@@ -3052,13 +3052,9 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
 
     def reloaddocumentsmenu(self):
         mnuitems = self.documentsmenu.GetMenuItems()
-        num = len(mnuitems)
-        x = 0
-        while x < num:
-            self.documentsmenu.Remove(mnuitems[x].GetId())
+        for mnuitem in mnuitems:
+            self.documentsmenu.Remove(mnuitem.GetId())
             #mnuitems[x].Destroy()
-            x = x + 1
-
         self.setupdocumentsmenu()
 
     def RemovePluginIcon(self, name):
