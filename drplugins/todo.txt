@@ -1,0 +1,11 @@
+Some random remarks:
+
+(FS) ... Franz Steinhauesler
+(AB) ... Antonio Barbosa
+(MR) ... Mariano Reingart
+
+Plugin: Debugger:
+
+  - (MR) add filename to breakpoints (so breakpoints can be set in more than one file)
+  - (MR) allow adding/removing breakpoints into running/debugging programs
+  - (MR) when adding watches, set its value too

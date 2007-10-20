@@ -27,7 +27,7 @@
 import sys, os.path, re, socket, string, time
 import wx
 import drPrefsFile
-import drPositionChooser
+##import drPositionChooser
 
 def OnAbout(DrFrame):
 	AboutString = """Simple Debugger:
@@ -321,13 +321,12 @@ def OnPreferences(DrFrame):
 def Plugin(DrFrame):
 	def DoCommand(command):
 		if (DrFrame.txtPrompt.process is not None):
-
 			DrFrame.txtPrompt.DebuggerConnection.send(command + "\n")
 			if len(DrFrame.Watches) > 0:
 				DrFrame.txtPrompt.DebuggerConnection.send('p ' + string.join(DrFrame.Watches, ' ') + '\n')
 			text = DrFrame.txtPrompt.DebuggerConnection.recv(100000)
-			
-			DrFrame.txtDocument.DebuggerPanel.AddText(text)
+
+			DrFrame.DebuggerPanel.AddText(text)
 				
 			if len(text) < 1:
 				DrFrame.txtPrompt.pid = -1
@@ -346,7 +345,7 @@ def Plugin(DrFrame):
 				if (varstart is not None) and (varend is not None):
 					variablevalue = text[varstart.end():varend.start()]
 					try:
-						DrFrame.txtDocument.DebuggerPanel.UpdateWatch(variable, variablevalue)
+						DrFrame.DebuggerPanel.UpdateWatch(variable, variablevalue)
 					except:
 						pass
 	
@@ -363,7 +362,8 @@ def Plugin(DrFrame):
 				return
 			DrFrame.txtDocument.MarkerDefine(0, wx.stc.STC_MARK_CIRCLE, DrFrame.txtDocument.marginbackground, DrFrame.txtDocument.marginforeground)
 			if (x > -1) and (x < DrFrame.txtDocument.GetLineCount()):
-				if (DrFrame.isvalidbreakpoint(DrFrame.txtDocument.GetLine(x))):
+				line = DrFrame.txtDocument.GetLine(x).strip(' ')
+				if (line and not line.startswith('#')):
 					if len(DrFrame.breakpoints) == 0:
 						DrFrame.txtDocument.SetMarginWidth(0, 10)
 					DrFrame.txtDocument.MarkerAdd(x, 0)
@@ -382,7 +382,7 @@ def Plugin(DrFrame):
 			var = d.GetValue()
 			DrFrame.Watches.append(var)
 			try:
-				DrFrame.txtDocument.DebuggerPanel.AddWatch(var, '<No Value>')
+				DrFrame.DebuggerPanel.AddWatch(var, '<No Value>')
 			except:
 				pass
 				
@@ -519,32 +519,30 @@ def Plugin(DrFrame):
 
 		pdbstring = DrFrame.GetPluginDirectory() + "/SimpleDebugger/drPythonDebugger.py" + '" "' + str(PORT)
 
+		DrFrame.txtPrompt.DebuggerSocket.listen(1)
+
 		if DrFrame.PLATFORM_IS_WIN:
 			DrFrame.runcommand((DrFrame.pythexecw + ' -u ' +  DrFrame.prefs.pythonargs + ' "' + pdbstring + '" "' + DrFrame.txtDocument.filename.replace('\\', '/') + '"' + largs), 'Running With PDB')
 		else:
 			DrFrame.runcommand((DrFrame.pythexec + ' -u ' +  DrFrame.prefs.pythonargs + ' "' + pdbstring + '" "' + DrFrame.txtDocument.filename + '"' + largs), 'Running With PDB')
 
-		DrFrame.txtPrompt.DebuggerSocket.listen(1)
-
 		DrFrame.txtPrompt.DebuggerConnection, addr = DrFrame.txtPrompt.DebuggerSocket.accept()
 
 		ShowDebuggerPanel()
 		
-		cmds = DrFrame.txtDocument.DebuggerPanel.GetCommands()
+		cmds = DrFrame.DebuggerPanel.GetCommands()
 
 		wx.Yield()
 		wx.BeginBusyCursor()
 
 		time.sleep(1)
-					
+
 		try:		
 			l = len(DrFrame.breakpoints)
 			if (l > 0):
-				x = 0
-				while (x < l):
+				for x in xrange(l):
 					DoCommand("break " + str(DrFrame.breakpoints[x] + 1) + '\n')
-					x = x + 1
-			
+
 			DoCommand('s')
 						
 			DrFrame.txtPrompt.DebuggerConnection.send(cmds + '\n')			
@@ -561,20 +559,22 @@ def Plugin(DrFrame):
 	
 	def OnToggleDebuggerPanel(event):		
 		try:
-			x = DrFrame.txtDocument.DebuggerPanel
+			x = DrFrame.DebuggerPanel
 		except:
-			DrFrame.txtDocument.DebuggerPanel = None
-		if not (DrFrame.txtDocument.DebuggerPanel):
-			target, i = DrFrame.currentpage.GetTargetSashWindow(DrFrame.DebuggerPanelPositon)
-			DrFrame.txtDocument.DebuggerPanel = DebuggerPanel(target, -1, DrFrame.DebuggerPanelPositon)
-			DrFrame.txtDocument.DebuggerPanel.Position = DrFrame.DebuggerPanelPositon
-			DrFrame.txtDocument.DebuggerPanel.Index = i			
+			DrFrame.DebuggerPanel = None
+		if not (DrFrame.DebuggerPanel):
+			target, i = DrFrame.mainpanel.GetTargetNotebookPage(DrFrame.DebuggerPanelPositon,"SimpleDebugger")
+			DrFrame.DebuggerPanel = DebuggerPanel(target, -1, DrFrame.DebuggerPanelPositon)
+			target.SetPanel(DrFrame.DebuggerPanel )
+			DrFrame.mainpanel.ShowPanel(DrFrame.DebuggerPanelPositon, i)
+			DrFrame.DebuggerPanel.PanelPosition=DrFrame.DebuggerPanelPositon
+			DrFrame.DebuggerPanel.PanelIndex=i
 			DrFrame.currentpage.OnSize(None)
 		else:
-			if not DrFrame.currentpage.IsVisible(DrFrame.txtDocument.DebuggerPanel.Position, DrFrame.txtDocument.DebuggerPanel.Index):
-				DrFrame.currentpage.ShowPanel(DrFrame.txtDocument.DebuggerPanel.Position, DrFrame.txtDocument.DebuggerPanel.Index, True)
+			if not DrFrame.mainpanel.IsVisible(DrFrame.DebuggerPanel.PanelPosition, DrFrame.DebuggerPanel.PanelIndex):
+				DrFrame.mainpanel.ShowPanel(DrFrame.DebuggerPanel.PanelPosition, DrFrame.DebuggerPanel.PanelIndex, True)
 			else:
-				DrFrame.currentpage.ShowPanel(DrFrame.txtDocument.DebuggerPanel.Position, DrFrame.txtDocument.DebuggerPanel.Index, False)
+				DrFrame.mainpanel.ShowPanel(DrFrame.DebuggerPanel.PanelPosition, DrFrame.DebuggerPanel.PanelIndex, False)
 	
 	def OnViewPdbDocs(event):
 		wx.Execute((DrFrame.prefs.documentationbrowser + ' "' + DrFrame.DEBUGGERDOCLOCATION + '"'), wx.EXEC_ASYNC)
@@ -586,23 +586,25 @@ def Plugin(DrFrame):
 
 	def ShowDebuggerPanel():		
 		try:
-			x = DrFrame.txtDocument.DebuggerPanel
+			x = DrFrame.DebuggerPanel
 		except:
-			DrFrame.txtDocument.DebuggerPanel = None
-		if not (DrFrame.txtDocument.DebuggerPanel):
-			target, i = DrFrame.currentpage.GetTargetSashWindow(DrFrame.DebuggerPanelPositon)
-			DrFrame.txtDocument.DebuggerPanel = DebuggerPanel(target, -1, DrFrame.DebuggerPanelPositon)
-			DrFrame.txtDocument.DebuggerPanel.Position = DrFrame.DebuggerPanelPositon
-			DrFrame.txtDocument.DebuggerPanel.Index = i			
+			DrFrame.DebuggerPanel = None
+		if not (DrFrame.DebuggerPanel):
+			target, i = DrFrame.mainpanel.GetTargetNotebookPage(DrFrame.DebuggerPanelPositon,"SimpleDebugger")
+			DrFrame.DebuggerPanel = DebuggerPanel(target, -1, DrFrame.DebuggerPanelPositon)
+			target.SetPanel(DrFrame.DebuggerPanel )
+			DrFrame.mainpanel.ShowPanel(DrFrame.DebuggerPanelPositon, i)
+			DrFrame.DebuggerPanel.PanelPosition=DrFrame.DebuggerPanelPositon
+			DrFrame.DebuggerPanel.PanelIndex=i
 			DrFrame.currentpage.OnSize(None)
 		else:
-			DrFrame.currentpage.ShowPanel(DrFrame.txtDocument.DebuggerPanel.Position, DrFrame.txtDocument.DebuggerPanel.Index, True)
+			DrFrame.mainpanel.ShowPanel(DrFrame.DebuggerPanel.PanelPosition, DrFrame.DebuggerPanel.PanelIndex, True)
 		try:
-			DrFrame.txtDocument.DebuggerPanel.Clear()
+			DrFrame.DebuggerPanel.Clear()
 		except:
 			pass
 		for Watch in DrFrame.Watches:
-			DrFrame.txtDocument.DebuggerPanel.AddWatch(Watch, '<No Value>')
+			DrFrame.DebuggerPanel.AddWatch(Watch, '<No Value>')
 	
 	def UpdatePosition(text):
 		fnmatch = DrFrame.reDebugLine.search(text)
@@ -611,13 +613,15 @@ def Plugin(DrFrame):
 		if (fnmatch is not None) and (fnmatchend is not None) and (fnFmatch is not None):
 			linenumber = text[fnmatch.end():fnmatchend.start()]						
 			filename = text[fnFmatch.start():fnFmatch.end()]
-			if (filename != DrFrame.txtDocument.filename):
-				alreadyopen = map(lambda x: x.filename, DrFrame.txtDocumentArray)
-				if filename in alreadyopen:
+
+			### windows case insensitive/backslash fix
+			if (os.path.normcase(filename) != os.path.normcase(DrFrame.txtDocument.filename)): 
+				alreadyopen = map(lambda x: os.path.normcase(x.filename), DrFrame.txtDocumentArray)
+				if os.path.normcase(filename) in alreadyopen:
 					i = alreadyopen.index(filename)
 					DrFrame.setDocumentTo(i)
 				elif os.path.exists(filename):
-					DrFrame.OpenFile(filename, False, False)
+					DrFrame.OpenFile(filename, True, False)
 			try:
 				currentline = int(linenumber)-1
 				DrFrame.txtDocument.GotoLine(currentline)
@@ -645,6 +649,7 @@ def Plugin(DrFrame):
 		DrFrame.DEBUGGERPANELPOSITION = drPrefsFile.GetPrefFromText(DrFrame.DEBUGGERPANELPOSITION, text, "simple.debugger.panel.position", True)
 	#End Preferences
 
+	DrFrame.breakpoints = []
 	DrFrame.DebuggerPanelPositon = DrFrame.DEBUGGERPANELPOSITION
 
 	DrFrame.reDebugLine = re.compile('^.*?\(', re.M)

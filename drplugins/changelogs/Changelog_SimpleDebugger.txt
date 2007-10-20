@@ -1,3 +1,9 @@
+For Version 0.0.6:
+Bugs Fixed:
+Adapted to latest drPython release code
+Windows filename case-insensitive, backslash fix
+DebuggerPanel and breadkoints are now global to drPython (doesn't depend on the open file)
+
 For Version 0.0.5:
 Bugs Fixed:
 Properly removes first argument for pdb (Bug-Report, Thanks Matthew Thornely)
