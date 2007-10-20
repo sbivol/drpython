@@ -27,13 +27,15 @@
 #Updated for DrPython 1.65 and wxPython 2.8: FS
 
 #Version: 0.2.1, 08.04.2007.
+#Version: 0.2.2, 23.05.2007. Bug report and fix by Matthew Fremont
+#[1723629 ] ToDoList plugin preferences fails with KeyError
 
 import wx
 import drPrefsFile
 
 def OnAbout(DrFrame):
     DrFrame.ShowMessage('''ToDoList:
-Version: 0.2.1
+Version: 0.2.2
 
 By Christoph Zwerschke
 
