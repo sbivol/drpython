@@ -1,0 +1,80 @@
+#	Programmer:	Daniel Pozmanter
+#	E-mail:		drpython@bluebottle.com
+#	Note:		You must reply to the verification e-mail to get through.
+#
+#	Copyright 2003-2004 Daniel Pozmanter
+#
+#	Distributed under the terms of the GPL (GNU Public License)
+#
+#    DrPython is free software; you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License as published by
+#    the Free Software Foundation; either version 2 of the License, or
+#    (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+#Plugin
+#Gui Debugger
+#Install Script
+
+import os, os.path, shutil, wx
+import drScrolledMessageDialog
+
+def Install(DrFrame):
+	try:
+		cwd = os.getcwd()
+		plugindir = DrFrame.GetPluginDirectory()
+		if not os.path.exists(plugindir + "/bitmaps"):
+			os.mkdir(plugindir + "/bitmaps")
+		if not os.path.exists(plugindir + "/bitmaps/16"):
+			os.mkdir(plugindir + "/bitmaps/16")
+		if not os.path.exists(plugindir + "/bitmaps/24"):
+			os.mkdir(plugindir + "/bitmaps/24")	
+		
+		if not os.path.exists(plugindir + "/SimpleDebugger"):
+			os.mkdir(plugindir + "/SimpleDebugger")
+		
+		shutil.copyfile(cwd + "/SimpleDebugger/drPythonDebugger.py", plugindir + "/SimpleDebugger/drPythonDebugger.py")
+								
+		shutil.copyfile(cwd + "/bitmaps/16/debug.png", plugindir + "/bitmaps/16/debug.png")
+		shutil.copyfile(cwd + "/bitmaps/24/debug.png", plugindir + "/bitmaps/24/debug.png")
+			
+		shutil.copyfile(cwd + "/bitmaps/16/continue.png", plugindir + "/bitmaps/16/continue.png")
+		shutil.copyfile(cwd + "/bitmaps/24/continue.png", plugindir + "/bitmaps/24/continue.png")
+		
+		shutil.copyfile(cwd + "/bitmaps/16/down.png", plugindir + "/bitmaps/16/down.png")
+		shutil.copyfile(cwd + "/bitmaps/24/down.png", plugindir + "/bitmaps/24/down.png")
+		
+		shutil.copyfile(cwd + "/bitmaps/16/next.png", plugindir + "/bitmaps/16/next.png")
+		shutil.copyfile(cwd + "/bitmaps/24/next.png", plugindir + "/bitmaps/24/next.png")
+		
+		shutil.copyfile(cwd + "/bitmaps/16/step.png", plugindir + "/bitmaps/16/step.png")
+		shutil.copyfile(cwd + "/bitmaps/24/step.png", plugindir + "/bitmaps/24/step.png")
+		
+		shutil.copyfile(cwd + "/bitmaps/16/toggledebuggerpanel.png", plugindir + "/bitmaps/16/toggledebuggerpanel.png")
+		shutil.copyfile(cwd + "/bitmaps/24/toggledebuggerpanel.png", plugindir + "/bitmaps/24/toggledebuggerpanel.png")
+		
+		shutil.copyfile(cwd + "/bitmaps/16/up.png", plugindir + "/bitmaps/16/up.png")
+		shutil.copyfile(cwd + "/bitmaps/24/up.png", plugindir + "/bitmaps/24/up.png")
+		
+		DrFrame.AddPluginIcon("Debug The Current Document", plugindir + "/bitmaps/16/debug.png", plugindir + "/bitmaps/24/debug.png")
+		
+		DrFrame.AddPluginIcon("Continue", plugindir + "/bitmaps/16/continue.png", plugindir + "/bitmaps/24/continue.png")
+		DrFrame.AddPluginIcon("Move Down a Frame", plugindir + "/bitmaps/16/down.png", plugindir + "/bitmaps/24/down.png")
+		DrFrame.AddPluginIcon("Next", plugindir + "/bitmaps/16/next.png", plugindir + "/bitmaps/24/next.png")
+		DrFrame.AddPluginIcon("Step", plugindir + "/bitmaps/16/step.png", plugindir + "/bitmaps/24/step.png")
+		DrFrame.AddPluginIcon("Toggle Debugger Panel", plugindir + "/bitmaps/16/toggledebuggerpanel.png", plugindir + "/bitmaps/24/toggledebuggerpanel.png")
+		DrFrame.AddPluginIcon("Move Up a Frame", plugindir + "/bitmaps/16/up.png", plugindir + "/bitmaps/24/up.png")
+	except:
+		e = drScrolledMessageDialog.ScrolledMessageDialog(DrFrame, "Error installing Simple Debugger.", "Plugin Install Error", wx.DefaultPosition, wx.Size(550,300))
+		e.ShowModal()
+		e.Destroy()		
+		pass
+	return True
