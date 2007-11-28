@@ -56,7 +56,9 @@ class DrPrompt(drSTC.DrStyledTextControl):
 
         #Goto Traceback:
         self.reTFilename = re.compile('\".*\"')
-        self.reTLinenumber = re.compile('line.*\d')
+        #self.reTLinenumber = re.compile('line.*\d')
+        #AB:
+        self.reTLinenumber = re.compile('line \d+')
 
         self.SetMarginType(1, wx.stc.STC_MARGIN_NUMBER)
 
