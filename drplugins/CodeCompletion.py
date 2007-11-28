@@ -84,6 +84,13 @@
 #0.2.2:
 # update for wxPython 2.8 and DrPython 1.65.
 
+
+#0.2.3:
+# 26 Nov 2007 update by Antonio Barbosa:
+# hack to survive with accented chars (unicode nightmare!)
+# key combination Ctrl+Space to restore autocompletion
+# AutoCompSetIgnoreCase=True
+
 #**************************************************
 
 #The version 0.0.3 mentioned below was not released.
@@ -106,6 +113,7 @@
 #
 #    This plugin for DrPython can show calltips and autocompletion info
 
+
 import wx
 import sys, re, os.path, inspect
 
@@ -127,7 +135,9 @@ def _isacomment(text):
 
 def OnAbout(DrFrame):
     AboutString = '''CodeCompletion:
-Version: 0.2.2
+Version: 0.2.3
+
+By Antonio Barbosa
 
 By Daniel Pozmanter (As of Version 0.0.3)
 
@@ -146,6 +156,8 @@ the code for this plugin is based on.
 Franz Steinhaeusler and Dan Kruger for bug fixes and improvements.'''
     DrFrame.ShowMessage(AboutString, "About")
 
+
+
 def GetAlias(stc, word):
     #First, find interesting lines to look at:
     text = stc.GetText()
@@ -160,6 +172,7 @@ def GetAlias(stc, word):
 
     asmatches = reas.findall(text)
     assignmentmatches = reassignments.findall(text)
+
 
     for m in asmatches:
         if m.find(wword) > -1:
@@ -176,6 +189,7 @@ def GetAlias(stc, word):
                     return m[r+1:].strip() + wappend
 
     return word
+
 
 def GetDoc(word, filename=''):
     try:
@@ -197,9 +211,12 @@ def GetMembers(word, filename='', prepend=''):
     except:
         return ''
 
+
+    #
+
+
     if not prepend:
         prepend = word
-
     members.sort()
     members.reverse()
 
@@ -217,15 +234,23 @@ def GetWordOfInterest(stc, AutoComplete=False):
     text = stc.GetText()
     pos = stc.GetCurrentPos()
 
-    partext = text
+    #AB: horrible hack to compensate the offset of stc.GetCurrentPos() with accented chars
+    p=0
+    while p<pos:
+        if ord(text[p])>127:
+            pos-=1
+        p+=1
+    # ---------
 
     eol = stc.GetEndOfLineCharacter()
+
     #Get the left bit
     i = text[0:pos].rfind(eol)
     if i == -1:
         i = 0
     else:
         i = i + len(eol)
+    
     #Get the right bit
     result = reword.search(text[i:pos])
     if result is None:
@@ -272,14 +297,19 @@ def Plugin(DrFrame):
             stc.CallTipSetBackground('#FFFFB8')
             stc.CallTipShow(stc.GetCurrentPos(), result)
 
+
+    def OnAutoCompleteRestore(event):
+        event.Skip()
+        AutoComplete(Restore=True)
+
     def OnAutoComplete(event):
         event.Skip()
-
+        AutoComplete(Restore=False)
+        
+    def AutoComplete(Restore=False):
         if not DrFrame.CodeCompletion:
             return
-
         stc = DrFrame.GetActiveSTC()
-
         if stc.filetype != 0:
             return
 
@@ -288,17 +318,28 @@ def Plugin(DrFrame):
         if (wordalias.find("gtk") > -1) or (wordalias.find("drpython") > -1):
             #This crashes wxPython resp. drPython
             return
-
+        if Restore==True:
+            oldword=word
+            p=word.rfind('.')
+            if p:
+                word=word[:p]
+                wordalias = word
         if wordalias != word:
             results = GetMembers(wordalias, prepend=word)
         else:
             results = GetMembers(word)
-
         if not results:
             return
         if stc.CallTipActive():
             stc.CallTipCancel()
-        stc.AutoCompShow(len(word), results)
+        
+        if Restore==True:
+            stc.AutoCompShow(len(oldword), results)
+        else:
+            stc.AutoCompShow(len(word), results)
+        stc.AutoCompSetIgnoreCase(True)
+        
+        
 
     def OnToggleCodeCompletion(event):
         DrFrame.CodeCompletion = not DrFrame.CodeCompletion
@@ -334,6 +375,7 @@ def Plugin(DrFrame):
     DrFrame.AddKeyEvent(CheckKey, wx.WXK_DOWN)
     DrFrame.AddKeyEvent(CheckKey, wx.WXK_RETURN)
     DrFrame.AddKeyEvent(OnAutoComplete, ord('.'))
+    DrFrame.AddKeyEvent(OnAutoCompleteRestore, wx.WXK_SPACE,Control=1)
     DrFrame.AddKeyEvent(OnCallTip, ord('8'), Shift=1)
     DrFrame.AddKeyEvent(OnHideCallTip, ord('9'), Shift=1)
     DrFrame.AddPluginFunction("CodeCompletion", "Toggle Code Completion", OnToggleCodeCompletion)
@@ -354,10 +396,15 @@ def Plugin(DrFrame):
 
 
 def OnHelp(DrFrame):
-    helpText = '''CodeCompletion Version 0.2.1
+    helpText = '''CodeCompletion Version 0.2.3
 
 This plugin supports autocomplete (bound to the '.') and
 calltips (bound to the '(').
+
+New features of v 0.2.3:
+    The combination Crtl+Space restores autocomplete list.
+    When list shows, typing is NOT case sensitive.
+    Works with accented chars.
 
 The calltip issued is the documentation of the function you are calling.  If no
 documentation is found, the signature of the function is used as a call tip.
