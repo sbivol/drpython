@@ -13,6 +13,12 @@ Thanks:
     * Version 1.3.0: three new options
     * bugreport in wxmsw-unicode (but I didn't find a solution)
 
+Version: 1.3.4: 
+  - New Menu Entry: Favorites for Directories: 
+      * Add current dir to favorites
+      * Insert Favorit
+      * Edit Favorites
+
 Version: 1.3.3: 
   - update for wxPython 2.8 and DrPython 1.65.
   - used default height of buttons, so on gtk they are also wholly visible.

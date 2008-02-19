@@ -58,6 +58,8 @@
 #Modifications by Franz Steinhaeusler for version 1.3.1, 15.02.2005
 #Modifications by Franz Steinhaeusler for version 1.3.2, 14.07.2005
 #patch from Master_Jaf for searching currently open files; thanks.
+#Modifications by Franz Steinhaeusler for version 1.3.3, 08.04.2007
+#Modifications by Franz Steinhaeusler for version 1.3.4, 19.02.2008
 
 #for Changes please see Changelog.txt
 
@@ -65,7 +67,6 @@
 #import sys
 #sys.path.append('c:/Eigene Dateien/python/drpython')
 
-#Version: 1.3.3, 08.04.2007.
 
 import wx
 import wx.stc
@@ -79,10 +80,11 @@ import cStringIO
 import locale
 from drRegularExpressionDialog import drRegularExpressionDialog
 import drScrolledMessageDialog
+import  wx.gizmos   as  gizmos
 
 
 def OnAbout(DrFrame):
-    Version = '1.3.3'
+    Version = '1.3.4'
     NameAndVersion = "SearchInFiles:\n\nVersion: %s\n" % Version
     AboutString = NameAndVersion + \
     "Original (1.0.0) by Daniel Pozmanter\n\nReleased under the GPL.\n\
@@ -128,7 +130,9 @@ this is displayed in the last column (the search takes more time then).\n\
 Save Sorting (of column headers).\n\
 Sort Case sensitive (this makes more sense in linux as in Windows).\n\n\
 You can search all open files with Edit => Currently open files with \n\
-a hotkey Alt-O for faster access; idea and patch from Master_Jaf; thanks.\n\
+a hotkey Alt-O for faster access; idea and patch from Master_Jaf; thanks.\n\n\
+There are menu items in Edit for managing \"Favorites\". You can add you current search dir to favorites,\n\
+edit the favorites and insert the favorites.\n\
 "
     drScrolledMessageDialog.ShowMessage(DrFrame, helpstring, "Help", size = (500, 500))
 
@@ -546,6 +550,67 @@ class FilesListCtrl (wx.ListCtrl):
     def OnSetListFocus (self, event):
         self.parent.btnSelect.SetDefault()
         event.Skip()
+
+
+class ComboBoxEditDialog(wx.Dialog):
+
+    """ComboBoxEntryDialog."""
+    def __init__(self, parent, title='Edit Favorites', choices=[]):
+        """Create the ComboBoxEntryDialog."""
+        wx.Dialog.__init__(self, parent, -1, title=title,
+                           style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.THICK_FRAME|wx.RESIZE_BORDER)
+        elb = gizmos.EditableListBox(self, -1, "Edit List of Favorites", (50,50), (250, 250))
+        elb.SetStrings(choices)
+        #print self.GetParent().parent.SearchInFiles_favoritenames
+
+        self.elb = elb
+        btnCancel = wx.Button(self, wx.ID_CANCEL, "&Cancel")
+        btnOk = wx.Button(self, wx.ID_OK, "&Ok")
+
+        self.Bind(wx.EVT_BUTTON, self.OnbtnClose, id=wx.ID_CANCEL)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnOk, id=wx.ID_OK)
+
+        v_sizer = wx.BoxSizer (wx.VERTICAL)
+        v_sizer.Add (elb, wx.ID_ANY, wx.GROW|wx.ALL, 5)
+    
+        line = wx.StaticLine (self, wx.ID_ANY,
+          size=(20, -1), style=wx.LI_HORIZONTAL)
+    
+        v_sizer.Add (line, 0, wx.GROW|wx.ALL, 5)
+    
+        btn_sizer = wx.StdDialogButtonSizer()
+    
+        btn_sizer.AddButton(btnCancel)
+        btn_sizer.AddButton(btnOk)
+        btn_sizer.Realize()
+    
+        v_sizer.Add(btn_sizer, 0, wx.ALIGN_CENTER_HORIZONTAL|wx.ALL, 5)
+    
+        self.SetSizer(v_sizer)
+        #v_sizer.Fit(self)
+        self.SetSize((350, 250))
+        self.SetMinSize((350, 250))
+        
+        self.elb.GetListCtrl().SetFocus()
+        #wx.CallAfter (self.elb.GetListCtrl().Select, 2)
+        btnOk.SetDefault()
+
+    def rewrite_list(self):
+        #rewrite
+        self.GetParent().parent.SearchInFiles_favoritenames = self.elb.GetStrings()
+        #print self.GetParent().parent.SearchInFiles_favoritenames
+        
+    def OnbtnClose(self, event):
+        """Close the dialog."""
+        self.rewrite_list()
+        self.EndModal(wx.ID_CANCEL)
+
+    def OnbtnOk (self, event):
+        """Close the dialog."""
+        self.rewrite_list()
+        #wx.MessageBox("Directory Field is empty", "Add to Favorits", wx.OK | wx.ICON_EXCLAMATION)
+        self.EndModal(wx.ID_OK)
+
 
 class MyCheckBox (wx.CheckBox):
     def __init__(self, parent, id, label):
@@ -1079,6 +1144,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.grandparent.SearchInFiles_historyextnames = []
         self.grandparent.SearchInFiles_historysearchnames = []
         self.grandparent.SearchInFiles_historyreplacenames = []
+        self.grandparent.SearchInFiles_favoritenames = []
         focusonlistctrlresults = False
 
         if os.path.exists(self.grandparent.SearchInFiles_searchhistfile):
@@ -1093,6 +1159,12 @@ class drFindReplaceInFilesPanel(wx.Panel):
             if len(self.grandparent.SearchInFiles_historypathnames) > 1:
                 #first value is empty: bug?
                 self.grandparent.SearchInFiles_historypathnames.pop (0)
+            self.grandparent.SearchInFiles_favoritenames = drPrefsFile.ExtractPreferenceFromText(text, "Favorites").rstrip().split('\n')
+            #print self.grandparent.SearchInFiles_favoritenames
+            if len(self.grandparent.SearchInFiles_favoritenames) > 1:
+                #first value is empty: bug?
+                self.grandparent.SearchInFiles_favoritenames.pop (0)
+            #print self.grandparent.SearchInFiles_favoritenames
             self.cBoxDirectory.SetValue(self.grandparent.SearchInFiles_historypathnames[-1])
             self.SetHistory(self.cBoxDirectory, self.grandparent.SearchInFiles_historypathnames)
 
@@ -2444,6 +2516,13 @@ class drFindReplaceInFilesPanel(wx.Panel):
             f.write (str (self.sort_asc) + '\n')
             f.write("</Sorting>\n")
 
+        f.write("<Favorites>\n")
+        for s in self.grandparent.SearchInFiles_favoritenames:
+            if s:
+                f.write(s + '\n')
+        f.write("</Favorites>\n")
+
+
         f.close()
 
     def getSmallUpArrowBitmap(self):
@@ -2573,6 +2652,11 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.ID_VIEW = wx.NewId()
         self.ID_EDIT = wx.NewId()
         self.ID_CURRENTFILES = wx.NewId()
+        
+        self.ID_ADDTOFAVORIT = wx.NewId()
+        self.ID_INSERTFAVORIT = wx.NewId()
+        self.ID_EDITFAVORITS = wx.NewId()
+        
         self.ID_ABOUT = wx.NewId()
         self.ID_HELP = wx.NewId()
 
@@ -2591,6 +2675,10 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.editmenu = wx.Menu()
         self.editmenu.Append(self.ID_EDIT, "&Current DocPath\tAlt-A")
         self.editmenu.Append(self.ID_CURRENTFILES, "Current Open &Files\tAlt-O")
+        self.editmenu.AppendSeparator()
+        self.editmenu.Append(self.ID_INSERTFAVORIT, "Insert Favorit\tCtrl-I")
+        self.editmenu.Append(self.ID_ADDTOFAVORIT, "Add to Favorits\tCtrl-A")
+        self.editmenu.Append(self.ID_EDITFAVORITS, "Edit Favorits\tCtrl-E")
         self.menuBar.Append(self.editmenu,"&Edit")
 
         self.viewmenu = wx.Menu()
@@ -2617,6 +2705,10 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.Bind(wx.EVT_MENU,  self.OnHelp, id = self.ID_HELP)
         self.Bind(wx.EVT_MENU,  self.OnCurrentPath, id = self.ID_EDIT)
         self.Bind(wx.EVT_MENU,  self.OnCurrentOpenFiles, id = self.ID_CURRENTFILES)
+        self.Bind(wx.EVT_MENU,  self.OnInsertFavorit, id = self.ID_INSERTFAVORIT)
+        self.Bind(wx.EVT_MENU,  self.OnAddtoFavorit, id = self.ID_ADDTOFAVORIT)
+        self.Bind(wx.EVT_MENU,  self.OnEditFavorits, id = self.ID_EDITFAVORITS)
+        
         self.Bind(wx.EVT_MENU,  self.OnView, id = self.ID_VIEW)
 
         #wxpython bug? workaround: on the first onsize, the client data width is not correct
@@ -2651,6 +2743,32 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.panel.cBoxPattern.SetValue (";".join([f for f in fl]))
         self.panel.cBoxDirectory.SetValue (";".join([d for d in dl]))
         self.panel.chkSubDirectories.SetValue(False)
+
+    def OnAddtoFavorit(self, event):
+        s = self.panel.cBoxDirectory.GetValue()
+        if not s:
+            wx.MessageBox("Directory Field is empty", "Add to Favorits", wx.OK | wx.ICON_EXCLAMATION)
+            return
+        if s in self.parent.SearchInFiles_favoritenames:
+            wx.MessageBox("Not added: Already in List: %s" % s, "Add to Favorites",  wx.OK | wx.ICON_EXCLAMATION)
+            return
+        self.parent.SearchInFiles_favoritenames.append(s)
+        wx.MessageBox(self.panel.cBoxDirectory.GetValue(), "Added to Favorites:", wx.OK | wx.ICON_EXCLAMATION)
+    
+    def OnEditFavorits(self, event):
+        #print self.parent.SearchInFiles_favoritenames
+        dlg = ComboBoxEditDialog(self, choices = self.parent.SearchInFiles_favoritenames)
+        if dlg.ShowModal() == wx.ID_OK:
+            l = dlg.elb.GetListCtrl()
+            self.panel.cBoxDirectory.SetValue(l.GetItemText(l.GetFirstSelected()))
+
+    def OnInsertFavorit(self, event):
+        d = wx.SingleChoiceDialog(self, "Select Favorit:", "Insert Favorit", self.parent.SearchInFiles_favoritenames, wx.CHOICEDLG_STYLE)
+        d.SetSize((250, 250))
+        answer = d.ShowModal()
+        d.Destroy()
+        if answer == wx.ID_OK:
+            self.panel.cBoxDirectory.SetValue (d.GetStringSelection())
 
     def OnSaveColumnwidthsNow (self, event):
         self.parent.Save(self, 'searchinfiles.sizeposcolumn.dat')
