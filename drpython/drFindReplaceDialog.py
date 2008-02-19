@@ -488,7 +488,7 @@ class drFinder:
         return y
 
     def ReplaceAll(self, findtext, replacetext, flags, prompt = 0):
-        p = self.stc.FindText(self.targetStart, self.targetEnd, findtext, flags)
+        p = self.stc.FindText(self.findpos, self.targetEnd, findtext, flags)
         diff = len(replacetext) - len(findtext)
         x = 0
         notfirst = 0
@@ -1029,7 +1029,7 @@ class drFindReplaceDialog(wx.Dialog):
             self.stc.Finder.SetTargetRange(0, self.stc.GetTextLength(), findbackwards)
 
 
-        if (self.chkFromCursor.GetValue()) and (not self.IsReplace):
+        if self.chkFromCursor.GetValue(): #) and (not self.IsReplace):
             self.stc.Finder.SetFindPos(self.stc.GetCurrentPos())
 
         #Do Search

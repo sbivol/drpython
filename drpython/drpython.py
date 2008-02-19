@@ -69,7 +69,7 @@ from drStyleDialog import drSeparatorDialog
 from drMenu import drMenu
 import pydoc
 import tempfile
-
+import time
 
 #*******************************************************************************************************
 
@@ -4017,9 +4017,45 @@ class DrApp(wx.App):
             self.frame.OnActivate()
         event.Skip()
 
+class SysOutListener:
+    def __init__(self):
+        self.first = True
+    def write(self, string):
+        f=open('c:/drpyhton.out', 'a')
+        if self.first:
+            self.first = False
+            f.write('\n\n' + time.ctime() + ':\n')
+        f.write(string)
+        f.flush()
+        f.close
+        #sys.__stdout__.write(string)
+        #evt = wxStdOut(text=string)
+        #wx.PostEvent(wx.GetApp().frame.output_window, evt)
+
+class SysErrListener:
+    def __init__(self):
+        self.first = True
+    def write(self, string):
+        f=open('c:/drpyhton.err', 'a')
+        if self.first:
+            self.first = False
+            f.write('\n\n' + time.ctime() + ':\n')
+        f.write(string)
+        f.flush()
+        f.close
+        #sys.__stderr__.write(string)
+        #evt = wxStdOut(text=string)
+        #wx.PostEvent(wx.GetApp().frame.output_window, evt)
+
 def main():
+    sys.stdout = SysOutListener()
+    sys.stderr = SysErrListener()
+    #print "test"
+    #6 / 0
     app = DrApp(0)
     # load files from command line parameters
+    sys.stdout = SysOutListener()
+    sys.stderr = SysErrListener()
     if len(sys.argv) > 1:
         app.frame.OpenFile(sys.argv[1], False)
         if len(sys.argv) > 2:
@@ -4033,4 +4069,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
 
