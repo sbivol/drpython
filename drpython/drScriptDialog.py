@@ -77,31 +77,6 @@ def BuildTreeFromString(dialog, branch, thestring):
         else:
             line = ""
 
-def GetShortcutArrays(tree, branch):
-    Shortcuts = []
-    t = tree.GetItemText(branch)
-    if not (t[0] == '>'):
-        data = tree.GetPyData(branch)
-        if data.Shortcut is not None:
-            Shortcuts.append(data.Shortcut)
-    else:
-        ccount = tree.GetChildrenCount(branch, 0)
-        if ccount > 0:
-            if (wx.MAJOR_VERSION >= 2) and (wx.MINOR_VERSION >= 5):
-                b, cookie = tree.GetFirstChild(branch)
-            else:
-                b, cookie = tree.GetFirstChild(branch, 1)
-            s = GetShortcutArrays(tree, b)
-            Shortcuts.extend(s)
-            x = 1
-            while x < ccount:
-                b, cookie = tree.GetNextChild(branch, cookie)
-                s = GetShortcutArrays(tree, b)
-                Shortcuts.extend(s)
-                x = x + 1
-
-    return Shortcuts
-
 class drScriptDialog(drTreeDialog):
     def __init__(self, parent):
         drTreeDialog.__init__(self, parent, 'Edit DrScript Menu', 'DrScript Menu', parent.preferencesdirectory + "/drscript.dat", parent.prefs.drscriptstyle, \
@@ -109,6 +84,31 @@ class drScriptDialog(drTreeDialog):
 
         self.SetupSizer()
 
+    def GetShortcutArrays(self, tree, branch):
+        Shortcuts = []
+        t = tree.GetItemText(branch)
+        if not (t[0] == '>'):
+            data = tree.GetPyData(branch)
+            if data.Shortcut is not None:
+                Shortcuts.append(data.Shortcut)
+        else:
+            ccount = tree.GetChildrenCount(branch, 0)
+            if ccount > 0:
+                if (wx.MAJOR_VERSION >= 2) and (wx.MINOR_VERSION >= 5):
+                    b, cookie = tree.GetFirstChild(branch)
+                else:
+                    b, cookie = tree.GetFirstChild(branch, 1)
+                s = self.GetShortcutArrays(tree, b)
+                Shortcuts.extend(s)
+                x = 1
+                while x < ccount:
+                    b, cookie = tree.GetNextChild(branch, cookie)
+                    s = self.GetShortcutArrays(tree, b)
+                    Shortcuts.extend(s)
+                    x = x + 1
+
+        return Shortcuts
+    
     def WriteBranch(self, tree, branch, filehandle, tablevel):
         t = tree.GetItemText(branch)
         if tablevel > -1:
@@ -183,7 +183,7 @@ class drScriptDialog(drTreeDialog):
         root = self.datatree.GetRootItem()
 
         #Sync Shortcuts:
-        s = GetShortcutArrays(self.datatree, root)
+        s = self.GetShortcutArrays(self.datatree, root)
         self.parent.DrScriptShortcuts = self.parent.DrScriptShortcuts[:self.parent.drscriptmenu.ExampleScriptCount]
         map(lambda x: self.parent.DrScriptShortcuts.append(x), s)
 

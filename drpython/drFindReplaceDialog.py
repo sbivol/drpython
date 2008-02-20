@@ -203,9 +203,16 @@ class drFinder:
 
     def ScrollFewLinesAbove(self):
         top = self.parent.txtDocument.GetCurrentLine() - (self.parent.txtDocument.LinesOnScreen() - 5)
-        if top < 0:
-            top = 0
-        self.parent.txtDocument.ScrollToLine(top)
+        lastline = self.parent.txtDocument.GetFirstVisibleLine() + self.parent.txtDocument.LinesOnScreen()
+        if self.parent.txtDocument.GetCurrentLine() > (lastline - 5):
+            self.parent.txtDocument.ScrollToLine(top)
+
+    def ScrollFewLinesBelow(self):
+        top = self.parent.txtDocument.GetCurrentLine() - 5
+        firstline = self.parent.txtDocument.GetFirstVisibleLine()
+        if self.parent.txtDocument.GetCurrentLine() < (firstline + 5):
+            self.parent.txtDocument.ScrollToLine(top)
+
 
     def DoFindPrevious(self):
         if not self.findtext:
@@ -226,7 +233,7 @@ class drFinder:
                 self.DoRectangleFind(self.findtext, self.findflags, True)
             else:
                 self.DoFind(self.findtext, self.findflags, True)
-            self.ScrollFewLinesAbove()
+            self.ScrollFewLinesBelow()
         else:
             drScrolledMessageDialog.ShowMessage(self.parent, 'Find Previous Not Possible:\nRegular Expressions Are On.', 'DrPython Find')
 
@@ -1083,7 +1090,10 @@ class drFindReplaceDialog(wx.Dialog):
             self.parent.ReplaceOptions = self.GetOptions()
         else:
             self.parent.FindOptions = self.GetOptions()
-        self.stc.Finder.ScrollFewLinesAbove()
+        if findbackwards:
+            self.stc.Finder.ScrollFewLinesBelow()
+        else:
+            self.stc.Finder.ScrollFewLinesAbove()
 #        top = self.parent.txtDocument.GetCurrentLine() - self.parent.txtDocument.LinesOnScreen()/2
 #        if top < 0:
 #            top = 0

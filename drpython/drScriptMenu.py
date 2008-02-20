@@ -175,7 +175,29 @@ class drScriptMenu(drMenu):
                 shortcuttext += " "
             return label + '\t' + shortcuttext
 
+
         return label
+
+
+
+    def reloadscripts(self, oldlength = -1, SyncShortcuts = 1):
+        if oldlength < 0:
+            oldlength = len(self.scripts)
+        mnuitems = self.GetMenuItems()
+        num = len(mnuitems)
+        x = 0
+        while x < num:
+            self.Remove(mnuitems[x].GetId())
+            #mnuitems[x].Destroy()
+            x = x + 1
+        self.scripts = []
+        self.titles = []
+        self.setupMenu()
+        self.loadscripts(SyncShortcuts)
+        self.parent.DrScriptShortcutNames = []
+        if self.titles:
+            for l in self.titles:
+                self.parent.DrScriptShortcutNames.append(l)
 
     def loadscripts(self, SyncShortcuts = 1):
         self.scriptcount = 0
@@ -518,17 +540,3 @@ class drScriptMenu(drMenu):
         self.parent.Bind(wx.EVT_MENU, self.OnEditScript, id=self.ID_EDIT_SCRIPT)
         self.parent.Bind(wx.EVT_MENU, self.OnDynamicScript, id=self.ID_DYNAMIC_SCRIPT)
 
-    def reloadscripts(self, oldlength = -1, SyncShortcuts = 1):
-        if oldlength < 0:
-            oldlength = len(self.scripts)
-        mnuitems = self.GetMenuItems()
-        num = len(mnuitems)
-        x = 0
-        while x < num:
-            self.Remove(mnuitems[x].GetId())
-            #mnuitems[x].Destroy()
-            x = x + 1
-        self.scripts = []
-        self.titles = []
-        self.setupMenu()
-        self.loadscripts(SyncShortcuts)

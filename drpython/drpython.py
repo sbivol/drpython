@@ -1843,6 +1843,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         d = drScriptDialog(self)
         d.ShowModal()
         d.Destroy()
+        drscriptsshortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
         self.drscriptmenu.reloadscripts()
 
     def OnEnd(self, event):
