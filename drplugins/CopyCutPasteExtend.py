@@ -364,7 +364,6 @@ def Plugin(DrFrame):
 
     #code from drpython.py
     def AdjustText (text):
-        #todo option
         #correct line endings
         emode = DrFrame.txtDocument.GetEOLMode()
         if emode == wx.stc.STC_EOL_CR:
@@ -406,6 +405,7 @@ def Plugin(DrFrame):
         return string.join(new_lines, eol)
 
     def OnAlternativePaste (event):
+        #"\t".expandtabs(self.tabwidth)
         if DrFrame.CopyCutPasteExtend_UseMultipleClipBoards:
             if DrFrame.CopyCutPasteExtend_newcliptext != '':
                 wx.TheClipboard.Open()
@@ -424,8 +424,12 @@ def Plugin(DrFrame):
         do = wx.TextDataObject()
         tmp = wx.TheClipboard.GetData(do)
         if tmp:
+            text = do.GetText()
+            if DrFrame.CopyCutPasteExtend_AdjustText:
+                text = AdjustText (text)
+                if not DrFrame.txtDocument.GetUseTabs():
+                    text = text.expandtabs(DrFrame.txtDocument.GetTabWidth()) #new 20.02.2008 expand tabs
             if DrFrame.CopyCutPasteExtend_sel_is_rectangle:
-                text = do.GetText()
                 ind = 0
                 pos = DrFrame.txtDocument.GetCurrentPos()
                 oldpos = pos
@@ -460,10 +464,6 @@ def Plugin(DrFrame):
                     tempos = DrFrame.txtDocument.GetCurrentPos()
                 DrFrame.txtDocument.EndUndoAction()
             else:
-                text = do.GetText()
-                if DrFrame.CopyCutPasteExtend_AdjustText:
-                    text = AdjustText (text)
-
                 if DrFrame.CopyCutPasteExtend_SelectAfterPaste == 2:
                     DrFrame.txtDocument.AddText(text)
                 else:

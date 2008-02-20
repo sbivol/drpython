@@ -586,6 +586,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
                     drScrolledMessageDialog.ShowMessage(self, (str(x) + " occurances of \"" + self.txtSearchFor.GetText() + "\" replaced with \"" + self.txtReplaceWith.GetText() + "\""), "Replace")
             else:
                 super (drFindAutoCompleteDialog, self).OnbtnFind (event)
+            self.stc.Finder.ScrollFewLinesAbove()
             #if self.parent.FindAutoComplete_myfromcursor:
             #    self.parent.txtDocument.Finder.SetTargetRange(0, self.parent.txtDocument.GetTextLength(), self.chkFindBackwards.GetValue())
         else:

@@ -35,7 +35,7 @@
 # 0.0.8 21.01.2004 Adapted Changes from Open File as of drpython 3.9.1
 # 0.0.9 24.01.2004 Adapted Changes from Open File as of drpython 3.9.3
 # 0.1.0 15.02.2005 Adapted Changes from DrPython of drpython 3.10.4 (no need to overwrite onopen anymore)
-# 0.1.1 08.04.2007 
+# 0.1.1 08.04.2007
 
 #for changes please see changelog.txt
 
@@ -166,7 +166,8 @@ class DrMacroText(DrText):
                     self.ReplaceTarget('')
                     #/Check Indentation for trailing spaces
             elif result == wx.stc.STC_CMD_DELETEBACK:
-                if not self.grandparent.prefs.docusetabs[self.filetype]:
+                #if not self.grandparent.prefs.docusetabs[self.filetype] and not self.grandparent.prefs.docuseintellibackspace[self.filetype]:
+                if self.indentationtype == -1 and self.grandparent.prefs.docuseintellibackspace[self.filetype]:
                     pos = self.GetCurrentPos() - 1
                     if chr(self.GetCharAt(pos)) == ' ':
                         x = 0
