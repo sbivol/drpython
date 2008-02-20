@@ -84,6 +84,10 @@ def GetPreferencesDictionary():
 ('docusetabs[1]', 'filetypes.docusetabs.cpp', 1),
 ('docusetabs[2]', 'filetypes.docusetabs.html', 1),
 ('docusetabs[3]', 'filetypes.docusetabs.text', 1),
+('docuseintellibackspace[0]', 'filetypes.docuseintellibackspace.python', 1),
+('docuseintellibackspace[1]', 'filetypes.docuseintellibackspace.cpp', 1),
+('docuseintellibackspace[2]', 'filetypes.docuseintellibackspace.html', 1),
+('docuseintellibackspace[3]', 'filetypes.docuseintellibackspace.text', 1),
 ('doceolmode[0]', 'filetypes.doceolmode.python', 1),
 ('doceolmode[1]', 'filetypes.doceolmode.cpp', 1),
 ('doceolmode[2]', 'filetypes.doceolmode.html', 1),
@@ -299,6 +303,7 @@ class drPreferences:
         self.docfolding = {0: 1, 1: 0, 2: 0, 3: 0}
         self.doctabwidth = {0: 4, 1: 4, 2: 4, 3: 4}
         self.docusetabs = {0: 0, 1: 0, 2: 0, 3: 0}
+        self.docuseintellibackspace = {0: 1, 1: 1, 2: 1, 3: 1}
         self.doceolmode = {0: 0, 1: 0, 2: 0, 3: 0}
         self.doccommentstring = {0: '#', 1: '//', 2: '', 3: '#'}
         self.docwordwrap = {0: 0, 1: 0, 2: 0, 3: 0}

@@ -170,15 +170,21 @@ class DrFrame(wx.Frame):
 
         WindowWidth = 640
         WindowHeight = 480
+        wasMaximized = 0
         if self.prefs.rememberwindowsizeandposition:
             if os.path.exists(self.datdirectory + "/drpython.sizeandposition.dat"):
                 try:
                     f = file(self.datdirectory + "/drpython.sizeandposition.dat", 'r')
                     text = f.read()
-                    WindowWidth, WindowHeight, WindowX, WindowY = map(int, text.split('\n'))
+                    if text:
+                        values = map(int, text.split('\n'))
+                        if len (values) == 5:
+                            WindowWidth, WindowHeight, WindowX, WindowY, wasMaximized = values
+                            self.SetSize((WindowWidth, WindowHeight))
+                            self.Move(wx.Point(WindowX, WindowY))
+                            if wasMaximized == 1:
+                                wx.CallAfter(self.Maximize)
                     f.close()
-                    self.SetSize((WindowWidth, WindowHeight))
-                    self.Move(wx.Point(WindowX, WindowY))
                 except:
                     self.ShowMessage('Error Loading Window Size.  The file "%s" may be corrupt.' % self.preferencesdirectory +
                                      "/drpython.sizeandposition.dat", 'Error')
@@ -1729,11 +1735,17 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
                         return
 
         if self.prefs.rememberwindowsizeandposition:
+            wasMaximized = 0
+            if self.IsMaximized(): #only to get the right values
+                self.Maximize(False)
+                wasMaximized = 1
+
+            #if not self.IsMaximized(): #else some problems appears (?)
             try:
                 f = file(self.datdirectory + "/drpython.sizeandposition.dat", 'w')
                 x, y = self.GetSizeTuple()
                 px, py = self.GetPositionTuple()
-                f.write(str(x) + '\n' + str(y) + '\n' + str(px) + '\n' + str(py))
+                f.write(str(x) + '\n' + str(y) + '\n' + str(px) + '\n' + str(py) + '\n' + str(wasMaximized))
                 f.close()
             except:
                 self.ShowMessage("Error Saving Window Size", 'Error')
@@ -3941,8 +3953,8 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             "shortcutsdialog.sizeandposition.dat",
             "toolbar.dat",
             "toolbar.custom.icons.dat",
-            "toolbardialog.sizeandposition.dat",
-            "windowsize.dat"
+            "toolbardialog.sizeandposition.dat"
+            #"windowsize.dat"
         ]
 
 
@@ -4050,8 +4062,8 @@ class SysErrListener:
 def main():
     sys.stdout = SysOutListener()
     sys.stderr = SysErrListener()
-    #print "test"
-    #6 / 0
+    #print "test" #test for sysout
+    #6 / 0        #test for syserr
     app = DrApp(0)
     # load files from command line parameters
     sys.stdout = SysOutListener()

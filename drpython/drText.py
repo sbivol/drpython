@@ -375,7 +375,8 @@ class DrText(drSTC.DrStyledTextControl):
                     self.ReplaceTarget('')
                     #/Check Indentation for trailing spaces
             elif result == wx.stc.STC_CMD_DELETEBACK:
-                if self.indentationtype == -1:
+                #if self.indentationtype == -1:
+                if self.indentationtype == -1 and self.grandparent.prefs.docuseintellibackspace[self.filetype]:
                     pos = self.GetCurrentPos() - 1
                     if chr(self.GetCharAt(pos)) == ' ':
                         x = 0

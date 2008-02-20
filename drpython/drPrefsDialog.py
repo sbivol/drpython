@@ -530,6 +530,7 @@ class FileTypesPanel(PrefsPanel):
         self.ID_EOLMODE = 706
         self.ID_COMMENTSTRING = 707
         self.ID_WORDWRAP = 708
+        self.ID_USEINTELLIBACKSPACE = 709
 
         self.cboFileType = wx.ComboBox(self, self.ID_FILETYPE, choices=['Python', 'C/C++', 'HTML', 'Text'])
 
@@ -538,6 +539,7 @@ class FileTypesPanel(PrefsPanel):
         self.txtExtensions = wx.TextCtrl(self, self.ID_EXTENSIONS, '', wx.Point(225, 215), wx.Size(225, -1))
 
         self.chkdocusetabs = wx.CheckBox(self, self.ID_USETABS, "")
+        self.chkdocuseintellibackspace = wx.CheckBox(self, self.ID_USEINTELLIBACKSPACE, "")
         self.chkdocwordwrap = wx.CheckBox(self, self.ID_WORDWRAP, "")
         self.chkfolding = wx.CheckBox(self, self.ID_FOLDING, "")
         self.txtdoccommentstring = wx.TextCtrl(self, self.ID_COMMENTSTRING, '', wx.Point(225, 215), wx.Size(35, -1))
@@ -549,6 +551,7 @@ class FileTypesPanel(PrefsPanel):
         self.Add(self.txtdoccommentstring, "Comment String:")
         self.Add(self.txttabwidth, "Tab Width:")
         self.Add(self.chkdocusetabs, "Use Tabs:")
+        self.Add(self.chkdocuseintellibackspace, "Use Intelli Backspace:")
         self.Add(self.chkfolding, "Folding:")
         self.Add(self.chkdocwordwrap, "Word Wrap:")
         self.Add(self.radFormat, "Line Ending Format:")
@@ -560,6 +563,7 @@ class FileTypesPanel(PrefsPanel):
         self.Bind(wx.EVT_TEXT, self.OnExtensions, id=self.ID_EXTENSIONS)
         self.Bind(wx.EVT_TEXT, self.OnCommentString, id=self.ID_COMMENTSTRING)
         self.Bind(wx.EVT_CHECKBOX, self.OnUseTabs, id=self.ID_USETABS)
+        self.Bind(wx.EVT_CHECKBOX, self.OnUseIntelliBackspace, id=self.ID_USEINTELLIBACKSPACE)
         self.Bind(wx.EVT_CHECKBOX, self.OnFolding, id=self.ID_FOLDING)
         self.Bind(wx.EVT_CHECKBOX, self.OnWordWrap, id=self.ID_WORDWRAP)
         self.Bind(wx.EVT_CHOICE, self.OnEolMode, id=self.ID_EOLMODE)
@@ -571,6 +575,7 @@ class FileTypesPanel(PrefsPanel):
     def reset(self):
         self.extensions = self.grandparent.prefs.extensions.copy()
         self.docusetabs = self.grandparent.prefs.docusetabs.copy()
+        self.docuseintellibackspace = self.grandparent.prefs.docuseintellibackspace.copy()
         self.doctabwidth = self.grandparent.prefs.doctabwidth.copy()
         self.doceolmode = self.grandparent.prefs.doceolmode.copy()
         self.docfolding = self.grandparent.prefs.docfolding.copy()
@@ -593,6 +598,7 @@ class FileTypesPanel(PrefsPanel):
 
         self.txtExtensions.SetValue(self.extensions[self.filetype])
         self.chkdocusetabs.SetValue(self.docusetabs[self.filetype])
+        self.chkdocuseintellibackspace.SetValue(self.docuseintellibackspace[self.filetype])
         self.txttabwidth.SetValue(str(self.doctabwidth[self.filetype]))
         self.radFormat.SetSelection(self.doceolmode[self.filetype])
         self.chkfolding.SetValue(self.docfolding[self.filetype])
@@ -624,9 +630,13 @@ class FileTypesPanel(PrefsPanel):
     def OnWordWrap(self, event):
         self.docwordwrap[self.filetype] = int(self.chkdocwordwrap.GetValue())
 
+
     def OnUseTabs(self, event):
         self.docusetabs[self.filetype] = int(self.chkdocusetabs.GetValue())
 
+    def OnUseIntelliBackspace(self, event):
+        self.docuseintellibackspace[self.filetype] = int(self.chkdocuseintellibackspace.GetValue())
+        
 
 class FindReplacePanel(PrefsPanel):
 
@@ -812,7 +822,7 @@ class GeneralPanel(PrefsPanel):
                 filename=filename.split('.')[0]+'.zip'
             zf = zipfile.ZipFile(filename, 'w')
             drZip.AddDirectoryToZipFile(self.drframe.preferencesdirectory,'',zf)
-            zf.close()            
+            zf.close()
         dlg.Destroy()
 
     def OnbtnImportPrefs(self, event):
@@ -1387,6 +1397,7 @@ class drPrefsDialog(wx.Dialog):
         #File Types:
         self.prefs.extensions = self.pnlFileTypes.extensions.copy()
         self.prefs.docusetabs = self.pnlFileTypes.docusetabs.copy()
+        self.prefs.docuseintellibackspace = self.pnlFileTypes.docuseintellibackspace.copy()
         self.prefs.doctabwidth = self.pnlFileTypes.doctabwidth.copy()
         self.prefs.doceolmode = self.pnlFileTypes.doceolmode.copy()
         self.prefs.docfolding = self.pnlFileTypes.docfolding.copy()
