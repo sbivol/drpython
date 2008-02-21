@@ -221,7 +221,7 @@ class drFinder:
             textlength = self.stc.GetTextLength()
             if textlength != self.docEnd:
                 self.docEnd = textlength
-                self.SetTargetRange(self.docEnd, 0)
+                self.SetTargetRange(0, self.docEnd)
         self.findpos = self.stc.GetCurrentPos()
         if not self.RE:
             if (self.findpos == self.lastposition) and not self.rectanglefind:
