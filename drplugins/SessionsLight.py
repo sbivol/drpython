@@ -625,4 +625,4 @@ def Plugin(DrFrame):
 
     DrFrame.filemenu.InsertSeparator(5)
 
-    DrFrame.filemenu.InsertMenu(6, DrFrame.GetNewId(), "Sessions", DrFrame.sessionmenu)
+    DrFrame.filemenu.InsertMenu(6, DrFrame.GetNewId(), "Sess&ions", DrFrame.sessionmenu)
