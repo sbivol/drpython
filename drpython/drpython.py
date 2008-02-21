@@ -42,6 +42,8 @@
 
 #franz: stat is not used
 import sys, os, shutil, re, string, traceback
+import wxversion
+wxversion.select('2.8')
 import wx, wx.stc
 import  wx.lib.dialogs
 import drScrolledMessageDialog
