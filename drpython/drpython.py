@@ -3241,8 +3241,12 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         #end limodou
         
         #save show eol and whitespace state
-        prev_vieweol = self.txtDocument.GetViewEOL()
-        prev_viewwhitepace = self.txtDocument.GetViewWhiteSpace()
+        try:
+            prev_vieweol = self.txtDocument.GetViewEOL()
+            prev_viewwhitespace = self.txtDocument.GetViewWhiteSpace()
+        except:
+            prev_vieweol = False
+            prev_viewwhitespace = False
 
         
         self.docPosition = number
@@ -3250,7 +3254,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         
         #set from prev eol and whitespace state
         self.txtDocument.SetViewEOL(prev_vieweol)
-        self.txtDocument.SetViewWhiteSpace(prev_viewwhitepace)
+        self.txtDocument.SetViewWhiteSpace(prev_viewwhitespace)
 
         #copy old finder limodou 2004/04/19
         self.txtDocument.Finder.Copy(oldfinder)
