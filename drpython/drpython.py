@@ -1757,7 +1757,49 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
     def OnCommentRegion(self, event):
         selstart, selend = self.txtDocument.GetSelection()
         #From the start of the first line selected
+        oldcursorpos = self.txtDocument.GetCurrentPos()
         startline = self.txtDocument.LineFromPosition(selstart)
+        self.txtDocument.GotoLine(startline)
+        start = self.txtDocument.GetCurrentPos()
+        #To the end of the last line selected
+        #Bugfix Chris Wilson
+        #Edited by Dan (selend fix)
+        if selend == selstart:
+            tend = selend
+        else:
+            tend = selend - 1
+        docstring = self.prefs.doccommentstring[self.txtDocument.filetype]
+        end = self.txtDocument.GetLineEndPosition(self.txtDocument.LineFromPosition(tend))
+        #End Bugfix Chris Wilson
+        eol = self.txtDocument.GetEndOfLineCharacter()
+        corr = 0
+        l = len(self.txtDocument.GetText())
+        if self.prefs.doccommentmode == 0:
+            self.txtDocument.SetSelection(start, end)
+            text = docstring + self.txtDocument.GetSelectedText()
+            text = text.replace(eol, eol + docstring)
+            self.txtDocument.ReplaceSelection(text)
+        else:
+            mask = self.txtDocument.GetModEventMask()
+            self.txtDocument.SetModEventMask(0)
+            wpos = start
+            while wpos < end:
+                ws = self.txtDocument.GetLineIndentPosition(startline)
+                le = self.txtDocument.GetLineEndPosition(startline)
+                if ws != le:
+                    self.txtDocument.InsertText(ws, docstring)
+                startline += 1
+                wpos = self.txtDocument.PositionFromLine(startline)
+            self.txtDocument.SetModEventMask(mask)
+        corr = len(self.txtDocument.GetText()) - l
+        self.txtDocument.GotoPos(oldcursorpos + corr)
+
+    def OnUnCommentRegion(self, event):
+        #franz: pos is not used
+        selstart, selend = self.txtDocument.GetSelection()
+        #From the start of the first line selected
+        startline = self.txtDocument.LineFromPosition(selstart)
+        oldcursorpos = self.txtDocument.GetCurrentPos()
         self.txtDocument.GotoLine(startline)
         start = self.txtDocument.GetCurrentPos()
         #To the end of the last line selected
@@ -1769,25 +1811,42 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             tend = selend - 1
         end = self.txtDocument.GetLineEndPosition(self.txtDocument.LineFromPosition(tend))
         #End Bugfix Chris Wilson
-        eol = self.txtDocument.GetEndOfLineCharacter()
-        if self.prefs.doccommentmode == 0:
-            self.txtDocument.SetSelection(start, end)
-            text = self.prefs.doccommentstring[self.txtDocument.filetype] + self.txtDocument.GetSelectedText()
-            text = text.replace(eol, eol + self.prefs.doccommentstring[self.txtDocument.filetype])
-            self.txtDocument.ReplaceSelection(text)
-        else:
-            mask = self.txtDocument.GetModEventMask()
-            self.txtDocument.SetModEventMask(0)
-            wpos = start
-            while wpos < end:
-                ws = self.txtDocument.GetLineIndentPosition(startline)
-                le = self.txtDocument.GetLineEndPosition(startline)
-                if ws != le:
-                    self.txtDocument.InsertText(ws, self.prefs.doccommentstring[self.txtDocument.filetype])
-                startline += 1
-                wpos = self.txtDocument.PositionFromLine(startline)
-            self.txtDocument.SetModEventMask(mask)
-        self.txtDocument.GotoPos(start)
+
+        mask = self.txtDocument.GetModEventMask()
+        self.txtDocument.SetModEventMask(0)
+        lpos = start
+        newtext = ""
+        l = len(self.txtDocument.GetText())
+        ldocstring = len(self.prefs.doccommentstring[self.txtDocument.filetype])
+        while lpos < end:
+            lpos = self.txtDocument.PositionFromLine(startline)
+            line = self.txtDocument.GetLine(startline)
+            lc = line.find(self.prefs.doccommentstring[self.txtDocument.filetype])
+            if lc > -1:
+                prestyle = self.txtDocument.GetStyleAt(lpos + lc - 1)
+                style = self.txtDocument.GetStyleAt(lpos + lc)
+                if self.txtDocument.filetype == 1:
+                    if not ((not (prestyle == wx.stc.STC_C_COMMENTLINE) and not (prestyle == wx.stc.STC_C_COMMENT) and not\
+                    (prestyle == wx.stc.STC_C_COMMENTDOC)) and \
+                    ((style == wx.stc.STC_C_COMMENTLINE) or (style == wx.stc.STC_C_COMMENT) or (style == wx.stc.STC_C_COMMENTDOC))):
+                        newtext += line
+                    else:
+                        newtext += line[0:lc] + line[lc+ldocstring:]
+                else:
+                    if not ((not (prestyle == wx.stc.STC_P_COMMENTLINE) and not (prestyle == wx.stc.STC_P_COMMENTBLOCK))\
+                    and ((style == wx.stc.STC_P_COMMENTLINE) or (style == wx.stc.STC_P_COMMENTBLOCK))):
+                        newtext += line
+                    else:
+                        newtext += line[0:lc] + line[lc+ldocstring:]
+            else:
+                newtext += line
+            startline += 1
+            lpos = self.txtDocument.PositionFromLine(startline)
+        self.txtDocument.SetModEventMask(mask)
+        self.txtDocument.SetSelection(start, end)
+        self.txtDocument.ReplaceSelection(newtext.rstrip(self.txtDocument.GetEndOfLineCharacter()))
+        corr = len(self.txtDocument.GetText()) - l
+        self.txtDocument.GotoPos(oldcursorpos + corr)
 
     def OnCustomizePopUpMenu(self, event):
         from drPopUpMenuDialog import drPopUpMenuDialog
@@ -2670,53 +2729,6 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
                     self.PluginToolBarFunctions[pos](event)
         except:
             self.ShowMessage("ToolBar Action Error", "DrPython Error")
-
-    def OnUnCommentRegion(self, event):
-        #franz: pos is not used
-        selstart, selend = self.txtDocument.GetSelection()
-        #From the start of the first line selected
-        startline = self.txtDocument.LineFromPosition(selstart)
-        self.txtDocument.GotoLine(startline)
-        start = self.txtDocument.GetCurrentPos()
-        #To the end of the last line selected
-        #Bugfix Chris Wilson
-        #Edited by Dan (selend fix)
-        if selend == selstart:
-            tend = selend
-        else:
-            tend = selend - 1
-        end = self.txtDocument.GetLineEndPosition(self.txtDocument.LineFromPosition(tend))
-        #End Bugfix Chris Wilson
-
-        mask = self.txtDocument.GetModEventMask()
-        self.txtDocument.SetModEventMask(0)
-        lpos = start
-        newtext = ""
-        ldocstring = len(self.prefs.doccommentstring[self.txtDocument.filetype])
-        while lpos < end:
-            lpos = self.txtDocument.PositionFromLine(startline)
-            line = self.txtDocument.GetLine(startline)
-            lc = line.find(self.prefs.doccommentstring[self.txtDocument.filetype])
-            if lc > -1:
-                prestyle = self.txtDocument.GetStyleAt(lpos + lc - 1)
-                style = self.txtDocument.GetStyleAt(lpos + lc)
-                if self.txtDocument.filetype == 1:
-                    if not ((not (prestyle == wx.stc.STC_C_COMMENTLINE) and not (prestyle == wx.stc.STC_C_COMMENT) and not (prestyle == wx.stc.STC_C_COMMENTDOC)) and ((style == wx.stc.STC_C_COMMENTLINE) or (style == wx.stc.STC_C_COMMENT) or (style == wx.stc.STC_C_COMMENTDOC))):
-                        newtext += line
-                    else:
-                        newtext += line[0:lc] + line[lc+ldocstring:]
-                else:
-                    if not ((not (prestyle == wx.stc.STC_P_COMMENTLINE) and not (prestyle == wx.stc.STC_P_COMMENTBLOCK)) and ((style == wx.stc.STC_P_COMMENTLINE) or (style == wx.stc.STC_P_COMMENTBLOCK))):
-                        newtext += line
-                    else:
-                        newtext += line[0:lc] + line[lc+ldocstring:]
-            else:
-                newtext += line
-            startline += 1
-            lpos = self.txtDocument.PositionFromLine(startline)
-        self.txtDocument.SetModEventMask(mask)
-        self.txtDocument.SetSelection(start, end)
-        self.txtDocument.ReplaceSelection(newtext.rstrip(self.txtDocument.GetEndOfLineCharacter()))
 
     def OnUndo(self, event):
         if self.txtPrompt.GetSTCFocus():
