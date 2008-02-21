@@ -1294,7 +1294,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             try:
                 drPrefsFile.ReadPreferences(self.prefs, self.prefsfile)
             except:
-                self.ShowMessage(("Error with: " + prefsfile + "\nDrPython will load the program defaults."), "Preferences Error")
+                self.ShowMessage(("Error with: " + self.prefsfile + "\nDrPython will load the program defaults."), "Preferences Error")
                 self.prefs.reset()
                 drPrefsFile.WritePreferences(self.prefs, self.prefsfile)
         else:
@@ -3086,7 +3086,8 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
 
     def RemoveTrailingWhitespace(self, docPos):
         #only for python files?
-        if self.prefs.docremovetrailingwhitespace and self.txtDocument.filetype == 0:
+        #if self.prefs.docremovetrailingwhitespace and self.txtDocument.filetype != 1:
+        if self.prefs.docremovetrailingwhitespace[self.txtDocument.filetype]:
 
             text = self.txtDocumentArray[docPos].GetText()
 
@@ -3625,7 +3626,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         self.filemenu.Append(self.ID_OPEN_IMPORTED_MODULE, 'Open Imported Module', True)
         self.recentmenu = wx.Menu()
         self.CreateRecentFileMenu()
-        self.filemenu.AppendMenu(self.ID_OPEN_RECENT, "Open Recent", self.recentmenu)
+        self.filemenu.AppendMenu(self.ID_OPEN_RECENT, "Op&en Recent", self.recentmenu)
         self.filemenu.Append(self.ID_RELOAD, 'Reload File', False, 0)
         self.filemenu.Append(self.ID_RESTORE_FROM_BACKUP, 'Restore From Backup')
         self.filemenu.AppendSeparator()
@@ -3635,7 +3636,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         self.filemenu.AppendSeparator()
         self.filemenu.Append(self.ID_SAVE, 'Save', False, 0)
         self.filemenu.Append(self.ID_SAVE_AS, 'Save As', True, 5)
-        self.filemenu.Append(self.ID_SAVE_COPY, 'Save A Copy', True, 7)
+        self.filemenu.Append(self.ID_SAVE_COPY, 'Save A Copy', True, 2)
         self.filemenu.Append(self.ID_SAVE_PROMPT, 'Save Prompt Output To File', True)
         self.filemenu.AppendSeparator()
         self.filemenu.Append(self.ID_PRINT_SETUP, 'Print Setup', True)

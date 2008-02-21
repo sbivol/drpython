@@ -186,7 +186,7 @@ class DocumentPanel(PrefsPanel):
         self.btnApplyProperty = wx.Button(self, self.grandparent.ID_APPLY_PROPERTY, " Apply Text Property To All Styles ")
         self.raddocautoindent = wx.RadioBox(self, -1, "Auto Indent:", wx.DefaultPosition, wx.DefaultSize, ["None", "Normal", "Context Sensitive"], 1, wx.RA_SPECIFY_COLS)
         self.chkdocshowlinenumbers = wx.CheckBox(self, -1, "")
-        self.chkdocremovetrailingwhitespace = wx.CheckBox(self, -1, "")
+        #self.chkdocremovetrailingwhitespace = wx.CheckBox(self, -1, "")
         self.chkdocautoreload = wx.CheckBox(self, -1, "")
         self.chkdocparenthesismatching = wx.CheckBox(self, -1, "")
         self.chkdocupdateindentation = wx.CheckBox(self, -1, "")
@@ -208,7 +208,7 @@ class DocumentPanel(PrefsPanel):
         self.Add(self.boxdefaultsyntaxhighlighting, "Default Syntax Highlighting:")
         self.Add(self.chkonlyusedefaultsyntaxhighlighting, "Only Use Default Syntax Highlighting:")
         self.Add(self.chkdocshowlinenumbers, "Show Line Numbers:")
-        self.Add(self.chkdocremovetrailingwhitespace, "Remove Trailing Whitespace:")
+        #self.Add(self.chkdocremovetrailingwhitespace, "Remove Trailing Whitespace:")
         self.Add(self.raddocautoindent)
         self.Add(self.chkdocautoreload, "Auto Reload:")
         self.Add(self.chkdocparenthesismatching, "Parenthesis Matching:")
@@ -237,7 +237,7 @@ class DocumentPanel(PrefsPanel):
         self.chkonlyusedefaultsyntaxhighlighting.SetValue(self.grandparent.prefs.doconlyusedefaultsyntaxhighlighting)
         self.radusestyles.SetSelection(self.grandparent.prefs.docusestyles)
         self.chkdocshowlinenumbers.SetValue(self.grandparent.prefs.docshowlinenumbers)
-        self.chkdocremovetrailingwhitespace.SetValue(self.grandparent.prefs.docremovetrailingwhitespace)
+        #self.chkdocremovetrailingwhitespace.SetValue(self.grandparent.prefs.docremovetrailingwhitespace)
         self.raddocautoindent.SetSelection(self.grandparent.prefs.docautoindent)
         self.chkdocautoreload.SetValue(self.grandparent.prefs.docautoreload)
         self.chkdocparenthesismatching.SetValue(self.grandparent.prefs.docparenthesismatching)
@@ -531,6 +531,7 @@ class FileTypesPanel(PrefsPanel):
         self.ID_COMMENTSTRING = 707
         self.ID_WORDWRAP = 708
         self.ID_USEINTELLIBACKSPACE = 709
+        self.ID_REMOVETRAILINGWHITESPACE = 710
 
         self.cboFileType = wx.ComboBox(self, self.ID_FILETYPE, choices=['Python', 'C/C++', 'HTML', 'Text'])
 
@@ -540,6 +541,7 @@ class FileTypesPanel(PrefsPanel):
 
         self.chkdocusetabs = wx.CheckBox(self, self.ID_USETABS, "")
         self.chkdocuseintellibackspace = wx.CheckBox(self, self.ID_USEINTELLIBACKSPACE, "")
+        self.chkdocremovetrailingwhitespace = wx.CheckBox(self, self.ID_REMOVETRAILINGWHITESPACE, "")
         self.chkdocwordwrap = wx.CheckBox(self, self.ID_WORDWRAP, "")
         self.chkfolding = wx.CheckBox(self, self.ID_FOLDING, "")
         self.txtdoccommentstring = wx.TextCtrl(self, self.ID_COMMENTSTRING, '', wx.Point(225, 215), wx.Size(35, -1))
@@ -552,6 +554,7 @@ class FileTypesPanel(PrefsPanel):
         self.Add(self.txttabwidth, "Tab Width:")
         self.Add(self.chkdocusetabs, "Use Tabs:")
         self.Add(self.chkdocuseintellibackspace, "Use Intelli Backspace:")
+        self.Add(self.chkdocremovetrailingwhitespace, "Remove trailing Whitespace on Save:")
         self.Add(self.chkfolding, "Folding:")
         self.Add(self.chkdocwordwrap, "Word Wrap:")
         self.Add(self.radFormat, "Line Ending Format:")
@@ -564,6 +567,7 @@ class FileTypesPanel(PrefsPanel):
         self.Bind(wx.EVT_TEXT, self.OnCommentString, id=self.ID_COMMENTSTRING)
         self.Bind(wx.EVT_CHECKBOX, self.OnUseTabs, id=self.ID_USETABS)
         self.Bind(wx.EVT_CHECKBOX, self.OnUseIntelliBackspace, id=self.ID_USEINTELLIBACKSPACE)
+        self.Bind(wx.EVT_CHECKBOX, self.OnRemoveTrailingWhitespace, id=self.ID_REMOVETRAILINGWHITESPACE)
         self.Bind(wx.EVT_CHECKBOX, self.OnFolding, id=self.ID_FOLDING)
         self.Bind(wx.EVT_CHECKBOX, self.OnWordWrap, id=self.ID_WORDWRAP)
         self.Bind(wx.EVT_CHOICE, self.OnEolMode, id=self.ID_EOLMODE)
@@ -576,6 +580,7 @@ class FileTypesPanel(PrefsPanel):
         self.extensions = self.grandparent.prefs.extensions.copy()
         self.docusetabs = self.grandparent.prefs.docusetabs.copy()
         self.docuseintellibackspace = self.grandparent.prefs.docuseintellibackspace.copy()
+        self.docremovetrailingwhitespace= self.grandparent.prefs.docremovetrailingwhitespace.copy()
         self.doctabwidth = self.grandparent.prefs.doctabwidth.copy()
         self.doceolmode = self.grandparent.prefs.doceolmode.copy()
         self.docfolding = self.grandparent.prefs.docfolding.copy()
@@ -599,6 +604,7 @@ class FileTypesPanel(PrefsPanel):
         self.txtExtensions.SetValue(self.extensions[self.filetype])
         self.chkdocusetabs.SetValue(self.docusetabs[self.filetype])
         self.chkdocuseintellibackspace.SetValue(self.docuseintellibackspace[self.filetype])
+        self.chkdocremovetrailingwhitespace.SetValue(self.docremovetrailingwhitespace[self.filetype])
         self.txttabwidth.SetValue(str(self.doctabwidth[self.filetype]))
         self.radFormat.SetSelection(self.doceolmode[self.filetype])
         self.chkfolding.SetValue(self.docfolding[self.filetype])
@@ -636,6 +642,9 @@ class FileTypesPanel(PrefsPanel):
 
     def OnUseIntelliBackspace(self, event):
         self.docuseintellibackspace[self.filetype] = int(self.chkdocuseintellibackspace.GetValue())
+        
+    def OnRemoveTrailingWhitespace(self, event):
+        self.docremovetrailingwhitespace[self.filetype] = int(self.chkdocremovetrailingwhitespace.GetValue())
         
 
 class FindReplacePanel(PrefsPanel):
@@ -1398,6 +1407,7 @@ class drPrefsDialog(wx.Dialog):
         self.prefs.extensions = self.pnlFileTypes.extensions.copy()
         self.prefs.docusetabs = self.pnlFileTypes.docusetabs.copy()
         self.prefs.docuseintellibackspace = self.pnlFileTypes.docuseintellibackspace.copy()
+        self.prefs.docremovetrailingwhitespace= self.pnlFileTypes.docremovetrailingwhitespace.copy()
         self.prefs.doctabwidth = self.pnlFileTypes.doctabwidth.copy()
         self.prefs.doceolmode = self.pnlFileTypes.doceolmode.copy()
         self.prefs.docfolding = self.pnlFileTypes.docfolding.copy()
@@ -1413,7 +1423,7 @@ class drPrefsDialog(wx.Dialog):
         self.prefs.docparenthesismatching = int(self.pnlDocument.chkdocparenthesismatching.GetValue())
         self.prefs.docupdateindentation = int(self.pnlDocument.chkdocupdateindentation.GetValue())
         self.prefs.docautoindent = self.pnlDocument.raddocautoindent.GetSelection()
-        self.prefs.docremovetrailingwhitespace = int(self.pnlDocument.chkdocremovetrailingwhitespace.GetValue())
+        #self.prefs.docremovetrailingwhitespace = int(self.pnlDocument.chkdocremovetrailingwhitespace.GetValue())
         self.prefs.docautoreload = int(self.pnlDocument.chkdocautoreload.GetValue())
         self.prefs.docusefileindentation = int(self.pnlDocument.chkdocusefileindentation.GetValue())
         self.prefs.docwhitespaceisvisible = int(self.pnlDocument.chkWhitespace.GetValue())

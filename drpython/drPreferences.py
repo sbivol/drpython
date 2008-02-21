@@ -88,6 +88,10 @@ def GetPreferencesDictionary():
 ('docuseintellibackspace[1]', 'filetypes.docuseintellibackspace.cpp', 1),
 ('docuseintellibackspace[2]', 'filetypes.docuseintellibackspace.html', 1),
 ('docuseintellibackspace[3]', 'filetypes.docuseintellibackspace.text', 1),
+('docremovetrailingwhitespace[0]', 'filetypes.docremovetrailingwhitespace.python', 1),
+('docremovetrailingwhitespace[1]', 'filetypes.docremovetrailingwhitespace.cpp', 1),
+('docremovetrailingwhitespace[2]', 'filetypes.docremovetrailingwhitespace.html', 1),
+('docremovetrailingwhitespace[3]', 'filetypes.docremovetrailingwhitespace.text', 1),
 ('doceolmode[0]', 'filetypes.doceolmode.python', 1),
 ('doceolmode[1]', 'filetypes.doceolmode.cpp', 1),
 ('doceolmode[2]', 'filetypes.doceolmode.html', 1),
@@ -109,7 +113,6 @@ def GetPreferencesDictionary():
 ('draganddroptextmode', 'drag.and.drop.text.mode', 1)],
 'Document': [('docshowlinenumbers', 'doc.show.line.numbers', 1),
 ('docautoindent', 'doc.autoindent', 1),
-('docremovetrailingwhitespace', 'doc.remove.trailing.whitespace', 1),
 ('docautoreload', 'doc.autoreload', 1),
 ('docupdateindentation', 'doc.update.indentation', 1),
 ('docparenthesismatching', 'doc.parenthesis.matching', 1),
@@ -304,6 +307,7 @@ class drPreferences:
         self.doctabwidth = {0: 4, 1: 4, 2: 4, 3: 4}
         self.docusetabs = {0: 0, 1: 0, 2: 0, 3: 0}
         self.docuseintellibackspace = {0: 1, 1: 1, 2: 1, 3: 1}
+        self.docremovetrailingwhitespace = {0: 0, 1: 0, 2: 0, 3: 0}
         self.doceolmode = {0: 0, 1: 0, 2: 0, 3: 0}
         self.doccommentstring = {0: '#', 1: '//', 2: '', 3: '#'}
         self.docwordwrap = {0: 0, 1: 0, 2: 0, 3: 0}
@@ -311,7 +315,6 @@ class drPreferences:
         #Document Settings
         self.docshowlinenumbers = 1
         self.docautoindent = 2
-        self.docremovetrailingwhitespace = 0
         self.docautoreload = 1
         self.docupdateindentation = 0
         self.docparenthesismatching = 1
