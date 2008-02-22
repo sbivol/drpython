@@ -773,7 +773,7 @@ class DrFrame(wx.Frame):
 
     def GetAlreadyOpen(self):
         def _get_filename(x):
-            return x.filename
+            return x.filename.lower()
         return map(_get_filename, self.txtDocumentArray)
 
     def getfileextensionstring(self, index):
@@ -1907,7 +1907,6 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         d = drScriptDialog(self)
         d.ShowModal()
         d.Destroy()
-        #drscriptsshortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
         self.drscriptmenu.reloadscripts()
 
     def OnEnd(self, event):
@@ -2244,39 +2243,17 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             try:
                 dlg.SetDirectory(self.ddirectory)
             except:
-                self.ShowMessage(("Error Setting Default Directory To: " + self.ddirectory), "DrPython Error")
+                #self.ShowMessage("Error Setting Default Directory To: " + self.ddirectory, "DrPython Error")
+                #don't care, when next files are opened, ddirectory will be set properly.
+                pass
         if dlg.ShowModal() == wx.ID_OK:
-            alreadyopen = self.GetAlreadyOpen()
-            theencoding = dlg.GetEncoding()
-            old = self.txtDocument.filename
             filenames = dlg.GetPaths()
             filenames = map(lambda x: x.replace("\\", '/'), filenames)
-            l = len(filenames)
-            c = 0
-            while c < l:
-                if filenames[c] in alreadyopen:
-                    #franz: pychecker: i is not referenced
-                    #Franz Fixed the fix.
-                    i = alreadyopen.index(filenames[c])
-                    self.setDocumentTo(i)
-                    filenames.pop(c)
-                    c = c - 1
-                    l = l - 1
-                c = c + 1
-            if l < 1:
-                return
-            x = 1
-            if l > 1:
-                self.OpenFile(filenames[0], len(old) > 0, encoding=theencoding)
-            while x < l:
-                self.OpenFile(filenames[x], True, encoding=theencoding)
-                x = x + 1
-            if l <= 1:
-                if (len(old) > 0) or (self.txtDocument.GetModify()):
-                    self.OpenFile(filenames[0], True, encoding=theencoding)
-                else:
-                    self.OpenFile(filenames[0], False, encoding=theencoding)
-            dlg.Destroy()
+
+            for fname in filenames:
+                self.OpenOrSwitchToFile(fname, encoding=dlg.GetEncoding())
+
+        dlg.Destroy()
 
     def OnOpenImportedModule(self, event):
         from drOpenImportedModuleDialog import drOpenImportedModuleDialog, GetModulePath, ParseImportStatement
@@ -2330,26 +2307,21 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             selectedmodule = d.GetSelectedModule()
 
             modulefile = pathdictionary[selectedmodule]
+            self.OpenOrSwitchToFile(modulefile)
 
-            alreadyopen = self.GetAlreadyOpen()
-            if modulefile in alreadyopen:
-                self.setDocumentTo(alreadyopen.index(modulefile))
-                return
-
-            self.OpenFile(modulefile, True)
-
-    def OpenOrSwitchToFile(self, filename):
+    def OpenOrSwitchToFile(self, filename, editRecentFiles=True, encoding='<Default Encoding>'):
+        filename = filename.replace("\\", "/")
         alreadyopen = self.GetAlreadyOpen()
-        if filename in alreadyopen:
-            self.setDocumentTo(alreadyopen.index(filename))
+        if filename.lower() in alreadyopen:
+            self.setDocumentTo(alreadyopen.index(filename.lower()))
         else:
             if not os.path.exists(filename):
                 self.ShowMessage('"' + filename + '" Does Not Exist.', "File not found")
             else:
                 if len(self.txtDocument.filename) > 0 or self.txtDocument.GetModify():
-                    self.OpenFile(filename, True)
+                    self.OpenFile(filename, True, editRecentFiles, encoding)
                 else:
-                    self.OpenFile(filename, False)
+                    self.OpenFile(filename, False, editRecentFiles, encoding)
         
 
     def OnOpenRecentFile(self, event):

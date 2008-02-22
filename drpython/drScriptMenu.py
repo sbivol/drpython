@@ -479,16 +479,8 @@ class drScriptMenu(drMenu):
             d.Destroy()
             if answer == wx.ID_OK:
                 i = d.GetSelection()
-                old = self.parent.txtDocument.filename
                 filename = array[i][1].replace("\\", "/")
-                alreadyopen = map(lambda x: x.filename.replace("\\", "/"), self.parent.txtDocumentArray)
-                if filename in alreadyopen:
-                    self.parent.setDocumentTo(alreadyopen.index(filename))
-                    return
-                if (len(old) > 0) or (self.parent.txtDocument.GetModify()):
-                    self.parent.OpenFile(filename, True, False)
-                else:
-                    self.parent.OpenFile(filename, False, False)
+                self.parent.OpenOrSwitchToFile(filename, editRecentFiles=False)
         else:
             drScrolledMessageDialog.ShowMessage(self.parent, ("There aren't any scripts to edit.\nTry \"New Script\" or \"Add Script\" Instead."), "Error")
 

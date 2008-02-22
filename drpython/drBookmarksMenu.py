@@ -92,26 +92,15 @@ class drBookmarksMenu(wx.Menu):
 
     def OnBookmark(self, event):
         bookmarkindex = event.GetId() - self.ID_BOOKMARK_BASE
-        if not (os.path.exists(self.bookmarks[bookmarkindex])):
+        if not os.path.exists(self.bookmarks[bookmarkindex]):
             drScrolledMessageDialog.ShowMessage(self.parent, ("Error with: " + self.bookmarks[bookmarkindex] + "\nBookmark does not actually exist.\n"), "Error")
-            return
-        if os.path.isdir(self.bookmarks[bookmarkindex]):
+        elif os.path.isdir(self.bookmarks[bookmarkindex]):
             self.parent.ddirectory = self.bookmarks[bookmarkindex].replace("\\", "/")
             self.parent.OnOpen(event)
-            return
-        old = self.parent.txtDocument.filename
-        filename = self.bookmarks[bookmarkindex].replace("\\", "/")
-
-        alreadyopen = self.parent.GetAlreadyOpen()
-        if filename in alreadyopen:
-            self.parent.setDocumentTo(alreadyopen.index(filename))
-            return
-
-        if (len(old) > 0) or self.parent.txtDocument.GetModify():
-            self.parent.OpenFile(filename, True)
         else:
-            self.parent.OpenFile(filename, False)
-
+            filename = self.bookmarks[bookmarkindex].replace("\\", "/")
+            self.parent.OpenOrSwitchToFile(filename)
+        
     def reloadBookmarks(self):
         mnuitems = self.GetMenuItems()
         num = len(mnuitems)

@@ -56,19 +56,10 @@ class drPluginConfigureMenu(drMenu):
 
     def EditPlugin(self, plugin):
         pluginfile = os.path.join(self.parent.pluginsdirectory, plugin) + ".py"
-
+        
         #Patch From Franz, Check for already open.
         #(Slightly edited by Dan, if ... in replaces try ... except.
-        alreadyopen = self.parent.GetAlreadyOpen()
-        if pluginfile in alreadyopen:
-            c = alreadyopen.index(pluginfile)
-            self.parent.setDocumentTo(c)
-            return
-
-        if self.parent.txtDocument.filename or self.parent.txtDocument.GetModify():
-            self.parent.OpenFile(pluginfile, True)
-        else:
-            self.parent.OpenFile(pluginfile, False)
+        self.parent.OpenOrSwitchToFile(pluginfile)
 
     def OnEditIndex(self, event):
         from drPluginDialog import drEditIndexDialog

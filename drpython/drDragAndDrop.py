@@ -52,26 +52,9 @@ class drDropTarget(wx.DropTarget):
 
     def DropFiles(self, filenames):
         filenames = map(lambda x: x.replace("\\", "/"), filenames)
-        alreadyopen = self.window.GetAlreadyOpen()
-        if self.window.txtDocument.filename:
-            for filename in filenames:
-                if filename in alreadyopen:
-                    self.window.setDocumentTo(alreadyopen.index(filename))
-                else:
-                    self.window.OpenFile(filename, True)
-        else:
-            if filenames[0] in alreadyopen:
-                self.window.setDocumentTo(0)
-            else:
-                self.window.OpenFile(filenames[0], self.window.txtDocumentArray[0].GetModify())
-            x = 1
-            l = len(filenames)
-            while x < l:
-                if filenames[x] in alreadyopen:
-                    self.window.setDocumentTo(alreadyopen.index(filenames[x]))
-                else:
-                    self.window.OpenFile(filenames[x], True)
-                x = x + 1
+        
+        for fname in filenames:
+            self.window.OpenOrSwitchToFile(fname)
 
     def DropText(self, text, point):
         if self.window.prefs.draganddropmode != 2:

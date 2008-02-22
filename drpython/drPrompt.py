@@ -191,21 +191,13 @@ class DrPrompt(drSTC.DrStyledTextControl):
         fn = self.reTFilename.search(line)
         ln = self.reTLinenumber.search(line)
         if (fn is not None) and (ln is not None):
-            filename = fn.group().strip('\"').replace('\\', '/')
+            filename = fn.group().strip('\"')
             try:
                 linenumber = int(ln.group().strip('line ')) - 1
             except:
                 linenumber = 0
             if os.path.exists(filename):
-                alreadyopen = map(lambda x: x.filename, self.grandparent.txtDocumentArray)
-                #hack file is typically "C:\temp" but python interpreter returns "c:\temp" 12.02.2006:
-                alreadyopen = [i.lower() for i in alreadyopen]
-                if filename.lower() in alreadyopen:
-                    i = alreadyopen.index(filename.lower())
-                    #end hack file 12.02.2006:
-                    self.grandparent.setDocumentTo(i)
-                else:
-                    self.grandparent.OpenFile(filename, (len(self.grandparent.txtDocument.filename) > 0))
+                self.grandparent.OpenOrSwitchToFile(filename, editRecentFiles=False)
 
                 #self.grandparent.txtDocument.ScrollToLine(linenumber)
                 #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window
@@ -213,8 +205,6 @@ class DrPrompt(drSTC.DrStyledTextControl):
                 if top < 0:
                     top = 0
                 self.grandparent.txtDocument.ScrollToLine(top)
-
-
                 
                 self.grandparent.txtDocument.GotoLine(linenumber)
                 self.grandparent.txtDocument.EnsureCaretVisible()
