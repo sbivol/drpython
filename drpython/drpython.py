@@ -2157,18 +2157,9 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
 
     def OnMenuFindNext(self, event):
         self.GetActiveSTC().Finder.DoFindNext()
-#        top = self.txtDocument.GetCurrentLine() - self.txtDocument.LinesOnScreen()/2
-#        if top < 0:
-#            top = 0
-#        self.txtDocument.ScrollToLine(top)
-
 
     def OnMenuFindPrevious(self, event):
         self.GetActiveSTC().Finder.DoFindPrevious()
-#        top = self.txtDocument.GetCurrentLine() - self.txtDocument.LinesOnScreen()/2
-#        if top < 0:
-#            top = 0
-#        self.txtDocument.ScrollToLine(top)
 
     def OnMenuReplace(self, event):
         stc = self.GetActiveSTC()
@@ -2386,9 +2377,9 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
     def OnReload(self, event, ask = True):
         if self.Ask("This will reload the current file.\nAny changes will be lost.\nAre you sure you want to do this?", "DrPython"):
             if self.txtDocument.filename:
-                pos = DrDocument.GetCurrentPos()
+                pos = self.txtDocument.GetCurrentPos()
                 self.OpenFile(self.txtDocument.filename, False)
-                DrDocument.SetCurrentPos(pos)
+                self.txtDocument.SetCurrentPos(pos)
         event.Skip()
 
     def OnRestoreFromBackup(self, event):
@@ -4044,7 +4035,7 @@ class SysOutListener:
             f.write('\n\n' + time.ctime() + ':\n')
         f.write(string)
         f.flush()
-        f.close
+        f.close()
         #sys.__stdout__.write(string)
         #evt = wxStdOut(text=string)
         #wx.PostEvent(wx.GetApp().frame.output_window, evt)
@@ -4059,7 +4050,7 @@ class SysErrListener:
             f.write('\n\n' + time.ctime() + ':\n')
         f.write(string)
         f.flush()
-        f.close
+        f.close()
         #sys.__stderr__.write(string)
         #evt = wxStdOut(text=string)
         #wx.PostEvent(wx.GetApp().frame.output_window, evt)
