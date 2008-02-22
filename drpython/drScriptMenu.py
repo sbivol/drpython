@@ -175,10 +175,7 @@ class drScriptMenu(drMenu):
                 shortcuttext += " "
             return label + '\t' + shortcuttext
 
-
         return label
-
-
 
     def reloadscripts(self, oldlength = -1, SyncShortcuts = 1):
         if oldlength < 0:
@@ -305,9 +302,8 @@ class drScriptMenu(drMenu):
             self.parent.Bind(wx.EVT_MENU, self.OnScript, id=(self.ID_SCRIPT_BASE + self.scriptcount))
 
             #if directory is relativ, store only filename without path
-            fn = filen.lower()
-            pth = self.parent.drscriptsdirectory.lower().replace ('\\', '/')
-            if fn.startswith (pth):
+            pth = self.parent.drscriptsdirectory.lower()
+            if filen.lower().startswith (pth):
                 filen = filen[len(pth):]
                 if filen[0] == '/':
                     filen = filen[1:]
@@ -341,8 +337,10 @@ class drScriptMenu(drMenu):
             except:
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Error Setting Default Directory To: " + self.parent.drscriptsdirectory), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
-            filen = dlg.GetPath().replace("\\", "/")
-            s = os.path.splitext(filen)[0]
+            filename = dlg.GetPath().replace("\\", "/")
+            if not filename.endswith('.py'):
+                filename += '.py'
+            s = os.path.splitext(filename)[0]
             s = os.path.basename(s)
             d = wx.TextEntryDialog(self.parent, "Enter Script Title:", "Add DrScript: Title", s)
             title = ""
@@ -353,22 +351,31 @@ class drScriptMenu(drMenu):
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Bad script title.\nDrPython will politely ignore your request to add this script."), "Error")
                 return
 
-            cfile = file(filen, 'wb')
+            cfile = file(filename, 'wb')
             cfile.write("#drscript\n\n")
             cfile.close()
 
             self.Append((self.ID_SCRIPT_BASE + self.scriptcount), title, title)
             self.parent.Bind(wx.EVT_MENU, self.OnScript, id=(self.ID_SCRIPT_BASE + self.scriptcount))
-            self.scripts.append(filen)
-            self.titles.append(title)
+
+            #if directory is relativ, store only filename without path
+            pth = self.parent.drscriptsdirectory.lower()
+            fname = filename
+            if filename.lower().startswith (pth):
+                fname = filename[len(pth):]
+                if fname[0] == '/':
+                    fname = fname[1:]
+            
+            self.scripts.append(fname)
+            self.titles.append(fname)
 
             self.parent.DrScriptShortcuts.append('')
             self.parent.DrScriptShortcutNames.append(title)
 
-            self.scriptcount = self.scriptcount + 1
+            self.scriptcount += 1
             try:
                 f = open(scriptfile, 'a')
-                f.write("<path>" + filen + "</path><title>" + title + "</title>\n")
+                f.write("<path>" + fname + "</path><title>" + title + "</title>\n")
                 f.close()
 
                 shortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
@@ -377,7 +384,6 @@ class drScriptMenu(drMenu):
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Problem saving script.\n"), "Error")
 
             old = self.parent.txtDocument.filename
-            filename = filen
             if (len(old) > 0) or (self.parent.txtDocument.GetModify()):
                 self.parent.OpenFile(filename, True)
             else:
@@ -467,7 +473,7 @@ class drScriptMenu(drMenu):
             array.sort()
 
             titles = map(detuplify, array)
-            d = wx.SingleChoiceDialog(self.parent, "Select the Script to Edit:", "Edit Script", titles, wx.OK|wx.CANCEL)
+            d = wx.SingleChoiceDialog(self.parent, "Select the Script to Edit:", "Edit Script", titles, wx.CHOICEDLG_STYLE)
             #d.SetSize(wx.Size(250, 250))
             answer = d.ShowModal()
             d.Destroy()

@@ -1477,11 +1477,14 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
                 x = x + 1
             self.documentnotebook.DeletePage(self.docPosition)
             if self.docPosition > 0:
-                self.docPosition = self.docPosition - 1
+                self.docPosition -= 1
             elif len(self.txtDocumentArray) > 1:
                 if self.docPosition > 0:
-                    self.docPosition = self.docPosition + 1
-            self.setDocumentTo(self.docPosition, 1)
+                    self.docPosition += 1
+            if self.docPosition < len(self.txtDocumentArray) -1:
+                self.setDocumentTo(oldpos)
+            else:
+                self.setDocumentTo(self.docPosition, 1)
             #11/24:
             if oldpos > self.docPosition:
                 if self.txtDocument.Finder:
@@ -1904,7 +1907,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         d = drScriptDialog(self)
         d.ShowModal()
         d.Destroy()
-        drscriptsshortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
+        #drscriptsshortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
         self.drscriptmenu.reloadscripts()
 
     def OnEnd(self, event):
@@ -2335,24 +2338,23 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
 
             self.OpenFile(modulefile, True)
 
+    def OpenOrSwitchToFile(self, filename):
+        alreadyopen = self.GetAlreadyOpen()
+        if filename in alreadyopen:
+            self.setDocumentTo(alreadyopen.index(filename))
+        else:
+            if not os.path.exists(filename):
+                self.ShowMessage('"' + filename + '" Does Not Exist.', "File not found")
+            else:
+                if len(self.txtDocument.filename) > 0 or self.txtDocument.GetModify():
+                    self.OpenFile(filename, True)
+                else:
+                    self.OpenFile(filename, False)
+        
+
     def OnOpenRecentFile(self, event):
         recentmenuindex = event.GetId() - self.ID_RECENT_FILES_BASE
-        alreadyopen = self.GetAlreadyOpen()
-        if self.recentfiles[recentmenuindex] in alreadyopen:
-            #franz: pychecker: i is not referenced
-            #Franz fixed the fix.
-            c = alreadyopen.index(self.recentfiles[recentmenuindex])
-            self.setDocumentTo(c)
-            return
-        if not os.path.exists(self.recentfiles[recentmenuindex]):
-            self.ShowMessage(('"' + self.recentfiles[recentmenuindex] + '" Does Not Exist.'), "Recent File No Longer Exists")
-            return
-        old = self.txtDocument.filename
-        filename = self.recentfiles[recentmenuindex]
-        if (len(old) > 0) or (self.txtDocument.GetModify()):
-            self.OpenFile(filename, True)
-        else:
-            self.OpenFile(filename, False)
+        self.OpenOrSwitchToFile(self.recentfiles[recentmenuindex])
 
     def OnPrefs(self, event):
         from drPrefsDialog import drPrefsDialog
@@ -2409,10 +2411,12 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         else:
             self.txtDocument.Redo()
 
-    def OnReload(self, event):
+    def OnReload(self, event, ask = True):
         if self.Ask("This will reload the current file.\nAny changes will be lost.\nAre you sure you want to do this?", "DrPython"):
             if self.txtDocument.filename:
+                pos = DrDocument.GetCurrentPos()
                 self.OpenFile(self.txtDocument.filename, False)
+                DrDocument.SetCurrentPos(pos)
         event.Skip()
 
     def OnRestoreFromBackup(self, event):
@@ -2801,13 +2805,13 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         self.PPost(self.EVT_DRPY_FILE_OPENING)
         filename = os.path.abspath(filename).replace("\\", '/')
         if not os.path.exists(filename):
-            self.ShowMessage(("Error Opening: " + filename), "DrPython Error")
+            self.ShowMessage("Error Opening: " + filename + " (File not exist)", "DrPython Error")
             wx.EndBusyCursor()
             return
         try:
             cfile = file(filename, 'rb')
         except:
-            self.ShowMessage(("Error Opening: " + filename), "DrPython Error")
+            self.ShowMessage("Error Opening: " + filename , "DrPython Error")
             wx.EndBusyCursor()
             return
         if (self.txtDocument.untitlednumber > 0) and not OpenInNewTab:
@@ -3024,7 +3028,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             if editrecentfiles:
                 self.ddirectory = os.path.dirname(filename)
         except:
-            self.ShowMessage(("Error Opening: " + filename), "DrPython Error")
+            self.ShowMessage("Error Opening: " + filename + "Processing failed" , "DrPython Error")
 
         #The following chunk of code is an ugly way to work around a bug in wx.STC.
         #As things stand, word wrap may not update on file load.
@@ -3809,10 +3813,10 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         self.optionsmenu.Append(self.ID_CUSTOMIZE_TOOLBAR, 'Customize ToolBar', True)
         self.optionsmenu.AppendSeparator()
         self.optionsmenu.Append(self.ID_EDIT_BOOKMARKS, 'Edit Bookmarks', True, 0)
-        self.optionsmenu.Append(self.ID_EDIT_SCRIPT_MENU, 'Edit Script Menu', True)
+        self.optionsmenu.Append(self.ID_EDIT_SCRIPT_MENU, 'Edit &Script Menu', True)
         self.optionsmenu.AppendSeparator()
-        self.optionsmenu.AppendMenu(self.ID_CONFIGURE_PLUGINS, "&Configure Plugins", self.pluginsconfiguremenu)
-        self.optionsmenu.AppendMenu(self.ID_PLUGIN_PREFS, "Plugin Preferences", self.pluginsprefsmenu)
+        self.optionsmenu.AppendMenu(self.ID_CONFIGURE_PLUGINS, "C&onfigure Plugins", self.pluginsconfiguremenu)
+        self.optionsmenu.AppendMenu(self.ID_PLUGIN_PREFS, "Pl&ugin Preferences", self.pluginsprefsmenu)
         self.optionsmenu.AppendMenu(self.ID_LOAD_PLUGIN, "&Load Plugin(s) From Index", self.pluginsindexmenu)
 
         self.pluginshelpmenu = drPluginHelpMenu(self)

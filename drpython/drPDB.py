@@ -22,7 +22,7 @@ class drPdb(bdb.Bdb):
         """ Start debugging """
 
         # redirect output to prompt window
-        #sys.stdout = sys.stderr = self.drFrame.txtPrompt
+        sys.stdout = sys.stderr = self.drFrame.txtPrompt
         cmd = 'execfile("' + debugfile + '")'
         self.run(cmd,globals,locals)
 
