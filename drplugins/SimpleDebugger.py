@@ -40,7 +40,7 @@ Released under the GPL.
 Credits:
 
 Matthew Thornley:  3 Bug-Reports.
-Franz Steinhausler:  Bug-Report.	
+Franz Steinhausler:  Bug-Report.
 """
 	DrFrame.ShowMessage(AboutString, "About")
 	
@@ -69,7 +69,7 @@ def checkandremove(plugindir, pngname):
 	if os.path.exists(plugindir + "/bitmaps/16/" + pngname + ".png"):
 		os.remove(plugindir + "/bitmaps/16/" + pngname + ".png")
 	if os.path.exists(plugindir + "/bitmaps/24/" + pngname + ".png"):
-		os.remove(plugindir + "/bitmaps/24/" + pngname + ".png")	
+		os.remove(plugindir + "/bitmaps/24/" + pngname + ".png")
 
 def UnInstall(DrFrame):
 	plugindir = DrFrame.GetPluginDirectory()
@@ -94,10 +94,10 @@ def UnInstall(DrFrame):
 	DrFrame.RemovePluginIcon("Toggle Debugger Panel")
 	DrFrame.RemovePluginIcon("Move Up a Frame")
 	
-	return True	
+	return True
 
 class OutputPanel(wx.Panel):
-	def __init__(self, parent, id):		
+	def __init__(self, parent, id):
 		wx.Panel.__init__(self, parent, id)
 				
 		self.theSizer = wx.BoxSizer(wx.VERTICAL)
@@ -109,7 +109,7 @@ class OutputPanel(wx.Panel):
 		self.SetSizer(self.theSizer)
 		
 class CommandsPanel(wx.Panel):
-	def __init__(self, parent, id):		
+	def __init__(self, parent, id):
 		wx.Panel.__init__(self, parent, id)
 				
 		self.theSizer = wx.BoxSizer(wx.VERTICAL)
@@ -118,10 +118,10 @@ class CommandsPanel(wx.Panel):
 		self.theSizer.Add(self.txtCommands, 9, wx.EXPAND)
 						
 		self.SetAutoLayout(True)
-		self.SetSizer(self.theSizer)		
+		self.SetSizer(self.theSizer)
 
 class VariableWatchPanel(wx.Panel):
-	def __init__(self, parent, id):		
+	def __init__(self, parent, id):
 		wx.Panel.__init__(self, parent, id)
 		
 		self.ID_VARIABLES = 12001
@@ -131,7 +131,7 @@ class VariableWatchPanel(wx.Panel):
 		self.theSizer = wx.BoxSizer(wx.VERTICAL)
 		
 		self.boxVariables = wx.ListCtrl(self, self.ID_VARIABLES, wx.DefaultPosition, wx.Size(200, 200), wx.LC_REPORT)
-		self.theSizer.Add(self.boxVariables, 9, wx.EXPAND)		
+		self.theSizer.Add(self.boxVariables, 9, wx.EXPAND)
 		
 		self.boxVariables.InsertColumn(0, "Variable")
 		self.boxVariables.InsertColumn(1, "Value")
@@ -147,10 +147,10 @@ class VariableWatchPanel(wx.Panel):
 		rwidth = int(width * .6)
 		self.boxVariables.SetColumnWidth(0, lwidth)
 		self.boxVariables.SetColumnWidth(1, rwidth)
-		event.Skip()	
+		event.Skip()
 
 class DebuggerPanel(wx.Panel):
-	def __init__(self, parent, id, Position):		
+	def __init__(self, parent, id, Position):
 		wx.Panel.__init__(self, parent, id)
 		
 		self.ID_CLOSE = 12002
@@ -166,7 +166,7 @@ class DebuggerPanel(wx.Panel):
 		self.OutputPanel = OutputPanel(self.nbDebugger, -1)
 				
 		self.nbDebugger.AddPage(self.VariableWatchesPanel, "Watches")
-		self.nbDebugger.AddPage(self.CommandsPanel, "Commands")		
+		self.nbDebugger.AddPage(self.CommandsPanel, "Commands")
 		self.nbDebugger.AddPage(self.OutputPanel, "Output")
 		
 		self.theSizer.Add(self.nbDebugger, 9, wx.EXPAND)
@@ -186,7 +186,7 @@ class DebuggerPanel(wx.Panel):
 		self.SetAutoLayout(True)
 		self.SetSizer(self.theSizer)
 		
-		self.Bind(wx.EVT_BUTTON, self.OnbtnClose, id=self.ID_CLOSE)		
+		self.Bind(wx.EVT_BUTTON, self.OnbtnClose, id=self.ID_CLOSE)
 	
 	def AddText(self, text):
 		self.OutputPanel.txtOutput.AppendText(text)
@@ -208,7 +208,7 @@ class DebuggerPanel(wx.Panel):
 		
 	def UpdateWatch(self, variablename, value):
 		i = self.VariableWatchesPanel.boxVariables.FindItem(-1, variablename)
-		self.VariableWatchesPanel.boxVariables.SetStringItem(i, 1, str(value))	
+		self.VariableWatchesPanel.boxVariables.SetStringItem(i, 1, str(value))
 
 class SimpleDebuggerPrefsDialog(wx.Dialog):
 
@@ -224,7 +224,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 		
 		self.ID_SAVE = 105
 		
-		self.ID_BROWSE = 110		
+		self.ID_BROWSE = 110
 		
 		self.txtpdb = wx.TextCtrl(self, -1, "", wx.Point(225, 215), wx.Size(250, -1))
 		
@@ -261,12 +261,12 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 		
 		self.btnCancel = wx.Button(self, self.ID_CLOSE, "   &Close   ")
 
-		self.btnCancel.SetDefault()	
+		self.btnCancel.SetDefault()
 
 		self.btnSave = wx.Button(self, self.ID_SAVE, "   &Save And Update  ")
 
 		self.buttonSizer.Add(self.btnCancel, 0, wx.SHAPED)
-		self.buttonSizer.Add(self.btnSave, 0, wx.SHAPED)		
+		self.buttonSizer.Add(self.btnSave, 0, wx.SHAPED)
 		
 		self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED | wx.ALIGN_CENTER)
 		self.theSizer.Add(self.buttonSizer, 0, wx.SHAPED | wx.ALIGN_CENTER)
@@ -275,7 +275,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 		self.SetSizerAndFit(self.theSizer)
 		
 		self.Bind(wx.EVT_BUTTON,  self.OnbtnClose, id=self.ID_CLOSE)
-		self.Bind(wx.EVT_BUTTON,  self.OnbtnSave, id=self.ID_SAVE)	
+		self.Bind(wx.EVT_BUTTON,  self.OnbtnSave, id=self.ID_SAVE)
 		
 		self.Bind(wx.EVT_BUTTON,  self.OnbtnBrowseDoc, id=self.ID_BROWSE)
 		
@@ -298,7 +298,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 			d = drScrolledMessageDialog.ScrolledMessageDialog(self, ("Dude, you've got some problems...\nYour homedirectory (" + self.parent.homedirectory + ") does not exist!\nLet's not bother speculating about how or why.\nRead the help file for this truly screwed up situation.\nDrPython will now politely ignore your request to save.\nTry again when you have fixed this problem."), "Huge Error")
 			d.ShowModal()
 			d.Destroy()
-			return		
+			return
 					
 		self.parent.DEBUGGERDOCLOCATION = self.txtpdb.GetValue()
 		self.parent.DEBUGGERPANELPOSITION = int(self.radposition.GetSelection())
@@ -315,7 +315,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 
 def OnPreferences(DrFrame):
 	d = SimpleDebuggerPrefsDialog(DrFrame, -1)
-	d.ShowModal()		
+	d.ShowModal()
 	d.Destroy()
 
 def Plugin(DrFrame):
@@ -354,10 +354,10 @@ def Plugin(DrFrame):
 		d = wx.TextEntryDialog(DrFrame, "Line Number for the breakpoint:", "Add Breakpoint", str(DrFrame.txtDocument.GetCurrentLine() + 1))
 		answer = d.ShowModal()
 		d.Destroy()
-		if answer == wx.ID_OK:		
+		if answer == wx.ID_OK:
 			try:
 				x = int(d.GetValue()) - 1
-			except:		
+			except:
 				DrFrame.ShowMessage("You must enter an integer (number, eg 1,2,128)", "DrPython")
 				return
 			DrFrame.txtDocument.MarkerDefine(0, wx.stc.STC_MARK_CIRCLE, DrFrame.txtDocument.marginbackground, DrFrame.txtDocument.marginforeground)
@@ -370,7 +370,7 @@ def Plugin(DrFrame):
 					DrFrame.breakpoints.append(x)
 				else:
 					DrFrame.ShowMessage(("Line number: " + str(x + 1) + "\nIs either a comment, or whitespace"), "DrPython")
-			else:	
+			else:
 				DrFrame.ShowMessage("Line number does not exist", "DrPython")
 				return
 	
@@ -419,7 +419,7 @@ def Plugin(DrFrame):
 		try:
 			i = map(lambda tprompt: tprompt.pid == epid, DrFrame.txtPromptArray).index(True)
 		except:
-			return				
+			return
 		#If this is the process for the current window:
 		if DrFrame.docPosition == i:
 			DrFrame.txtPrompt.process.Destroy()
@@ -429,7 +429,7 @@ def Plugin(DrFrame):
 			DrFrame.txtPrompt.pythonintepreter = 0
 			DrFrame.UpdateMenuAndToolbar()
 			DrFrame.SetStatusText("", 2)
-		else:	
+		else:
 			DrFrame.txtPromptArray[i].process.Destroy()
 			DrFrame.txtPromptArray[i].process = None
 			DrFrame.txtPromptArray[i].pid = -1
@@ -459,8 +459,8 @@ def Plugin(DrFrame):
 						i = DrFrame.breakpoints.index(x)
 						DrFrame.breakpoints.pop(i)
 					DrFrame.txtDocument.MarkerDelete(x, 0)
-					x = x + 1	
-				DrFrame.txtDocument.SetMarginWidth(0, 0)					
+					x = x + 1
+				DrFrame.txtDocument.SetMarginWidth(0, 0)
 	
 	def OnRemoveBreakpoint(event):
 		l = len(DrFrame.breakpoints)
@@ -471,16 +471,16 @@ def Plugin(DrFrame):
 			if answer == wx.ID_OK:
 				try:
 					x = int(d.GetValue()) - 1
-				except:					
+				except:
 					DrFrame.ShowMessage("You must enter an integer (number, eg 1,2,128)", "DrPython")
 					return
 				try:
 					i = DrFrame.breakpoints.index(x)
-				except:			
+				except:
 					DrFrame.ShowMessage("Breakpoint(" + str(x + 1) + ") does not exist", "DrPython")
 					return
 				DrFrame.breakpoints.pop(i)
-				DrFrame.txtDocument.MarkerDelete(x, 0)				
+				DrFrame.txtDocument.MarkerDelete(x, 0)
 				if len(DrFrame.breakpoints) == 0:
 					DrFrame.txtDocument.SetMarginWidth(0, 0)
 	
@@ -537,7 +537,7 @@ def Plugin(DrFrame):
 
 		time.sleep(1)
 
-		try:		
+		try:
 			l = len(DrFrame.breakpoints)
 			if (l > 0):
 				for x in xrange(l):
@@ -545,7 +545,7 @@ def Plugin(DrFrame):
 
 			DoCommand('s')
 						
-			DrFrame.txtPrompt.DebuggerConnection.send(cmds + '\n')			
+			DrFrame.txtPrompt.DebuggerConnection.send(cmds + '\n')
 		except Exception, e:
 			DrFrame.txtPrompt.AddText('\n' + str(e) + '\n')
 			pass
@@ -554,10 +554,10 @@ def Plugin(DrFrame):
 
 	def OnStep(event):
 		if DrFrame.txtPrompt.pid == -1:
-			return		
+			return
 		DoCommand('s')
 	
-	def OnToggleDebuggerPanel(event):		
+	def OnToggleDebuggerPanel(event):
 		try:
 			x = DrFrame.DebuggerPanel
 		except:
@@ -584,7 +584,7 @@ def Plugin(DrFrame):
 			return
 		DoCommand('u')
 
-	def ShowDebuggerPanel():		
+	def ShowDebuggerPanel():
 		try:
 			x = DrFrame.DebuggerPanel
 		except:
@@ -611,17 +611,12 @@ def Plugin(DrFrame):
 		fnmatchend = DrFrame.reDebugLineEnd.search(text)
 		fnFmatch = DrFrame.reDebugFilename.search(text)
 		if (fnmatch is not None) and (fnmatchend is not None) and (fnFmatch is not None):
-			linenumber = text[fnmatch.end():fnmatchend.start()]						
+			linenumber = text[fnmatch.end():fnmatchend.start()]
 			filename = text[fnFmatch.start():fnFmatch.end()]
 
 			### windows case insensitive/backslash fix
-			if (os.path.normcase(filename) != os.path.normcase(DrFrame.txtDocument.filename)): 
-				alreadyopen = map(lambda x: os.path.normcase(x.filename), DrFrame.txtDocumentArray)
-				if os.path.normcase(filename) in alreadyopen:
-					i = alreadyopen.index(filename)
-					DrFrame.setDocumentTo(i)
-				elif os.path.exists(filename):
-					DrFrame.OpenFile(filename, True, False)
+			if (os.path.normcase(filename) != os.path.normcase(DrFrame.txtDocument.filename)):
+				DrFrame.OpenOrSwitchToFile(filename, editRecentFiles=False)
 			try:
 				currentline = int(linenumber)-1
 				DrFrame.txtDocument.GotoLine(currentline)
@@ -633,7 +628,7 @@ def Plugin(DrFrame):
 				DrFrame.txtDocument.MarkerAdd(currentline, 1)
 				DrFrame.txtDocument.lastmarker = currentline
 			except:
-				pass			
+				pass
 
 
 	#Preferences:
@@ -666,8 +661,8 @@ def Plugin(DrFrame):
 	ID_STEP = DrFrame.GetNewId()
 	ID_NEXT = DrFrame.GetNewId()
 	ID_CONTINUE = DrFrame.GetNewId()
-	ID_UP = DrFrame.GetNewId()	
-	ID_DOWN = DrFrame.GetNewId()	
+	ID_UP = DrFrame.GetNewId()
+	ID_DOWN = DrFrame.GetNewId()
 	
 	ID_ADD_WATCH = DrFrame.GetNewId()
 	ID_REMOVE_WATCH = DrFrame.GetNewId()

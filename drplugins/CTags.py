@@ -195,12 +195,7 @@ def Plugin(DrFrame):
         toadd = [[DrFrame.txtDocument.filename], [DrFrame.txtDocument.GetCurrentPos()]]
         DrFrame.CTags_LastPos[DrFrame.CTags_CurrentPointer] = toadd
 
-        alreadyopen = DrFrame.GetAlreadyOpen()
-        if b in alreadyopen:
-            i = alreadyopen.index(b)
-            DrFrame.setDocumentTo(i)
-        elif os.path.exists(b):
-            DrFrame.OpenFile(b, True, False)
+        DrFrame.OpenOrSwitchToFile(b, editRecentFiles=False)
 
         #todo: better solution
         DrFrame.txtDocument.Finder.findtext = g.groups() [2][:-1]

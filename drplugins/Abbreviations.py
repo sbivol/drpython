@@ -234,14 +234,7 @@ def Plugin(DrFrame):
         AddAbbreviation (text)
 
     def OnEditAbbreviations (event):
-        alreadyopen = DrFrame.GetAlreadyOpen()
-        #alreadyopen = map(lambda x: x.filename, DrFrame.txtDocumentArray)
-        f = DrFrame.Abbreviations_AbbreviationsFile
-        if f in alreadyopen:
-            i = alreadyopen.index(f)
-            DrFrame.setDocumentTo(i)
-        else:
-            DrFrame.OpenFile(f, True, False)
+        DrFrame.OpenOrSwitchToFile(DrFrame.Abbreviations_AbbreviationsFile, editRecentFiles=False)
 
     def CompareLowerCase(n1, n2):
         if n1[0].lower() == n2[0].lower():

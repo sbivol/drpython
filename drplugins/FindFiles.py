@@ -805,16 +805,17 @@ def Plugin(DrFrame):
                     if DrFrame.PLATFORM_IS_WIN:
                         a = a.replace("\\", "/")
 
-                    alreadyopen = DrFrame.GetAlreadyOpen()
+                    DrFrame.OpenOrSwitchToFile(a, editRecentFiles=False)
 
-                    if a in alreadyopen:
-                        i = alreadyopen.index(a)
-                        DrFrame.setDocumentTo(i)
-                    elif os.path.exists(a):
-                        DrFrame.OpenFile(a, True, False)
-                        DrFrame.ddirectory = os.path.split(a)[0]
-                    else:
-                        wx.MessageBox("The file '%s'does not exist!" % a, "Please check the path!", wx.ICON_EXCLAMATION)
+#                    alreadyopen = DrFrame.GetAlreadyOpen()
+#                    if a in alreadyopen:
+#                        i = alreadyopen.index(a)
+#                        DrFrame.setDocumentTo(i)
+#                    elif os.path.exists(a):
+#                        DrFrame.OpenFile(a, True, False)
+#                        DrFrame.ddirectory = os.path.split(a)[0]
+#                    else:
+#                        wx.MessageBox("The file '%s'does not exist!" % a, "Please check the path!", wx.ICON_EXCLAMATION)
                     DrFrame.FindFiles_lastentered = self.txtFileName.GetValue()
 
                 self.Destroy()

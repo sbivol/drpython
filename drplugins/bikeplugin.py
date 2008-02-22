@@ -181,7 +181,7 @@ class BikeFrame(wx.MiniFrame):
         openFiles = map(os.path.abspath,self.DrFrame.GetAlreadyOpen())
         for fileName in savedFiles :
             if openFiles.count(os.path.abspath(fileName)) > 0 :
-                self.DrFrame.OpenFile(fileName,False)
+                self.DrFrame.OpenOrSwitchToFile(fileName, editRecentFiles=False)
 
 
     def undoBtn_Click(self, event):
