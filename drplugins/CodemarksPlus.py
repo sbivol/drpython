@@ -297,7 +297,7 @@ class CodeMarksPanel(wx.Panel):
 		line=int(s[0])-1
 		page=int(s[1])
 		self.grandparent.documentnotebook.SetSelection(page)
-		self.grandparent.documentnotebook.SetTab()
+		#self.grandparent.documentnotebook.SetTab()
 		self.grandparent.txtDocument.ScrollToLine(line)
 		self.grandparent.txtDocument.GotoLine(line)
 		self.grandparent.txtDocument.EnsureCaretVisible()

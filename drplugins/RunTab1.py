@@ -38,11 +38,11 @@ def Plugin(DrFrame):
     _actualpage=DrFrame.documentnotebook.GetSelection ()
     # Select First Page
     DrFrame.documentnotebook.SetSelection (0)
-    DrFrame.documentnotebook.SetTab()
+    #DrFrame.documentnotebook.SetTab()
     # Run First Page script
     DrFrame.OnRun(None)
     # And finally, restore previous page
     DrFrame.documentnotebook.SetSelection (_actualpage)
-    DrFrame.documentnotebook.SetTab()
+    #DrFrame.documentnotebook.SetTab()
 
   DrFrame.AddPluginFunction("RunTab1", "Run Tab1", OnRunTab1)

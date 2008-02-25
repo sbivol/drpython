@@ -122,7 +122,7 @@ def Plugin(DrFrame):
             else:
                 DrFrame.ShowMessage("No File in Project: " + projectfilename, "Projects")
             DrFrame.documentnotebook.SetSelection (0)
-            DrFrame.documentnotebook.SetTab()
+            #DrFrame.documentnotebook.SetTab()
             DrFrame.txtDocument.SetFocus()
             DrFrame.SetStatusText(projectfilename, 2)
             # Save Prefs

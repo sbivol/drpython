@@ -322,7 +322,7 @@ def Plugin(DrFrame):
                 oldindex = int (self.getColumnText(index, 2)) - 1
                 if DrFrame.txtDocumentArray[oldindex].GetModify():
                     DrFrame.documentnotebook.SetSelection (oldindex)
-                    DrFrame.documentnotebook.SetTab()
+                    #DrFrame.documentnotebook.SetTab()
 
                     DrFrame.OnSave(None)
                     #if really_saved
@@ -453,8 +453,8 @@ def Plugin(DrFrame):
 
             #document position should comply with listctrl
             DrFrame.documentnotebook.SetSelection (to_select)
-            DrFrame.documentnotebook.SetTab()
-            self.ResultList.SetFocus()
+            #DrFrame.documentnotebook.SetTab()
+            wx.CallAfter (self.ResultList.SetFocus)
 
 
         def OnKeyDown(self, event):
@@ -612,7 +612,7 @@ def Plugin(DrFrame):
             if self.reorderd:
                 self.MakeNewDocumentList()
             DrFrame.documentnotebook.SetSelection (nItem)
-            DrFrame.documentnotebook.SetTab()
+            #DrFrame.documentnotebook.SetTab()
             self.Destroy()
 
         def OnbtnCancel(self, event):
@@ -627,7 +627,7 @@ def Plugin(DrFrame):
                 else:
                     nItem = 0
                 DrFrame.documentnotebook.SetSelection (nItem)
-                DrFrame.documentnotebook.SetTab()
+                #DrFrame.documentnotebook.SetTab()
             else:
                 pass
 
@@ -754,7 +754,7 @@ def Plugin(DrFrame):
         #end fix
 
         DrFrame.documentnotebook.SetSelection (second)
-        DrFrame.documentnotebook.SetTab()
+        #DrFrame.documentnotebook.SetTab()
 
 
     def OnMoveDocumentRight(event):
