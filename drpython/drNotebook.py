@@ -512,7 +512,8 @@ class drDocNotebook(drNotebook):
 
         self.grandparent.txtDocumentArray[i].IsActive = True
         self.grandparent.txtDocumentArray[i].OnModified(None)
-
+        
+        wx.CallAfter (self.SetTab) #bug reported and patch supplied by Tiziano Mueller, which itself was supplied by a user, 25. Feb. 2008, thanks.
         if event is not None:
             event.Skip()
 

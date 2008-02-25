@@ -2594,23 +2594,23 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         eid = event.GetId()
         i = eid - self.ID_DOCUMENTS_BASE
         self.documentnotebook.SetSelection(i)
-        self.documentnotebook.SetTab()
+        #self.documentnotebook.SetTab()
 
     def OnSelectDocumentFirst(self, event):
         self.documentnotebook.SetSelection(0)
-        self.documentnotebook.SetTab()
+        #self.documentnotebook.SetTab()
 
     def OnSelectDocumentLast(self, event):
         self.documentnotebook.SetSelection(self.documentnotebook.GetPageCount()-1)
-        self.documentnotebook.SetTab()
+        #self.documentnotebook.SetTab()
 
     def OnSelectDocumentNext(self, event):
         self.documentnotebook.AdvanceSelection(True)
-        self.documentnotebook.SetTab()
+        #self.documentnotebook.SetTab()
 
     def OnSelectDocumentPrevious(self, event):
         self.documentnotebook.AdvanceSelection(False)
-        self.documentnotebook.SetTab()
+        #self.documentnotebook.SetTab()
 
     def OnSetArgs(self, event):
         d = wx.TextEntryDialog(self, "Arguments:", "DrPython - Set Arguments", self.lastprogargs)
