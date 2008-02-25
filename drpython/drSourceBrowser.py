@@ -69,7 +69,7 @@ class drTree(wx.TreeCtrl):
             self.AssignImageList(self.imagelist)
 
         w = wx.Font(yarrr[1], wx.NORMAL, wx.NORMAL, wx.NORMAL, yarrr[2])
-        print yarrr[0]
+
         w.SetFaceName(yarrr[0])
 
         if yarrr[3]:

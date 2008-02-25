@@ -1,5 +1,36 @@
-<Release Number=166>
+<Release Number=3.11.0>
   - add notes from the next release here.
+</Release>
+<Release Number=3.11.0>
+  - A wish from Dan to change it to the old version numbering system
+  - New File __init__.py
+  - New File drHtmlBrowser.py for displaying html content, when run a file.
+  - new preferences: intelligent Backspace Key for each filetype
+      (if it is on, it jumps back the indentation setting, for example 4 spaces, else it jumps back 1 space as expected.
+  - some fixes in font adjustment (AB)
+  - fixed bug in sourcebrowser.
+  - applied patch from Cedric Delfosse (Ctrl-q as default for exiting DrPython), thanks.
+  - some fixes in drscriptmenu und drscriptdialog (there were sometimes a mess, when editing the drscriptmenu afterwards).
+  - fixed storing of the size of the Drpython frame (also remembers now the restore frame size, if it was maximized before, and the maximize state.).
+  - Changed the close behaviour (jumps to the tab right instead of the tab left before).
+  - improved OnComment and UnComment (remembers the exact cursor position).
+  - Goto Line shows the line now in the middle of the edit window (patch: [ 1366679 ])
+  - simplified all openfile operations with OpenOrSwitchToFile and improve AlreadyFileOpen.
+  - OnReload also remembers the old cursor postion and jumps back to it.
+  - Some fixes in OnRun (patch [ 1367222 ]).
+  - Changed some Titles of DrPython Error for easier bug reporting and tracking.
+  - fixed bug in reloadocumentsmenu.
+  - remove trailing whitespaces can now adjusted for the different filetypes in the preferences dialog.
+  - when switching documents, the state of view whitespace/linendings is taken with to the new switched tab.
+  - changed some menu accellerators, which were doubled in one menu.
+  - added a redirect to file for stdout and stderr, for easier bug tracking and reporting.
+  - some fixes in drprompt.py (AB) also patch: [ 1366679 ]
+  - changed some default styles (AB).
+  - #bug reported and patch supplied by Tiziano Mueller, which itself was supplied by a user, 25. Feb. 2008, thanks.
+      when switching tabs, with ctrl-(shift)-tab, the new active tab was not set properly.
+  - changed behaviour when find forward and backward, so the active found text is not displayed on the very top or bottom,
+      but there are about 5 lines lower/higher visible.
+  - fixed bug in search backward, when in the mean time text was added or deleted.
 </Release>
 <Release Number=165>
 (FS) ... Franz Steinhauesler

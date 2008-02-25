@@ -38,7 +38,7 @@
 #
 #   Replaced all rstrip('\n') with rstrip(), thanks Christof Ecker: (drpython.py and DrPrefs.py).
 #
-#   Version: 166
+#   Version: 3.11.0
 
 #franz: stat is not used
 import sys, os, shutil, re, string, traceback
