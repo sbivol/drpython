@@ -15,8 +15,6 @@ Priority 1 (highest):
   - a user reported about problems in UTF-8.
   - put edit scripts to DrScript Menu?
   - put edit bookmarsk to Bookmarks Menu?
-  - after close file, the active tab should be the one on the right side (now it is the one on the left side)
-      for that I made a script, but it should be default behaviour.
 
 Priority 2 (would be useful):
   - update doku for new plugins
@@ -29,7 +27,7 @@ Priority 2 (would be useful):
 Priority 3 (when time):
   - tackle the feature request entries on sourceforge.
   - use icons from tango project (already three people gave me that hint).
-  - Add a "What's new" to DrPyhton help (if a say 1.66 is released, it should show all new features/fixes in that 
+  - Add a "What's new" to DrPyhton help (if a say 1.66 is released, it should show all new features/fixes in that
       version. A more button could show previous changes.
   - split export/import files to drscrips, drplugins and preferences as it was before.
   

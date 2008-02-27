@@ -73,6 +73,8 @@ import pydoc
 import tempfile
 import time
 
+err_file = '/drpython.err'
+
 #*******************************************************************************************************
 
 class drObject(wx.Object):
@@ -119,7 +121,7 @@ class DrFrame(wx.Frame):
         self.lastprogargs = ""
 
         self.DrScript = drObject()
-        self.DrPlugins = drObject()
+        #self.DrPlugins = drObject()
 
         #Sets all image handlers.  DrPython uses png, jpg, gif.
         #backward compatibility
@@ -4029,7 +4031,7 @@ class SysOutListener:
     def __init__(self):
         self.first = True
     def write(self, string):
-        f=open('c:/drpyhton.out', 'a')
+        f=open('/drpython.out', 'a')
         if self.first:
             self.first = False
             f.write('\n\n' + time.ctime() + ':\n')
@@ -4044,7 +4046,7 @@ class SysErrListener:
     def __init__(self):
         self.first = True
     def write(self, string):
-        f=open('c:/drpyhton.err', 'a')
+        f=open(err_file, 'a')
         if self.first:
             self.first = False
             f.write('\n\n' + time.ctime() + ':\n')
@@ -4058,9 +4060,10 @@ class SysErrListener:
 def main():
     sys.stdout = SysOutListener()
     sys.stderr = SysErrListener()
+    app = DrApp(0)
     #print "test" #test for sysout
     #6 / 0        #test for syserr
-    app = DrApp(0)
+    #app = DrApp(1, "/drpy.out")
     # load files from command line parameters
     sys.stdout = SysOutListener()
     sys.stderr = SysErrListener()
@@ -4073,9 +4076,25 @@ def main():
                 except:
                     print "Error opening file %r" % f
     app.MainLoop()
-
+    import wx
+    if os.path.exists(err_file):
+        app = wx.App(0)
+        answer = wx.MessageBox("Do you want to see the errors?", "There were errors: Output is in" + err_file, wx.YES_NO)
+        if answer == wx.YES:
+            import  wx.lib.dialogs
+            f = open (err_file)
+            dlg = wx.lib.dialogs.ScrolledMessageDialog(None, f.read(), err_file + " File")
+            dlg.ShowModal()
+            d.Destroy()
+            f.close()
+        answer = wx.MessageBox("Delete the error File", "Do you want to delete the error file?", wx.YES_NO)
+        if answer == wx.YES:
+            os.remove (err_file)
+        app.MainLoop()
 
 if __name__ == '__main__':
+    sys.stdout = SysOutListener()
+    sys.stderr = SysErrListener()
     main()
 
 
