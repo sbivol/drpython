@@ -136,10 +136,6 @@ class DrFrame(wx.Frame):
         self.DrScript = drObject()
         #self.DrPlugins = drObject()
 
-        #Sets all image handlers.  DrPython uses png, jpg, gif.
-        #backward compatibility
-        wx.InitAllImageHandlers()
-
         self.Printer = DrPrinter(self)
 
         #Regex Line Endings:
@@ -2307,6 +2303,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         pathdictionary = dict(pathlist)
 
         d = drOpenImportedModuleDialog(self, modulelist)
+        d.SetFocus()
         answer = d.ShowModal()
         d.Destroy()
 
