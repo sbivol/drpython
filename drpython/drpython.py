@@ -4085,7 +4085,7 @@ def main():
             f = open (err_file)
             dlg = wx.lib.dialogs.ScrolledMessageDialog(None, f.read(), err_file + " File")
             dlg.ShowModal()
-            d.Destroy()
+            dlg.Destroy()
             f.close()
         answer = wx.MessageBox("Delete the error File", "Do you want to delete the error file?", wx.YES_NO)
         if answer == wx.YES:
