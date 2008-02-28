@@ -717,6 +717,7 @@ class GeneralPanel(PrefsPanel):
         self.chkcheckindentation = wx.CheckBox(self, -1, "")
         self.txtpythonargs = wx.TextCtrl(self, -1, self.grandparent.prefs.pythonargs, wx.Point(225, 255), wx.Size(55, -1))
         self.chkenablefeedback = wx.CheckBox(self, -1, "")
+        self.chkdebugmodus = wx.CheckBox(self, -1, "")
         self.chkalwayspromptonexit = wx.CheckBox(self, -1, "")
         self.chkbackupfileonsave = wx.CheckBox(self, -1, "")
         self.chkCheckFormat = wx.CheckBox(self, -1, "")
@@ -755,6 +756,7 @@ class GeneralPanel(PrefsPanel):
         self.AddTwoItems(self.txtdefaultcurdirdirectory, self.btnBrowseCurDir)
         self.AddBuffer()
         self.Add(self.chkenablefeedback, "Enable Feedback Messages:")
+        self.Add(self.chkdebugmodus, "Debug Modus:")
         self.Add(self.chkalwayspromptonexit, "Always Prompt On Exit:")
         self.Add(self.chkbackupfileonsave, "Backup File On Save:")
         self.Add(self.btnExportSetup)
@@ -800,6 +802,7 @@ class GeneralPanel(PrefsPanel):
 
         self.txtpythonargs.SetValue(self.grandparent.prefs.pythonargs)
         self.chkenablefeedback.SetValue(self.grandparent.prefs.enablefeedback)
+        self.chkdebugmodus.SetValue(self.grandparent.prefs.debugmodus)
         self.chkalwayspromptonexit.SetValue(self.grandparent.prefs.alwayspromptonexit)
         self.chkbackupfileonsave.SetValue(self.grandparent.prefs.backupfileonsave)
 
@@ -1393,6 +1396,8 @@ class drPrefsDialog(wx.Dialog):
         self.prefs.drscriptloadexamples = int(self.pnlDrScript.chkloadexamples.GetValue())
         
         self.prefs.enablefeedback = int(self.pnlGeneral.chkenablefeedback.GetValue())
+        self.prefs.debugmodus = wx.GetApp().debugmodus = int(self.pnlGeneral.chkdebugmodus.GetValue())
+        
         self.prefs.alwayspromptonexit = int(self.pnlGeneral.chkalwayspromptonexit.GetValue())
         self.prefs.backupfileonsave = int(self.pnlGeneral.chkbackupfileonsave.GetValue())
         self.prefs.checkindentation = int(self.pnlGeneral.chkcheckindentation.GetValue())

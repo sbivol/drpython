@@ -66,6 +66,7 @@ def GetPreferencesDictionary():
 ('pythonargs', 'python.arguments', 2),
 ('defaultdirectory', 'default.directory', 2),
 ('enablefeedback', 'enable.feedback', 1),
+('debugmodus', 'debug.modus', 1),
 ('alwayspromptonexit', 'always.prompt.on.exit', 1),
 ('backupfileonsave', 'backup.file.on.save', 1)],
 'File Types': [('extensions[0]', 'filetypes.extensions.python', 0),
@@ -281,6 +282,7 @@ class drPreferences:
         self.pythonargs = ""
         self.defaultdirectory = programdirectory
         self.enablefeedback = 1
+        wx.GetApp().debugmodus = self.debugmodus = 1
         self.alwayspromptonexit = 0
         self.backupfileonsave = 1
         self.save = 0
@@ -550,6 +552,7 @@ class drPreferences:
         if prefsdictionary.has_key(target):
             for Preference in prefsdictionary[target]:
                 self[Preference[0]] = defaults[Preference[0]]
+        wx.GetApp().debugmodus = self['debugmodus']
 
     def Copy(self, target):
         self.platform_is_windows = target.platform_is_windows
@@ -559,3 +562,5 @@ class drPreferences:
         for Entry in prefsdictionary:
             for Preference in prefsdictionary[Entry]:
                 self[Preference[0]] = target[Preference[0]]
+        wx.GetApp().debugmodus = self['debugmodus']
+                

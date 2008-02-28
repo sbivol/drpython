@@ -1303,6 +1303,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
                 drPrefsFile.WritePreferences(self.prefs, self.prefsfile)
         else:
             drPrefsFile.WritePreferences(self.prefs, self.prefsfile)
+        wx.GetApp().debugmodus = self.prefs.debugmodus
         # already restted
         if self.prefs.defaultencoding:
             reload(sys)  #this is needed because of wine and linux
@@ -4067,6 +4068,7 @@ def main():
     # load files from command line parameters
     sys.stdout = SysOutListener()
     sys.stderr = SysErrListener()
+    #debugmodus = app.debugmodus
     if len(sys.argv) > 1:
         app.frame.OpenFile(sys.argv[1], False)
         if len(sys.argv) > 2:
@@ -4076,25 +4078,25 @@ def main():
                 except:
                     print "Error opening file %r" % f
     app.MainLoop()
+    debugmodus = app.debugmodus
     import wx
-    if os.path.exists(err_file):
-        app = wx.App(0)
-        answer = wx.MessageBox("Do you want to see the errors?", "There were errors: Output is in" + err_file, wx.YES_NO)
-        if answer == wx.YES:
-            import  wx.lib.dialogs
-            f = open (err_file)
-            dlg = wx.lib.dialogs.ScrolledMessageDialog(None, f.read(), err_file + " File")
-            dlg.ShowModal()
-            dlg.Destroy()
-            f.close()
-        answer = wx.MessageBox("Delete the error File", "Do you want to delete the error file?", wx.YES_NO)
-        if answer == wx.YES:
-            os.remove (err_file)
-        app.MainLoop()
+    if debugmodus:
+        if os.path.exists(err_file):
+            app = wx.App(0)
+            answer = wx.MessageBox("Do you want to see the errors?\n(You can turn off that debug modus in preferences.)", "There were errors: Output is in" + err_file, wx.YES_NO)
+            if answer == wx.YES:
+                import  wx.lib.dialogs
+                f = open (err_file)
+                dlg = wx.lib.dialogs.ScrolledMessageDialog(None, f.read(), err_file + " File")
+                dlg.ShowModal()
+                dlg.Destroy()
+                f.close()
+            answer = wx.MessageBox("Delete the error File", "Do you want to delete the error file?", wx.YES_NO)
+            if answer == wx.YES:
+                os.remove (err_file)
+            app.MainLoop()
 
 if __name__ == '__main__':
-    sys.stdout = SysOutListener()
-    sys.stderr = SysErrListener()
     main()
 
 
