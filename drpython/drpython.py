@@ -2303,7 +2303,8 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         pathdictionary = dict(pathlist)
 
         d = drOpenImportedModuleDialog(self, modulelist)
-        d.SetFocus()
+        if wx.Platform == '__WXGTK__': #does not get initially the focus (bug tracker #1903778, "Open Imported Module: focus problem", 29.02.2008: from Jon White, thanks.
+            d.SetFocus()
         answer = d.ShowModal()
         d.Destroy()
 
