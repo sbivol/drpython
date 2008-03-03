@@ -1064,7 +1064,13 @@ class DrFrame(wx.Frame):
 
         #System constants
 
-        self.PLATFORM_IS_WIN = (sys.platform == "win32")
+        self.PLATFORM_IS_WIN = wx.Platform == '__WXMSW__' # (sys.platform == "win32") or #wx.PLATFORM_WINDOWS or wx.PLATFORM_WINDOWS
+        self.PLATFORM_IS_GTK = wx.Platform == '__WXGTK__'
+        self.PLATFORM_IS_MAC = wx.Platform == '__WXMAC__'
+        
+        self.PLATFORM_OTHER = False
+        if not self.PLATFORM_IS_WIN and not self.PLATFORM_IS_GTK and not self.PLATFORM_IS_MAC:
+            self.PLATFORM_OTHER = True
 
         #Thanks to Mark Rees.
         #Thanks to Guillermo Fernandez.
@@ -2303,8 +2309,6 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         pathdictionary = dict(pathlist)
 
         d = drOpenImportedModuleDialog(self, modulelist)
-        if wx.Platform == '__WXGTK__': #does not get initially the focus (bug tracker #1903778, "Open Imported Module: focus problem", 29.02.2008: from Jon White, thanks.
-            d.SetFocus()
         answer = d.ShowModal()
         d.Destroy()
 
@@ -4087,7 +4091,7 @@ def ShowErrAndRemoveErrFile (end=True):
             import  wx.lib.dialogs
             f = open (err_file)
             if not end:
-                wx.MessageBox("There were errors in previous startup!", "Show Errors", wx.ICON_EXCLAMATION)
+                wx.MessageBox("There were errors in previous startup!", "Show Errors?", wx.ICON_EXCLAMATION)
             dlg = wx.lib.dialogs.ScrolledMessageDialog(None, f.read(), err_file + " File")
             dlg.ShowModal()
             dlg.Destroy()
@@ -4111,7 +4115,6 @@ def main():
     sys.stderr = SysErrListener()
     #print "test" #test for sysout
     #6 / 0        #test for syserr
-    #app = DrApp(1, "/drpy.out")
     # load files from command line parameters
     if len(sys.argv) > 1:
         app.frame.OpenFile(sys.argv[1], False)

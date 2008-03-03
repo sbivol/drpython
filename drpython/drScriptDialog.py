@@ -83,6 +83,8 @@ class drScriptDialog(drTreeDialog):
         'drscriptdialog.sizeandposition.dat', parent.bitmapdirectory + '/16/drscript.png', BuildTreeFromString, self.WriteBranch)
 
         self.SetupSizer()
+        if parent.PLATFORM_IS_GTK: #does not get initially the focus (bug tracker #1903778, "Open Imported Module: focus problem", 29.02.2008: from Jon White, thanks.
+            self.SetFocus()
 
     def GetShortcutArrays(self, tree, branch):
         Shortcuts = []

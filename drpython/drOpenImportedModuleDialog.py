@@ -116,6 +116,8 @@ class drOpenImportedModuleDialog(drSingleChoiceDialog):
         self.Bind(wx.EVT_CLOSE, self.OnCloseW)
 
         self.parent.LoadDialogSizeAndPosition(self, 'openimportedmoduledialog.sizeandposition.dat')
+        if parent.PLATFORM_IS_GTK: #does not get initially the focus (bug tracker #1903778, "Open Imported Module: focus problem", 29.02.2008: from Jon White, thanks.
+            self.SetFocus()
 
     def GetSelectedModule(self):
         return self.GetStringSelection()
