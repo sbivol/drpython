@@ -75,10 +75,8 @@ import time
 
 logdir = os.path.expanduser("~").replace("\\", "/")
 if sys.platform == "win32":
-    try:
+    if os.environ.has_key("APPDATA"):
         logdir = os.environ["APPDATA"].replace("\\", "/")
-    except:
-        pass
     if not os.path.exists(logdir):
         logdir = 'c:/'
 if not logdir.endswith('/'):
@@ -1375,7 +1373,12 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             try:
                 self.DrScriptShortcuts, self.DrScriptShortcutNames, t = drShortcutsFile.ReadShortcuts(drscriptsshortcutsfile, 0)
             except:
-                self.ShowMessage(("Error with: " + drscriptsshortcutsfile + "\nDrPython will not load DrScript shortcuts."),
+                self.ShowMessage("Error with: " + drscriptsshortcutsfile + "\nDrPython will not load DrScript shortcuts.",
+                                  "DrScript Shortcuts Error")
+            namelen = len (self.DrScriptShortcutNames)
+            shortcutslen = len(self.DrScriptShortcuts)
+            if namelen != shortcutslen:
+                self.ShowMessage("'drscript.shortcuts.dat' (%d Entries) and 'drscript.dat' (%d Entries) file are out of sync." % (shortcutslen, namelen),
                                   "DrScript Shortcuts Error")
 
     def OnActivate(self):
@@ -3269,17 +3272,14 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             self.highlightmenu.Check(self.ID_HIGHLIGHT_PLAIN_TEXT, True)
             #end limodou
 
-        if self.txtDocument.GetModify():
-            if not self.txtDocument.filename:
-                self.SetTitle("DrPython - Untitled " + str(self.txtDocument.untitlednumber) + '[Modified]')
-            else:
-                self.SetTitle("DrPython - " + self.txtDocument.filename + "[Modified]")
+        if not self.txtDocument.filename:
+            title = "DrPython - Untitled " + str(self.txtDocument.untitlednumber)
         else:
-            if not self.txtDocument.filename:
-                self.SetTitle("DrPython - Untitled " + str(self.txtDocument.untitlednumber))
-            else:
-                self.SetTitle("DrPython - " + self.txtDocument.filename)
-
+            title = "DrPython - " + self.txtDocument.filename
+        if self.txtDocument.GetModify():
+            title += '[Modified]'
+        self.SetTitle(title)
+            
         self.txtDocument.IsActive = True
         self.txtDocument.targetPosition = number
         self.txtDocument.OnModified(None)
@@ -3896,9 +3896,9 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         #1) get former drpython preferences base path
         self.udir = os.path.expanduser("~").replace("\\", "/")
         if self.PLATFORM_IS_WIN:
-            try:
+            if os.environ.has_key("APPDATA"):
                 self.updir = os.environ["APPDATA"].replace("\\", "/")
-            except:
+            else:
                 self.updir = self.udir
         else:
             self.updir = self.udir
@@ -4104,15 +4104,19 @@ def ShowErrAndRemoveErrFile (end=True):
                     os.remove (out_file)
         app.MainLoop()
 
+useredirecttofile = 0
+
 def main():
     if os.path.exists(firsterr_file):
         os.remove (firsterr_file)
         ShowErrAndRemoveErrFile(False)
-    sys.stdout = SysOutListener()
-    sys.stderr = SysErrListener()
+    if useredirecttofile:
+        sys.stdout = SysOutListener()
+        sys.stderr = SysErrListener()
     app = DrApp(0)
-    sys.stdout = SysOutListener()
-    sys.stderr = SysErrListener()
+    if useredirecttofile:
+        sys.stdout = SysOutListener()
+        sys.stderr = SysErrListener()
     #print "test" #test for sysout
     #6 / 0        #test for syserr
     # load files from command line parameters

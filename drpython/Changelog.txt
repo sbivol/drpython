@@ -1,5 +1,8 @@
 <Release Number=3.11.0>
   - add notes from the next release here.
+  - in drtext.py two times wx.CallAfter, else Segmentation fault (3.11.0. wxPython Version: 2.8.4.0, wxGTK, unicode, gtk2, wx-assertions-off, 
+  		Python Version: 2.5.1.final, Python Platform: linux2)
+      
 </Release>
 <Release Number=3.11.0>
   - A wish from Dan to change it to the old version numbering system

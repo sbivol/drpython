@@ -111,10 +111,13 @@ class drSingleChoiceDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnbtnOk, id=self.ID_OK)
 
         self.listChoices.Bind(wx.EVT_LEFT_DCLICK, self.OnbtnOk)
-        self.listChoices.Bind(wx.EVT_CHAR, self.OnChar)
         self.txtChoice.Bind(wx.EVT_CHAR, self.OnChar)
 
-        self.Bind(wx.EVT_CHAR, self.OnChar)
+        if wx.Platform == '__WXGTK__':
+            self.txtChoice.SetFocus()
+        else:
+            self.Bind(wx.EVT_CHAR, self.OnChar)
+            self.listChoices.Bind(wx.EVT_CHAR, self.OnChar)
 
         self.listChoices.Bind(wx.EVT_SIZE, self.OnSize)
 
@@ -194,6 +197,8 @@ class drSingleChoiceDialog(wx.Dialog):
 
     def UpdateTypedChoice(self):
         self.txtChoice.SetValue(self.typedchoice)
+        if wx.Platform == '__WXGTK__':
+            self.txtChoice.SetSelection(len (self.typedchoice), len(self.typedchoice))
         self.setupchoices(self.typedchoice)
         if self.listChoices.GetItemCount() > 0:
             self.listChoices.Select(0)

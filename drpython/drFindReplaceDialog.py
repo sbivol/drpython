@@ -75,7 +75,6 @@ class drFinder:
             endpos = self.targetEnd
 
         self.findpos = self.stc.FindText(self.findpos, endpos, findtext, findflags)
-
         if self.findpos == -1:
             if self.stc.FindText(self.targetStart, self.targetEnd, findtext, findflags) == -1:
                 if self.parent.prefs.enablefeedback:
@@ -87,15 +86,16 @@ class drFinder:
                 self.lastposition = -1
                 if self.backwards:
                     msg = 'Start of document reached: "' + findtext + '".\nStart again from the end?'
-                    self.findpos = self.targetEnd
+                    fpos =  self.targetEnd
                 else:
                     msg = 'End of document reached: "' + findtext + '".\nStart again from the beginning?'
-                    self.findpos = self.targetStart
+                    fpos =  self.targetStart
                 if self.parent.prefs.findreplaceautowrap:
                     answer = wx.OK
                 else:
                     answer = wx.MessageBox(msg, "DrPython Find", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
                 if answer == wx.OK:
+                    self.findpos = fpos
                     self.stc.GotoPos(self.findpos)
                     if self.backwards:
                         self.DoFindPrevious()
@@ -834,7 +834,7 @@ class drFindTextCtrl(wx.ComboBox):
         if self.GetCount() > 0:
             self.Clear()
         l = len(history)
-        self.Append('')
+        #self.Append('')
         x = l - 1
         while x > -1:
             self.Append(history[x])
