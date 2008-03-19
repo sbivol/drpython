@@ -194,6 +194,7 @@ class DocumentPanel(PrefsPanel):
         self.chkWhitespace = wx.CheckBox(self, -1, "")
         self.txtcaretwidth = wx.TextCtrl(self, self.grandparent.ID_DOC_CARET_WIDTH, str(self.grandparent.prefs.doccaretwidth), wx.Point(225, 215), wx.Size(35, -1))
         self.chkhighlightcurrentline = wx.CheckBox(self, -1, "")
+        self.chkignorectrlpageupdown = wx.CheckBox(self, -1, "")
         self.chkuseindentationguides = wx.CheckBox(self, -1, "")
         #Chris McDonough (I added txt prefix, update for local constants)
         self.txtdoclonglinecol = wx.TextCtrl(self, self.grandparent.ID_LONGLINE_COL, str(self.grandparent.prefs.doclonglinecol), wx.Point(225, 215), wx.Size(35, -1))
@@ -220,6 +221,7 @@ class DocumentPanel(PrefsPanel):
         self.Add(self.chkscrollextrapage, "Scroll Extra Page:")
         self.Add(self.txtcaretwidth, "Caret Width:")
         self.Add(self.chkhighlightcurrentline, "Highlight Current Line:")
+        self.Add(self.chkignorectrlpageupdown, "Ignore Ctrl Pageup/down:")
         self.Add(self.raddoccommentmode)
 
         self.SetPanelSizer()
@@ -248,6 +250,7 @@ class DocumentPanel(PrefsPanel):
         self.chkscrollextrapage.SetValue(self.grandparent.prefs.docscrollextrapage)
         self.txtcaretwidth.SetValue(str(self.grandparent.prefs.doccaretwidth))
         self.chkhighlightcurrentline.SetValue(self.grandparent.prefs.dochighlightcurrentline)
+        self.chkignorectrlpageupdown.SetValue(self.grandparent.prefs.docignorectrlpageupdown)
         self.raddoccommentmode.SetSelection(self.grandparent.prefs.doccommentmode)
 
     def Ontxtdoclonglinecol(self, event):
@@ -1444,6 +1447,7 @@ class drPrefsDialog(wx.Dialog):
         self.prefs.doccaretwidth = int(self.prefs.doccaretwidth)
 
         self.prefs.dochighlightcurrentline = int(self.pnlDocument.chkhighlightcurrentline.GetValue())
+        self.prefs.docignorectrlpageupdown = int(self.pnlDocument.chkignorectrlpageupdown.GetValue())
         #Chris McDonough (I added the txt prefix)
         self.prefs.doclonglinecol = self.pnlDocument.txtdoclonglinecol.GetValue()
         if not self.prefs.doclonglinecol:

@@ -486,10 +486,37 @@ class drDocNotebook(drNotebook):
         drNotebook.__init__(self, parent, id, images, grandparent.OnClose)
 
         self.Bind(wx.EVT_NOTEBOOK_PAGE_CHANGED, self.OnPageChanged)
+        self.Bind(wx.EVT_NAVIGATION_KEY, self.OnNavigationKey)
         self.Bind(wx.EVT_RIGHT_DOWN, self.OnPopUp)
         self.Bind(wx.EVT_LEFT_UP, self.OnSelectTab)
         self.Bind(wx.EVT_LEFT_DCLICK, self.OnLeftDoubleClick)
 
+    def OnNavigationKey(self, event):
+        ignorekey = False
+        if self.grandparent.prefs.docignorectrlpageupdown:
+            if wx.GetKeyState(wx.WXK_CONTROL):
+                if wx.GetKeyState(wx.WXK_PAGEUP) or wx.GetKeyState(wx.WXK_PAGEDOWN):
+                    ignorekey = True
+                #if wx.GetKeyState(wx.WXK_TAB):
+                #    ignorekey = True
+        if ignorekey:
+            keycode = 0
+            if wx.GetKeyState(wx.WXK_TAB):
+                keycode = wx.WXK_TAB
+            if wx.GetKeyState(wx.WXK_PAGEUP):
+                keycode = wx.WXK_PAGEUP
+            if wx.GetKeyState(wx.WXK_PAGEDOWN):
+                keycode = wx.WXK_PAGEDOWN
+            evt = wx.KeyEvent()
+            evt.m_controlDown = wx.GetKeyState(wx.WXK_CONTROL)
+            evt.m_keyCode = keycode
+            evt.m_shiftDown = wx.GetKeyState(wx.WXK_SHIFT)
+            evt.SetEventType(wx.wxEVT_KEY_DOWN)
+
+            self.grandparent.txtDocument.GetEventHandler().ProcessEvent(evt)
+        else:
+            event.Skip()
+        
     def OnPageChanged(self, event):
         if not self.grandparent.txtDocumentArray:
             if event is not None:
@@ -552,6 +579,7 @@ class drDocNotebook(drNotebook):
         event.Skip()
 
     def SetTab(self):
+        #if not self.IsBeingDeleted(): # is not None: #pydeadobject error
         selection = self.GetSelection()
         if selection != -1:
             self.grandparent.setDocumentTo(selection)
