@@ -78,7 +78,7 @@ if sys.platform == "win32":
     if os.environ.has_key("APPDATA"):
         logdir = os.environ["APPDATA"].replace("\\", "/")
     if not os.path.exists(logdir):
-        logdir = 'c:/'
+        logdir = '/'
 if not logdir.endswith('/'):
     logdir += '/'
 
@@ -4104,7 +4104,7 @@ def ShowErrAndRemoveErrFile (end=True):
                     os.remove (out_file)
         app.MainLoop()
 
-useredirecttofile = 0
+useredirecttofile = 1
 
 def main():
     if os.path.exists(firsterr_file):
