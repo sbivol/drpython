@@ -276,7 +276,7 @@ def Plugin(DrFrame):
             else:
                 event.Skip()
 
-            self.SetFocus()
+            #self.SetFocus()
 
 
     class FileListCtrl(wx.ListCtrl, listmix.ListCtrlAutoWidthMixin):

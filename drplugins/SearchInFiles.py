@@ -701,8 +701,9 @@ class ViewStc(wx.stc.StyledTextCtrl):
             else:
                 text += i
 
-        if text [-1] == '\n':
-            text = text[:-1]
+        if text:
+            if text [-1] == '\n':
+                text = text[:-1]
         f.close()
         highlightlinestyle = "#FFFFC0"
         if self.filtered:

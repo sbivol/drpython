@@ -100,7 +100,7 @@ def Plugin(DrFrame):
 
                         #Check Stat Info:
                         if Document.mtime > -1:
-                            if current_mtime != Document.mtime:
+                            if current_mtime > Document.mtime:
                                 if Document.GetModify():
                                     answer = wx.MessageBox('"%s" has been modified by an outside source.\nThe file is changed also.\n Best to not reload, save to another filename and then compare it.\nWould you like to reload?' \
                                         % (Document.filename), "Reload File?", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
