@@ -91,7 +91,7 @@ class DrPrinter(wx.html.HtmlEasyPrinting):
 
         if dlg.ShowModal() == wx.ID_OK:
             data = dlg.GetPrintDialogData()
-            self.log.WriteText('GetAllPages: %d\n' % data.GetAllPages())
+            #self.log.WriteText('GetAllPages: %d\n' % data.GetAllPages())
 
         dlg.Destroy()
 

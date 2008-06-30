@@ -1,4 +1,4 @@
-<Release Number=3.11.0>
+<Release Number=3.11.1>
   - add notes from the next release here.
   - in drtext.py two times wx.CallAfter, else Segmentation fault (3.11.0. wxPython Version: 2.8.4.0, wxGTK, unicode, gtk2, wx-assertions-off,
       Python Version: 2.5.1.final, Python Platform: linux2)
@@ -9,6 +9,12 @@
   - gtk: openimported module didn't work as expected on gtk: keys came twice.
   - in drtext.py two times wx.CallAfter, else Segmentation fault (3.11.0. wxPython Version: 2.8.4.0, wxGTK, unicode, gtk2, wx-assertions-off,
       Python Version: 2.5.1.final, Python Platform: linux2)
+  - bug in drPrinter.py, reported by Luca Falavigna; 'DrPrinter' object has no attribute 'log'; fixed.
+  - fixed problems on quitting the app
+  - removed the need of a certain wxpython version
+  - some Code Cleanup (for example AskExitingDrPython())
+  - Goto Line on Traceback more universal (with pychecker line now also possible).
+  - fixed some issues on gtk with wx.Notebook.
 </Release>
 <Release Number=3.11.0>
   - A wish from Dan to change it to the old version numbering system

@@ -89,13 +89,8 @@ class drMainPanel(wx.Panel):
 
         self.prompt = drSashWindow(self, self.ID_PROMPT, wx.DefaultPosition, wx.DefaultSize, wx.SW_3D)
 
-        self.prompt.SetSashVisible(wx.SASH_TOP, True)
-        self.prompt.SetSashBorder(wx.SASH_TOP, True)
 
         self.document = drSashWindow(self, self.ID_DOCUMENT, wx.DefaultPosition, wx.DefaultSize, wx.SW_3D)
-
-        self.document.SetSashVisible(wx.SASH_BOTTOM, True)
-        self.document.SetSashBorder(wx.SASH_BOTTOM, True)
 
         self.leftsize = self.parent.prefs.sidepanelleftsize
 
@@ -109,17 +104,6 @@ class drMainPanel(wx.Panel):
 
         self.top = drSashWindow(self, self.ID_TOP, wx.DefaultPosition, wx.DefaultSize, wx.SW_3D)
 
-        self.document.SetSashVisible(wx.SASH_LEFT, True)
-        self.document.SetSashBorder(wx.SASH_LEFT, True)
-        self.document.SetSashVisible(wx.SASH_RIGHT, True)
-        self.document.SetSashBorder(wx.SASH_RIGHT, True)
-        self.document.SetSashVisible(wx.SASH_TOP, True)
-        self.document.SetSashBorder(wx.SASH_TOP, True)
-
-        self.prompt.SetSashVisible(wx.SASH_LEFT, True)
-        self.prompt.SetSashBorder(wx.SASH_LEFT, True)
-        self.prompt.SetSashVisible(wx.SASH_RIGHT, True)
-        self.prompt.SetSashBorder(wx.SASH_RIGHT, True)
 
         self.oldwidth, self.oldheight = 0, 0
 
@@ -140,6 +124,23 @@ class drMainPanel(wx.Panel):
         self.Bind(wx.EVT_SIZE, self.OnSize)
         self.Bind(wx.EVT_SASH_DRAGGED, self.OnSashDrag, id=self.ID_DOCUMENT)
         self.Bind(wx.EVT_SASH_DRAGGED, self.OnSashDrag, id=self.ID_PROMPT)
+        if not parent.PLATFORM_IS_GTK:
+        #if 0:
+            self.document.SetSashVisible(wx.SASH_BOTTOM, True)
+            #self.document.SetSashBorder(wx.SASH_BOTTOM, True)
+            self.prompt.SetSashVisible(wx.SASH_TOP, True)
+            #self.prompt.SetSashBorder(wx.SASH_TOP, True)
+            self.document.SetSashVisible(wx.SASH_LEFT, True)
+            #self.document.SetSashBorder(wx.SASH_LEFT, True)
+            self.document.SetSashVisible(wx.SASH_RIGHT, True)
+            #self.document.SetSashBorder(wx.SASH_RIGHT, True)
+            self.document.SetSashVisible(wx.SASH_TOP, True)
+            #self.document.SetSashBorder(wx.SASH_TOP, True)
+
+            self.prompt.SetSashVisible(wx.SASH_LEFT, True)
+            #self.prompt.SetSashBorder(wx.SASH_LEFT, True)
+            self.prompt.SetSashVisible(wx.SASH_RIGHT, True)
+            #self.prompt.SetSashBorder(wx.SASH_RIGHT, True)
 
     def _getindex(self, Position, Index):
         #Left
@@ -491,7 +492,7 @@ class drDocNotebook(drNotebook):
         self.Bind(wx.EVT_LEFT_UP, self.OnSelectTab)
         self.Bind(wx.EVT_LEFT_DCLICK, self.OnLeftDoubleClick)
 
-    def OnNavigationKey(self, event):
+    def OnNavigationKey(self, event): #only in windows? on gtk, that is apparantly never called.
         ignorekey = False
         if self.grandparent.prefs.docignorectrlpageupdown:
             if wx.GetKeyState(wx.WXK_CONTROL):
@@ -518,6 +519,9 @@ class drDocNotebook(drNotebook):
             event.Skip()
         
     def OnPageChanged(self, event):
+        if self.grandparent.ignoreevents:
+            return
+
         if not self.grandparent.txtDocumentArray:
             if event is not None:
                 event.Skip()

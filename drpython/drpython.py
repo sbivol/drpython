@@ -38,12 +38,12 @@
 #
 #   Replaced all rstrip('\n') with rstrip(), thanks Christof Ecker: (drpython.py and DrPrefs.py).
 #
-#   Version: 3.11.0
+#   Version: 3.11.1
 
 #franz: stat is not used
 import sys, os, shutil, re, string, traceback
-import wxversion
-wxversion.select('2.8')
+#import wxversion
+#wxversion.select('2.8')
 import wx, wx.stc
 import  wx.lib.dialogs
 import drScrolledMessageDialog
@@ -106,9 +106,10 @@ class DrFrame(wx.Frame):
     def __init__(self, parent, id, title):
 
         wx.Frame.__init__(self, parent, id, title, wx.DefaultPosition, wx.Size(680, 480), name="DrPython")
+        self.ignoreevents = False
 
+        self.disableeventhandling = False
         self.preferencesdirectory = ""
-
         #Preferences Directory:
         self.invokeuserpreferencespath = False
         if len(sys.argv) > 1:
@@ -1323,6 +1324,11 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             sys.setdefaultencoding(self.prefs.defaultencoding)
             wx.SetDefaultPyEncoding(self.prefs.defaultencoding)
 
+    def AskExitingDrPython(self):
+        answer = wx.MessageBox('Would you like to quit DrPython?', "DrPython", wx.YES_NO | wx.ICON_QUESTION)
+        if answer == wx.YES:
+            sys.exit()
+
     def LoadRecentFiles(self):
         f = self.datdirectory + "/recent_files.log"
         if not os.path.exists(f):
@@ -1330,7 +1336,10 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
                 t = open(f, 'w')
                 t.close()
             except IOError:
-                self.ShowMessage(("Error Creating: " + f), "Recent Files Error")
+                if self.prefs.debugmodus:
+                    self.ShowMessage("Error Creating: " + f + "\nMaybe you don't have right access or harddisk is full" , "Recent Files Error")
+                    self.AskExitingDrPython()
+                
         try:
             fin = open(f, 'r')
             s = fin.readline()
@@ -1344,6 +1353,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             fin.close()
         except IOError:
             self.ShowMessage(("Error Reading: " + f), "Recent Files Error")
+            self.AskExitingDrPython()
 
     def LoadShortcuts(self, UseDefault = False):
         #Load STC Shortcuts
@@ -1725,6 +1735,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         self.promptnotebook.OnPageChanged(None)
 
     def OnCloseW(self, event):
+        self.ignoreevents = True
         if event.CanVeto():
             try:
                 x = self.docPosition
@@ -1760,6 +1771,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
                     if not self.Ask("Are you sure you want to exit?   ", "DrPython"):
                         return
 
+        self.disableeventhandling = True
         if self.prefs.rememberwindowsizeandposition:
             wasMaximized = 0
             if self.IsMaximized(): #only to get the right values
@@ -3278,7 +3290,8 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             title = "DrPython - " + self.txtDocument.filename
         if self.txtDocument.GetModify():
             title += '[Modified]'
-        self.SetTitle(title)
+        if self.disableeventhandling:
+            self.SetTitle(title)
             
         self.txtDocument.IsActive = True
         self.txtDocument.targetPosition = number
@@ -3461,7 +3474,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         drShortcuts.SetSTCShortcuts(self.txtPrompt, self.STCShortcuts, self.STCUseDefault)
 
     def updatePrefs(self, oldprefs):
-        self.bSizer.Remove(self.mainpanel)
+        #self.bSizer.Remove(self.mainpanel)
 
         #Styling:
         for prompt in self.txtPromptArray:
@@ -3541,7 +3554,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
 
         #Add The Stuff to the Sizer
 
-        self.bSizer.Add(self.mainpanel, 1, wx.EXPAND)
+        #self.bSizer.Add(self.mainpanel, 1, wx.EXPAND)
 
         self.txtDocument.OnModified(None)
         self.txtDocument.OnPositionChanged(None)
@@ -4091,7 +4104,7 @@ def ShowErrAndRemoveErrFile (end=True):
             import  wx.lib.dialogs
             f = open (err_file)
             if not end:
-                wx.MessageBox("There were errors in previous startup!", "Show Errors?", wx.ICON_EXCLAMATION)
+                wx.MessageBox("There were errors in previous startup!", "Show Errors", wx.ICON_EXCLAMATION)
             dlg = wx.lib.dialogs.ScrolledMessageDialog(None, f.read(), err_file + " File")
             dlg.ShowModal()
             dlg.Destroy()

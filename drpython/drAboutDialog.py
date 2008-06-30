@@ -198,7 +198,7 @@ class drAboutDialog(wx.Dialog):
 
         self.btnClose = wx.Button(self, 101, "&Close")
 
-        stext = wx.lib.stattext.GenStaticText(self, -1, 'DrPython - 3.11.0')
+        stext = wx.lib.stattext.GenStaticText(self, -1, 'DrPython - 3.11.1')
         stext.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)

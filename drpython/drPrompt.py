@@ -78,7 +78,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
             self.Bind(wx.EVT_IDLE, self.OnIdle)
         #End AB
 
-        self.Bind(wx.EVT_LEFT_DCLICK, self.OnGotoTraceback)
+        self.Bind(wx.EVT_LEFT_DCLICK, self.OnGotoSelectedLine)
 
     def _addoutput(self, checkinput=True):
         wx.Usleep(25)
@@ -186,16 +186,38 @@ class DrPrompt(drSTC.DrStyledTextControl):
                 self.GotoPos(self.editpoint)
                 self.ScrollToLine(self.LineFromPosition(self.editpoint))
 
-    def OnGotoTraceback(self, event):
+    def OnGotoSelectedLine(self, event):
         line = self.GetLine(self.GetCurrentLine())
         fn = self.reTFilename.search(line)
         ln = self.reTLinenumber.search(line)
+        found = False
+
+
+        #pattern for traceback?
         if (fn is not None) and (ln is not None):
+            found = True
             filename = fn.group().strip('\"')
             try:
                 linenumber = int(ln.group().strip('line ')) - 1
             except:
                 linenumber = 0
+        
+        #pattern for pycheckeroutput?
+        if not found:
+            line = line.replace ('\\', '/')
+            pos = line.find (': ')
+            if pos > -1:
+                s = line[:pos]
+                split = s.rsplit(':', 1)
+                if len (split):
+                    found = True
+                    filename = split[0]
+                    try:
+                        linenumber = int(split[1]) - 1
+                    except:
+                        linenumber = 0
+                        
+        if found:
             if os.path.exists(filename):
                 self.grandparent.OpenOrSwitchToFile(filename, editRecentFiles=False)
 

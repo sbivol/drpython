@@ -193,6 +193,8 @@ class DrText(drSTC.DrStyledTextControl):
         return "Untitled " + str(self.untitlednumber)
 
     def OnModified(self, event):
+        if self.grandparent.disableeventhandling:
+            return
         if self.DynamicScript:
             return
         if not self.IsSplitView:
