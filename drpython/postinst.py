@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # DrPython post installation script
 #
 # added by Christoph Zwerschke 2005-06-26

@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-#
 # DrPython installation script
 # Copyright (c) 2004 Radoslaw Stachowiak <radek@gentoo.org>
 # Last modification: 2004-10-12

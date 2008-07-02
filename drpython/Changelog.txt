@@ -15,6 +15,7 @@
   - some Code Cleanup (for example AskExitingDrPython())
   - Goto Line on Traceback more universal (with pychecker line now also possible).
   - fixed some issues on gtk with wx.Notebook.
+  - removed unnecessary shebgangs reported by Luca Falavigna, thanks
 </Release>
 <Release Number=3.11.0>
   - A wish from Dan to change it to the old version numbering system

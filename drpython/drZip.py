@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-
 #   Programmer: Daniel Pozmanter
 #   E-mail:     drpython@bluebottle.com
 #   Note:       You must reply to the verification e-mail to get through.
