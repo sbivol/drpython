@@ -1395,16 +1395,17 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             for Document in self.txtDocumentArray:
                 if Document.filename:
                     #Get Stat Info:
-                    current_mtime = int(os.stat(Document.filename).st_mtime)
+                    if os.path.exists(Document.filename): #bug 2010127 reported by by Luca Falavigna - dktrkranz, thanks
+                        current_mtime = int(os.stat(Document.filename).st_mtime)
 
-                    #Check Stat Info:
-                    if Document.mtime > -1:
-                        if current_mtime != Document.mtime:
-                            if self.Ask('"%s" has been modified by an outside source.  Would you like to reload?' % (Document.filename), "Reload File?"):
-                                self.setDocumentTo(x)
-                                self.OpenFile(Document.filename, False)
-                            else:
-                                Document.mtime = current_mtime
+                        #Check Stat Info:
+                        if Document.mtime > -1:
+                            if current_mtime != Document.mtime:
+                                if self.Ask('"%s" has been modified by an outside source.  Would you like to reload?' % (Document.filename), "Reload File?"):
+                                    self.setDocumentTo(x)
+                                    self.OpenFile(Document.filename, False)
+                                else:
+                                    Document.mtime = current_mtime
                 x += 1
 
     def OnCheckIndentation(self, event):

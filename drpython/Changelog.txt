@@ -16,6 +16,10 @@
   - Goto Line on Traceback more universal (with pychecker line now also possible).
   - fixed some issues on gtk with wx.Notebook.
   - removed unnecessary shebgangs reported by Luca Falavigna, thanks
+  - DrPython sometimes hangs when opening a python interpreter. patch by Luca Falavigna - dktrkranz, 07/04/2008, thanks
+  - DrPython crashes if saved file is not available Step to reproduce the crash: 1) Open a new file and save it
+      2) Edit the file, but do not save it 3) Delete the file 4) Close drpython and answer Yes when asked5) Program crashes
+      bug reported by Luca Falavigna - dktrkranz, 07/04/2008, thanks.
 </Release>
 <Release Number=3.11.0>
   - A wish from Dan to change it to the old version numbering system

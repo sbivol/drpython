@@ -106,6 +106,10 @@ class DrPrompt(drSTC.DrStyledTextControl):
         in either the stdout or stderr of the current process.
         '''
 
+        # For some reasons, sometimes the python interpreter hangs,
+        # waiting for something to read on stdin.
+        # To solve this problems, we write an extra EOL on stdin
+        self.outputstream.write('\n') #patch by Luca Falavigna - dktrkranz, 07/04/2008, thanks
         text = ''
         while True:
             if text.find(targetoutput) > -1:
