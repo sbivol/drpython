@@ -46,7 +46,7 @@ class drRETextCtrl(wx.TextCtrl):
 
 class drRegularExpressionDialog(wx.Frame):
     def __init__(self, parent, id, title, prompthasfocus = 0, infiles = 0):
-        if parent.PLATFORM_IS_WIN:
+        if wx.GetApp().GetTopWindow().PLATFORM_IS_WIN:
             size = wx.Size(500, 160)
         else:
             size = wx.Size(500, 110)
