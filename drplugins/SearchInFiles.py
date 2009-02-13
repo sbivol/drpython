@@ -1757,10 +1757,12 @@ class drFindReplaceInFilesPanel(wx.Panel):
             else:
                 old = self.grandparent.txtDocument.filename
                 filename = fname
-                if (len(old) > 0) or self.grandparent.txtDocument.GetModify():
-                    self.grandparent.OpenFile(filename, True)
-                else:
-                    self.grandparent.OpenFile(filename, False)
+                self.grandparent.OpenOrSwitchToFile(filename, editRecentFiles=False)
+                
+#                if (len(old) > 0) or self.grandparent.txtDocument.GetModify():
+#                    self.grandparent.OpenFile(filename, True)
+#                else:
+#                    self.grandparent.OpenFile(filename, False)
 
             if not self.cBoxSearchFor.GetValue() == '':
                 self.grandparent.txtDocument.Finder.reset()
