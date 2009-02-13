@@ -187,14 +187,18 @@ def Plugin(DrFrame):
             return
         b = os.path.split (DrFrame.CTags_CTagsLocation) [0]
 
-        b = b + g.groups() [0][1:]
+        if DrFrame.PLATFORM_IS_GTK:
+            b = b + '/' + g.groups() [0]
+        else:
+            b = b + g.groups() [0][1:]
+
         b = b.replace('\\', '/')
 
         if DrFrame.CTags_CurrentPointer is None:
             DrFrame.CTags_CurrentPointer = 0
         toadd = [[DrFrame.txtDocument.filename], [DrFrame.txtDocument.GetCurrentPos()]]
         DrFrame.CTags_LastPos[DrFrame.CTags_CurrentPointer] = toadd
-
+        print b
         DrFrame.OpenOrSwitchToFile(b, editRecentFiles=False)
 
         #todo: better solution
