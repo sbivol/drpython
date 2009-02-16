@@ -536,8 +536,9 @@ class drDocNotebook(drNotebook):
                 event.Skip()
             return
         if self.oldselection < l:
-            self.grandparent.txtDocumentArray[self.oldselection].IsActive = False
-            self.grandparent.txtDocumentArray[self.oldselection].OnModified(None)
+            if len (self.grandparent.txtDocumentArray) > self.oldselection:
+                self.grandparent.txtDocumentArray[self.oldselection].IsActive = False
+                self.grandparent.txtDocumentArray[self.oldselection].OnModified(None)
 
         self.oldselection = i
 
