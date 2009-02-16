@@ -1044,6 +1044,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.ID_CBOXPATTERN_FOCUS = 1052
         self.ID_CBOXDIRECTORY_FOCUS = 1053
         self.ID_FILES_LIST_FOCUS = 1054
+        self.ID_CURRENT_DOCPATH = 1055
 
         self.IsReplace = IsReplace
         self.in_searchthread = False
@@ -1275,14 +1276,26 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         topSizer = wx.FlexGridSizer(3, 2, 5, 5)
         topSizer.AddGrowableCol(1)
-        topSizer.Add(wx.StaticText(self, -1, "Search &For: "), 0)
+        if self.grandparent.PLATFORM_IS_GTK:
+            topSizer.Add(wx.StaticText(self, -1, "search For: "), 0)
+        else:
+            topSizer.Add(wx.StaticText(self, -1, "Search &For: "), 0)
         topSizer.Add(self.cBoxSearchFor, 1, wx.GROW)
         if IsReplace:
-            topSizer.Add(wx.StaticText(self, -1, "Replace &With: "), 0)
+            if self.grandparent.PLATFORM_IS_GTK:
+                topSizer.Add(wx.StaticText(self, -1, "replace With: "), 0)
+            else:
+                topSizer.Add(wx.StaticText(self, -1, "Replace &With: "), 0)
             topSizer.Add(self.cBoxReplaceWith, 1, wx.GROW)
-        topSizer.Add(wx.StaticText(self, -1, "File &Pattern:"), 0)
+        if self.grandparent.PLATFORM_IS_GTK:
+            topSizer.Add(wx.StaticText(self, -1, "file Pattern:"), 0)
+        else:
+            topSizer.Add(wx.StaticText(self, -1, "File &Pattern:"), 0)
         topSizer.Add(self.cBoxPattern, 1, wx.GROW)
-        topSizer.Add(wx.StaticText(self, -1, "Director&y:"), 0)
+        if self.grandparent.PLATFORM_IS_GTK:
+            topSizer.Add(wx.StaticText(self, -1, "directorY:"), 0)
+        else:
+            topSizer.Add(wx.StaticText(self, -1, "Director&y:"), 0)
         topSizer.Add(self.cBoxDirectory, 1, wx.GROW)
 
 
@@ -1325,13 +1338,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
         if IsReplace:
             self.Bind(wx.EVT_BUTTON,  self.OnbtnPopUpReplace, id=self.ID_POPUP_REPLACE)
             self.Bind(wx.EVT_BUTTON,  self.OnbtnUndoReplace, id=self.ID_UNDO_REPLACE)
-
-        self.ID_CBOXSEARCHFOR_FOCUS = 1050
-        self.ID_CBOXREPLACEWITH_FOCUS = 1051
-        self.ID_CBOXPATTERN_FOCUS = 1052
-        self.ID_CBOXDIRECTORY_FOCUS = 1053
-        self.ID_FILES_LIST_FOCUS = 1054
-        self.ID_CURRENT_DOCPATH = 1055
 
         self.listctrlresults.Bind(wx.EVT_RIGHT_DOWN, self.OnRightDown)
         # for wxMSW
@@ -1522,6 +1528,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         event.Skip()
 
     def OnCBoxSearchForSetFocus(self, event):
+        print "2"
         self.cBoxSearchFor.SetFocus()
 
     def OnCBoxReplaceWithSetFocus(self, event):
@@ -1535,6 +1542,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.cBoxDirectory.SetFocus()
 
     def OnFileListCtrlFileListSetFocus(self, event):
+        print "1"
         self.listctrlresults.SetFocus()
 
     def OnCBoxDirectoryCurrentDocPath(self, event):
