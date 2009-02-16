@@ -4116,9 +4116,16 @@ def ShowErrAndRemoveErrFile (end=True):
                     os.remove (out_file)
         app.MainLoop()
 
-useredirecttofile = 1
 
 def main():
+    #print len (sys.argv)
+    #for i in sys.argv:
+    #    print i
+    useredirecttofile = 1
+    if len(sys.argv) > 1:
+        if sys.argv[1].find('--r0') == 0:
+            useredirecttofile = 0
+            del sys.argv[1]
     if os.path.exists(firsterr_file):
         os.remove (firsterr_file)
         ShowErrAndRemoveErrFile(False)
@@ -4132,6 +4139,7 @@ def main():
     #print "test" #test for sysout
     #6 / 0        #test for syserr
     # load files from command line parameters
+    #print "hallo"#test print 
     if len(sys.argv) > 1:
         app.frame.OpenFile(sys.argv[1], False)
         if len(sys.argv) > 2:
