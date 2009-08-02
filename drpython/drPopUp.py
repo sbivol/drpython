@@ -133,7 +133,8 @@ def SetUpPopUpActions(frame):
     "Customize Shortcuts":frame.OnCustomizeShortcuts, "Customize Pop Up Menu":frame.OnCustomizePopUpMenu,
     "Customize ToolBar":frame.OnCustomizeToolBar,
     "Help":frame.OnViewHelp, "View Python Docs":frame.OnViewPythonDocs, "View WxWidgets Docs":frame.OnViewWxWidgetsDocs,
-    "View Regular Expression Howto":frame.OnViewREHowtoDocs}
+    "View Regular Expression Howto":frame.OnViewREHowtoDocs,
+    "Inspect Tool":frame.OnOpenWidgetInspector}
 
     return actiondictionary
 

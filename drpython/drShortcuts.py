@@ -622,6 +622,12 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
             shortcutsActionArray.append(frame.Maximize)
             shortcutsArgumentsArray.append("maximize")
 
+        elif(ShortcutNames[x] == "Inspect Tool"):
+            if useDefault:
+                Shortcuts[x] = 'Alt' + str(ord('T'))
+            shortcutsActionArray.append(frame.OnOpenWidgetInspector)
+            shortcutsArgumentsArray.append("frame, event")
+
         x = x + 1
 
     return Shortcuts, shortcutsActionArray, shortcutsArgumentsArray

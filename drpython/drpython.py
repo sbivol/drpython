@@ -285,6 +285,7 @@ class DrFrame(wx.Frame):
         self.EVT_DRPY_FILE_CLOSED = 6
         self.EVT_DRPY_NEW = 7
         self.EVT_DRPY_NEW_PROMPT = 8
+        self.EVT_DRPY_PROMPT_GOTO = 9
 
         #Plugin Arrays:
 
@@ -487,7 +488,8 @@ class DrFrame(wx.Frame):
         self.Bind(wx.EVT_MENU,  self.OnViewPythonDocs, id=self.ID_PYTHON_DOCS)
         self.Bind(wx.EVT_MENU,  self.OnViewWxWidgetsDocs, id=self.ID_WXWIDGETS_DOCS)
         self.Bind(wx.EVT_MENU,  self.OnViewREHowtoDocs, id=self.ID_REHOWTO_DOCS)
-
+        self.Bind(wx.EVT_MENU,  self.OnOpenWidgetInspector, id=self.ID_INSPECT_TOOL)
+        
         self.Bind(wx.EVT_MENU, self.DoBuiltIn, id=self.ID_COPY)
         self.Bind(wx.EVT_MENU, self.DoBuiltIn, id=self.ID_PASTE)
         self.Bind(wx.EVT_MENU, self.DoBuiltIn, id=self.ID_CUT)
@@ -625,6 +627,19 @@ class DrFrame(wx.Frame):
     def Ask(self, question, title='DrPython'):
         answer = wx.MessageBox(question, title, wx.YES_NO | wx.ICON_QUESTION)
         return (answer == wx.YES)
+
+        #ugly hack: on windows and gtk, yes no behaves different (on gtk, you can escape with ESC, on gtk it is the other side
+    def AskPlatformDependent(self, question, title='DrPython'):
+        if self.PLATFORM_IS_WIN:
+            ok = wx.OK
+            stylemsgbox = wx.OK | wx.CANCEL
+        else:
+            ok = wx.YES
+            stylemsgbox = wx.YES_NO
+
+            answer = wx.MessageBox(question, title, stylemsgbox | wx.ICON_QUESTION)
+        return answer == ok
+
 
     def checkiffileisCPP(self, filename):
         return self.refiletypeiscpp.search(filename) is not None
@@ -936,6 +951,8 @@ class DrFrame(wx.Frame):
         self.ID_VIEW_PYDOC = 1018
         # end pydoc
 
+        self.ID_INSPECT_TOOL = 1019
+        
         self.ID_NEXT_DOCUMENT = 801
         self.ID_PREVIOUS_DOCUMENT = 802
         self.ID_FIRST_DOCUMENT = 803
@@ -1863,9 +1880,10 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
                 prestyle = self.txtDocument.GetStyleAt(lpos + lc - 1)
                 style = self.txtDocument.GetStyleAt(lpos + lc)
                 if self.txtDocument.filetype == 1:
-                    if not ((not (prestyle == wx.stc.STC_C_COMMENTLINE) and not (prestyle == wx.stc.STC_C_COMMENT) and not\
-                    (prestyle == wx.stc.STC_C_COMMENTDOC)) and \
-                    ((style == wx.stc.STC_C_COMMENTLINE) or (style == wx.stc.STC_C_COMMENT) or (style == wx.stc.STC_C_COMMENTDOC))):
+                    #if not ((not (prestyle == wx.stc.STC_C_COMMENTLINE) and not (prestyle == wx.stc.STC_C_COMMENT) and not\
+                    #(prestyle == wx.stc.STC_C_COMMENTDOC)) and \
+                    #((style == wx.stc.STC_C_COMMENTLINE) or (style == wx.stc.STC_C_COMMENT) or (style == wx.stc.STC_C_COMMENTDOC))):
+                    if 0:
                         newtext += line
                     else:
                         newtext += line[0:lc] + line[lc+ldocstring:]
@@ -2085,6 +2103,18 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         self.txtDocument.SetText(text)
         self.txtDocument.OnModified(None)
         wx.EndBusyCursor()
+        
+        
+    def CenterCurrentLine(self, linenr):
+        self.txtDocument.EnsureVisible(linenr)
+        #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window
+        #self.txtDocument.ScrollToLine(v)
+        top = linenr - self.txtDocument.LinesOnScreen()/2
+        if top < 0:
+            top = 0
+        self.txtDocument.ScrollToLine(top)
+        #self.txtDocument.GotoLine(linenr)
+        
 
     def OnGoTo(self, event):
         d = wx.TextEntryDialog(self, "Go To Line Number:", "DrPython - Go To", "")
@@ -2095,13 +2125,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             try:
                 v = int(v) - 1
                 if (v >= 0) and (v < self.txtDocument.GetLineCount()):
-                    self.txtDocument.EnsureVisible(v)
-                    #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window
-                    #self.txtDocument.ScrollToLine(v)
-                    top = v - self.txtDocument.LinesOnScreen()/2
-                    if top < 0:
-                        top = 0
-                    self.txtDocument.ScrollToLine(top)
+                    self.CenterCurrentLine(v)
                     self.txtDocument.GotoLine(v)
                 else:
                     drScrolledMessageDialog.ShowMessage(self, "That line does not exist", "DrPython Error")
@@ -2713,6 +2737,28 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             self.txtDocument.SetViewWhiteSpace(not c)
             if self.prefs.vieweol:
                 self.txtDocument.SetViewEOL(not c)
+
+    def OnOpenWidgetInspector(self, evt):
+        if self.prefs.debugmodus:
+            # Activate the widget inspection tool
+            try:
+                from wx.lib.inspection import InspectionTool
+            except:
+                self.ShowMessage(("Inspect Tool not found\nPlease check your wxPython version!"), "DrPython Error")
+                return
+
+            if not InspectionTool().initialized:
+                InspectionTool().Init()
+
+            # Find a widget to be selected in the tree.  Use either the
+            # one under the cursor, if any, or this frame.
+            wnd = wx.FindWindowAtPointer()
+            if not wnd:
+                wnd = self
+            InspectionTool().Show(wnd, True)
+        else:
+            self.ShowMessage("Please switch on debug modus in preferences menu", "DrPython Error")
+            
 
     def OnToolBar(self, event):
         try:
@@ -3826,6 +3872,10 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         self.helpmenu.Append(self.ID_WXWIDGETS_DOCS, 'View WxWidgets Docs', True)
         self.helpmenu.Append(self.ID_REHOWTO_DOCS, 'View Regular Expression Howto', True)
 
+        if self.prefs.debugmodus:
+            self.helpmenu.AppendSeparator()
+            self.helpmenu.Append(self.ID_INSPECT_TOOL, self.getmenulabel('&Inspect Tool'))
+            
         self.menuBar = wx.MenuBar()
         #ugly hack workaround
         #in linux, if there is a menu accelerator, the hotkeys are not working anymore.
@@ -4139,7 +4189,7 @@ def main():
     #print "test" #test for sysout
     #6 / 0        #test for syserr
     # load files from command line parameters
-    #print "hallo"#test print 
+    #print "hallo"#test print
     if len(sys.argv) > 1:
         app.frame.OpenFile(sys.argv[1], False)
         if len(sys.argv) > 2:

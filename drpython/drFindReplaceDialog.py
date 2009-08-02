@@ -80,6 +80,7 @@ class drFinder:
                 if self.parent.prefs.enablefeedback:
                     drScrolledMessageDialog.ShowMessage(self.parent, ('Search string "' + findtext + '" not found.'), "DrPython Find")
                 else:
+                    #wx.MessageBox ('Search string "' + findtext + '" not found.', "DrPython Find", wx.ICON_INFORMATION)
                     self.parent.SetStatusText('NOT FOUND: ' + findtext, 2)
                 return
             if ((self.findpos >= doclength) or (self.findpos < 0)) and (doclength > 0):
@@ -90,11 +91,20 @@ class drFinder:
                 else:
                     msg = 'End of document reached: "' + findtext + '".\nStart again from the beginning?'
                     fpos =  self.targetStart
-                if self.parent.prefs.findreplaceautowrap:
-                    answer = wx.OK
+                
+                #ugly hack: on windows you can escape with ESC, on gtk it is the other side
+                if self.parent.PLATFORM_IS_WIN:
+                    ok = wx.OK
+                    stylemsgbox = wx.OK | wx.CANCEL
                 else:
-                    answer = wx.MessageBox(msg, "DrPython Find", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
-                if answer == wx.OK:
+                    ok = wx.YES
+                    stylemsgbox = wx.YES_NO
+
+                if self.parent.prefs.findreplaceautowrap:
+                    answer = ok
+                else:
+                    answer = wx.MessageBox(msg, "DrPython Find", stylemsgbox | wx.ICON_QUESTION)
+                if answer == ok:
                     self.findpos = fpos
                     self.stc.GotoPos(self.findpos)
                     if self.backwards:
@@ -153,11 +163,18 @@ class drFinder:
             self.lastposition = -1
             if prev > self.targetStart:
                 self.findpos = self.targetStart
-                if self.parent.prefs.findreplaceautowrap:
-                    answer = wx.OK
+                if self.parent.PLATFORM_IS_WIN:
+                    ok = wx.OK
+                    stylemsgbox = wx.OK | wx.CANCEL
                 else:
-                    answer = wx.MessageBox('End of document reached: "' + findtext + '".\nStart again from the beginning?', "DrPython Find", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
-                if answer == wx.OK:
+                    ok = wx.YES
+                    stylemsgbox = wx.YES_NO
+                if self.parent.prefs.findreplaceautowrap:
+                    answer = ok
+                else:
+                    answer = wx.MessageBox('End of document reached: "' + findtext + '".\nStart again from the beginning?', "DrPython Find", stylemsgbox | wx.ICON_QUESTION)
+                
+                if answer == ok:
                     self.stc.GotoPos(self.findpos)
                     self.DoFindNext()
                 else:

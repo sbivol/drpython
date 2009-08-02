@@ -61,6 +61,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
         self.reTLinenumber = re.compile('line \d+')
 
         self.SetMarginType(1, wx.stc.STC_MARGIN_NUMBER)
+        self.foundvalidline = False
 
         self.Bind(wx.stc.EVT_STC_MODIFIED, self.OnModified, id=id)
         self.Bind(wx.EVT_KEY_DOWN, self.OnKeyDown)
@@ -69,7 +70,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
 
         #Horrible hack by AB:
         #I don't know why, but on Linux wx.EVT_IDLE doesn't work without focus
-        #self.Bind(wx.EVT_IDLE, self.OnIdle)
+        self.Bind(wx.EVT_IDLE, self.OnIdle)
         if wx.Platform == '__WXGTK__':
             self.Bind(wx.EVT_TIMER, self.OnIdle)
             self.t1 = wx.Timer(self)
@@ -77,7 +78,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
         else:
             self.Bind(wx.EVT_IDLE, self.OnIdle)
         #End AB
-
+        self.Bind(wx.EVT_IDLE, self.OnIdle)
         self.Bind(wx.EVT_LEFT_DCLICK, self.OnGotoSelectedLine)
 
     def _addoutput(self, checkinput=True):
@@ -191,48 +192,51 @@ class DrPrompt(drSTC.DrStyledTextControl):
                 self.ScrollToLine(self.LineFromPosition(self.editpoint))
 
     def OnGotoSelectedLine(self, event):
-        line = self.GetLine(self.GetCurrentLine())
-        fn = self.reTFilename.search(line)
-        ln = self.reTLinenumber.search(line)
-        found = False
+        self.foundvalidline = False
 
+        self.grandparent.PPost(self.grandparent.EVT_DRPY_PROMPT_GOTO)
+
+        line = self.GetLine(self.GetCurrentLine())
 
         #pattern for traceback?
-        if (fn is not None) and (ln is not None):
-            found = True
-            filename = fn.group().strip('\"')
-            try:
-                linenumber = int(ln.group().strip('line ')) - 1
-            except:
-                linenumber = 0
+        if not self.foundvalidline:
+          fn = self.reTFilename.search(line)
+          ln = self.reTLinenumber.search(line)
+          if (fn is not None) and (ln is not None):
+              self.foundvalidline = True
+              self.gotofilename = fn.group().strip('\"')
+              try:
+                  self.gotolinenumber = int(ln.group().strip('line ')) - 1
+              except:
+                  self.gotolinenumber = 0
         
         #pattern for pycheckeroutput?
-        if not found:
+        if not self.foundvalidline:
             line = line.replace ('\\', '/')
             pos = line.find (': ')
             if pos > -1:
                 s = line[:pos]
                 split = s.rsplit(':', 1)
                 if len (split):
-                    found = True
-                    filename = split[0]
+                    self.foundvalidline = True
+                    self.gotofilename = split[0]
                     try:
-                        linenumber = int(split[1]) - 1
+                        self.gotolinenumber = int(split[1]) - 1
                     except:
-                        linenumber = 0
+                        self.gotolinenumber = 0
                         
-        if found:
-            if os.path.exists(filename):
-                self.grandparent.OpenOrSwitchToFile(filename, editRecentFiles=False)
+        if self.foundvalidline:
+            if os.path.exists(self.gotofilename):
+                self.grandparent.OpenOrSwitchToFile(self.gotofilename, editRecentFiles=False)
 
                 #self.grandparent.txtDocument.ScrollToLine(linenumber)
                 #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window
-                top = linenumber - self.grandparent.txtDocument.LinesOnScreen()/2
+                top = self.gotolinenumber - self.grandparent.txtDocument.LinesOnScreen()/2
                 if top < 0:
                     top = 0
                 self.grandparent.txtDocument.ScrollToLine(top)
                 
-                self.grandparent.txtDocument.GotoLine(linenumber)
+                self.grandparent.txtDocument.GotoLine(self.gotolinenumber)
                 self.grandparent.txtDocument.EnsureCaretVisible()
                 self.grandparent.txtDocument.SetFocus()
 
@@ -320,6 +324,8 @@ class DrPrompt(drSTC.DrStyledTextControl):
             if self.GetCurrentPos() < self.editpoint:
                 self.GotoPos(self.editpoint)
             return
+        if keycode == wx.WXK_RETURN: #patch from merwinb, 2009-0728, thanks (Prompt window scrolls to wrong position)
+          self.GotoPos(self.GetCurrentPos())
         event.Skip()
 
     def OnModified(self, event):

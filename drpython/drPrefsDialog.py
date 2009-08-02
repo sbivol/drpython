@@ -701,9 +701,9 @@ class GeneralPanel(PrefsPanel):
         except:
             defaultlocale = None
         if defaultlocale is not None:
-            self.encodings = [defaultlocale, 'ascii', 'latin-1', 'utf-8', 'utf-16']
+            self.encodings = [defaultlocale, 'ascii', 'latin-1', 'cp1252', 'utf-8', 'utf-16']
         else:
-            self.encodings = ['ascii', 'latin-1', 'utf-8', 'utf-16']
+            self.encodings = ['ascii', 'latin-1', 'cp1252', 'utf-8', 'utf-16']
 
         self.chkrememberwindowsizeandposition = wx.CheckBox(self, -1, "")
         self.chkrememberdialogsizesandpositions = wx.CheckBox(self, -1, "")

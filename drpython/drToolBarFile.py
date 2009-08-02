@@ -298,6 +298,9 @@ def SetupToolBar(frame):
                 ToolBarIdList.append(AddandReturn(frame, bitmapFileArray, frame.ID_REHOWTO_DOCS, x))
             elif frame.ToolBarList[x] == "Import All":
                 ToolBarIdList.append(AddandReturn(frame, bitmapFileArray, frame.ID_IMPORT_ALL, x))
+            #elif frame.ToolBarList[x] == "Inspect Tool":
+            #    ToolBarIdList.append(AddandReturn(frame, bitmapFileArray, frame.ID_INSPECT_TOOL, x)) #todo
+                
             elif frame.ToolBarList[x].find("<DrScript>:") > -1:
                 try:
                     title = frame.ToolBarList[x][frame.ToolBarList[x].find("<DrScript>:")+11:]

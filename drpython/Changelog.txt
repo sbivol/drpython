@@ -51,6 +51,20 @@
   - changed behaviour when find forward and backward, so the active found text is not displayed on the very top or bottom,
       but there are about 5 lines lower/higher visible.
   - fixed bug in search backward, when in the mean time text was added or deleted.
+  - fixed bug in drregularexpressionsdialg (parent window)
+  - fixed bug in drNotebook: (list index out of range if closing the last window)
+  - added command line option for drpyhton.py
+      useredirecttofile (--r0 as option to redirect output not to file, but to console as normal pyhton behaviour).
+  - added patch in drprompt.py Prompt window scrolls to wrong position, thanks Mervin Beng (mervinb)
+  - added inscpect tool in Help Menu (borrowed from wxpython demo) (visible if "debug modus" in preferences is on. also for popup menu
+  - added new drpyhton event (self.EVT_DRPY_PROMPT_GOTO) for drprompt goto (this can be used in plugins for evaluation the output (used in plugin makefile for the output for example))
+  - hack: AskPlatformDependent: Problem was: default behaviour on linux (gtk) and drpyhton was differnet in messageboxe
+  - hack: the code uncomment for c/c++ files didn't work correctly: removed that complicated query
+  - added patch #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window and made a function for that in drpython.py
+      thanks Christopher Thoday (cthoday)
+  - added encoding cp1252 (for open files and drFileDialog for opening files)
+  - changed: different messagebox behaviour in find/replace linux/windows: should be the same behavour now
+  
 </Release>
 <Release Number=165>
 (FS) ... Franz Steinhauesler

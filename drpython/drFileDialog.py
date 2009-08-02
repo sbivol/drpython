@@ -419,9 +419,9 @@ class drFileDialog(wx.Dialog):
         except:
             defaultlocale = None
         if defaultlocale is not None:
-            encodings = ['<Default Encoding>', defaultlocale, 'ascii', 'latin-1', 'utf-8', 'utf-16']
+            encodings = ['<Default Encoding>', defaultlocale, 'ascii', 'latin-1', 'cp1252', 'utf-8', 'utf-16']
         else:
-            encodings = ['<Default Encoding>', 'ascii', 'latin-1', 'utf-8', 'utf-16']
+            encodings = ['<Default Encoding>', 'ascii', 'latin-1', 'cp1252', 'utf-8', 'utf-16']
 
         self.cboEncoding = wx.ComboBox(self, self.ID_ENCODING, size=wx.Size(250, -1), choices=encodings)
 
