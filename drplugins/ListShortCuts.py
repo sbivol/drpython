@@ -409,9 +409,7 @@ def Plugin(DrFrame):
         d = ListShortCutsDialog(DrFrame, -1, "List Shortcuts")
         d.Show()
 
-
     ID_LISTSHORTCUTS = DrFrame.GetNewId()
-
 
     DrFrame.Bind(wx.EVT_MENU, OnListShortCuts, id = ID_LISTSHORTCUTS)
 

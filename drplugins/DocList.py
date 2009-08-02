@@ -21,7 +21,7 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 #Plugin
-#DocList
+#
 
 #01.08.2004 initial version 0.0.0
 #03.08.2004         version 0.0.1
@@ -157,6 +157,35 @@ def Plugin(DrFrame):
             wx.ListCtrl.__init__(self, parent, ID, pos, size, style) # wx.LC_REPORT|wx.LC_HRULES|wx.LC_VRULES)
             self.SetBackgroundColour(wx.Colour(235, 231, 235))
             listmix.ListCtrlAutoWidthMixin.__init__(self)
+            if not DrFrame.PLATFORM_IS_WIN:
+                self.Bind(wx.EVT_CHAR, self.OnChar, id = -1)
+            
+        def OnChar(self, event):
+            event.Skip()
+            if event.GetKeyCode() > 255:
+                return
+            if not chr(event.GetKeyCode()).isalnum():
+                return
+            firstindex = self.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
+            found = False
+            for i in range(firstindex + 1, self.GetItemCount()):
+                #print i, self.GetItem(i, 0).GetText()
+                if self.GetItem(i, 0).GetText()[0].lower() == chr(event.GetKeyCode()).lower():
+                    found = True
+                    newindex = i
+                    break
+                
+            if not found:
+                for i in range(0, firstindex):
+                    #print i, self.GetItem(i, 0).GetText()
+                    if self.GetItem(i, 0).GetText()[0].lower() == chr(event.GetKeyCode()).lower():
+                        found = True
+                        newindex = i
+                        break
+
+            if found:
+                self.SetItemState(firstindex, 0, wx.LIST_STATE_SELECTED) #deselect
+                self.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED) #select and focus
 
     class drDocumentListDialog(wx.Dialog):
         def __init__(self, parent, id, title):

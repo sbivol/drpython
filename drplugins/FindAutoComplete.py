@@ -663,9 +663,9 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
             event.Skip()
 
         def EvtText (self, event):
-
             if self._ignoreChange:
-                event.Skip()
+                self._ignoreChange = False
+                #event.Skip()
                 return
             if self.delete:
                 event.Skip()
@@ -693,9 +693,11 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
                     #this causes problems
                     #if s[:cBoxLen].lower() == self.GetValue().lower():
                     if s[:cBoxLen] == self.GetValue():
+                        self._ignoreChange = True
                         self.SetValue(s)
-                        self.SetMark (cBoxLen, len (s))
-                        #wx.CallAfter (self.SetMark, cBoxLen, len (s))
+                        self.SetInsertionPoint(cBoxLen)
+                        #self.SetMark (cBoxLen, len (s))
+                        wx.CallAfter (self.SetMark, cBoxLen, len (s))
                         self.findindex  = i
                         break
                 else:
@@ -723,8 +725,11 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
                 for i in self.rangecycle (self.findindex +1, self.GetCount()):
                     s = self.GetClientData(i)
                     if s[:pos] == self.GetValue()[:pos]:
+                        #print s, pos, len(s)
                         self.SetValue(s)
-                        self.SetMark (pos, len (s))
+                        #self.SetMark (pos, len (s))
+                        #wx.CallAfter(self.SetMark, pos, len (s))
+                        self.SetInsertionPoint(pos)  #todo problem: setinsertionpoint is changed after setmark, so it is working; in real, only wx.callafter setmark is working
                         self.findindex  = i
                         break
                 else:
@@ -735,7 +740,9 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
                     s = self.GetClientData(i)
                     if s[:pos] == self.GetValue()[:pos]:
                         self.SetValue(s)
-                        self.SetMark (pos, len (s))
+                        #self.SetMark (pos, len (s))
+                        #wx.CallAfter(self.SetMark, pos, len (s))
+                        self.SetInsertionPoint(pos)  #see above 'donext'
                         self.findindex  = i
                         break
                 else:
@@ -777,7 +784,8 @@ def Plugin(DrFrame):
             d.SetFindString(DrFrame.txtDocument.GetTextRange(DrFrame.txtDocument.WordStartPosition(pos, 1), DrFrame.txtDocument.WordEndPosition(pos, 1)))
         else:
             d.SetFindString(DrFrame.txtDocument.Finder.GetFindText())
-        d.Show(True)
+        #d.Show(True)
+        d.ShowModal()
 
     def OnReplaceAutoComplete(event):
         d = drFindAutoCompleteDialog(DrFrame, -1, "Replace Autocomplete", DrFrame.GetActiveSTC(), 1)
@@ -789,7 +797,8 @@ def Plugin(DrFrame):
             d.SetFindString(DrFrame.txtDocument.GetTextRange(DrFrame.txtDocument.WordStartPosition(pos, 1), DrFrame.txtDocument.WordEndPosition(pos, 1)))
         else:
             d.SetFindString(DrFrame.txtDocument.Finder.GetFindText())
-        d.Show(True)
+        # d.Show(True)
+        d.ShowModal()
 
     def OnNextFindText(event):
         if DrFrame.FindAutoComplete_lastcursorpos != DrFrame.txtDocument.GetCurrentPos():

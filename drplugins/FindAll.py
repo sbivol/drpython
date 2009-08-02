@@ -232,11 +232,13 @@ def Plugin(DrFrame):
 
   ID_FIND_ALL = DrFrame.GetNewId()
 
+  DrFrame.Bind(wx.EVT_MENU, OnFindAll, id=ID_FIND_ALL)
+
+
+  DrFrame.AddPluginShortcutFunction("FindAll", "Find All", OnFindAll)
+  DrFrame.AddPluginPopUpMenuFunction("FindAll", "Find All", OnFindAll)
+
   DrFrame.LoadPluginShortcuts('FindAll')
 
   DrFrame.searchmenu.AppendSeparator()
-  DrFrame.searchmenu.Append(ID_FIND_ALL, "Find All")
-
-  DrFrame.Bind(wx.EVT_MENU, OnFindAll, id=ID_FIND_ALL)
-
-  DrFrame.AddPluginFunction("FindAll", "Find All", OnFindAll)
+  DrFrame.searchmenu.Append(ID_FIND_ALL, DrFrame.GetPluginMenuLabel('FindAll', 'Find All', 'Find All'))

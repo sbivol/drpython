@@ -775,7 +775,11 @@ class ViewStc(wx.stc.StyledTextCtrl):
             #eventuell weiterbewegt: look for fitting linenr
             for i in range(self.GetLineCount()):
                 line = self.GetLine (i)
-                linenr = int (line[0:line.find (':')])
+                
+                try:
+                    linenr = int (line[0:line.find (':')])
+                except:
+                    linenr = 0
                 if self.expandedlinenr < linenr:
                     self.filteredlinenr = i
                     break
@@ -1136,6 +1140,8 @@ class drFindReplaceInFilesPanel(wx.Panel):
             self.chkRegularExpression.SetValue(grandparent.SEARCHINFILESPREFSregularexpression)
             self.btnCreateRE.Enable(grandparent.SEARCHINFILESPREFSregularexpression)
         self.chkMatchCase.SetValue(grandparent.SEARCHINFILESPREFSmatchcase)
+        if IsReplace:
+            self.chkMatchCase.SetValue(True)
         self.chkSubDirectories.SetValue(grandparent.SEARCHINFILESPREFSsubdirectories)
 
         self.statusBar = wx.StatusBar(self, -1)
@@ -1528,7 +1534,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
         event.Skip()
 
     def OnCBoxSearchForSetFocus(self, event):
-        print "2"
         self.cBoxSearchFor.SetFocus()
 
     def OnCBoxReplaceWithSetFocus(self, event):
@@ -1542,7 +1547,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.cBoxDirectory.SetFocus()
 
     def OnFileListCtrlFileListSetFocus(self, event):
-        print "1"
         self.listctrlresults.SetFocus()
 
     def OnCBoxDirectoryCurrentDocPath(self, event):
@@ -1790,7 +1794,12 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 if jump_to_line > -1:
                     self.grandparent.txtDocument.GotoLine(jump_to_line)
                 else:
-                    self.grandparent.OnMenuFindNext(event)
+                    #self.grandparent.txtDocument.ScrollToLine(1)
+                    #self.grandparent.ScrollToColumn(1)
+                    wx.CallAfter (self.grandparent.OnMenuFindNext,event) #otherwise on gtk, sometimes it is scrolling to right
+                    #self.grandparent.txtDocument.Finder.ScrollFewLinesAbove()
+                    #self.grandparent.CenterCurrentLine (self.grandparent.txtDocument.GetCurrentLine())
+
                     if self.grandparent.SEARCHINFILESPREFSputsearchtohistoryforfind:
                         try:
                             i = self.grandparent.FindHistory.index(self.grandparent.txtDocument.Finder.findtext)

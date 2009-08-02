@@ -148,7 +148,7 @@ def Plugin(DrFrame):
                 DrFrame.CTags_Readed = True
                 f = file(DrFrame.CTags_CTagsLocation, 'r')
                 DrFrame.CTags_tagtext = f.read()
-                DrFrame.CTags_CurrentPointer = None
+                DrFrame.CTags_CurrentPointer = 0
                 f.close()
                 DrFrame.SetStatusText ("Reading CTags File done!", 2)
             else:
@@ -185,20 +185,19 @@ def Plugin(DrFrame):
         if not g:
             drScrolledMessageDialog.ShowMessage(DrFrame, "No Tag found for '%s'" % stag, "CTags")
             return
-        b = os.path.split (DrFrame.CTags_CTagsLocation) [0]
 
+        b = g.groups() [0]
         if DrFrame.PLATFORM_IS_GTK:
-            b = b + '/' + g.groups() [0]
+            pass
+            #b = b + '/' + g.groups() [0]
         else:
-            b = b + g.groups() [0][1:]
+            #b = os.path.split (DrFrame.CTags_CTagsLocation) [0]
+            #b = b + g.groups() [0][1:]
+            b = b.replace('\\', '/')
 
-        b = b.replace('\\', '/')
-
-        if DrFrame.CTags_CurrentPointer is None:
-            DrFrame.CTags_CurrentPointer = 0
+        DrFrame.CTags_CurrentPointer = 0
         toadd = [[DrFrame.txtDocument.filename], [DrFrame.txtDocument.GetCurrentPos()]]
         DrFrame.CTags_LastPos[DrFrame.CTags_CurrentPointer] = toadd
-        print b
         DrFrame.OpenOrSwitchToFile(b, editRecentFiles=False)
 
         #todo: better solution
@@ -271,8 +270,13 @@ def Plugin(DrFrame):
             drScrolledMessageDialog.ShowMessage(DrFrame, "Search Tag before!", "CTags")
             return
         if DrFrame.CTags_CurrentPointer < MAX_HIST - 1 and DrFrame.CTags_CurrentPointer <= (len (DrFrame.CTags_LastPos)) - 1:
+
             DrFrame.CTags_CurrentPointer += 1
-            filename = DrFrame.CTags_LastPos[DrFrame.CTags_CurrentPointer][0]
+            
+            try:
+                filename = DrFrame.CTags_LastPos[DrFrame.CTags_CurrentPointer][0]
+            except:
+                return
             pos = DrFrame.CTags_LastPos[DrFrame.CTags_CurrentPointer][1]
 
             alreadyopen = map(lambda x: x.filename, DrFrame.txtDocumentArray)

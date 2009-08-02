@@ -305,10 +305,8 @@ def Plugin(DrFrame):
                 os.chdir(self.ddirectory)
             except:
                 self.ShowMessage('Error Changing to Default Directory: "%s"' % (self.ddirectory), 'Preferences Error')
-                self.ddirectory = self.userpreferencesdirectory
+                self.ddirectory = self.programdirectory
                 os.chdir(self.ddirectory)
-                #toadd userpreferencesdirectory
-
 
     #=========================================================================
 
