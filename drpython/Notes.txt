@@ -205,7 +205,7 @@ plugins (sorted by creators):
         registered in default.idx BEFORE SessionsLight).
   (9) some funny rest of background and little graphics bugs (also redraw problem(?)).
   (10) doesn not work as expected (on windows, no problem) EVT_TEXT is fired 2 or more times.
-       It should be somehow suppressed (ask in the mailing list)?
+       It should be somehow suppressed (ask in the mailing list)? should be fixed now
   (11) some problems on linux, but not easy to duplicate.
 
   additional notes:
