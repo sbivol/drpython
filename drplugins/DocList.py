@@ -101,7 +101,7 @@ class DocListPrefsDialog(wx.Dialog):
 
         self.chkSaveSizePosition.SetSelection(self.parent.DocList_savesizeposition)
 
-        self.theSizer = wx.FlexGridSizer(5, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.theSizer.Add(self.chkSaveSizePosition, 1, wx.GROW)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)

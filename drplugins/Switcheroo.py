@@ -111,7 +111,7 @@ class drSwitcherooDialog(wx.Dialog):
         self.btnSwitch.SetDefault()
         self.btnCancel = wx.Button(self, self.ID_CANCEL, "&Cancel")
 
-        self.theSizer = wx.FlexGridSizer(8, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         #Size Buffer
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)

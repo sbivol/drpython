@@ -65,7 +65,7 @@ import os
 import drPrefsFile
 import re
 import string
-from drRegularExpressionDialog import drRegularExpressionDialog
+#remove later
 import drShortcutsDialog
 
 def OnAbout(DrFrame):
@@ -107,7 +107,7 @@ class FindAutoCompletePrefsDialog(wx.Dialog):
         self.chkintellireplace = wx.CheckBox(self, -1, "")
         self.chkintellireplace.SetValue(self.parent.FindAutoComplete_useintellireplacedefault)
 
-        self.theSizer = wx.FlexGridSizer(7, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
@@ -175,22 +175,6 @@ class FindAutoCompletePrefsDialog(wx.Dialog):
         f.write("<findautocomplete.usemyreplacedialog>" + str(self.parent.FindAutoComplete_usemyreplacedialog) + "</findautocomplete.usemyreplacedialog>\n")
         f.write("<findautocomplete.useintellireplacedefault>" + str(self.parent.FindAutoComplete_useintellireplacedefault) + "</findautocomplete.useintellireplacedefault>\n")
         f.close()
-
-
-class drMyRegularExpressionDialog(drRegularExpressionDialog):
-    def __init__(self, parent, id, title, prompthasfocus = 0, infiles = 0):
-        drRegularExpressionDialog.__init__(self, parent, id, title, prompthasfocus, infiles)
-
-    def OnbtnOk(self, event):
-        self.Show(0)
-
-        result = self.txtRE.GetValue()
-        l = len(result)
-        if l > 0:
-            self.parent.panel.cBoxSearchFor.SetValue(result)
-
-        self.Close(1)
-
 
 class MyCheckBox (wx.CheckBox):
     def __init__(self, parent, id, label):
@@ -303,7 +287,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
         self.stc = stc
 
         self.ListAllWords = []
-        self.theSizer = wx.FlexGridSizer(8, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.IsReplace = IsReplace
 
@@ -784,8 +768,9 @@ def Plugin(DrFrame):
             d.SetFindString(DrFrame.txtDocument.GetTextRange(DrFrame.txtDocument.WordStartPosition(pos, 1), DrFrame.txtDocument.WordEndPosition(pos, 1)))
         else:
             d.SetFindString(DrFrame.txtDocument.Finder.GetFindText())
-        #d.Show(True)
-        d.ShowModal()
+        d.Show(True)
+        #todo: insert regular expressions is not working aoutherwise
+        #d.ShowModal()
 
     def OnReplaceAutoComplete(event):
         d = drFindAutoCompleteDialog(DrFrame, -1, "Replace Autocomplete", DrFrame.GetActiveSTC(), 1)
@@ -797,8 +782,9 @@ def Plugin(DrFrame):
             d.SetFindString(DrFrame.txtDocument.GetTextRange(DrFrame.txtDocument.WordStartPosition(pos, 1), DrFrame.txtDocument.WordEndPosition(pos, 1)))
         else:
             d.SetFindString(DrFrame.txtDocument.Finder.GetFindText())
-        # d.Show(True)
-        d.ShowModal()
+        d.Show(True)
+        #todo: insert regular expressions is not working aoutherwise
+        #d.ShowModal()
 
     def OnNextFindText(event):
         if DrFrame.FindAutoComplete_lastcursorpos != DrFrame.txtDocument.GetCurrentPos():

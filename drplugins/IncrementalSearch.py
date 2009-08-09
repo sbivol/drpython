@@ -58,7 +58,10 @@ Enjoy!\n\
 
 class IncrementalSearchDlg(wx.Dialog):
     def __init__ (self, parent, xpos, ypos):
-        wx.Dialog.__init__ (self, parent, -1, "", (xpos, ypos), (340, 28), style=0)
+        if wx.VERSION_STRING < "2.9":
+            wx.Dialog.__init__ (self, parent, -1, "", (xpos, ypos), (340, 32), style=wx.BORDER_NONE)
+        else:
+            wx.Dialog.__init__ (self, parent, -1, "", (xpos, ypos), (340, 48), style=wx.BORDER_NONE)
         wx.StaticText(self, -1, "Incr. Search:", (8, 7))
         self.textctrl = wx.TextCtrl(self, -1, pos = (80, 2), size = (220, 22), style = wx.TE_PROCESS_ENTER)
         self.btnnextfind = wx.Button(self, -1, "->", pos = (310, 2), size = (22,22))
@@ -67,6 +70,7 @@ class IncrementalSearchDlg(wx.Dialog):
         self.parent = parent
         self.Bind(wx.EVT_TEXT,  self.OnProcessText, id = -1)
         self.bs = False
+        self.skipnexttextevent = False
         self.findpos = self.parent.txtDocument.GetCurrentPos()
         self.dir = 0
         if not self.parent.PLATFORM_IS_WIN: #on gtk, it needs additional setfocus
@@ -79,14 +83,23 @@ class IncrementalSearchDlg(wx.Dialog):
             event.Skip()
 
     def OnProcessText(self, event):
-        if not self.bs:
-            self.findpos = self.parent.txtDocument.GetSelectionStart()
-        oldpos = self.findpos
-        self.FindNext()
-        #nothing found: cancel last character
-        if oldpos == self.findpos:
-            self.textctrl.SetValue(self.textctrl.GetValue()[:-1])
-            self.textctrl.SetInsertionPoint (len (self.textctrl.GetValue()))
+        if self.skipnexttextevent:
+            self.skipnexttextevent = False
+        else:
+            #print "hier"
+            if not self.bs:
+                #print "hi"
+                self.findpos = self.parent.txtDocument.GetSelectionStart()
+            oldpos = self.findpos
+            self.FindNext()
+            #nothing found: cancel last character
+            if oldpos == self.findpos:
+                #print "vor"
+                if self.parent.PLATFORM_IS_GTK:
+                    self.skipnexttextevent = True
+                self.textctrl.SetValue(self.textctrl.GetValue()[:-1])
+                self.textctrl.SetInsertionPoint (len (self.textctrl.GetValue()))
+                #print "dann"
         event.Skip()
 
     def FindNext(self):
@@ -179,7 +192,10 @@ def Plugin(DrFrame):
 
     def OnIncrementalSearch (event):
         DrFrame.IncrementalSearch_OldCursorPos = DrFrame.txtDocument.GetCurrentPos()
-        ypos = DrFrame.GetSize()[1] + DrFrame.GetPosition()[1] - 32
+        if wx.VERSION_STRING < "2.9":
+            ypos = DrFrame.GetSize()[1] + DrFrame.GetPosition()[1] - 2
+        else:
+            ypos = DrFrame.GetSize()[1] + DrFrame.GetPosition()[1] - 22 #beim 2.9 passt das -22
         xpos = DrFrame.GetPosition()[0] + 150
         d = IncrementalSearchDlg(DrFrame, xpos, ypos)
         d.ShowModal()

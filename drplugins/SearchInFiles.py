@@ -224,7 +224,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         self.chkSaveSorting.SetValue(self.parent.SEARCHINFILESPREFSsavesorting)
         self.chkOccurances.SetValue(self.parent.SEARCHINFILESPREFSoccurances)
 
-        self.theSizer = wx.FlexGridSizer(21, 3, 3, 5)
+        self.theSizer = wx.FlexGridSizer(0, 3, 3, 5)
 
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
@@ -308,6 +308,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
 
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED | wx.ALIGN_CENTER)
         self.theSizer.Add(self.buttonSizer, 0, wx.SHAPED | wx.ALIGN_CENTER)
+        #print self.theSizer.GetCols(), self.theSizer.GetRows()
 
         self.SetAutoLayout(True)
         self.SetSizer(self.theSizer)
@@ -389,7 +390,6 @@ class drMyRegularExpressionDialog(drRegularExpressionDialog):
             self.parent.panel.cBoxSearchFor.SetValue(result)
 
         self.Close(1)
-
 
 class drMultipleItemQuestionDialog(wx.Dialog):
 
@@ -1280,7 +1280,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         commandSizer.Add((0, 15), 0, wx.ALL, 0)
         commandSizer.Add(self.btnCancel, 0, wx.ALL, 0)
 
-        topSizer = wx.FlexGridSizer(3, 2, 5, 5)
+        topSizer = wx.FlexGridSizer(0, 2, 5, 5)
         topSizer.AddGrowableCol(1)
         if self.grandparent.PLATFORM_IS_GTK:
             topSizer.Add(wx.StaticText(self, -1, "search For: "), 0)
@@ -1982,6 +1982,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
             self.statusBar.SetStatusText("%d Files total"  % self.SearchInFiles_count, 2)
             self.statusBar.SetStatusText("", 1)
         self.SetSearchResultandHistory ()
+        
 
 
     def thousand_separate(self, strValue, cDelimiter = '.'):
@@ -2138,7 +2139,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 else:
                     self.search_thread_run = False
                     self.btnFind.SetLabel ("&Search")
-
+        self.listctrlresults.SetFocus()
 
     def OnbtnUndoReplace(self, event):
         if self.replacetrail:

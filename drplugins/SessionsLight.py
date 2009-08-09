@@ -43,7 +43,7 @@ class SessionPrefsDialog(wx.Dialog):
 
         self.parent = parent
 
-        self.theSizer = wx.FlexGridSizer(8, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.ID_RECENT = parent.GetNewId()
         self.ID_FIND = parent.GetNewId()
@@ -195,9 +195,9 @@ def Plugin(DrFrame):
         #You need to call this function BEFORE you update the list of recent sessions.
         x = 0
         mnuitems = DrFrame.SessionsLight_recentsessionmenu.GetMenuItems()
-        while x < len(mnuitems):
+        num = len(mnuitems)
+        while x < num:
             DrFrame.SessionsLight_recentsessionmenu.Remove(DrFrame.SESSIONSLIGHT_ID_RECENT_SESSIONS[x])
-            mnuitems[x].Destroy()
             x = x + 1
 
     def LoadRecentSessions():
@@ -332,9 +332,11 @@ def Plugin(DrFrame):
                         x = 1
                         if l > 1:
                             filename = filenames[0].replace("\\", "/")
+                            DrFrame.SetStatusText("Currently loading:'%s' File:%d/%d" % (filename, x + 1, l), 2)
                             DrFrame.OpenFile(filename, len(old) > 0)
                         while x < l:
                             filename = filenames[x].replace("\\", "/")
+                            DrFrame.SetStatusText("Currently loading:'%s' File:%d/%d" % (filename, x + 1, l), 2)
                             DrFrame.OpenFile(filename, True)
                             x = x + 1
                         if l <= 1:
@@ -346,6 +348,7 @@ def Plugin(DrFrame):
                     #/Load the Files
 
                     #Load the Active Document, taking into consideration documents loaded from commandline.
+                    DrFrame.SetStatusText("", 2)
                 else:
                     DrFrame.ShowMessage("No File in Session: " + sessionfile, "Sessions")
                     ActiveDocument = 0
@@ -433,7 +436,8 @@ def Plugin(DrFrame):
         """Manually Load session."""
         if not filename:
             dlg = wx.FileDialog(DrFrame, "Load Session: [Current: %s]" % os.path.split(DrFrame.SessionsLight_CurrentSession) [1],
-                                "", "", DrFrame.sessionwildcard, wx.OPEN|wx.HIDE_READONLY)
+                                #"", "", DrFrame.sessionwildcard, wx.OPEN|wx.HIDE_READONLY)
+                                "", "", DrFrame.sessionwildcard, wx.OPEN) #|wx.HIDE_READONLY does noct exist anymore in wx 2.9(?)
             try:
 
                 dlg.SetDirectory(DrFrame.SessionsLight_PrefsDir)
@@ -583,7 +587,10 @@ def Plugin(DrFrame):
             f = file(prefslast, 'r')
             text = f.read()
             f.close()
-            LoadSession(text, False)
+            #LoadSession(text, False)
+            #since 2.9.0, direct (immediatly) call of LoadSession isn't working anymore
+            #wx.FutureCall(500, LoadSession,text, False)
+            wx.CallAfter(LoadSession,text, False)
         else:
             LoadSession(DrFrame.SessionsLight_PrefsDir + "/Default.dsf", False)
 

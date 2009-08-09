@@ -218,7 +218,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 				
 		self.parent = parent
 		
-		self.theSizer = wx.FlexGridSizer(8, 3, 5, 10)
+		self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 				
 		self.ID_CLOSE = 101
 		
@@ -235,7 +235,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 		
 		self.btnBrowseP = wx.Button(self, self.ID_BROWSE, " &Browse ")
 		
-		self.theSizer = wx.FlexGridSizer(4, 3, 5, 10)
+		self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 		
 		self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 		self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)

@@ -60,7 +60,7 @@ class CleanUpPrefsDialog(wx.Dialog):
         self.chktrailingspaces = wx.CheckBox(self, -1, "")
         self.chktrailingspaces.SetValue(parent.CleanUpFile_CheckTrailingSpaces)
 
-        self.theSizer = wx.FlexGridSizer(5, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)

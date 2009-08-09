@@ -84,6 +84,7 @@ def Plugin(DrFrame):
     self = DrFrame
 
     def OnActivate():
+        #print "activate"
         if self.prefs.docautoreload and DrFrame.AutoSave_AllowAutoSave:
             x = 0
             oldpos = self.docPosition
@@ -93,11 +94,10 @@ def Plugin(DrFrame):
             for Document in self.txtDocumentArray:
                 if Document.filename:
                     if not os.path.exists(Document.filename):
-                        wx.MessageBox("File %s doesn't exist anymore! You could close it or save again!" % Document.filename, "On AutoReload", wx.ICON_EXCLAMATION)
+                        self.ShowMessage("File: '%s'\ndoesn't exist anymore!\n\nYou could close it or save again!" % Document.filename, title="On AutoReload")
                     else:
                     #Get Stat Info:
                         current_mtime = int(os.stat(Document.filename).st_mtime)
-
                         #Check Stat Info:
                         if Document.mtime > -1:
                             if current_mtime > Document.mtime:

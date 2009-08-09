@@ -64,7 +64,7 @@ class CTagsPrefsDialog(wx.Dialog):
 
         self.parent = parent
 
-        self.theSizer = wx.FlexGridSizer(2, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.ID_CLOSE = 101
         self.ID_CTAGSEXE = 102
@@ -75,7 +75,7 @@ class CTagsPrefsDialog(wx.Dialog):
 
         self.btnClose = wx.Button(self, self.ID_CLOSE, "   &Close   ")
 
-        self.theSizer = wx.FlexGridSizer(8, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
         self.theSizer.AddGrowableCol (1)
 
         self.theSizer.Add(wx.StaticText(self, -1, "CTagsExe Location:"), 1, wx.SHAPED)

@@ -80,7 +80,7 @@ class FindFilesPrefsDialog(wx.Dialog):
 
         self.chkSaveSizePosition.SetSelection(self.parent.FindFiles_savesizeposition)
 
-        self.theSizer = wx.FlexGridSizer(5, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.theSizer.Add(self.chkSaveSizePosition, 1, wx.GROW)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
@@ -296,7 +296,7 @@ def Plugin(DrFrame):
             self.historyentries = wx.ListBox (self, -1, style = wx.LB_SINGLE)
             self.btnOk = wx.Button (self, 5001, "&Ok")
             self.btnDelete = wx.Button (self, 5002, "&Delete")
-            topSizer = wx.FlexGridSizer(10, 2, 10, 10)
+            topSizer = wx.FlexGridSizer(0, 2, 10, 10)
             topSizer.AddGrowableCol(1)
             topSizer.Add(wx.StaticText(self, -1, "  "), 0)
             topSizer.Add(wx.StaticText(self, -1, "  "), 0)
@@ -481,11 +481,11 @@ def Plugin(DrFrame):
             commandSizer.Add((0, 15), 0, wx.ALL, 0)
             commandSizer.Add(self.btnClose, 0, wx.ALL, 0)
 
-            topSizer = wx.FlexGridSizer(2, 2, 10, 10)
+            topSizer = wx.FlexGridSizer(0, 2, 10, 10)
             topSizer.AddGrowableCol(1)
             topSizer.Add(wx.StaticText(self, -1, "Director&y:"), 0)
             topSizer.Add(self.txtDirectory, 1, wx.GROW)
-            topSizer.Add(wx.StaticText(self, -1, "File&Name: "), 0)
+            topSizer.Add(wx.StaticText(self, -1, "Filename: "), 0)
             topSizer.Add(self.txtFileName, 1, wx.GROW)
 
             leftSizer = wx.BoxSizer(wx.VERTICAL)

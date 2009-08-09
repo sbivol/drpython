@@ -121,7 +121,7 @@ class drFindAllDialog(drFindReplaceDialog.drFindReplaceDialog):
         #self.stc.FindAll.AppendResult(i, text[i:i+l])
         line=self.stc.LineFromPosition(i)
         buff=self.stc.GetLineRaw(line).strip()
-        self.stc.FindAll.AppendResult(i, buff)
+        self.stc.FindAll.AppendResult(i, buff, findtext)
         last = i + 1
         i = self.stc.FindText(last, endpos, findtext, findflags)
 
@@ -178,12 +178,13 @@ class FindAllPanel(wx.Panel):
     self.Positions = []
     self.Results = []
 
-  def AppendResult(self, pos, text):
+  def AppendResult(self, pos, text, findtext):
     line = self.stc.LineFromPosition(pos)
     self.Positions.append(pos)
     self.Lines.append(line)
     self.Results.append(text)
     self.boxResults.Append(str(line+1) + ": " + text)
+    self.findtext = findtext
 
   def OnbtnClose(self, event):
     self.stc.FindAll = None
@@ -196,7 +197,9 @@ class FindAllPanel(wx.Panel):
         self.stc.EnsureVisible(self.Lines[sel])
       self.stc.ScrollToLine(self.Lines[sel])
       self.stc.GotoLine(self.Lines[sel])
-      self.stc.SetSelection(self.Positions[sel], self.Positions[sel]+len(self.Results[sel]))
+      #self.stc.SetSelection(self.Positions[sel], self.Positions[sel]+len(self.Results[sel]))
+      self.stc.SetSelection(self.Positions[sel], self.Positions[sel]+len(self.findtext))
+
 
 def OnPreferences(DrFrame):
   d = wx.SingleChoiceDialog(DrFrame, "Select default position:", "Preferences: Find All", ["Left Panel", "Right Panel", "Top Panel", "Bottom Panel"], wx.CHOICEDLG_STYLE)
