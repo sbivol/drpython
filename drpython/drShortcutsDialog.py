@@ -87,7 +87,7 @@ class drShortcutPanel(wx.Panel):
         self.shortcutIndex = -1
         self.listIndex = 0
 
-        self.theSizer = wx.FlexGridSizer(7, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.txtKeyChar = wx.TextCtrl(self, id, size=wx.Size(100, -1), style=wx.TE_READONLY)
 
@@ -221,7 +221,7 @@ class drShortcutsDialog(wx.Dialog):
 
         self.parent = parent
 
-        self.theSizer = wx.FlexGridSizer(5, 4, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 4, 5, 10)
         self.listSizer = wx.BoxSizer(wx.HORIZONTAL)
         self.ignoreSizer = wx.BoxSizer(wx.HORIZONTAL)
 

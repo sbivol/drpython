@@ -47,7 +47,7 @@ class drNewShellDialog(wx.Dialog):
 
         self.ID_SAVE = 1005
 
-        self.theSizer = wx.FlexGridSizer(6, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.btnSave = wx.Button(self, self.ID_SAVE, "&Save")
 
@@ -180,13 +180,10 @@ class drScriptMenu(drMenu):
     def reloadscripts(self, oldlength = -1, SyncShortcuts = 1):
         if oldlength < 0:
             oldlength = len(self.scripts)
-        mnuitems = self.GetMenuItems()
-        num = len(mnuitems)
-        x = 0
-        while x < num:
-            self.Remove(mnuitems[x].GetId())
-            #mnuitems[x].Destroy()
-            x = x + 1
+        nritems = self.GetMenuItemCount()
+        for x in range(nritems):
+            self.Remove(self.GetMenuItems()[0].GetId())
+            
         self.scripts = []
         self.titles = []
         self.setupMenu()

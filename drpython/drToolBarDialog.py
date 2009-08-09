@@ -94,7 +94,7 @@ class drToolBarDialog(wx.Dialog):
         self.ID_16 = 3016
         self.ID_24 = 3024
 
-        self.theSizer = wx.FlexGridSizer(5, 4, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 4, 5, 10)
         self.menubuttonSizer = wx.BoxSizer(wx.VERTICAL)
         self.listSizer = wx.BoxSizer(wx.HORIZONTAL)
 

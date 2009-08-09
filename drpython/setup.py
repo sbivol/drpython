@@ -29,7 +29,7 @@ You can get the latest Python version from http://www.python.org.
 You can get the latest wxPython version from http://www.wxpython.org."""
 
 # version (should be imported from drpython.py or __init__.py)
-MY_VER='3.11.1'
+MY_VER='3.11.2'
 
 # package name, do not change
 MY_NAME = 'drpython'

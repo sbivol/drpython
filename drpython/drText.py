@@ -526,7 +526,10 @@ class DrText(drSTC.DrStyledTextControl):
 
             self.StartStyling(0, 0xff)
 
-            self.SetCaretForeground(cursorstyle)
+            #print cursorstyle
+            #self.SetCaretForeground(cursorstyle)
+            #self.SetCaretForeground("#FF0000")
+            self.SetCaretForeground(cursorstyle.split(',')[0])
 
             if self.grandparent.prefs.dochighlightcurrentline:
                 self.SetCaretLineBack(highlightlinestyle)

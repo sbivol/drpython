@@ -155,7 +155,7 @@ class drSelectPluginsDialog(wx.Dialog):
         self.btnOk = wx.Button(self, ID_OK, " &Ok ")
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
-        self.mainSizer = wx.FlexGridSizer(3, 2, 10, 10)
+        self.mainSizer = wx.FlexGridSizer(0, 2, 10, 10)
         self.searchSizer = wx.BoxSizer(wx.HORIZONTAL)
 
         self.searchSizer.Add(self.txtSearch, 1, wx.EXPAND)
@@ -685,7 +685,7 @@ class drPluginInstallIndexPage(wx.wizard.WizardPageSimple):
 
         self.chklLoadFromIndex = wx.CheckListBox(self, 2, wx.DefaultPosition, (200, 100), self.parent.pluginlabels)
 
-        self.theSizer = wx.FlexGridSizer(6, 1, 5, 5)
+        self.theSizer = wx.FlexGridSizer(0, 1, 5, 5)
 
         self.theSizer.Add(title, 0, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
@@ -1099,7 +1099,7 @@ class drPluginUnInstallDataPage(wx.wizard.WizardPageSimple):
 
         self.chklData = wx.CheckListBox(self, 1, wx.DefaultPosition, (200, 200), self.parent.pluginstoremove)
 
-        self.theSizer = wx.FlexGridSizer(3, 1, 5, 5)
+        self.theSizer = wx.FlexGridSizer(0, 1, 5, 5)
 
         self.theSizer.Add(title, 0, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
@@ -1364,7 +1364,7 @@ class drEditIndexDialog(wx.Dialog):
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
         self.indexSizer = wx.BoxSizer(wx.HORIZONTAL)
         self.topmenuSizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.mainSizer = wx.FlexGridSizer(4, 4, 5, 10)
+        self.mainSizer = wx.FlexGridSizer(0, 4, 5, 10)
         self.menubuttonSizer = wx.BoxSizer(wx.VERTICAL)
 
         self.indexSizer.Add(wx.StaticText(self, -1, "   Current Index:   "), 0, wx.SHAPED)

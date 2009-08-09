@@ -114,7 +114,8 @@ class PrefsPanel(wx.ScrolledWindow):
         self.SetScrollbars(10, NumberOfItems+3, 35, 62)
         self.btnResetPanel = wx.Button(self, self.grandparent.ID_RESET_PANEL, " Reset Panel ")
 
-        self.theSizer = wx.FlexGridSizer(NumberOfItems+2, 3, 5, 10)
+        #self.theSizer = wx.FlexGridSizer(NumberOfItems+2, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
         self.AddBuffer()
         self.Add(self.btnResetPanel, "Reset Just These Preferences:")
 
@@ -1224,9 +1225,9 @@ class drPrefsDialog(wx.Dialog):
         self.ID_BTN_WILDCARD = 510
         self.ID_BTN_LNK_REPLACE_TABLE = 511
 
-        self.prefs = drPreferences(parent.PLATFORM_IS_WIN, parent.programdirectory)
+        self.prefs = drPreferences(self.parent, parent.PLATFORM_IS_WIN, parent.programdirectory)
         self.prefs.Copy(parent.prefs)
-        self.oldprefs = drPreferences(parent.PLATFORM_IS_WIN, parent.programdirectory)
+        self.oldprefs = drPreferences(self.parent, parent.PLATFORM_IS_WIN, parent.programdirectory)
         self.oldprefs.Copy(parent.prefs)
 
         self.lbPrefs = drPrefsBook(self, self.ID_LB_PREFS, (600, 400))

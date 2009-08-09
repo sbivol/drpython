@@ -46,12 +46,8 @@ class drRETextCtrl(wx.TextCtrl):
 
 class drRegularExpressionDialog(wx.Frame):
     def __init__(self, parent, id, title, prompthasfocus = 0, infiles = 0):
-        if wx.GetApp().GetTopWindow().PLATFORM_IS_WIN:
-            size = wx.Size(500, 160)
-        else:
-            size = wx.Size(500, 110)
 
-        wx.Frame.__init__(self, parent, id, title, wx.DefaultPosition, size, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Frame.__init__(self, parent, id, title, wx.DefaultPosition, wx.DefaultSize, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.ID_OK = 1001
         self.ID_CANCEL = 1002
@@ -88,25 +84,25 @@ class drRegularExpressionDialog(wx.Frame):
 
         self.insert = (title == "Insert Regular Expression")
 
-        self.theSizer = wx.FlexGridSizer(4, 1, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 1, 5, 10)
 
         okcancelSizer = wx.BoxSizer(wx.HORIZONTAL)
 
         self.parent = parent
         self.prompthasfocus = prompthasfocus
 
+        #that part of code is ugly
         if self.insert:
-            self.defaultdirectory = self.parent.prefs.defaultdirectory
-            self.enablefeedback = self.parent.prefs.enablefeedback
-            self.filedialogparent = self.parent
+            self.drpyframe = self.parent
         elif not infiles:
-            self.defaultdirectory = self.parent.GetParent().prefs.defaultdirectory
-            self.enablefeedback = self.parent.GetParent().prefs.enablefeedback
-            self.filedialogparent = self.parent.GetParent()
+            self.drpyframe = self.parent.GetParent()
         else:
-            self.defaultdirectory = self.parent.GetGrandParent().prefs.defaultdirectory
-            self.enablefeedback = self.parent.GetGrandParent().prefs.enablefeedback
-            self.filedialogparent = self.parent.GetGrandParent()
+            self.drpyframe = self.parent.GetGrandParent()
+
+        self.defaultdirectory = self.drpyframe.prefs.defaultdirectory
+        self.enablefeedback = self.drpyframe.prefs.enablefeedback
+        self.filedialogparent = self.drpyframe
+        #end of uglpy part of code
 
         FileMenu = wx.Menu()
         FileMenu.Append(self.ID_LOAD, "&Load", " Load Regular Expression")
@@ -206,6 +202,12 @@ class drRegularExpressionDialog(wx.Frame):
         self.Bind(wx.EVT_MENU,  self.OnbtnLookNegativeB, id=self.ID_NEGATIVE_LOOKBEHIND)
 
         self.Bind(wx.EVT_MENU,  self.OnbtnInsertNormalText, id=self.ID_INSERT_NORMAL_TEXT)
+
+        if self.drpyframe.PLATFORM_IS_WIN:
+            size = (500, 160)
+        else:
+            size = (500, 110)
+        self.SetSize(size)
 
     def insertText(self, text):
         pos = self.txtRE.GetInsertionPoint()

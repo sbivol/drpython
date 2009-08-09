@@ -261,7 +261,8 @@ def GetPreferencesDictionary():
 
 class drPreferences:
 
-    def __init__(self, platform_is_windows, programdirectory = ""):
+    def __init__(self, frame, platform_is_windows, programdirectory = ""):
+        self.frame = frame
         self.platform_is_windows = platform_is_windows
         self.programdirectory = programdirectory
         #General Settings
@@ -347,7 +348,7 @@ class drPreferences:
         
         #check if those fonts exists, else use system default
         FontList = wx.FontEnumerator().GetFacenames()
-        defaultfont = wx.GetApp().GetTopWindow().GetFont().GetFaceName()
+        defaultfont = self.frame.GetFont().GetFaceName()
         if defaultfont0 not in FontList:
             defaultfont0=defaultfont
         if defaultfont1 not in FontList:
@@ -506,7 +507,7 @@ class drPreferences:
 
         #Bookmarks Settings
         self.bookmarksstyle = "fore:#000000,back:#FFFFFF,size:12,face:%s,bold" %defaultfont1
-        preferencesdirectory = wx.GetApp().GetTopWindow().preferencesdirectory
+        preferencesdirectory = self.frame.preferencesdirectory
         
         #Plugins Settings
         self.pluginsdirectory = os.path.join(preferencesdirectory, 'drplugins').replace ('\\', "/")
@@ -548,7 +549,7 @@ class drPreferences:
         self.__init__(self.platform_is_windows, self.programdirectory)
 
     def resetjust(self, target):
-        defaults = drPreferences(self.platform_is_windows, self.programdirectory)
+        defaults = drPreferences(self.frame, self.platform_is_windows, self.programdirectory)
 
         prefsdictionary = GetPreferencesDictionary()
         if prefsdictionary.has_key(target):

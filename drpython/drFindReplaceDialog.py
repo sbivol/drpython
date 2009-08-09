@@ -878,7 +878,7 @@ class drFindReplaceDialog(wx.Dialog):
 
         self.stc = stc
 
-        self.theSizer = wx.FlexGridSizer(8, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
         self.IsReplace = IsReplace
 

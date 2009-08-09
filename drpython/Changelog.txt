@@ -1,3 +1,21 @@
+<Release Number=3.11.2>
+  - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
+  - new DrPython event EVT_DRPY_PROMPT_GOTO for use in plugins
+  - fixed bug in self.SetCaretForeground: this does not affect wxPy 2.8, but 2.9
+  - fixed bug, added at the end: app.Unbind(wx.EVT_ACTIVATE_APP): this does not affect wxPy 2.8, but 2.9
+  - relocated error files handling (for wxPython 2.9)
+  - changed som wx.MessageBox (for wxPython 2.9: it needs a wx.OK or wx.CANCEL, ... additionally to wx.ICON_EXCLAMATION)
+  - remove migration help functions from DrPython 1.64 to 1.65
+  - prevent opening prompt when cp1252 is adusted (that lead to a crash)
+  - added support for running lua scripts, when "Program => run" is selected
+  - used checkiffileisHTML instead of own query
+  - for programdirectory: replaced os.path.abspath(sys.argv[0] by __file__, so drpython can be imported in pyhton
+      and a frame can be created.
+  - get rid of wx.GetApp().GetTopWidow() (also so drpython can be imported in pyhton).
+  - fixed: bug in Clear menu in edit bookmarks and edit scripts
+  - in prompt: only characters < ascii 127 are allowed (otherwise drpyhton crashed)
+  - prompt traceback: added for pattern recognition of lua error output
+</Release>
 <Release Number=3.11.1>
   - add notes from the next release here.
   - in drtext.py two times wx.CallAfter, else Segmentation fault (3.11.0. wxPython Version: 2.8.4.0, wxGTK, unicode, gtk2, wx-assertions-off,
@@ -20,6 +38,9 @@
   - DrPython crashes if saved file is not available Step to reproduce the crash: 1) Open a new file and save it
       2) Edit the file, but do not save it 3) Delete the file 4) Close drpython and answer Yes when asked5) Program crashes
       bug reported by Luca Falavigna - dktrkranz, 07/04/2008, thanks.
+  - open python with cp1252 encoding => crash. no solution => workaround Messagebox and disable this
+  - statement in prompt with character above ascii 127 crashes the program; no solution => workaround (check 
+      characters) Messagebox and disable this
 </Release>
 <Release Number=3.11.0>
   - A wish from Dan to change it to the old version numbering system

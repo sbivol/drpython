@@ -198,6 +198,24 @@ class DrPrompt(drSTC.DrStyledTextControl):
 
         line = self.GetLine(self.GetCurrentLine())
 
+        #pattern for lua error output?
+        if not self.foundvalidline:
+            #lua: .../path/../filename.lua:180: attempt to call ...
+            root, ext = os.path.splitext(self.grandparent.txtDocument.filename)
+            if ext == '.lua':
+                if line.startswith("lua: "):
+                    findpattern = "lua:"
+                    pos = line.rfind(findpattern)
+                    if pos != -1:
+                        pos1 = pos + len(findpattern)
+                        pos2 = line[pos1:].find(':')
+                        if pos2 != -1:
+                            self.gotolinenumber = int (line[pos1 : pos1 + pos2]) - 1
+                            self.foundvalidline = True
+                            self.gotofilename = self.grandparent.txtDocument.filename
+                            #if another file is imported, this could be processed more accurate
+                
+
         #pattern for traceback?
         if not self.foundvalidline:
           fn = self.reTFilename.search(line)
@@ -224,7 +242,8 @@ class DrPrompt(drSTC.DrStyledTextControl):
                         self.gotolinenumber = int(split[1]) - 1
                     except:
                         self.gotolinenumber = 0
-                        
+                   
+                
         if self.foundvalidline:
             if os.path.exists(self.gotofilename):
                 self.grandparent.OpenOrSwitchToFile(self.gotofilename, editRecentFiles=False)
@@ -240,6 +259,16 @@ class DrPrompt(drSTC.DrStyledTextControl):
                 self.grandparent.txtDocument.EnsureCaretVisible()
                 self.grandparent.txtDocument.SetFocus()
 
+    def CheckAndCorrectAsciiText(self, text):
+        newtext = str()
+        corrected = False
+        for c in text:
+            if ord(c) > 127:
+                c = '-'
+                corrected = True
+            newtext = newtext + c
+        return newtext, corrected
+    
     def OnKeyDown(self, event):
         if self.pid == -1:
             return
@@ -275,9 +304,13 @@ class DrPrompt(drSTC.DrStyledTextControl):
                         print 'Error Encoding Text'
                         return
 
+                    #ugly hack, but otherwise, drpython crashes
+                    etext, corrected = self.CheckAndCorrectAsciiText(etext)
+                    if corrected:
+                        self.grandparent.ShowMessage("Sorry, only ascii codes until 127 possible.\nOtherwiese the program crashes", "DrPython Error")
+                    
                     self.outputstream.write(etext)
                     self.GotoPos(self.GetLength())
-
                     self._addoutput()
 
                     self.editpoint = self.GetLength()
@@ -325,7 +358,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
                 self.GotoPos(self.editpoint)
             return
         if keycode == wx.WXK_RETURN: #patch from merwinb, 2009-0728, thanks (Prompt window scrolls to wrong position)
-          self.GotoPos(self.GetCurrentPos())
+            self.GotoPos(self.GetCurrentPos())
         event.Skip()
 
     def OnModified(self, event):

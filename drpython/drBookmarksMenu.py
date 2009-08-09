@@ -102,12 +102,9 @@ class drBookmarksMenu(wx.Menu):
             self.parent.OpenOrSwitchToFile(filename)
         
     def reloadBookmarks(self):
-        mnuitems = self.GetMenuItems()
-        num = len(mnuitems)
-        x = 0
-        while x < num:
-            self.Remove(mnuitems[x].GetId())
-            #mnuitems[x].Destroy()
-            x = x + 1
+        nritems = self.GetMenuItemCount()
+        for x in range(nritems):
+            self.Remove(self.GetMenuItems()[0].GetId())
         self.bookmarks = []
         self.loadBookmarks()
+        #other solution for removing menu in recentmenu

@@ -80,7 +80,7 @@ class drPopUpMenuDialog(wx.Dialog):
 
         self.parent = parent
 
-        self.theSizer = wx.FlexGridSizer(5, 4, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 4, 5, 10)
         self.menubuttonSizer = wx.BoxSizer(wx.VERTICAL)
         self.listSizer = wx.BoxSizer(wx.HORIZONTAL)
 

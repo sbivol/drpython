@@ -430,7 +430,7 @@ class drSimpleStyleDialog(wx.Dialog):
 
         #Sizer:
 
-        self.theSizer = wx.FlexGridSizer(2, 2, 5, 1)
+        self.theSizer = wx.FlexGridSizer(0, 2, 5, 1)
         self.styleSizerLeft = wx.BoxSizer(wx.VERTICAL)
         self.styleSizerRight = wx.BoxSizer(wx.VERTICAL)
 
@@ -629,8 +629,8 @@ class drStyleDialog(wx.Dialog):
 
         #Sizer:
 
-        self.theSizer = wx.FlexGridSizer(2, 3, 5, 1)
-        self.selectSizer = wx.FlexGridSizer(3, 3, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 3, 5, 1)
+        self.selectSizer = wx.FlexGridSizer(0, 3, 5, 10)
         self.listSizer = wx.BoxSizer(wx.HORIZONTAL)
         self.styleSizerLeft = wx.BoxSizer(wx.VERTICAL)
         self.styleSizerRight = wx.BoxSizer(wx.VERTICAL)

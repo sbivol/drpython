@@ -36,7 +36,7 @@ class drEditTwoStringsDialog(wx.Dialog):
         self.btnCancel = wx.Button(self, 1, '&Cancel')
         self.btnOk = wx.Button(self, 2, '&Ok')
 
-        self.theSizer = wx.FlexGridSizer(3, 2, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 2, 5, 10)
 
         self.theSizer.Add(wx.StaticText(self, -1, label1), 1, wx.EXPAND)
         self.theSizer.Add(wx.StaticText(self, -1, label2), 1, wx.EXPAND)
@@ -96,7 +96,7 @@ class drFilePrefsDialogBase(wx.Dialog):
 
         self.items = []
 
-        self.theSizer = wx.FlexGridSizer(4, 2, 5, 10)
+        self.theSizer = wx.FlexGridSizer(0, 2, 5, 10)
         #self.theSizer = wx.BoxSizer(wx.VERTICAL)
         #self.mainSizer = wx.BoxSizer(wx.HORIZONTAL)
         self.menubuttonSizer = wx.BoxSizer(wx.VERTICAL)

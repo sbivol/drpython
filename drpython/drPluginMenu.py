@@ -246,7 +246,7 @@ class drPluginIndexMenu(wx.Menu):
         num = len(mnuitems)
         x = 0
         while x < num:
-            self.Remove(mnuitems[x].GetId())
+            self.Remove(self.ID_LOAD_PLUGIN_BASE + x)
             x = x + 1
         self.setupMenu()
 

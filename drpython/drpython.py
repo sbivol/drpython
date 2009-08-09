@@ -36,7 +36,7 @@
 #
 #   Replaced all rstrip('\n') with rstrip(), thanks Christof Ecker: (drpython.py and DrPrefs.py).
 #
-#   Version: 3.11.1
+#   Version: 3.11.2
 
 #franz: stat is not used
 import sys, os, shutil, re, string, traceback
@@ -162,12 +162,13 @@ class DrFrame(wx.Frame):
 
         self.stcshortcutlist = drShortcutsFile.GetSTCShortcutList()
 
-        self.programdirectory = os.path.dirname(os.path.abspath(sys.argv[0])).replace("\\", "/")
+        #self.programdirectory = os.path.dirname(os.path.abspath(sys.argv[0])).replace("\\", "/")
+        self.programdirectory = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
 
         #Preferences
 
 
-        self.prefs = drPreferences(self.PLATFORM_IS_WIN, self.programdirectory)
+        self.prefs = drPreferences(self, self.PLATFORM_IS_WIN, self.programdirectory)
         self.prefsfile = self.preferencesdirectory + "/preferences.dat"
 
         self.LoadPreferences()
@@ -1233,47 +1234,6 @@ class DrFrame(wx.Frame):
         self.userpreferencesdirectory = self.preferencesdirectory
 
 
-        #Update to DrPython 165 and later (part1) can be removed in the future.
-        self.DrPythonUpdateFrom164AndBefore = False
-        if self.CheckForDrPythonBefore165():
-            self.updirbackup = self.updir + '164backup'
-            answer = wx.MessageBox("All files are backed up into the directory:\n\
-'%s'\n\n\
-Nothing can happen (No data loss, the worst thing is, that it is not working properly).\n\n\
-If this is not working, then you still copy the files with a filemanager.\n" % self.updirbackup,
-            "Do you want to update to DrPython 1.65 now?", style=wx.YES|wx.NO)
-            if answer == wx.YES:
-                try:
-                    self.DrPythonUpdateFrom164AndBefore = True
-                    #backup files and directories and delete all except preferences.dat.
-                    #before the mess begins.
-                    if os.path.exists(self.updirbackup):
-                        shutil.rmtree(self.updirbackup)
-                    os.rename(self.updir, self.updirbackup)
-
-                    #this must exist before
-                    if not os.path.exists(self.preferencesdirectory):
-                        os.makedirs(self.preferencesdirectory)
-
-                    if os.path.exists(self.updirbackup + '/preferences.dat'):
-                        shutil.copyfile(self.updirbackup + '/preferences.dat',
-                                        self.preferencesdirectory  + '/preferences.dat')
-
-                    #DrPlugins default directory
-                    self.prefs.pluginsdirectory = os.path.join(self.preferencesdirectory, 'drplugins').replace ('\\', "/")
-
-                    #DrScript default directory
-                    self.prefs.drscriptsdirectory = os.path.join(self.preferencesdirectory, 'drscripts').replace ('\\', "/")
-
-                    #Write preferences file
-                    drPrefsFile.WritePreferences(self.prefs, self.prefsfile)
-                except:
-                    answer = wx.MessageBox("Sorry, something went wrong!\n(Maybe the directory is accessed now by another program).",
-                                           "Update to DrPython")
-                    self.DrPythonUpdateFrom164AndBefore = False
-        #Update to DrPython 165 and later end (part1).
-
-
         #plugins code directory
         if not os.path.exists(self.prefs.pluginsdirectory):
             os.mkdir(self.prefs.pluginsdirectory)
@@ -1315,11 +1275,6 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         self.pluginsdatdirectory = os.path.join(self.pluginsbasepreferencesdir, 'dat')
         if not os.path.exists(self.pluginsdatdirectory):
             os.mkdir(self.pluginsdatdirectory)
-
-        #Update to DrPython 165 and later (part2) can be removed in the future.
-        if self.DrPythonUpdateFrom164AndBefore:
-            self.ProcessUpgradeToDrPython165()
-        #Update to DrPython 165 and later end (part2).
 
     def LoadPreferences(self):
         #check for preferences file in user userpreferencesdirectory
@@ -2422,6 +2377,10 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         self.txtDocument.SetFocus()
 
     def OnPython(self, event):
+        if self.prefs.defaultencoding == "cp1252":
+            self.ShowMessage("Python Interpreter with encoding cp1252 not possible, otherwise the program crashes.\nPlease change the encoding in preferences for the python interpreter", "DrPython Error")
+            return
+            
         self.ExecutePython()
 
     def OnRedo(self, event):
@@ -2461,7 +2420,7 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             else:
                 return
         root, ext = os.path.splitext(self.txtDocument.filename)
-        if ext == ".htm" or ext == ".html":
+        if self.checkiffileisHTML(self.txtDocument.filename):
             drHtmlBrowser.ShowHtmlFile(self, self.txtDocument.filename)
             return
 
@@ -2471,15 +2430,21 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
             os.chdir(cdir)
         except:
             self.ShowMessage("Error Setting current directory for Python.", "DrPython RunError")
-        largs = ""
-        if (len(self.lastprogargs) > 0):
-            largs = ' ' + self.lastprogargs
-        if self.PLATFORM_IS_WIN:
-            self.runcommand((self.pythexecw + " -u " +  self.prefs.pythonargs + ' "' +
-                             self.txtDocument.filename.replace("\\", "/") + '"' + largs),
-                             "Running " + filen, filen)
+        if self.checkiffileisPython (self.txtDocument.filename):
+            largs = ""
+            if (len(self.lastprogargs) > 0):
+                largs = ' ' + self.lastprogargs
+            if self.PLATFORM_IS_WIN:
+                self.runcommand((self.pythexecw + " -u " +  self.prefs.pythonargs + ' "' +
+                                 self.txtDocument.filename.replace("\\", "/") + '"' + largs),
+                                 "Running " + filen, filen)
+            else:
+                self.runcommand((self.pythexec + " -u " +  self.prefs.pythonargs + ' "' + self.txtDocument.filename + '"'  + largs), "Running " + filen, filen)                #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window
+        elif ext == ".lua":
+            self.runcommand("lua " + self.txtDocument.filename, "Running " + filen, filen)
         else:
-            self.runcommand((self.pythexec + " -u " +  self.prefs.pythonargs + ' "' + self.txtDocument.filename + '"'  + largs), "Running " + filen, filen)                #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window
+            #another extra handling for that
+            pass
         os.chdir(cwd)
 
 
@@ -2893,7 +2858,8 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
                     self.highlightmenu.Check(self.ID_HIGHLIGHT_PLAIN_TEXT, True)
                 else:
                     #Default
-                    pass
+                    self.txtDocument.filetype = 3
+                    self.highlightmenu.Check(self.ID_HIGHLIGHT_PLAIN_TEXT, True)
                 self.txtDocument.SetupPrefsDocument()
 
             #Encoding
@@ -3948,136 +3914,6 @@ If this is not working, then you still copy the files with a filemanager.\n" % s
         d.Destroy()
         return dir
 
-    #/lm helper functions
-
-    # helper function
-    #Update to DrPython 165 and later. can be removed in the future.
-    def CheckForDrPythonBefore165(self):
-
-        #code taken from DrPython164 and before
-        #1) get former drpython preferences base path
-        self.udir = os.path.expanduser("~").replace("\\", "/")
-        if self.PLATFORM_IS_WIN:
-            if os.environ.has_key("APPDATA"):
-                self.updir = os.environ["APPDATA"].replace("\\", "/")
-            else:
-                self.updir = self.udir
-        else:
-            self.updir = self.udir
-        if not os.path.exists(self.updir):
-            self.updir = self.programdirectory
-        self.updir = self.updir.rstrip('/')
-        if self.PLATFORM_IS_WIN:
-            self.updir += "/drpython"
-        else:
-            self.updir += "/.drpython"
-        #end code taken from DrPython164 and before
-
-        #2) check for recent.log file and plugins directory: so there was most probably
-        #a former drpython Installation there
-        if os.path.exists(os.path.join(self.updir, 'recent_files.log')) and \
-           os.path.isdir(os.path.join(self.updir, 'plugins')):
-            return True
-        else:
-            return False
-
-
-    def ProcessUpgradeToDrPython165(self):
-
-        def getsrcfile(f):
-            return os.path.join(self.updirbackup, f)
-
-        def getdstfile(f):
-            return os.path.join (self.updir, f)
-
-        self.updirbackup = self.updir + '164backup'
-        files = os.listdir(self.updirbackup)
-        if "preferences.dat" in files:
-            #f.pop(f.index("preferences.dat"))
-            files.remove('preferences.dat')
-        if "drscripts" in files:
-            os.removedirs(getdstfile('drscripts'))
-            shutil.copytree(getsrcfile('drscripts'), getdstfile('drscripts'))
-            files.remove('drscripts')
-
-        leftfiles = []
-        #copy drscript.dat into preferences and remove it
-        for i in files:
-            if i.find("shortcuts.dat") > -1:
-                shutil.copyfile(getsrcfile(i), getdstfile('shortcuts/' + i))
-            else:
-                leftfiles.append(i)
-
-
-        coredatfiles = [
-            ".separator.favorite.colours.dat",
-            "bookmarks.dat",
-            "bookmarksdialog.sizeandposition.dat",
-            "documentation.bookmarks.dat",
-            "drpython.panel.sizes.dat",
-            "drpython.sizeandposition.dat",
-            "drscriptdialog.sizeandposition.dat",
-            "dynamicdrscriptdialog.sizeandposition.dat",
-            "filedialog.sizeandposition.dat",
-            "findreplacedialog.sizeandposition.dat",
-            "openimportedmoduledialog.sizeandposition.dat",
-            "plugindialog.sizeandposition.dat",
-            "popupmenu.dat",
-            "popupmenudialog.sizeandposition.dat",
-            "preferencesdialog.sizeandposition.dat",
-            "recent_files.log",
-            "shortcutsdialog.sizeandposition.dat",
-            "toolbar.dat",
-            "toolbar.custom.icons.dat",
-            "toolbardialog.sizeandposition.dat"
-            #"windowsize.dat"
-        ]
-
-
-        for f in coredatfiles:
-            if os.path.exists(getsrcfile(f)):
-                shutil.copyfile(getsrcfile(f), getdstfile('dat/' + f))
-                leftfiles.remove(f)
-
-        f = ['drscript.dat', 'userpreferencesdirectory.dat']
-        for i in f:
-            if i in leftfiles:
-                shutil.copyfile(getsrcfile(i), getdstfile(i))
-                leftfiles.remove(i)
-
-        f = 'default.idx'
-        if os.path.exists (getsrcfile('plugins/' + f)):
-            shutil.copyfile(getsrcfile('plugins/' + f), getdstfile(f))
-
-        #rest are probably plugin dat files
-        lfiles = []
-        for f in leftfiles:
-            if os.path.isfile (getsrcfile(f)):
-                shutil.copyfile(getsrcfile(f), getdstfile('.plugins/dat/' + f))
-            else:
-                lfiles.append(f)
-
-        #files from plugins direcory
-        files = os.listdir(getsrcfile('plugins'))
-
-        for f in files:
-            if f.endswith('.py') or f.endswith('.idx'):
-                #put it into drplugins directory
-                shutil.copyfile(getsrcfile('plugins/' + f), getdstfile('drplugins/' + f))
-            elif f.endswith('.pyc'):
-                continue #ignore that file
-            elif f.endswith('shortcuts.dat'):
-                shutil.copyfile(getsrcfile('plugins/' + f), getdstfile('.plugins/shortcuts/' + f))
-            elif f.endswith('preferences.dat'):
-                shutil.copyfile(getsrcfile('plugins/' + f), getdstfile('.plugins/preferences/' + f))
-            elif os.path.isdir(getsrcfile('plugins/' + f)):
-                shutil.copytree(getsrcfile('plugins/' + f), getdstfile('.plugins/dat/' + f))
-            else:
-                shutil.copyfile(getsrcfile('plugins/' + f), getdstfile('.plugins/dat/' + f))
-
-        wx.MessageBox("Please install later the new plugins from Sourceforge.\nMost old ones are not compatible anymore.", "DrPython updated to 165 and newer", wx.ICON_INFORMATION)
-        wx.MessageBox("Please restart DrPython and download/install the new plugins.", "DrPython Update ready", wx.ICON_INFORMATION)
-    #Update to DrPython 165 and later end. can be removed in the future.
 
 #*******************************************************************************************************
 
@@ -4144,7 +3980,7 @@ class SysErrListener:
 def ShowErrAndRemoveErrFile (end=True):
     import wx
     if os.path.exists(err_file):
-        app = wx.App(0)
+        #app = wx.App(0)
         if end:
             answer = wx.MessageBox("Do you want to see the errors?\n(You can turn off that debug modus in preferences.)", "There were errors: Output is in" + err_file, wx.YES_NO)
         else:
@@ -4153,7 +3989,7 @@ def ShowErrAndRemoveErrFile (end=True):
             import  wx.lib.dialogs
             f = open (err_file)
             if not end:
-                wx.MessageBox("There were errors in previous startup!", "Show Errors", wx.ICON_EXCLAMATION)
+                wx.MessageBox("There were errors in previous startup!", "Show Errors", wx.OK)
             dlg = wx.lib.dialogs.ScrolledMessageDialog(None, f.read(), err_file + " File")
             dlg.ShowModal()
             dlg.Destroy()
@@ -4164,7 +4000,7 @@ def ShowErrAndRemoveErrFile (end=True):
                 os.remove (err_file)
                 if os.path.exists(out_file):
                     os.remove (out_file)
-        app.MainLoop()
+        #app.MainLoop()
 
 
 def main():
@@ -4176,13 +4012,13 @@ def main():
         if sys.argv[1].find('--r0') == 0:
             useredirecttofile = 0
             del sys.argv[1]
-    if os.path.exists(firsterr_file):
-        os.remove (firsterr_file)
-        ShowErrAndRemoveErrFile(False)
     if useredirecttofile:
         sys.stdout = SysOutListener()
         sys.stderr = SysErrListener()
     app = DrApp(0)
+    if os.path.exists(firsterr_file):
+        os.remove (firsterr_file)
+        ShowErrAndRemoveErrFile(False)
     if useredirecttofile:
         sys.stdout = SysOutListener()
         sys.stderr = SysErrListener()
@@ -4199,6 +4035,7 @@ def main():
                 except:
                     print "Error opening file %r" % f
     app.MainLoop()
+    app.Unbind(wx.EVT_ACTIVATE_APP) # needed for wxpython 2.9, else deadobject error, because of delivering event
     debugmodus = app.debugmodus
     if debugmodus:
         ShowErrAndRemoveErrFile()
