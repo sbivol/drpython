@@ -183,7 +183,7 @@ class drScriptMenu(drMenu):
         nritems = self.GetMenuItemCount()
         for x in range(nritems):
             self.Remove(self.GetMenuItems()[0].GetId())
-            
+
         self.scripts = []
         self.titles = []
         self.setupMenu()
@@ -362,7 +362,7 @@ class drScriptMenu(drMenu):
                 fname = filename[len(pth):]
                 if fname[0] == '/':
                     fname = fname[1:]
-            
+
             self.scripts.append(fname)
             self.titles.append(fname)
 

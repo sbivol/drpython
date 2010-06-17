@@ -412,6 +412,9 @@ EVT_DRPY_NEW
 
 EVT_DRPY_NEW_PROMPT
   (Posted at the end of DrFrame.OnNewPrompt).
+  
+EVT_DRPY_PROMPT_GOTO  
+  (Posted when a line in the prompt output is double clicked (can be evaluated for goto).
 
 Usage is as below:
 

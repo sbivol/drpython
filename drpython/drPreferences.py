@@ -524,7 +524,7 @@ class drPreferences:
         self.printtabwidth = 4
 
         #Documentation Settings
-        self.documentationbrowser = "mozilla"
+        self.documentationbrowser = "firefox"
         if self.platform_is_windows:
             self.documentationbrowser = "<os.startfile>"
         self.documentationpythonlocation = "http://www.python.org/doc/current/"

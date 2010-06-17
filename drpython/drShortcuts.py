@@ -242,7 +242,7 @@ def GetDefaultSTCShortcut(stcindex):
     ["Zoom In", ord('+'), "Control"],
     ["Zoom Out", ord('-'), "Control"]
     ][stcindex]
-    
+
     return (shortcut[2] + str(shortcut[1]))
 
 
@@ -603,6 +603,8 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
 
         #Docs
         elif(ShortcutNames[x] == "Help"):
+            if useDefault:
+                Shortcuts[x] = str(wx.WXK_F1)
             shortcutsActionArray.append(frame.OnViewHelp)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "View Python Docs"):

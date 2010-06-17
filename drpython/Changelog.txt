@@ -1,4 +1,11 @@
 <Release Number=3.11.2>
+  - added event EVT_DRPY_PROMPT_GOTO 
+  - use default "firefox" instead of "mozilla" for viewing html sites
+  - changed the function RemoveTrailingWhitespace (it was buggy)
+  - reduced flicker (viewing eol)
+  - default F1 as help
+</Release>
+<Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
   - new DrPython event EVT_DRPY_PROMPT_GOTO for use in plugins
   - fixed bug in self.SetCaretForeground: this does not affect wxPy 2.8, but 2.9
@@ -39,7 +46,7 @@
       2) Edit the file, but do not save it 3) Delete the file 4) Close drpython and answer Yes when asked5) Program crashes
       bug reported by Luca Falavigna - dktrkranz, 07/04/2008, thanks.
   - open python with cp1252 encoding => crash. no solution => workaround Messagebox and disable this
-  - statement in prompt with character above ascii 127 crashes the program; no solution => workaround (check 
+  - statement in prompt with character above ascii 127 crashes the program; no solution => workaround (check
       characters) Messagebox and disable this
 </Release>
 <Release Number=3.11.0>
@@ -85,7 +92,7 @@
       thanks Christopher Thoday (cthoday)
   - added encoding cp1252 (for open files and drFileDialog for opening files)
   - changed: different messagebox behaviour in find/replace linux/windows: should be the same behavour now
-  
+
 </Release>
 <Release Number=165>
 (FS) ... Franz Steinhauesler

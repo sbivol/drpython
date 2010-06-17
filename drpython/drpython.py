@@ -490,7 +490,7 @@ class DrFrame(wx.Frame):
         self.Bind(wx.EVT_MENU,  self.OnViewWxWidgetsDocs, id=self.ID_WXWIDGETS_DOCS)
         self.Bind(wx.EVT_MENU,  self.OnViewREHowtoDocs, id=self.ID_REHOWTO_DOCS)
         self.Bind(wx.EVT_MENU,  self.OnOpenWidgetInspector, id=self.ID_INSPECT_TOOL)
-        
+
         self.Bind(wx.EVT_MENU, self.DoBuiltIn, id=self.ID_COPY)
         self.Bind(wx.EVT_MENU, self.DoBuiltIn, id=self.ID_PASTE)
         self.Bind(wx.EVT_MENU, self.DoBuiltIn, id=self.ID_CUT)
@@ -638,7 +638,7 @@ class DrFrame(wx.Frame):
             ok = wx.YES
             stylemsgbox = wx.YES_NO
 
-            answer = wx.MessageBox(question, title, stylemsgbox | wx.ICON_QUESTION)
+        answer = wx.MessageBox(question, title, stylemsgbox | wx.ICON_QUESTION)
         return answer == ok
 
 
@@ -953,7 +953,7 @@ class DrFrame(wx.Frame):
         # end pydoc
 
         self.ID_INSPECT_TOOL = 1019
-        
+
         self.ID_NEXT_DOCUMENT = 801
         self.ID_PREVIOUS_DOCUMENT = 802
         self.ID_FIRST_DOCUMENT = 803
@@ -1082,7 +1082,7 @@ class DrFrame(wx.Frame):
         self.PLATFORM_IS_WIN = wx.Platform == '__WXMSW__' # (sys.platform == "win32") or #wx.PLATFORM_WINDOWS or wx.PLATFORM_WINDOWS
         self.PLATFORM_IS_GTK = wx.Platform == '__WXGTK__'
         self.PLATFORM_IS_MAC = wx.Platform == '__WXMAC__'
-        
+
         self.PLATFORM_OTHER = False
         if not self.PLATFORM_IS_WIN and not self.PLATFORM_IS_GTK and not self.PLATFORM_IS_MAC:
             self.PLATFORM_OTHER = True
@@ -1309,7 +1309,7 @@ class DrFrame(wx.Frame):
                 if self.prefs.debugmodus:
                     self.ShowMessage("Error Creating: " + f + "\nMaybe you don't have right access or harddisk is full" , "Recent Files Error")
                     self.AskExitingDrPython()
-                
+
         try:
             fin = open(f, 'r')
             s = fin.readline()
@@ -2058,8 +2058,8 @@ class DrFrame(wx.Frame):
         self.txtDocument.SetText(text)
         self.txtDocument.OnModified(None)
         wx.EndBusyCursor()
-        
-        
+
+
     def CenterCurrentLine(self, linenr):
         self.txtDocument.EnsureVisible(linenr)
         #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window
@@ -2069,7 +2069,7 @@ class DrFrame(wx.Frame):
             top = 0
         self.txtDocument.ScrollToLine(top)
         #self.txtDocument.GotoLine(linenr)
-        
+
 
     def OnGoTo(self, event):
         d = wx.TextEntryDialog(self, "Go To Line Number:", "DrPython - Go To", "")
@@ -2324,7 +2324,7 @@ class DrFrame(wx.Frame):
                     self.OpenFile(filename, True, editRecentFiles, encoding)
                 else:
                     self.OpenFile(filename, False, editRecentFiles, encoding)
-        
+
 
     def OnOpenRecentFile(self, event):
         recentmenuindex = event.GetId() - self.ID_RECENT_FILES_BASE
@@ -2380,7 +2380,7 @@ class DrFrame(wx.Frame):
         if self.prefs.defaultencoding == "cp1252":
             self.ShowMessage("Python Interpreter with encoding cp1252 not possible, otherwise the program crashes.\nPlease change the encoding in preferences for the python interpreter", "DrPython Error")
             return
-            
+
         self.ExecutePython()
 
     def OnRedo(self, event):
@@ -2723,7 +2723,7 @@ class DrFrame(wx.Frame):
             InspectionTool().Show(wnd, True)
         else:
             self.ShowMessage("Please switch on debug modus in preferences menu", "DrPython Error")
-            
+
 
     def OnToolBar(self, event):
         try:
@@ -3114,22 +3114,59 @@ class DrFrame(wx.Frame):
         #if self.prefs.docremovetrailingwhitespace and self.txtDocument.filetype != 1:
         if self.prefs.docremovetrailingwhitespace[self.txtDocument.filetype]:
 
-            text = self.txtDocumentArray[docPos].GetText()
+            # text = self.txtDocumentArray[docPos].GetText()
 
             #newtext, n = self.retrailingwhitespace.subn('', text)
 
             #patch, 23.03.2006:
-            newtext = re.sub(r"\s+[\n\r]+", lambda x: x.expand("\g<0>").lstrip(" \t\f\v"), text)
+            # newtext = re.sub(r"\s+[\n\r]+", lambda x: x.expand("\g<0>").lstrip(" \t\f\v"), text)
 
-            if newtext != text:
-                #save current line
-                curline = self.txtDocumentArray[docPos].GetCurrentLine()
-                self.txtDocumentArray[docPos].SetText(newtext)
-                #jump to saved current line
-                self.txtDocumentArray[docPos].GotoLine(curline)
-                self.SetStatusText("Removed trailing whitespaces", 2)
-            else:
+            # if newtext != text:
+                # #save current line
+                # curline = self.txtDocumentArray[docPos].GetCurrentLine()
+                # self.txtDocumentArray[docPos].SetText(newtext)
+                # #jump to saved current line
+                # self.txtDocumentArray[docPos].GotoLine(curline)
+                # self.SetStatusText("Removed trailing whitespaces", 2)
+            # else:
+                # self.SetStatusText("", 2)
+
+
+            eol = self.txtDocument.GetEndOfLineCharacter()
+            lines = self.txtDocument.GetText().split(eol)
+            new_lines = []
+            nr_lines = 0
+            nr_clines = 0
+            regex = re.compile('\s+' + eol, re.MULTILINE)
+
+            for line in lines:
+                nr_lines += 1
+                result = regex.search(line + eol)
+                if result is not None:
+                    end = result.start()
+                    nr_clines += 1
+                    new_lines.append (line [:end])
+                else:
+                    new_lines.append(line)
+
+            changed = False
+            if nr_clines > 0:
+            #    answer = wx.MessageBox("File %s has trailing Whitespaces\nCorrect?" % self.txtDocument.filename, "Remove trailing Whitespace", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
+            #file has trailing whitespaces
+                #if answer == wx.OK:
+                if 1:
+                    changed = True
+                    newtext = string.join(new_lines, eol)
+                    #save current line
+                    curline = self.txtDocument.GetCurrentLine()
+                    self.txtDocument.SetText(newtext)
+                    #jump to saved current line
+                    self.txtDocument.GotoLine(curline)
+                    self.SetStatusText("Removed trailing whitespaces", 2)
+            if not changed:
                 self.SetStatusText("", 2)
+
+
 
 
     def runcommand(self, command, statustext = "Running Command", pagetext="Prompt", redin="", redout = "", rederr=""):
@@ -3252,7 +3289,7 @@ class DrFrame(wx.Frame):
         #copy old finder limodou 2004/04/19
         oldfinder = self.txtDocumentArray[self.docPosition].Finder
         #end limodou
-        
+
         #save show eol and whitespace state
         try:
             prev_vieweol = self.txtDocument.GetViewEOL()
@@ -3261,12 +3298,14 @@ class DrFrame(wx.Frame):
             prev_vieweol = False
             prev_viewwhitespace = False
 
-        
+
         self.docPosition = number
         self.txtDocument = self.txtDocumentArray[self.docPosition]
-        
+
         #set from prev eol and whitespace state
-        self.txtDocument.SetViewEOL(prev_vieweol)
+        #flicker
+        if self.txtDocument.GetViewEOL() != prev_vieweol:
+            self.txtDocument.SetViewEOL(prev_vieweol)
         self.txtDocument.SetViewWhiteSpace(prev_viewwhitespace)
 
         #copy old finder limodou 2004/04/19
@@ -3303,7 +3342,7 @@ class DrFrame(wx.Frame):
             title += '[Modified]'
         if self.disableeventhandling:
             self.SetTitle(title)
-            
+
         self.txtDocument.IsActive = True
         self.txtDocument.targetPosition = number
         self.txtDocument.OnModified(None)
@@ -3841,7 +3880,7 @@ class DrFrame(wx.Frame):
         if self.prefs.debugmodus:
             self.helpmenu.AppendSeparator()
             self.helpmenu.Append(self.ID_INSPECT_TOOL, self.getmenulabel('&Inspect Tool'))
-            
+
         self.menuBar = wx.MenuBar()
         #ugly hack workaround
         #in linux, if there is a menu accelerator, the hotkeys are not working anymore.
