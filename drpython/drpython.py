@@ -1914,6 +1914,30 @@ class DrFrame(wx.Frame):
         d.Destroy()
         self.drscriptmenu.reloadscripts()
 
+    #for calling from plugins ord scripts
+    def OnRunScript(self, lookscript):
+        scriptindex = -1
+        lookindex = 0
+        for script in self.drscriptmenu.scripts:
+            if lookscript in script:
+                scriptindex = lookindex
+                break
+            lookindex += 1
+        if scriptindex == -1:
+            wx.MessageDialog(self, "'" + lookscript + "' not found", "Run DrScript", wx.ICON_EXCLAMATION).ShowModal()
+        else:
+            event = wx.KeyEvent()
+            event.SetId(self.ID_SCRIPT_BASE + scriptindex)
+            self.drscriptmenu.OnScript(event)
+
+    #for calling from plugins ord scripts
+    def OnRunPlugin(self, lookplugin):
+        if lookplugin in self.PluginShortcutFunctionNames:
+            index = self.PluginShortcutFunctionNames.index(lookplugin)
+            self.PluginShortcutFunctions[index](None)
+        else:
+            wx.MessageDialog(self, "'" + lookplugin + "' not found", "Run PluginFunction", wx.ICON_EXCLAMATION).ShowModal()
+
     def OnEnd(self, event):
         if self.txtPrompt.pid != -1:
             self.promptnotebook.SetPageImage(self.promptPosition, 2)

@@ -1,9 +1,11 @@
-<Release Number=3.11.2>
-  - added event EVT_DRPY_PROMPT_GOTO 
+<Release Number=3.11.3>
+  - added event EVT_DRPY_PROMPT_GOTO
   - use default "firefox" instead of "mozilla" for viewing html sites
   - changed the function RemoveTrailingWhitespace (it was buggy)
   - reduced flicker (viewing eol)
   - default F1 as help
+  - added OnRunPlugin
+  - added OnRunScript
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
