@@ -387,10 +387,10 @@ def Plugin(DrFrame):
                 DrFrame.txtDocument.SetFocus()
 
             positionmarkers = drPrefsFile.ExtractPreferenceFromText(text, "Document.Positionmarkers").split('\n')
-            
+
             DrFrame.PositionMarker_BOOKMARKMASK = 4
             DrFrame.PositionMarker_BOOKMARKNUMBER = 2
-            
+
             #print positionmarkers, len(positionmarkers), len(DrFrame.txtDocumentArray)
             for x in range(len(DrFrame.txtDocumentArray)):
                 #print x, positionmarkers[x], len(positionmarkers[x])
@@ -548,7 +548,7 @@ def Plugin(DrFrame):
                     if document.filename:
                         f.write(str(document.GetCurrentPos()) + '\n')
                 f.write("</Document.Positions>\n")
-                
+
                 f.write("<Document.Positionmarkers>")
                 for document in DrFrame.txtDocumentArray:
                     lineNo = -2
@@ -566,8 +566,8 @@ def Plugin(DrFrame):
                                     f.write(';')
                                 f.write(str(lineNo))
                 f.write("</Document.Positionmarkers>\n")
-                        
-                
+
+
 
             f.close()
         except:
@@ -586,7 +586,7 @@ def Plugin(DrFrame):
         except IOError:
             DrFrame.ShowMessage(("Error Writing: " + f), "Recent Sessions Error")
 
-    
+
     DrFrame.sessionwildcard = "DrPython Session File (*.dsf)|*.dsf|All Files (*)|*"
 
     SESSIONSLIGHT_ID_LOAD_SESSION = DrFrame.GetNewId()
@@ -656,7 +656,7 @@ def Plugin(DrFrame):
     CreateRecentSessionMenu()
 
     DrFrame.LoadPluginShortcuts('SessionsLight')
-    
+
     DrFrame.sessionmenu = wx.Menu()
 
     DrFrame.sessionmenu.Append(SESSIONSLIGHT_ID_LOAD_SESSION,

@@ -1,3 +1,9 @@
+SessionsLight 0.0.4:
+  - saves positions
+
+SessionsLight 0.0.3:
+  - bug fixes
+
 SessionsLight 0.0.2:
   - updated to wxPyhton 2.8 unicode and Drpython 1.65
       (use userdatadir, pluginspreferences and pluginshortcuts to store datas)
@@ -10,7 +16,7 @@ SessionsLight 0.0.1, 31.01.2005:
   - remove create/destroy recentfilemenu (as of DrPython 3.9.5)
   - if session folder do not exist, it is created then
   - double entries in rectent sessions avoided.
-  
+
 SessionsLight 0.0.0, 13.11.2004:
   - removed args and folding data
   - last active Session is saved
@@ -18,9 +24,9 @@ SessionsLight 0.0.0, 13.11.2004:
   - if change session, it is asked to store the previous open one
       and the active session is shown in the fileopen dialog
   - if some files are missing, and active document > txtDocumentArray => setto document 0
-  
-(Before the plugin was "Sessions":  
-  
+
+(Before the plugin was "Sessions":
+
 For Version 1.0.3:
 Bugs Fixed:
 Checks for untitled files when saving (Bug-Report, thanks  Franz Steinhausler).
@@ -35,12 +41,11 @@ Bugs Fixed:
 Removed some superfluous code.
 Fixed farray errors saving session.
 fixed error loading folding state (bug-report with fix, thanks Franz Steinhausler).
-	
+
 Changes:
 Uses DrScrolledMessageDialog
 Session now Saves Find History
 Added AutoSave.
 Added Clear Recent Sessions
 Added Preferences:
-	AutoSave, Find History, Recent Sessions Limit.
-  
+  AutoSave, Find History, Recent Sessions Limit.
