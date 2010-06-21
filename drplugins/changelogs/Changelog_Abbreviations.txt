@@ -1,6 +1,6 @@
 Version 0.0.3, 07. Apr.2005, Franz Steinhaeusler:
   07.04.2007: update for wxPython 2.8 and DrPython 1.65.
-  
+
 Version 0.0.2, 21.01.2005, Franz Steinhaeusler:
   - updated for DrPython 3.9.1
       (replaced homedirectory with userpreferencesdirectory,
@@ -15,7 +15,7 @@ Version 0.0.1, 14.12.2004, Franz Steinhaeusler:
   - recognize change of abbreviations file and tries to reload it (show abbreviations and insert abbreviations)
   - # first line: replace with "##" (only for first word)
   - if you need '=' in abbreviation, type in '=='
-  - added some syntax check for the abbreviations file 
+  - added some syntax check for the abbreviations file
       (double cursor pos, '=' delimiter available, check for duplicate abbreviation entries)
   - internally: replaced find with regex
   - fixed bug with '||' entries (replace them with '|' and correct the target cursor position
@@ -26,16 +26,16 @@ Version 0.0.0, 12.12.2004, Franz Steinhaeusler:
 
 Franz Steinhaeusler, 11.12.2004:
   - readme abbreviations: concept
-  
+
   - cascade editmenu
   - to simplify the transititon from scite, abbrev.properties can be used
   - use only one option (scite compatible)
-  
-  3 functions: 
-    complete abbreviations (ctrl-b in scite), 
+
+  3 functions:
+    complete abbreviations (ctrl-b in scite),
     show abbreviations (ctrl-shift-r in scite)
     edit abbreviations file
-    
+
     ignorge comment line (starts with #=
     scite files lesen (kompatibel)
     set cursor at '|' position
@@ -44,17 +44,17 @@ Franz Steinhaeusler, 11.12.2004:
     - || to insert |
   example main
     main=int main(int argc, char *argv[]) {\n|\n}
-  
-  changes to scite (make those options; default Scite behavior): 
+
+  changes to scite (make those options; default Scite behavior):
   1) use listctrl: shows abbreviation and expanded string, sort alphabetically
   2) option: only expand if the word match:
     a) only: void main<here expansion> (I prefer)
     b) in Scite also mymain<here expansion>
-  3) a) scite: only if all characters are present: 
+  3) a) scite: only if all characters are present:
       mai<here expansion> no expansion
      b) I prefer: It should also expand and clear the "mai"
-  4) cannot complete: 
-    a) open dialog box, try to jump to possible extension in the Abbreviastionlistbox 
+  4) cannot complete:
+    a) open dialog box, try to jump to possible extension in the Abbreviastionlistbox
       (same as "show abbreviations"),
     b) (Scite) do nothing
 
