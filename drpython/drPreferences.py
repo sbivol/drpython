@@ -345,7 +345,7 @@ class drPreferences:
         else:
             defaultfont0="Courier 10 Pitch" #monospaced
             defaultfont1="Sans" #proportional
-        
+
         #check if those fonts exists, else use system default
         FontList = wx.FontEnumerator().GetFacenames()
         defaultfont = self.frame.GetFont().GetFaceName()
@@ -353,7 +353,7 @@ class drPreferences:
             defaultfont0=defaultfont
         if defaultfont1 not in FontList:
             defaultfont1=defaultfont
-        
+
         self.PythonStyleDictionary[0] = "fore:#000000,back:#FFFFFF,size:10,face:%s" %defaultfont0
         self.PythonStyleDictionary[1] = "fore:#000000,back:#82AEE3,size:10,face:%s" %defaultfont1
         self.PythonStyleDictionary[2] = "fore:#FF6400,back:#98D3FF,size:10,face:%s" %defaultfont0
@@ -508,13 +508,13 @@ class drPreferences:
         #Bookmarks Settings
         self.bookmarksstyle = "fore:#000000,back:#FFFFFF,size:12,face:%s,bold" %defaultfont1
         preferencesdirectory = self.frame.preferencesdirectory
-        
+
         #Plugins Settings
         self.pluginsdirectory = os.path.join(preferencesdirectory, 'drplugins').replace ('\\', "/")
 
         #DrScript Settings
         self.drscriptsdirectory = os.path.join(preferencesdirectory, 'drscripts').replace ('\\', "/")
-        
+
         self.drscriptstyle = "fore:#000000,back:#FFFFFF,size:12,face:%s,bold" %defaultfont1
         self.drscriptloadexamples = 1
 
@@ -529,7 +529,7 @@ class drPreferences:
             self.documentationbrowser = "<os.startfile>"
         self.documentationpythonlocation = "http://www.python.org/doc/current/"
         self.documentationwxwidgetslocation = "http://www.wxwidgets.org/docs.htm"
-        self.documentationrehowtolocation = "http://www.amk.ca/python/howto/regex/"
+        self.documentationrehowtolocation = "http://docs.python.org/howto/regex.html"
 
     def __getitem__(self, key):
         k = key.find('[')
@@ -566,4 +566,3 @@ class drPreferences:
             for Preference in prefsdictionary[Entry]:
                 self[Preference[0]] = target[Preference[0]]
         wx.GetApp().debugmodus = self['debugmodus']
-                

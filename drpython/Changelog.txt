@@ -6,6 +6,7 @@
   - default F1 as help
   - added OnRunPlugin
   - added OnRunScript
+  - updated regexp url
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
