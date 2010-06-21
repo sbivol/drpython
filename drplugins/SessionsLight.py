@@ -383,7 +383,26 @@ def Plugin(DrFrame):
                     x = x + 1
                 #/Document Positions
 
+
                 DrFrame.txtDocument.SetFocus()
+
+            positionmarkers = drPrefsFile.ExtractPreferenceFromText(text, "Document.Positionmarkers").split('\n')
+            
+            DrFrame.PositionMarker_BOOKMARKMASK = 4
+            DrFrame.PositionMarker_BOOKMARKNUMBER = 2
+            
+            #print positionmarkers, len(positionmarkers), len(DrFrame.txtDocumentArray)
+            for x in range(len(DrFrame.txtDocumentArray)):
+                #print x, positionmarkers[x], len(positionmarkers[x])
+                if positionmarkers[x]:
+                    for singlemarker in positionmarkers[x].split(";"):
+                        DrFrame.txtDocumentArray[x].MarkerDefine(DrFrame.PositionMarker_BOOKMARKNUMBER, wx.stc.STC_MARK_ARROW, 'blue', 'blue')
+                        lineNo = int(singlemarker)
+                        DrFrame.txtDocumentArray[x].MarkerAdd(lineNo, DrFrame.PositionMarker_BOOKMARKNUMBER)
+                        DrFrame.SetStatusText("Position marker added at line %s"% str(lineNo+1), 2)
+                        #print "sing", singlemarker, int(singlemarker)
+
+
 
             if ignoreAuto:
                 if DrFrame.SessionsLight_recentsessions.count(sessionfile) != 0:
@@ -529,6 +548,26 @@ def Plugin(DrFrame):
                     if document.filename:
                         f.write(str(document.GetCurrentPos()) + '\n')
                 f.write("</Document.Positions>\n")
+                
+                f.write("<Document.Positionmarkers>")
+                for document in DrFrame.txtDocumentArray:
+                    lineNo = -2
+                    if document.filename:
+                        first = True
+                        while True:
+                            lineNo = document.MarkerNext(lineNo + 1, DrFrame.PositionMarker_BOOKMARKMASK)
+                            if lineNo == -1:
+                                f.write('\n')
+                                break
+                            else:
+                                if first:
+                                    first = False
+                                else:
+                                    f.write(';')
+                                f.write(str(lineNo))
+                f.write("</Document.Positionmarkers>\n")
+                        
+                
 
             f.close()
         except:

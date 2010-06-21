@@ -138,6 +138,7 @@ def Plugin(DrFrame):
         nr_lines = 0
         nr_clines = 0
         regex = re.compile('\s+' + eol, re.MULTILINE)
+        #regex = re.compile(' +' + eol, re.MULTILINE)
 
         for line in lines:
             nr_lines += 1
@@ -151,8 +152,9 @@ def Plugin(DrFrame):
 
         #file has trailing whitespaces
         if nr_clines > 0:
-            answer = wx.MessageBox("File %s has tr ailing Whitespaces\nCorrect?" % self.txtDocument.filename, "Remove trailing Whitespace", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
-            if answer == wx.OK:
+            #answer = wx.MessageBox("File %s has trailing Whitespaces\nCorrect?" % self.txtDocument.filename, "Remove trailing Whitespace", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
+            #if answer == wx.OK:
+            if 1:
                 newtext = string.join(new_lines, eol)
                 #save current line
                 curline = self.txtDocument.GetCurrentLine()

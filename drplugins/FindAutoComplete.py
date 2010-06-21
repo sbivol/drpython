@@ -647,11 +647,18 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
             event.Skip()
 
         def EvtText (self, event):
+            
+            return
+        
+            print "evt text"
+            #problem: kommt zweimal da herein; momentan keine Loesung
             if self._ignoreChange:
+                print "evt1"
                 self._ignoreChange = False
                 #event.Skip()
                 return
             if self.delete:
+                print "evt2"
                 event.Skip()
                 return
 
@@ -670,14 +677,17 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
                         self.firstbs = False
 
             cBoxLen = len (self.GetValue())
+            print cBoxLen
             if cBoxLen > 0:
                 cnt = self.GetCount()
                 for i in range (cnt):
                     s = self.GetClientData(i)
+                    #print s, " ", self.GetValue()
                     #this causes problems
                     #if s[:cBoxLen].lower() == self.GetValue().lower():
                     if s[:cBoxLen] == self.GetValue():
                         self._ignoreChange = True
+                        print "Set Value", s
                         self.SetValue(s)
                         self.SetInsertionPoint(cBoxLen)
                         #self.SetMark (cBoxLen, len (s))

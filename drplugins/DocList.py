@@ -186,6 +186,7 @@ def Plugin(DrFrame):
             if found:
                 self.SetItemState(firstindex, 0, wx.LIST_STATE_SELECTED) #deselect
                 self.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED) #select and focus
+                self.EnsureVisible(newindex)
 
     class drDocumentListDialog(wx.Dialog):
         def __init__(self, parent, id, title):
