@@ -22,6 +22,7 @@
 
 #Regular Expression Dialog
 
+import os
 import re
 import wx
 import drScrolledMessageDialog
@@ -102,6 +103,10 @@ class drRegularExpressionDialog(wx.Frame):
         self.defaultdirectory = self.drpyframe.prefs.defaultdirectory
         self.enablefeedback = self.drpyframe.prefs.enablefeedback
         self.filedialogparent = self.drpyframe
+        self.regdatdirectory = os.path.join(self.drpyframe.datdirectory, 'regex')
+        if not os.path.exists(self.regdatdirectory):
+            os.mkdir(self.regdatdirectory)
+
         #end of uglpy part of code
 
         FileMenu = wx.Menu()
@@ -338,11 +343,11 @@ class drRegularExpressionDialog(wx.Frame):
 
     def OnLoad(self, event):
         dlg = drFileDialog.FileDialog(self.filedialogparent, "Load Regular Expression From", wildcard)
-        if self.defaultdirectory:
+        if self.regdatdirectory:
             try:
-                dlg.SetDirectory(self.defaultdirectory)
+                dlg.SetDirectory(self.regdatdirectory)
             except:
-                drScrolledMessageDialog.ShowMessage(self, ("Error Setting Default Directory To: " + self.defaultdirectory), "DrPython Error")
+                drScrolledMessageDialog.ShowMessage(self, ("Error Setting Default Directory To: " + self.regdatdirectory), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
             refile = dlg.GetPath().replace("\\", "/")
             try:
@@ -362,11 +367,11 @@ class drRegularExpressionDialog(wx.Frame):
 
     def OnSave(self, event):
         dlg = drFileDialog.FileDialog(self.filedialogparent, "Save Regular Expression As", wildcard, IsASaveDialog=True)
-        if self.defaultdirectory:
+        if self.regdatdirectory:
             try:
-                dlg.SetDirectory(self.defaultdirectory)
+                dlg.SetDirectory(self.regdatdirectory)
             except:
-                drScrolledMessageDialog.ShowMessage(self, ("Error Setting Default Directory To: " + self.defaultdirectory), "DrPython Error")
+                drScrolledMessageDialog.ShowMessage(self, ("Error Setting Default Directory To: " + self.regdatdirectory), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
             refile = dlg.GetPath().replace("\\", "/")
             try:

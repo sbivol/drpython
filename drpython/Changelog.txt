@@ -7,6 +7,7 @@
   - added OnRunPlugin
   - added OnRunScript
   - updated regexp url
+  - own file directory for stored reg expressions.  
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
