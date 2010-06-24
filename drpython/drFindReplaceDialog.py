@@ -576,9 +576,15 @@ class drFinder:
 
         oldtext = self.stc.GetText()
         if not prompt:
-            newtext, x = regularexpression.subn(replacetext, oldtext[self.targetStart:self.targetEnd])
+            pos = self.stc.GetCurrentPos()
+            newtext, x = regularexpression.subn(replacetext, oldtext[self.findpos:self.targetEnd])
+            if x == 0:
+                drScrolledMessageDialog.ShowMessage(self.parent, 'Regular Expression: \'' + findtext + '\' not found - Nothing replaced', "DrPython Regular Expression Replace")
+            else:
+                self.parent.SetStatusText( str(x) + ' times  regular expresions replaced', 2)
 
-            self.stc.SetText(oldtext[0:self.targetStart] + newtext + oldtext[self.targetEnd:])
+            self.stc.SetText(oldtext[0:self.findpos] + newtext + oldtext[self.targetEnd:])
+            self.stc.SetSelection(pos, pos)
         else:
             matchedtext = regularexpression.search(self.stc.GetText()[self.findpos:self.targetEnd])
 

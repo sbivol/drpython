@@ -11,6 +11,7 @@
   - bug in RectandleReplaceAll fixed
   - drscript: scriptfname as member variable (for access from scripts)
   - removed member variable DrScript from DrFrame (no use)
+  - fixed reg ex replacement with no prompt and more infos  
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
