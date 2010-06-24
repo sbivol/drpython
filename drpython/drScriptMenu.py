@@ -484,19 +484,19 @@ class drScriptMenu(drMenu):
     def OnScript(self, event):
         scriptindex = event.GetId() - self.ID_SCRIPT_BASE
 
-        scriptfname = self.scripts[scriptindex]
+        self.scriptfname = self.scripts[scriptindex]
         #relativ path? => complete script filename
-        if not os.path.isabs(scriptfname):
-            scriptfname = os.path.join(self.parent.drscriptsdirectory, scriptfname)
+        if not os.path.isabs(self.scriptfname):
+            self.scriptfname = os.path.join(self.parent.drscriptsdirectory, self.scriptfname)
 
-        f = open(scriptfname, 'r')
+        f = open(self.scriptfname, 'r')
         scripttext = f.read()
         f.close()
 
         if scripttext.find("DrFilename") > -1:
             scripttext = scripttext.replace("DrFilename", "self.parent.txtDocument.filename")
-        if scripttext.find("DrScript") > -1:
-            scripttext = scripttext.replace("DrScript", "self.parent.DrScript")
+        #if scripttext.find("DrScript") > -1:
+        #    scripttext = scripttext.replace("DrScript", "self.parent.DrScript")
         if scripttext.find("DrDocument") > -1:
             scripttext = scripttext.replace("DrDocument", "self.parent.txtDocument")
         if scripttext.find("DrPrompt") > -1:
@@ -505,7 +505,7 @@ class drScriptMenu(drMenu):
             scripttext = scripttext.replace("DrFrame", "self.parent")
 
         try:
-            code = compile((scripttext + '\n'), scriptfname, 'exec')
+            code = compile((scripttext + '\n'), self.scriptfname, 'exec')
         except:
             drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling script."),
                 "Error", wx.DefaultPosition, wx.Size(550,300))

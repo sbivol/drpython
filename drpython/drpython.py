@@ -130,7 +130,7 @@ class DrFrame(wx.Frame):
 
         self.lastprogargs = ""
 
-        self.DrScript = drObject()
+        #self.DrScript = drObject()
         #self.DrPlugins = drObject()
 
         self.Printer = DrPrinter(self)

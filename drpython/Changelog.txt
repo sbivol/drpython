@@ -8,6 +8,9 @@
   - added OnRunScript
   - updated regexp url
   - own file directory for stored reg expressions.  
+  - bug in RectandleReplaceAll fixed
+  - drscript: scriptfname as member variable (for access from scripts)
+  - removed member variable DrScript from DrFrame (no use)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

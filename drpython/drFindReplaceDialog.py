@@ -91,7 +91,7 @@ class drFinder:
                 else:
                     msg = 'End of document reached: "' + findtext + '".\nStart again from the beginning?'
                     fpos =  self.targetStart
-                
+
                 #ugly hack: on windows you can escape with ESC, on gtk it is the other side
                 if self.parent.PLATFORM_IS_WIN:
                     ok = wx.OK
@@ -114,7 +114,7 @@ class drFinder:
                 else:
                     self.stc.GotoPos(prev)
                 return
-            
+
         if self.parent.prefs.docfolding:
             self.stc.EnsureVisible(self.stc.LineFromPosition(self.findpos))
 
@@ -173,7 +173,7 @@ class drFinder:
                     answer = ok
                 else:
                     answer = wx.MessageBox('End of document reached: "' + findtext + '".\nStart again from the beginning?', "DrPython Find", stylemsgbox | wx.ICON_QUESTION)
-                
+
                 if answer == ok:
                     self.stc.GotoPos(self.findpos)
                     self.DoFindNext()
@@ -452,6 +452,7 @@ class drFinder:
 
         if not matchcase:
             targetText = targetText.lower()
+            findtext = findtext.lower()
 
         eolchar = self.stc.GetEndOfLineCharacter()
 

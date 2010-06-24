@@ -73,8 +73,8 @@ class drDynamicDrScriptDialog(wx.Dialog):
         value = self.txtScript.GetText()
         if value.find("DrFilename") > -1:
             value = value.replace("DrFilename", "self.parent.txtDocument.filename")
-        if value.find("DrScript") > -1:
-            value = value.replace("DrScript", "self.parent.DrScript")
+        #if value.find("DrScript") > -1:
+        #    value = value.replace("DrScript", "self.parent.DrScript")
         if value.find("DrDocument") > -1:
             value = value.replace("DrDocument", "self.parent.txtDocument")
         if value.find("DrPrompt") > -1:
