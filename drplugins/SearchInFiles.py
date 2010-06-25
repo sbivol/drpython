@@ -1128,14 +1128,17 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.btnDetail = wx.Button(self, self.ID_DETAIL, "&Detail", size = (90, -1))
         self.btnSelect = wx.Button(self, self.ID_SELECT, "Selec&t", size = (90, -1))
         if IsReplace:
-            self.btnUndo = wx.Button(self, self.ID_UNDO_REPLACE, "Undo &Replace", size = (90, -1))
+            self.btnUndo = wx.Button(self, self.ID_UNDO_REPLACE, "U&ndo Replace", size = (90, -1))
         self.btnCancel = wx.Button(self, wx.ID_CANCEL, "&Close", size = (90, -1))
 
         #Prefs
         if IsReplace:
-            self.chkRegularExpression.SetValue(1)
-            self.chkRegularExpression.Enable(0)
-            self.btnCreateRE.Enable(1)
+            #self.chkRegularExpression.SetValue(1)
+            #self.chkRegularExpression.Enable(0)
+            #self.btnCreateRE.Enable(1)
+
+            self.chkRegularExpression.SetValue(grandparent.SEARCHINFILESPREFSregularexpression)
+            self.btnCreateRE.Enable(grandparent.SEARCHINFILESPREFSregularexpression)
         else:
             self.chkRegularExpression.SetValue(grandparent.SEARCHINFILESPREFSregularexpression)
             self.btnCreateRE.Enable(grandparent.SEARCHINFILESPREFSregularexpression)
@@ -1900,33 +1903,38 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         self.filelist = []
         case = self.chkMatchCase.GetValue()
-        if self.chkRegularExpression.GetValue():
-            if case:
-                x = 0
+        #if self.chkRegularExpression.GetValue():
+        if case:
+            x = 0
+        else:
+            x = re.IGNORECASE
+
+        findstring = self.cBoxSearchFor.GetValue()
+        if not self.chkRegularExpression.GetValue():
+            findstring = re.escape(findstring)
+
+        finder = re.compile(findstring, x)
+
+        if self.chkPromptOnReplace.GetValue():
+            frame = self.parent
+        else:
+            frame = None
+        self.replacetrail = []
+
+        for i in self.directories:
+            if os.path.exists(i):
+                self.replace_abort = False
+
+                fl, rt = self.runDirReplaceRE(finder, self.cBoxReplaceWith.GetValue(), i, os.listdir(i), self.q,
+                            self.subdir, frame, self.grandparent.SEARCHINFILESPREFSbackupbeforereplace)
+                self.filelist += fl
+                self.replacetrail += rt
             else:
-                x = re.IGNORECASE
-            finder = re.compile(self.cBoxSearchFor.GetValue(), x)
+                self.grandparent.ShowMessage ('Directory %s does not exist.' % i, "Note")
+                self.should_append_history = False
 
-            if self.chkPromptOnReplace.GetValue():
-                frame = self.parent
-            else:
-                frame = None
-            self.replacetrail = []
-
-            for i in self.directories:
-                if os.path.exists(i):
-                    self.replace_abort = False
-
-                    fl, rt = self.runDirReplaceRE(finder, self.cBoxReplaceWith.GetValue(), i, os.listdir(i), self.q,
-                                self.subdir, frame, self.grandparent.SEARCHINFILESPREFSbackupbeforereplace)
-                    self.filelist += fl
-                    self.replacetrail += rt
-                else:
-                    self.grandparent.ShowMessage ('Directory %s does not exist.' % i, "Note")
-                    self.should_append_history = False
-
-            self.filetrail = self.filelist
-            self.replacetext = self.cBoxReplaceWith.GetValue()
+        self.filetrail = self.filelist
+        self.replacetext = self.cBoxReplaceWith.GetValue()
 
 
     def DoReplace (self):
@@ -2356,6 +2364,10 @@ class drFindReplaceInFilesPanel(wx.Panel):
         l = len(dir_data)
         x = 0
 
+        if not self.chkRegularExpression.GetValue():
+            #replacetext = re.escape(replacetext)
+            replacetext = replacetext.replace("\\", "\\\\")
+
         targets = []
         matches = []
         #For each entry in the directory, see if it matches.
@@ -2424,10 +2436,28 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                             item = None
                                     results = items
                                 if (frameprompt is None) or answer == 1:
-                                    starter = 0
-                                    for result in results:
-                                        text = text[:result.start()+starter] + replacetext + text[result.end()+starter:]
-                                        starter = starter + len(replacetext) - (result.end() - result.start())
+                                    if frameprompt is None:
+                                        text, x = finder.subn(replacetext, text)
+                                        #todo append x and filename to list, to display at the end
+                                    else: # prompt with answer yes
+                                        starter = 0
+                                        for result in results:
+                                            #### orig
+                                            #text = text[:result.start()+starter] + replacetext + text[result.end()+starter:]
+                                            #starter = starter + len(replacetext) - (result.end() - result.start())
+                                            #### orig end
+                                            start = result.start()+starter
+                                            end = result.end()+starter
+                                            textbefore = text[:start]
+                                            textafter = text[end:]
+                                            origtext = text [start:end]
+                                            #newtext = re.sub(("ab", "de", origtext
+                                            newtext = finder.sub(replacetext, origtext)
+                                            diff = len(newtext) - len(origtext)
+                                            text = textbefore + newtext + textafter
+
+                                            starter = starter + diff
+
                                     if backupfiles:
                                         shutil.copyfile(filename, filename+".bak")
                                     f = file(filename, 'wb')
