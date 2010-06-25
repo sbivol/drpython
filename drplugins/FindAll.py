@@ -90,7 +90,7 @@ class drFindAllDialog(drFindReplaceDialog.drFindReplaceDialog):
 
     if self.chkRegularExpression.GetValue():
       case = 0
-      if not matchcase:
+      if not self.chkMatchCase.GetValue():
         case = re.IGNORECASE
 
       finder = re.compile(findtext, case | re.MULTILINE)
@@ -106,14 +106,17 @@ class drFindAllDialog(drFindReplaceDialog.drFindReplaceDialog):
           items = []
           while item is not None:
             if item.group():
-              self.stc.FindAll.AppendResult(self.stc.LineFromPosition(item.start()), item.group())
+              line=self.stc.LineFromPosition(item.start())
+              buff=self.stc.GetLineRaw(line).strip()
+              self.stc.FindAll.AppendResult(item.start(), buff, item.group())
+              #self.stc.FindAll.AppendResult(item.start(), self.stc.LineFromPosition(item.start()), item.group())
             try:
               item = t.next()
             except:
               item = None
     else:
       endpos = self.stc.GetLength()
-    
+
       l = len(findtext)
       i = self.stc.FindText(0, endpos, findtext, findflags)
       last = 0
