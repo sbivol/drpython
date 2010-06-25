@@ -84,7 +84,7 @@ import  wx.gizmos   as  gizmos
 
 
 def OnAbout(DrFrame):
-    Version = '1.3.4'
+    Version = '1.3.5'
     NameAndVersion = "SearchInFiles:\n\nVersion: %s\n" % Version
     AboutString = NameAndVersion + \
     "Original (1.0.0) by Daniel Pozmanter\n\nReleased under the GPL.\n\
@@ -572,25 +572,25 @@ class ComboBoxEditDialog(wx.Dialog):
 
         v_sizer = wx.BoxSizer (wx.VERTICAL)
         v_sizer.Add (elb, wx.ID_ANY, wx.GROW|wx.ALL, 5)
-    
+
         line = wx.StaticLine (self, wx.ID_ANY,
           size=(20, -1), style=wx.LI_HORIZONTAL)
-    
+
         v_sizer.Add (line, 0, wx.GROW|wx.ALL, 5)
-    
+
         btn_sizer = wx.StdDialogButtonSizer()
-    
+
         btn_sizer.AddButton(btnCancel)
         btn_sizer.AddButton(btnOk)
         btn_sizer.Realize()
-    
+
         v_sizer.Add(btn_sizer, 0, wx.ALIGN_CENTER_HORIZONTAL|wx.ALL, 5)
-    
+
         self.SetSizer(v_sizer)
         #v_sizer.Fit(self)
         self.SetSize((350, 250))
         self.SetMinSize((350, 250))
-        
+
         self.elb.GetListCtrl().SetFocus()
         #wx.CallAfter (self.elb.GetListCtrl().Select, 2)
         btnOk.SetDefault()
@@ -599,7 +599,7 @@ class ComboBoxEditDialog(wx.Dialog):
         #rewrite
         self.GetParent().parent.SearchInFiles_favoritenames = self.elb.GetStrings()
         #print self.GetParent().parent.SearchInFiles_favoritenames
-        
+
     def OnbtnClose(self, event):
         """Close the dialog."""
         self.rewrite_list()
@@ -775,7 +775,7 @@ class ViewStc(wx.stc.StyledTextCtrl):
             #eventuell weiterbewegt: look for fitting linenr
             for i in range(self.GetLineCount()):
                 line = self.GetLine (i)
-                
+
                 try:
                     linenr = int (line[0:line.find (':')])
                 except:
@@ -1770,7 +1770,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 old = self.grandparent.txtDocument.filename
                 filename = fname
                 self.grandparent.OpenOrSwitchToFile(filename, editRecentFiles=False)
-                
+
 #                if (len(old) > 0) or self.grandparent.txtDocument.GetModify():
 #                    self.grandparent.OpenFile(filename, True)
 #                else:
@@ -1982,7 +1982,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
             self.statusBar.SetStatusText("%d Files total"  % self.SearchInFiles_count, 2)
             self.statusBar.SetStatusText("", 1)
         self.SetSearchResultandHistory ()
-        
+
 
 
     def thousand_separate(self, strValue, cDelimiter = '.'):
@@ -2434,7 +2434,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                     f.write(text)
                                     f.close()
                                     targets.append(results)
-                                    matches.append(filename)
+                                    matches.append([filename, len(results)])
 
 
                     except:
@@ -2646,16 +2646,16 @@ class drFindReplaceInFilesPanel(wx.Panel):
 class drFindReplaceInFilesFrame(wx.Frame):
 
     def __init__(self, parent, id, title, IsReplace = 0, name =''):
-        
+
         height = 420
         if not parent.PLATFORM_IS_WIN:
             height = 480 #suggestion from Dan (thanks) for GTK or Linux
-        
+
         if IsReplace:
             height = 570
             if not parent.PLATFORM_IS_WIN:
                 height = 640 #hope, this is sufficient for linux
-        
+
         wx.Frame.__init__(self, parent, id, title, wx.Point(50, 50), wx.Size(740, height), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER | wx.MINIMIZE_BOX, name)
         #(as option) call with parameter wx.FRAME_FLOAT_ON_PARENT (non modal frame)
         try:
@@ -2673,11 +2673,11 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.ID_VIEW = wx.NewId()
         self.ID_EDIT = wx.NewId()
         self.ID_CURRENTFILES = wx.NewId()
-        
+
         self.ID_ADDTOFAVORIT = wx.NewId()
         self.ID_INSERTFAVORIT = wx.NewId()
         self.ID_EDITFAVORITS = wx.NewId()
-        
+
         self.ID_ABOUT = wx.NewId()
         self.ID_HELP = wx.NewId()
 
@@ -2729,7 +2729,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.Bind(wx.EVT_MENU,  self.OnInsertFavorit, id = self.ID_INSERTFAVORIT)
         self.Bind(wx.EVT_MENU,  self.OnAddtoFavorit, id = self.ID_ADDTOFAVORIT)
         self.Bind(wx.EVT_MENU,  self.OnEditFavorits, id = self.ID_EDITFAVORITS)
-        
+
         self.Bind(wx.EVT_MENU,  self.OnView, id = self.ID_VIEW)
 
         #wxpython bug? workaround: on the first onsize, the client data width is not correct
@@ -2775,7 +2775,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
             return
         self.parent.SearchInFiles_favoritenames.append(s)
         wx.MessageBox(self.panel.cBoxDirectory.GetValue(), "Added to Favorites:", wx.OK | wx.ICON_EXCLAMATION)
-    
+
     def OnEditFavorits(self, event):
         #print self.parent.SearchInFiles_favoritenames
         dlg = ComboBoxEditDialog(self, choices = self.parent.SearchInFiles_favoritenames)
