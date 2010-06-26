@@ -58,6 +58,13 @@ class drFindAllDialog(drFindReplaceDialog.drFindReplaceDialog):
     self.chkFindBackwards.Enable(False)
     self.chkFromCursor.Enable(False)
 
+    if self.stc.GetSelectionStart() < self.stc.GetSelectionEnd():
+        self.SetFindString(self.stc.GetSelectedText())
+    elif self.parent.prefs.findreplaceundercursor:
+        pos = self.stc.GetCurrentPos()
+        self.SetFindString(self.stc.GetTextRange(self.stc.WordStartPosition(pos, 1), self.stc.WordEndPosition(pos, 1)))
+
+
   def OnbtnFind(self, event):
     self.Show(0)
     text = self.stc.GetText()
