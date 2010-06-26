@@ -1913,7 +1913,11 @@ class drFindReplaceInFilesPanel(wx.Panel):
         if not self.chkRegularExpression.GetValue():
             findstring = re.escape(findstring)
 
-        finder = re.compile(findstring, x)
+        try:
+            finder = re.compile(findstring, x)
+        except:
+            self.grandparent.ShowMessage ('Problem compiling Regular Expression.', "Error")
+            return
 
         if self.chkPromptOnReplace.GetValue():
             frame = self.parent
