@@ -145,8 +145,9 @@ def Plugin(DrFrame):
                 if self.txtDocumentArray[x].GetModify():
                     if self.txtDocumentArray[x].filename:
                         self.SaveFile(x)
+                        needsetdocumento = True
                 x += 1
-            self.setDocumentTo(oldpos)
+            # self.setDocumentTo(oldpos)
 
             #DrFrame.OnSaveAll(None)
             #DrFrame.prefs.promptonsaveall = promptonsaveall
