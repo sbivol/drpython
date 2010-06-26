@@ -303,11 +303,19 @@ class drFinder:
                 else:
                     msg = 'End of document reached: "' + findtext + '".\nStart again from the beginning?'
                     self.findpos = self.targetStart
-                if self.parent.prefs.findreplaceautowrap:
-                    answer = wx.OK
+
+                if self.parent.PLATFORM_IS_WIN:
+                    ok = wx.OK
+                    stylemsgbox = wx.OK | wx.CANCEL
                 else:
-                    answer = wx.MessageBox(msg, "DrPython Find", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
-                if answer == wx.OK:
+                    ok = wx.YES
+                    stylemsgbox = wx.YES_NO
+
+                if self.parent.prefs.findreplaceautowrap:
+                    answer = ok
+                else:
+                    answer = wx.MessageBox(msg, "DrPython Find", stylemsgbox | wx.ICON_QUESTION)
+                if answer == ok:
                     self.stc.GotoPos(self.findpos)
                     if self.backwards:
                         self.DoFindPrevious()
@@ -376,11 +384,19 @@ class drFinder:
             self.lastposition = -1
             if prev > self.targetStart:
                 self.findpos = self.targetStart
-                if self.parent.prefs.findreplaceautowrap:
-                    answer = wx.OK
+
+                if self.parent.PLATFORM_IS_WIN:
+                    ok = wx.OK
+                    stylemsgbox = wx.OK | wx.CANCEL
                 else:
-                    answer = wx.MessageBox('End of document reached: "' + findtext + '".\nStart again from the beginning?', "DrPython Find", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
-                if answer == wx.OK:
+                    ok = wx.YES
+                    stylemsgbox = wx.YES_NO
+
+                if self.parent.prefs.findreplaceautowrap:
+                    answer = ok
+                else:
+                    answer = wx.MessageBox('End of document reached: "' + findtext + '".\nStart again from the beginning?', "DrPython Find", stylemsgbox | wx.ICON_QUESTION)
+                if answer == ok:
                     self.stc.GotoPos(self.findpos)
                     self.DoFindNext()
                 else:
