@@ -269,7 +269,8 @@ class drFinder:
 
         if self.backwards != backwards:
             self.backwards = backwards
-            self.findpos = self.stc.GetCurrentPos()
+        if self.backwards:
+            self.findpos = self.stc.GetCurrentPos()-1
 
         endpos = self.targetEnd
 
@@ -299,7 +300,7 @@ class drFinder:
                 self.lastposition = -1
                 if self.backwards:
                     msg = 'Start of document reached: "' + findtext + '".\nStart again from the end?'
-                    self.findpos = self.targetEnd
+                    self.findpos = self.targetEnd + 1
                 else:
                     msg = 'End of document reached: "' + findtext + '".\nStart again from the beginning?'
                     self.findpos = self.targetStart
@@ -372,12 +373,12 @@ class drFinder:
             relative_findpos = self.positions[lineArrayPosition].index(self.findpos)
 
         if self.findpos > -1:
-            matchedtext, newArrayPosition = self.searchInArray(regularexpression, lineArrayPosition, relative_findpos)
+            matchedtext, newArrayPosition, reloffset = self.searchInArray(regularexpression, lineArrayPosition, relative_findpos)
         else:
             matchedtext = None
 
         if matchedtext is None:
-            testforexist, nap = self.searchInArray(regularexpression, 0, 0)
+            testforexist, nap, reloffset = self.searchInArray(regularexpression, 0, 0)
             if testforexist is None:
                 drScrolledMessageDialog.ShowMessage(self.parent, ('Regular expression "' + findtext + '" not found.'), "DrPython Find")
                 return
@@ -403,9 +404,8 @@ class drFinder:
                     self.stc.GotoPos(prev)
                 return
 
-        relative_findpos = matchedtext.start()
 
-        self.findpos = self.positions[newArrayPosition][relative_findpos]
+        self.findpos = self.positions[newArrayPosition][reloffset + matchedtext.start()]
 
         endpos = self.findpos + (matchedtext.end() - matchedtext.start())
 
@@ -446,6 +446,7 @@ class drFinder:
                     else:
                         return self.positions[arrayposition][r]
             else:
+                r += position
                 return self.positions[arrayposition][r]
         return -1
 
@@ -668,16 +669,18 @@ class drFinder:
 
     def searchInArray(self, regularexpression, arrayposition, position):
         l = len(self.Lines)
+        reloffset = position
         match = regularexpression.search(self.Lines[arrayposition][position:])
         if match is None:
+            reloffset = 0
             arrayposition += 1
             while arrayposition < l:
                 match = regularexpression.search(self.Lines[arrayposition])
                 if match is None:
                     arrayposition += 1
                 else:
-                    return match, arrayposition
-        return match, arrayposition
+                    return match, arrayposition, reloffset
+        return match, arrayposition, reloffset
 
     def SetFindPos(self, findpos):
         self.findpos = findpos
