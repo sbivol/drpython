@@ -591,6 +591,9 @@ class drFinder:
             drScrolledMessageDialog.ShowMessage(self.parent, 'Regular Expression Error', "DrPython Replace")
             return
 
+        #important, that in selection, start < begin
+
+
         oldtext = self.stc.GetText()
         if not prompt:
             pos = self.stc.GetCurrentPos()
@@ -896,6 +899,7 @@ class drFindReplaceDialog(wx.Dialog):
         self.ID_CREATERE = 1011
 
         self.ID_SEARCH_TXT = 1012
+        self.ID_CHK_IN_SELECTION = 1013
 
         self.ID_BTNSF = 98
         self.ID_BTNRW = 99
@@ -936,7 +940,7 @@ class drFindReplaceDialog(wx.Dialog):
         self.chkMatchCase = wx.CheckBox(self, -1, "Match Case")
         self.chkFindBackwards = wx.CheckBox(self, -1, "Find Backwards")
         self.chkWholeWord = wx.CheckBox(self, -1, "Whole Word")
-        self.chkInSelection = wx.CheckBox(self, -1, "In Selection")
+        self.chkInSelection = wx.CheckBox(self, self.ID_CHK_IN_SELECTION, "In Selection")
         self.chkFromCursor = wx.CheckBox(self, -1, "From Cursor")
 
         #Prefs
@@ -960,7 +964,7 @@ class drFindReplaceDialog(wx.Dialog):
             self.theSizer.Add(self.txtReplaceWith, 1 ,wx.SHAPED)
             self.theSizer.Add(self.btnPopUpReplaceWith, 1, wx.SHAPED)
 
-            self.chkFromCursor.Disable()
+            #self.chkFromCursor.Disable()
             self.chkFindBackwards.Disable()
 
             #Prefs
@@ -1013,6 +1017,7 @@ class drFindReplaceDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON,  self.OnbtnPopUp, id=self.ID_BTNSF)
 
         self.Bind(wx.EVT_CHECKBOX,  self.OnCheckRegularExpression, id=self.ID_CHK_REGEX)
+        self.Bind(wx.EVT_CHECKBOX,  self.OnCheckInSelection, id=self.ID_CHK_IN_SELECTION)
 
         self.Bind(wx.EVT_TEXT, self.OnTextChanged, id=self.ID_SEARCH_TXT)
 
@@ -1062,6 +1067,9 @@ class drFindReplaceDialog(wx.Dialog):
             if (selend - selstart) < 1:
                 selstart = 0
                 selend = self.stc.GetTextLength()
+            if self.IsReplace:
+                if selstart > selend:
+                    selstart, selend = selend, selstart
             self.stc.Finder.SetTargetRange(selstart, selend, findbackwards)
             #Do the Search if it's a rectangle:
             if self.stc.SelectionIsRectangle():
@@ -1088,6 +1096,9 @@ class drFindReplaceDialog(wx.Dialog):
 
         if self.chkFromCursor.GetValue(): #) and (not self.IsReplace):
             self.stc.Finder.SetFindPos(self.stc.GetCurrentPos())
+
+        if self.chkInSelection.GetValue():
+            self.stc.Finder.SetFindPos(selstart)
 
         #Do Search
         if isRegularExpression:
@@ -1157,8 +1168,19 @@ class drFindReplaceDialog(wx.Dialog):
         usingRegularExpressions = self.chkRegularExpression.GetValue()
         self.btnCreateRE.Enable(usingRegularExpressions)
         self.chkWholeWord.Enable(not usingRegularExpressions)
-        if not self.IsReplace:
-            self.chkFindBackwards.Enable(not usingRegularExpressions)
+        self.OnCheckBackwards(None)
+
+    def OnCheckInSelection(self, event):
+        self.chkFromCursor.Enable(not self.chkInSelection.GetValue())
+        self.OnCheckBackwards(None)
+
+    def OnCheckBackwards(self, event):
+        enableFindBackwards = True
+        if self.IsReplace:
+            enableFindBackwards = False
+        if self.chkRegularExpression.GetValue() and self.chkInSelection.GetValue():
+            enableFindBackwards = False
+        self.chkFindBackwards.Enable(enableFindBackwards)
 
     def OnTextChanged(self, event):
         self.btnFind.Enable(len(self.txtSearchFor.GetText()) > 0)
@@ -1180,3 +1202,7 @@ class drFindReplaceDialog(wx.Dialog):
 
             if self.IsReplace:
                 self.chkPromptOnReplace.SetValue(OptionsArray[6])
+
+        self.OnCheckRegularExpression(None)
+        self.OnCheckInSelection(None)
+        self.OnCheckBackwards(None)

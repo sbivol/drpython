@@ -13,6 +13,9 @@
   - removed member variable DrScript from DrFrame (no use)
   - fixed reg ex replacement with no prompt and more infos 
   - corrected rectangle search without regular expressions  and with re regular expressions  
+  - enable/disable checkboxes
+  - finder pos for selection
+  - selstart < selend when find in selection
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
