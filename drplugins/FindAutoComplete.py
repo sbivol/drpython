@@ -167,7 +167,7 @@ class FindAutoCompletePrefsDialog(wx.Dialog):
         self.parent.FindAutoComplete_quickfindtext = int(self.chkquickfindtext.GetValue())
         self.parent.FindAutoComplete_usemyreplacedialog = int(self.chkusemyreplacedialog.GetValue())
         self.parent.FindAutoComplete_useintellireplacedefault = int(self.chkintellireplace.GetValue())
-        
+
         f = file(self.parent.pluginspreferencesdirectory + "/FindAutoComplete.preferences.dat", 'w')
         f.write("<findautocomplete.strongautocomplete>" + str(self.parent.FindAutoComplete_strongautocomplete) + "</findautocomplete.strongautocomplete>\n")
         #f.write("<findautocomplete.myfromcursor>" + str(self.parent.FindAutoComplete_myfromcursor) + "</findautocomplete.myfromcursor>\n")
@@ -279,11 +279,13 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
         self.ID_SEARCH_TXT_FOCUS = 1020
         self.ID_REPLACEWITH_TXT_FOCUS = 1021
 
+        self.ID_CHK_IN_SELECTION = 1014
+
         self.ID_BTNSF = 98
         self.ID_BTNRW = 99
 
         self.parent = parent
-        
+
         self.stc = stc
 
         self.ListAllWords = []
@@ -325,7 +327,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
         self.chkMatchCase = MyCheckBox(self, -1, "&Match Case")
         self.chkFindBackwards = MyCheckBox(self, -1, "Find &Backwards")
         self.chkWholeWord = MyCheckBox(self, -1, "&Whole Word")
-        self.chkInSelection = MyCheckBox(self, -1, "&In Selection")
+        self.chkInSelection = MyCheckBox(self, self.ID_CHK_IN_SELECTION, "&In Selection")
         self.chkFromCursor = MyCheckBox(self, -1, "From C&ursor")
 
         #Prefs
@@ -416,6 +418,9 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
         self.Bind(wx.EVT_CHECKBOX,  self.OnCheckAllWords, id=self.ID_CHK_ALLWORDS)
 
         self.Bind(wx.EVT_CHECKBOX,  self.OnCheckRegularExpression, id=self.ID_CHK_REGEX)
+        self.Bind(wx.EVT_CHECKBOX,  self.OnCheckInSelection, id=self.ID_CHK_IN_SELECTION)
+
+        self.OnCheckRegularExpression(None)
         self.btnFind.Enable()
         self.parent.LoadDialogSizeAndPosition(self, 'findreplacedialog.sizeandposition.dat')
 
@@ -647,9 +652,9 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
             event.Skip()
 
         def EvtText (self, event):
-            
+
             return
-        
+
             print "evt text"
             #problem: kommt zweimal da herein; momentan keine Loesung
             if self._ignoreChange:
