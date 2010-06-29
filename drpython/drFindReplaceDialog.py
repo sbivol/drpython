@@ -197,6 +197,84 @@ class drFinder:
 
         self.findpos = endpos
 
+    def DoREFindBackward(self, findtext, matchcase):
+        self.RE = 1
+        self.rectanglefind = 0
+
+        self.findtext = findtext
+        self.findflags = matchcase
+
+        prev = self.findpos
+
+        case = 0
+        if not matchcase:
+            case = re.IGNORECASE
+
+        try:
+            regularexpression = re.compile(findtext, case | re.MULTILINE)
+        except:
+            drScrolledMessageDialog.ShowMessage(self.parent, 'Regular Expression Error', "DrPython Find")
+            return
+
+        endpos = self.targetEnd
+
+        begpos = min(self.stc.GetSelection())
+        matchedtext = regularexpression.finditer(self.stc.GetText()[:begpos])
+
+        match = True
+        lastmatch = None
+        while match is not None:
+            try:
+                match = matchedtext.next()
+                lastmatch = match
+            except StopIteration:
+                match = None
+
+        if lastmatch is None:
+            #anything found at all?
+            testforexist = regularexpression.search(self.stc.GetText())
+            if testforexist is None:
+                drScrolledMessageDialog.ShowMessage(self.parent, ('Regular expression "' + findtext + '" not found backwards.'), "DrPython Find")
+                return
+            self.lastposition = -1
+
+
+            if self.parent.PLATFORM_IS_WIN:
+                ok = wx.OK
+                stylemsgbox = wx.OK | wx.CANCEL
+            else:
+                ok = wx.YES
+                stylemsgbox = wx.YES_NO
+            if self.parent.prefs.findreplaceautowrap:
+                answer = ok
+            else:
+                answer = wx.MessageBox('Begin of document reached: "' + findtext + '".\nStart again from the end?', "DrPython Find", stylemsgbox | wx.ICON_QUESTION)
+
+            if answer == ok:
+                matchedtext = regularexpression.finditer(self.stc.GetText())
+
+                match = True
+                lastmatch = None
+                while match is not None:
+                    try:
+                        match = matchedtext.next()
+                        lastmatch = match
+                    except StopIteration:
+                        match = None
+            else:
+                return
+
+        self.findpos, endpos = lastmatch.span()
+        if self.parent.prefs.docfolding:
+            self.stc.EnsureVisible(self.stc.LineFromPosition(self.findpos))
+
+        self.stc.EnsurePositionIsVisible(endpos)
+
+        self.stc.GotoPos(self.findpos)
+        self.stc.SetSelectionStart(self.findpos)
+        self.stc.SetSelectionEnd(endpos)
+        self.lastposition = self.findpos
+
     def DoFindNext(self):
         if not self.findtext:
             return
@@ -217,19 +295,6 @@ class drFinder:
             else:
                 self.DoREFind(self.findtext, self.findflags)
         self.ScrollFewLinesAbove()
-
-    def ScrollFewLinesAbove(self):
-        top = self.parent.txtDocument.GetCurrentLine() - (self.parent.txtDocument.LinesOnScreen() - 5)
-        lastline = self.parent.txtDocument.GetFirstVisibleLine() + self.parent.txtDocument.LinesOnScreen()
-        if self.parent.txtDocument.GetCurrentLine() > (lastline - 5):
-            self.parent.txtDocument.ScrollToLine(top)
-
-    def ScrollFewLinesBelow(self):
-        top = self.parent.txtDocument.GetCurrentLine() - 5
-        firstline = self.parent.txtDocument.GetFirstVisibleLine()
-        if self.parent.txtDocument.GetCurrentLine() < (firstline + 5):
-            self.parent.txtDocument.ScrollToLine(top)
-
 
     def DoFindPrevious(self):
         if not self.findtext:
@@ -252,7 +317,20 @@ class drFinder:
                 self.DoFind(self.findtext, self.findflags, True)
             self.ScrollFewLinesBelow()
         else:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Find Previous Not Possible:\nRegular Expressions Are On.', 'DrPython Find')
+            self.DoREFindBackward(self.findtext, self.findflags)
+            #drScrolledMessageDialog.ShowMessage(self.parent, 'Find Previous Not Possible:\nRegular Expressions Are On.', 'DrPython Find')
+
+    def ScrollFewLinesAbove(self):
+        top = self.parent.txtDocument.GetCurrentLine() - (self.parent.txtDocument.LinesOnScreen() - 5)
+        lastline = self.parent.txtDocument.GetFirstVisibleLine() + self.parent.txtDocument.LinesOnScreen()
+        if self.parent.txtDocument.GetCurrentLine() > (lastline - 5):
+            self.parent.txtDocument.ScrollToLine(top)
+
+    def ScrollFewLinesBelow(self):
+        top = self.parent.txtDocument.GetCurrentLine() - 5
+        firstline = self.parent.txtDocument.GetFirstVisibleLine()
+        if self.parent.txtDocument.GetCurrentLine() < (firstline + 5):
+            self.parent.txtDocument.ScrollToLine(top)
 
     def DoRectangleFind(self, findtext, matchcase, backwards=False):
         self.RE = 0
@@ -1115,7 +1193,10 @@ class drFindReplaceDialog(wx.Dialog):
                     else:
                         self.parent.SetStatusText(str(x) + ' occurances of "' + self.txtSearchFor.GetText() + '" replaced with "' + self.txtReplaceWith.GetText() + '"', 2)
             else:
-                self.stc.Finder.DoREFind(self.txtSearchFor.GetText(), isMatchCase)
+                if findbackwards:
+                    self.stc.Finder.DoREFindBackward(self.txtSearchFor.GetText(), isMatchCase)
+                else:
+                    self.stc.Finder.DoREFind(self.txtSearchFor.GetText(), isMatchCase)
         else:
             #Set Flags
             if self.chkWholeWord.GetValue():

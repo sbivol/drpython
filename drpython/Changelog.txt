@@ -16,6 +16,7 @@
   - enable/disable checkboxes
   - finder pos for selection
   - selstart < selend when find in selection
+  - regular expression search backwards implemented
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
