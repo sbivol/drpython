@@ -17,6 +17,8 @@
   - finder pos for selection
   - selstart < selend when find in selection
   - regular expression search backwards implemented
+  - Edit Bookmarks: now it is possible to add the current file
+  - same menu accelerator in gtk as in windows
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

@@ -3908,15 +3908,20 @@ class DrFrame(wx.Frame):
         self.menuBar = wx.MenuBar()
         #ugly hack workaround
         #in linux, if there is a menu accelerator, the hotkeys are not working anymore.
-        menuBarNamesWin32 = ["&File", "&Edit", "&Search", "&View", "&Program", "&Bookmarks",
-                          "D&rScript", "&Documents", "&Options", "&Help"]
+        #menuBarNamesWin32 = ["&File", "&Edit", "&Search", "&View", "&Program", "&Bookmarks",
+        #                  "D&rScript", "&Documents", "&Options", "&Help"]
 
-        menuBarNamesGtk = ["File", "Edit", "Search", "View", "Program", "Bookmarks",
-                          "DrScript", "Documents", "Options", "Help"]
-        if self.PLATFORM_IS_WIN:
-            menuBarNames = menuBarNamesWin32
-        else:
-            menuBarNames = menuBarNamesGtk
+        #menuBarNamesGtk = ["&File", "&Edit", "&Search", "&View", "&Program", "&Bookmarks",
+        #                  "D&rScript", "&Documents", "&Options", "&Help"]
+        #menuBarNamesGtk = ["File", "Edit", "Search", "View", "Program", "Bookmarks",
+        #                  "DrScript", "Documents", "Options", "Help"]
+        #if self.PLATFORM_IS_WIN:
+        #    menuBarNames = menuBarNamesWin32
+        #else:
+        #    menuBarNames = menuBarNamesGtk
+
+        menuBarNames = ["&File", "&Edit", "&Search", "&View", "&Program", "&Bookmarks",
+                         "D&rScript", "&Documents", "&Options", "&Help"]
 
         self.menuBar.Append(self.filemenu, menuBarNames[0])
         self.menuBar.Append(self.editmenu, menuBarNames[1])

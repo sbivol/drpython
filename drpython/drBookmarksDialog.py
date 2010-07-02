@@ -118,18 +118,17 @@ class drBookmarksDialog(drTreeDialog):
             else:
                 return
         if self.datatree.GetItemText(sel)[0] == '>':
-            d = wx.SingleChoiceDialog(self, "Add Bookmark:", "Add Bookmark", ["Select Directory", "Select File", "Type It In"], wx.OK|wx.CANCEL)
+            d = wx.SingleChoiceDialog(self, "Add Bookmark:", "Add Bookmark", ["Select Directory", "Select File", "Type It In", "Select Current File"], wx.OK|wx.CANCEL)
             d.SetSize(wx.Size(250, 200))
             answer = d.ShowModal()
             d.Destroy()
             if answer == wx.ID_OK:
                 s = d.GetStringSelection()
-                currentItem = None
+                addentry = str()
                 if s == "Type It In":
                     d = wx.TextEntryDialog(self, 'Enter Bookmark:', 'Add Bookmark', '')
                     if d.ShowModal() == wx.ID_OK:
-                        v = d.GetValue()
-                        currentItem = self.datatree.AppendItem(sel, v.replace('\\', '/'))
+                        addentry =  d.GetValue().replace('\\', '/')
                     d.Destroy()
                 elif s == "Select Directory":
                     d = wx.DirDialog(self, "Select Directory:", style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.THICK_FRAME)
@@ -139,9 +138,9 @@ class drBookmarksDialog(drTreeDialog):
                         except:
                             drScrolledMessageDialog.ShowMessage(self.parent, ("Error Setting Default Directory To: " + self.parent.ddirectory), "DrPython Error")
                     if d.ShowModal() == wx.ID_OK:
-                        currentItem = self.datatree.AppendItem(sel, d.GetPath().replace('\\', '/'))
+                        addentry = d.GetPath().replace('\\', '/')
                     d.Destroy()
-                else:
+                elif s == "Select File":
                     dlg = drFileDialog.FileDialog(self.parent, "Select File", self.wildcard)
                     if self.parent.ddirectory:
                         try:
@@ -149,12 +148,26 @@ class drBookmarksDialog(drTreeDialog):
                         except:
                             drScrolledMessageDialog.ShowMessage(self.parent, ("Error Setting Default Directory To: " + self.parent.ddirectory), "DrPython Error")
                     if dlg.ShowModal() == wx.ID_OK:
-                        currentItem = self.datatree.AppendItem(sel, dlg.GetPath().replace("\\", "/"))
+                        addentry = dlg.GetPath().replace("\\", "/")
                     dlg.Destroy()
+                else: # Select current file
+                    if self.parent.txtDocument.filename:
+                        addentry = self.parent.txtDocument.filename
+                    else:
+                        drScrolledMessageDialog.ShowMessage(self.parent, "Cannot add to Bookmarks (Not Filename)\nPlease save that file before", "DrPython Error")
 
-                if currentItem is not None:
-                    self.datatree.SetItemImage(currentItem, 2, wx.TreeItemIcon_Normal)
-                    self.datatree.SetItemImage(currentItem, 2, wx.TreeItemIcon_Selected)
-                self.datatree.SetModified()
+                if addentry:
+                    #check for duplicates
+                    add = True
+                    self.GetCurrentItems()
+                    if addentry in self.curentries:
+                        answer = wx.MessageBox('Duplicate entry: \'' + addentry + '\'\nAdd again to bookmarks?', "Info", wx.YES_NO | wx.ICON_QUESTION | wx.NO_DEFAULT)
+                        if answer != wx.YES:
+                            add = False
+                    if add:
+                        currentItem = self.datatree.AppendItem(sel, addentry)
+                        self.datatree.SetItemImage(currentItem, 2, wx.TreeItemIcon_Normal)
+                        self.datatree.SetItemImage(currentItem, 2, wx.TreeItemIcon_Selected)
+                        self.datatree.SetModified()
         else:
             drScrolledMessageDialog.ShowMessage(self, "You can only add a bookmark to a folder.\nSelect either \"Bookmarks\", or a folder.", "Bad Bookmark Folder")

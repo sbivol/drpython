@@ -369,3 +369,29 @@ class drTreeDialog(wx.Dialog):
     def SetupSizer(self):
         self.SetAutoLayout(True)
         self.SetSizerAndFit(self.theSizer)
+
+    def GetTreeCtrlItems(self, tree, branch, tablevel, skipfolders = True):
+
+        t = tree.GetItemText(branch)
+        isfolder = (t[0] == '>')
+        if not isfolder:
+            self.curentries.append(t)
+        if isfolder:
+            ccount = tree.GetChildrenCount(branch, 0)
+            if ccount > 0:
+                if (wx.MAJOR_VERSION >= 2) and (wx.MINOR_VERSION >= 5):
+                    b, cookie = tree.GetFirstChild(branch)
+                else:
+                    b, cookie = tree.GetFirstChild(branch, 1)
+                self.GetTreeCtrlItems(tree, b, tablevel + 1, skipfolders)
+                x = 1
+                while x < ccount:
+                    b, cookie = tree.GetNextChild(branch, cookie)
+                    self.GetTreeCtrlItems(tree, b, tablevel + 1, skipfolders)
+                    x = x + 1
+
+    def GetCurrentItems(self, skipfolders = True):
+        self.curentries = list()
+        root = self.datatree.GetRootItem()
+        self.GetTreeCtrlItems(self.datatree, root, 0, skipfolders)
+
