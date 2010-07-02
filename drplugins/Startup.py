@@ -37,3 +37,14 @@ def Plugin(DrFrame):
 
     DrFrame.OrigStatusText = DrFrame.SetStatusText
     DrFrame.SetStatusText = MySetStatusText
+
+    #change, so they do not conflict with assigned shortcuts
+    DrFrame.menuBar.SetMenuLabel(0, "File")
+    DrFrame.menuBar.SetMenuLabel(2, "Search")
+    DrFrame.menuBar.SetMenuLabel(4, "Program")
+    DrFrame.menuBar.SetMenuLabel(7, "Documents")
+    #DrFrame.menuBar.SetMenuLabel(8, "test")
+
+
+    #    menuBarNamesWin32 = ["&File", "&Edit", "&Search", "&View", "&Program", "&Bookmarks",
+    #                      "D&rScript", "&Documents", "&Options", "&Help"]

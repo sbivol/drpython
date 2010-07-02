@@ -534,11 +534,12 @@ def Plugin(DrFrame):
     except:
         #else create
         DrFrame.miscmenu = wx.Menu()
-        if DrFrame.PLATFORM_IS_WIN:
-            menuBarName = "&Misc"
-        else:
-            menuBarName = "Misc"
-    
+        #if DrFrame.PLATFORM_IS_WIN:
+        #    menuBarName = "&Misc"
+        #else:
+        #    menuBarName = "Misc"
+
+        menuBarName = "&Misc"
         DrFrame.menuBar.Insert(8, DrFrame.miscmenu, menuBarName)
 
     ID_BOMBS = DrFrame.GetNewId()

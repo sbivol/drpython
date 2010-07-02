@@ -159,7 +159,7 @@ def Plugin(DrFrame):
             listmix.ListCtrlAutoWidthMixin.__init__(self)
             if not DrFrame.PLATFORM_IS_WIN:
                 self.Bind(wx.EVT_CHAR, self.OnChar, id = -1)
-            
+
         def OnChar(self, event):
             event.Skip()
             if event.GetKeyCode() > 255:
@@ -174,7 +174,7 @@ def Plugin(DrFrame):
                     found = True
                     newindex = i
                     break
-                
+
             if not found:
                 for i in range(0, firstindex):
                     #print i, self.GetItem(i, 0).GetText()
@@ -858,11 +858,12 @@ def Plugin(DrFrame):
         #else create
         DrFrame.miscmenu = wx.Menu()
 
-        if DrFrame.PLATFORM_IS_WIN:
-            menuBarName = "&Misc"
-        else:
-            menuBarName = "Misc"
-    
+        #if DrFrame.PLATFORM_IS_WIN:
+        #    menuBarName = "&Misc"
+        #else:
+        #    menuBarName = "Misc"
+
+        menuBarName = "&Misc"
         DrFrame.menuBar.Insert(8, DrFrame.miscmenu, menuBarName)
 
     doclistmenu = wx.Menu()
