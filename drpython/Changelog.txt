@@ -19,6 +19,7 @@
   - regular expression search backwards implemented
   - Edit Bookmarks: now it is possible to add the current file
   - same menu accelerator in gtk as in windows
+  - take care (and asking) of doubled entries in bookmarks, when adding a new one
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
