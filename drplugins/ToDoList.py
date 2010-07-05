@@ -341,10 +341,15 @@ def Plugin(DrFrame):
     def OnToggleToDo(event):
         ToggleToDo(DrFrame)
 
-    DrFrame.LoadPluginShortcuts('ToDoList')
+    #for testing purposes (reloading plugin)
+    try:
+        DrFrame.ToDoListLoadFlag
+    except:
+        DrFrame.ToDoListLoadFlag = 0
+        DrFrame.LoadPluginShortcuts('ToDoList')
 
-    ID_TOGGLE_TODO = DrFrame.GetNewId()
-    DrFrame.viewmenu.AppendSeparator()
-    DrFrame.viewmenu.Append(ID_TOGGLE_TODO, "Toggle ToDo List")
-    DrFrame.Bind(wx.EVT_MENU, OnToggleToDo, id=ID_TOGGLE_TODO)
+        ID_TOGGLE_TODO = DrFrame.GetNewId()
+        DrFrame.viewmenu.AppendSeparator()
+        DrFrame.viewmenu.Append(ID_TOGGLE_TODO, "Toggle ToDo List")
+        DrFrame.Bind(wx.EVT_MENU, OnToggleToDo, id=ID_TOGGLE_TODO)
 

@@ -250,7 +250,7 @@ def GetWordOfInterest(stc, AutoComplete=False):
         i = 0
     else:
         i = i + len(eol)
-    
+
     #Get the right bit
     result = reword.search(text[i:pos])
     if result is None:
@@ -264,6 +264,7 @@ def GetWordOfInterest(stc, AutoComplete=False):
     return GetAlias(stc, word)
 
 def Plugin(DrFrame):
+
     def GetAliases():
         stc = DrFrame.GetActiveSTC()
         return [], []
@@ -297,7 +298,6 @@ def Plugin(DrFrame):
             stc.CallTipSetBackground('#FFFFB8')
             stc.CallTipShow(stc.GetCurrentPos(), result)
 
-
     def OnAutoCompleteRestore(event):
         event.Skip()
         AutoComplete(Restore=True)
@@ -305,7 +305,7 @@ def Plugin(DrFrame):
     def OnAutoComplete(event):
         event.Skip()
         AutoComplete(Restore=False)
-        
+
     def AutoComplete(Restore=False):
         if not DrFrame.CodeCompletion:
             return
@@ -332,14 +332,14 @@ def Plugin(DrFrame):
             return
         if stc.CallTipActive():
             stc.CallTipCancel()
-        
+
         if Restore==True:
             stc.AutoCompShow(len(oldword), results)
         else:
             stc.AutoCompShow(len(word), results)
         stc.AutoCompSetIgnoreCase(True)
-        
-        
+
+
 
     def OnToggleCodeCompletion(event):
         DrFrame.CodeCompletion = not DrFrame.CodeCompletion
@@ -371,27 +371,35 @@ def Plugin(DrFrame):
             pass
 
     #Override the way enter is handled, if in the prompt:
-    DrFrame.AddKeyEvent(CheckKey, wx.WXK_UP)
-    DrFrame.AddKeyEvent(CheckKey, wx.WXK_DOWN)
-    DrFrame.AddKeyEvent(CheckKey, wx.WXK_RETURN)
-    DrFrame.AddKeyEvent(OnAutoComplete, ord('.'))
-    DrFrame.AddKeyEvent(OnAutoCompleteRestore, wx.WXK_SPACE,Control=1)
-    DrFrame.AddKeyEvent(OnCallTip, ord('8'), Shift=1)
-    DrFrame.AddKeyEvent(OnHideCallTip, ord('9'), Shift=1)
-    DrFrame.AddPluginFunction("CodeCompletion", "Toggle Code Completion", OnToggleCodeCompletion)
+    #for only loadeing once
 
-    DrFrame.LoadPluginShortcuts('CodeCompletion')
+    #for testing purposes (reloading plugin)
+    try:
+        DrFrame.CodeCompletionLoadFlag
+    except:
+        DrFrame.CodeCompletionLoadFlag = 1
 
-    menutext = DrFrame.GetPluginMenuLabel('CodeCompletion', 'Toggle Code Completion', menutext)
+        DrFrame.AddKeyEvent(CheckKey, wx.WXK_UP)
+        DrFrame.AddKeyEvent(CheckKey, wx.WXK_DOWN)
+        DrFrame.AddKeyEvent(CheckKey, wx.WXK_RETURN)
+        DrFrame.AddKeyEvent(OnAutoComplete, ord('.'))
+        DrFrame.AddKeyEvent(OnAutoCompleteRestore, wx.WXK_SPACE,Control=1)
+        DrFrame.AddKeyEvent(OnCallTip, ord('('), Shift=1)
+        DrFrame.AddKeyEvent(OnHideCallTip, ord(')'), Shift=1)
+        DrFrame.AddPluginFunction("CodeCompletion", "Toggle Code Completion", OnToggleCodeCompletion)
 
-    ID_TOGGLE_CODE_COMPLETION = DrFrame.GetNewId()
+        DrFrame.LoadPluginShortcuts('CodeCompletion')
 
-    DrFrame.togglecodecompletion = wx.MenuItem(DrFrame.optionsmenu, ID_TOGGLE_CODE_COMPLETION, menutext)
+        menutext = DrFrame.GetPluginMenuLabel('CodeCompletion', 'Toggle Code Completion', menutext)
 
-    DrFrame.optionsmenu.AppendSeparator()
-    DrFrame.optionsmenu.AppendItem(DrFrame.togglecodecompletion)
+        ID_TOGGLE_CODE_COMPLETION = DrFrame.GetNewId()
 
-    DrFrame.Bind(wx.EVT_MENU, OnToggleCodeCompletion, id=ID_TOGGLE_CODE_COMPLETION)
+        DrFrame.togglecodecompletion = wx.MenuItem(DrFrame.optionsmenu, ID_TOGGLE_CODE_COMPLETION, menutext)
+
+        DrFrame.optionsmenu.AppendSeparator()
+        DrFrame.optionsmenu.AppendItem(DrFrame.togglecodecompletion)
+
+        DrFrame.Bind(wx.EVT_MENU, OnToggleCodeCompletion, id=ID_TOGGLE_CODE_COMPLETION)
 
 
 
