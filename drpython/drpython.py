@@ -4028,9 +4028,14 @@ class DrApp(wx.App):
         #lc.AddCatalogLookupPathPrefix('locale')
         #lc.AddCatalog('drpython')
 
-        self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
+        frame = self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
 
         self.frame.Show(True)
+
+        # import wx.py as py
+        # pyCrust = py.crust.Crust(self.frame)
+        # pyCrust.SetSize((400, 300))
+        # pyCrust.Show()
 
         self.SetTopWindow(self.frame)
 
