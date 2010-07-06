@@ -27,7 +27,6 @@ import wx
 import drScrolledMessageDialog
 import drFileDialog
 from drMenu import drMenu
-from drSingleChoiceDialog import drSingleChoiceDialog
 
 class drPluginConfigureMenu(drMenu):
     def __init__(self, parent):
@@ -39,7 +38,6 @@ class drPluginConfigureMenu(drMenu):
         self.ID_INSTALL_PY = 4301
         self.ID_UNINSTALL = 4302
         self.ID_INDEX = 4303
-        self.ID_EDIT = 4304
 
         self.wildcard = "DrPython Plugin (*.py)|*.py"
 
@@ -47,50 +45,17 @@ class drPluginConfigureMenu(drMenu):
         self.Append(self.ID_INSTALL_PY, "Install From Py...")
         self.Append(self.ID_UNINSTALL, "&UnInstall...")
         self.Append(self.ID_INDEX, "&Edit Indexes...")
-        self.Append(self.ID_EDIT, "Edit &Plugin Source...")
 
         self.parent.Bind(wx.EVT_MENU, self.OnInstall, id=self.ID_INSTALL)
         self.parent.Bind(wx.EVT_MENU, self.OnInstallFromPy, id=self.ID_INSTALL_PY)
         self.parent.Bind(wx.EVT_MENU, self.OnUnInstall, id=self.ID_UNINSTALL)
         self.parent.Bind(wx.EVT_MENU, self.OnEditIndex, id=self.ID_INDEX)
-        self.parent.Bind(wx.EVT_MENU, self.OnEditPlugin, id=self.ID_EDIT)
-
-    def EditPlugin(self, plugin):
-        pluginfile = os.path.join(self.parent.pluginsdirectory, plugin) + ".py"
-
-        #Patch From Franz, Check for already open.
-        #(Slightly edited by Dan, if ... in replaces try ... except.
-        self.parent.OpenOrSwitchToFile(pluginfile)
 
     def OnEditIndex(self, event):
         from drPluginDialog import drEditIndexDialog
         d = drEditIndexDialog(self.parent)
         d.ShowModal()
         d.Destroy()
-
-    def OnEditPlugin(self, event):
-        plist = os.listdir(self.parent.pluginsdirectory)
-
-        PluginList = []
-
-        for p in plist:
-            i = p.find(".py")
-            l = len(p)
-            if i > -1 and (i + 3 == l):
-                PluginList.append(p[:i])
-
-        PluginList.sort()
-
-        try:
-            #d = wx.SingleChoiceDialog(self.parent, "Select the Plugin to Edit:", "Edit Plugin", PluginList, wx.CHOICEDLG_STYLE)
-            d = drSingleChoiceDialog(self.parent, "Select the Plugin to Edit:", PluginList, wx.CHOICEDLG_STYLE, header="Edit Plugin")
-            d.SetSize((250, 250))
-            answer = d.ShowModal()
-            d.Destroy()
-            if answer == wx.ID_OK:
-                self.EditPlugin(d.GetStringSelection())
-        except:
-            drScrolledMessageDialog.ShowMessage(self.parent, "Error Editing Plugin", "Edit Plugin Error")
 
     def OnInstall(self, event):
         from drPluginDialog import drPluginInstallWizard

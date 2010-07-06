@@ -527,7 +527,7 @@ class drScriptMenu(drMenu):
         addscriptmenu.Append(self.ID_SHELL_COMMAND, "&Shell Command...")
 
         self.AppendMenu(self.ID_ADD_SCRIPT, "&Add Script", addscriptmenu)
-        self.Append(self.ID_EDIT_SCRIPT, "&Edit ...")
+        self.Append(self.ID_EDIT_SCRIPT, "&Edit Script Source...")
         self.Append(self.ID_DYNAMIC_SCRIPT, "&Dynamic DrScript...")
         self.AppendSeparator()
 

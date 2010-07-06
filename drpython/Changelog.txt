@@ -26,6 +26,7 @@
   - DrScript objeckt inserted again (need for example for script RuninTerminal.py)
   - drSingleChoiceDialog now supports pageup, pagedown, pos1 and end key for moving around
   - drSingleChoiceDialog now supports an optional dialogheader
+  - edit plugin source now in Optionsmenu
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

@@ -66,6 +66,7 @@ import drTabNanny
 from drSourceBrowser import drSourceBrowserPanel
 import drEncoding
 from drStyleDialog import drSeparatorDialog
+from drSingleChoiceDialog import drSingleChoiceDialog
 from drMenu import drMenu
 import pydoc
 import tempfile
@@ -483,6 +484,7 @@ class DrFrame(wx.Frame):
         self.Bind(wx.EVT_MENU,  self.OnCustomizeToolBar, id=self.ID_CUSTOMIZE_TOOLBAR)
         self.Bind(wx.EVT_MENU,  self.OnEditBookmarks, id=self.ID_EDIT_BOOKMARKS)
         self.Bind(wx.EVT_MENU,  self.OnEditScriptMenu, id=self.ID_EDIT_SCRIPT_MENU)
+        self.Bind(wx.EVT_MENU,  self.OnEditPlugin, id=self.ID_EDIT_PLUGIN)
 
         self.Bind(wx.EVT_MENU,  self.OnViewAbout, id=self.ID_ABOUT)
         self.Bind(wx.EVT_MENU,  self.OnViewHelp, id=self.ID_HELP)
@@ -762,6 +764,13 @@ class DrFrame(wx.Frame):
 
     def dynamicdrscript(self, event):
         self.drscriptmenu.OnDynamicScript(event)
+
+    def EditPlugin(self, plugin):
+        pluginfile = os.path.join(self.pluginsdirectory, plugin) + ".py"
+
+        #Patch From Franz, Check for already open.
+        #(Slightly edited by Dan, if ... in replaces try ... except.
+        self.OpenOrSwitchToFile(pluginfile)
 
     def Execute(self, command, statustext = ''):
         if not statustext:
@@ -1055,6 +1064,7 @@ class DrFrame(wx.Frame):
         self.ID_PLUGIN_HELP = 4051
         self.ID_PLUGIN_PREFS = 4052
         self.ID_PLUGIN_ABOUT = 4053
+        self.ID_EDIT_PLUGIN = 4054
 
         self.ID_EDIT_BOOKMARKS = 301
         self.ID_EDIT_SCRIPT_MENU = 3004
@@ -1913,6 +1923,30 @@ class DrFrame(wx.Frame):
         d.ShowModal()
         d.Destroy()
         self.drscriptmenu.reloadscripts()
+
+    def OnEditPlugin(self, event):
+        plist = os.listdir(self.pluginsdirectory)
+
+        PluginList = []
+
+        for p in plist:
+            i = p.find(".py")
+            l = len(p)
+            if i > -1 and (i + 3 == l):
+                PluginList.append(p[:i])
+
+        PluginList.sort()
+
+        try:
+            d = drSingleChoiceDialog(self, "Select the Plugin to Edit:", PluginList, wx.CHOICEDLG_STYLE, header="Edit Plugin")
+            d.SetSize((250, 250))
+            answer = d.ShowModal()
+            d.Destroy()
+            if answer == wx.ID_OK:
+                self.EditPlugin(d.GetStringSelection())
+        except:
+            drScrolledMessageDialog.ShowMessage(self, "Error Editing Plugin", "Edit Plugin Error")
+
 
     #for calling from plugins ord scripts
     def OnRunScript(self, lookscript):
@@ -3886,7 +3920,7 @@ class DrFrame(wx.Frame):
         self.optionsmenu.AppendMenu(self.ID_CONFIGURE_PLUGINS, "C&onfigure Plugins", self.pluginsconfiguremenu)
         self.optionsmenu.AppendMenu(self.ID_PLUGIN_PREFS, "Pl&ugin Preferences", self.pluginsprefsmenu)
         self.optionsmenu.AppendMenu(self.ID_LOAD_PLUGIN, "&Load Plugin(s) From Index", self.pluginsindexmenu)
-
+        self.optionsmenu.Append(self.ID_EDIT_PLUGIN, "Edit &Plugin Source...")
         self.pluginshelpmenu = drPluginHelpMenu(self)
         self.pluginsaboutmenu = drPluginAboutMenu(self)
 
