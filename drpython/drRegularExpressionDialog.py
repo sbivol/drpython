@@ -158,7 +158,7 @@ class drRegularExpressionDialog(wx.Frame):
 
         self.SetMenuBar(menuBar)
 
-        self.txtRE = drRETextCtrl(self, -1, "", wx.DefaultPosition, wx.Size(500, -1))
+        self.txtRE = drRETextCtrl(self, -1, "", wx.DefaultPosition, (500, -1))
 
         self.btnOk = wx.Button(self, self.ID_OK, "&Ok")
         self.btnCancel = wx.Button(self, self.ID_CANCEL, "&Cancel")

@@ -89,9 +89,9 @@ class drShortcutPanel(wx.Panel):
 
         self.theSizer = wx.FlexGridSizer(0, 3, 5, 10)
 
-        self.txtKeyChar = wx.TextCtrl(self, id, size=wx.Size(100, -1), style=wx.TE_READONLY)
+        self.txtKeyChar = wx.TextCtrl(self, id, size=(100, -1), style=wx.TE_READONLY)
 
-        self.txtKeyCode = wx.TextCtrl(self, id, size=wx.Size(100, -1), style=wx.TE_READONLY)
+        self.txtKeyCode = wx.TextCtrl(self, id, size=(100, -1), style=wx.TE_READONLY)
 
         self.chkAlt = wx.CheckBox(self, id, "")
         self.chkControl = wx.CheckBox(self, id, "")
@@ -205,7 +205,7 @@ class drShortcutPanel(wx.Panel):
 class drShortcutsDialog(wx.Dialog):
 
     def __init__(self, parent):
-        wx.Dialog.__init__(self, parent, -1, ("Customize Shortcuts"), wx.DefaultPosition, wx.Size(-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+        wx.Dialog.__init__(self, parent, -1, ("Customize Shortcuts"), wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
 
         wx.Yield()
 
@@ -254,13 +254,13 @@ class drShortcutsDialog(wx.Dialog):
 
         self.cboList = wx.ComboBox(self, self.ID_LIST, "Standard", wx.DefaultPosition, (200, -1), self.ShortcutList, wx.CB_DROPDOWN|wx.CB_READONLY)
 
-        self.boxShortcuts = wx.ListBox(self, self.ID_SHORTCUTS, wx.DefaultPosition, wx.Size(200, 200), self.parent.ShortcutNames)
+        self.boxShortcuts = wx.ListBox(self, self.ID_SHORTCUTS, wx.DefaultPosition, (200, 200), self.parent.ShortcutNames)
 
-        self.pnlShortcut = drShortcutPanel(self, -1, wx.Size(250, -1))
+        self.pnlShortcut = drShortcutPanel(self, -1, (250, -1))
 
         self.btnGetIgnoreKeys = wx.Button(self, self.ID_IGNORE, "Ignore Key(s)...")
 
-        self.txtIgnore = wx.TextCtrl(self, -1, self.ShortcutsIgnoreString, size=wx.Size(100, -1), style=wx.TE_READONLY)
+        self.txtIgnore = wx.TextCtrl(self, -1, self.ShortcutsIgnoreString, size=(100, -1), style=wx.TE_READONLY)
 
         self.theSizer.Add(wx.StaticText(self, -1, ""), 0, wx.ALIGN_CENTER | wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)

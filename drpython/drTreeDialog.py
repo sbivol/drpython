@@ -220,7 +220,7 @@ class drTree(wx.TreeCtrl):
 class drTreeDialog(wx.Dialog):
 
     def __init__(self, parent, title, rootstring, targetfile, targetstyle, dialogsizefile, bitmapfile, BuildTreeFromString, WriteBranch):
-        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), wx.Size(-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.title = title
 
@@ -246,7 +246,7 @@ class drTreeDialog(wx.Dialog):
         self.btnClose = wx.Button(self, 101, "&Close")
         self.btnClose.SetDefault()
 
-        self.datatree = drTree(self, -1, bitmapfile, targetstyle, wx.Point(0, 0), wx.Size(500, 350), wx.TR_DEFAULT_STYLE | wx.TR_EDIT_LABELS)
+        self.datatree = drTree(self, -1, bitmapfile, targetstyle, wx.Point(0, 0), (500, 350), wx.TR_DEFAULT_STYLE | wx.TR_EDIT_LABELS)
 
         root = self.datatree.AddRoot(">"+rootstring)
 

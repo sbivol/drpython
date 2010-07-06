@@ -28,7 +28,7 @@ import drScrolledMessageDialog
 #*******************************************************************************************************
 class drEditTwoStringsDialog(wx.Dialog):
     def __init__(self, parent, label1, label2, title):
-        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), wx.Size(-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
 
         self.txt1 = wx.TextCtrl(self, -1, '', size=(300, -1))
         self.txt2 = wx.TextCtrl(self, -1, '', size=(300, -1))
@@ -68,7 +68,7 @@ class drEditTwoStringsDialog(wx.Dialog):
 
 class drFilePrefsDialogBase(wx.Dialog):
     def __init__(self, parent, title):
-        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), wx.Size(-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
         wx.Yield()
 
         self.parent = parent

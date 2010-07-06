@@ -968,7 +968,7 @@ class drFindTextCtrl(wx.ComboBox):
 
 class drFindReplaceDialog(wx.Dialog):
     def __init__(self, parent, id, title, stc, IsReplace = 0):
-        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, wx.Size(-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.ID_FIND = 1001
         self.ID_CANCEL = 1002
@@ -999,7 +999,7 @@ class drFindReplaceDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "Search For: "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
 
-        self.txtSearchFor = drFindTextCtrl(self, self.ID_SEARCH_TXT, "", wx.DefaultPosition, wx.Size(250, -1))
+        self.txtSearchFor = drFindTextCtrl(self, self.ID_SEARCH_TXT, "", wx.DefaultPosition, (250, -1))
         self.btnPopUpSearchFor = wx.Button(self, self.ID_BTNSF, " Menu ")
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
         self.theSizer.Add(self.txtSearchFor, 1, wx.SHAPED)
@@ -1008,8 +1008,8 @@ class drFindReplaceDialog(wx.Dialog):
         self.txtSearchFor.SetHistory(parent.FindHistory)
 
         if IsReplace:
-            #self.SetSize(wx.Size(400, 345))
-            self.txtReplaceWith = drFindTextCtrl(self, -1, "", wx.DefaultPosition, wx.Size(250, -1))
+            #self.SetSize((400, 345))
+            self.txtReplaceWith = drFindTextCtrl(self, -1, "", wx.DefaultPosition, (250, -1))
             self.btnPopUpReplaceWith = wx.Button(self, self.ID_BTNRW, " Menu ")
             self.txtReplaceWith.SetHistory(parent.ReplaceHistory)
 

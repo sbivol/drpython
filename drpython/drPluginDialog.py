@@ -35,7 +35,7 @@ from drPrefsFile import ExtractPreferenceFromText
 
 class drUpdatePluginListDialog(wx.Dialog):
     def __init__(self, parent):
-        wx.Dialog.__init__(self, parent, -1, "Updating Plugin List", wx.DefaultPosition, wx.Size(300, 200), wx.DEFAULT_DIALOG_STYLE)
+        wx.Dialog.__init__(self, parent, -1, "Updating Plugin List", wx.DefaultPosition, (300, 200), wx.DEFAULT_DIALOG_STYLE)
 
         self.parent = parent.parent
 
@@ -121,7 +121,7 @@ Please try a different mirror.'''
 #Select Plugins Dialog
 class drSelectPluginsDialog(wx.Dialog):
     def __init__(self, parent):
-        wx.Dialog.__init__(self, parent, -1, "Select DrPython Plugin", wx.DefaultPosition, wx.Size(600, 400), wx.DEFAULT_DIALOG_STYLE)
+        wx.Dialog.__init__(self, parent, -1, "Select DrPython Plugin", wx.DefaultPosition, (600, 400), wx.DEFAULT_DIALOG_STYLE)
 
         ID_CANCEL = 1
         ID_OK = 2
@@ -670,7 +670,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
 
         if self.errors:
             error = self.errors.pop(0)
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Error Downloading File "' + error[0] + '".\n\n' + error[1], "Error", wx.DefaultPosition, wx.Size(550,300))
+            drScrolledMessageDialog.ShowMessage(self.parent, 'Error Downloading File "' + error[0] + '".\n\n' + error[1], "Error", wx.DefaultPosition, (550,300))
 
 class drPluginInstallIndexPage(wx.wizard.WizardPageSimple):
     def __init__(self, parent):
@@ -833,7 +833,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                 f.close()
             except:
                 drScrolledMessageDialog.ShowMessage(self.parent, 'Error Adding Plugin "' + pluginname +
-                    '" to default.idx"', "Error",  wx.DefaultPosition, wx.Size(550,300))
+                    '" to default.idx"', "Error",  wx.DefaultPosition, (550,300))
                 return
 
         elif installmethod == 1:
@@ -885,7 +885,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                 try:
                     code = compile((scripttext + '\n'), plugininstallfile, 'exec')
                 except:
-                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling install script."), "Error", wx.DefaultPosition, wx.Size(550,300))
+                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling install script."), "Error", wx.DefaultPosition, (550,300))
                     return
                 try:
                     cwd = os.getcwd()
@@ -894,7 +894,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                     continueinstallation = Install(self.parent.ancestor)
                     os.chdir(cwd)
                 except:
-                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error running install script."), "Error", wx.DefaultPosition, wx.Size(550,300))
+                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error running install script."), "Error", wx.DefaultPosition, (550,300))
                     return
             #/Install Script
             if continueinstallation:
@@ -1292,7 +1292,7 @@ class drPluginUnInstallWizard(wx.wizard.Wizard):
 class drEditIndexDialog(wx.Dialog):
 
     def __init__(self, parent):
-        wx.Dialog.__init__(self, parent, -1, "Edit Indexes", wx.DefaultPosition, wx.Size(-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+        wx.Dialog.__init__(self, parent, -1, "Edit Indexes", wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
 
         wx.Yield()
 
@@ -1341,9 +1341,9 @@ class drEditIndexDialog(wx.Dialog):
         self.PluginList.sort()
         self.IndexList.sort()
 
-        self.boxNotInIndex = wx.ListBox(self, self.ID_PROGRAM, wx.DefaultPosition, wx.Size(200, 200), self.PluginList)
+        self.boxNotInIndex = wx.ListBox(self, self.ID_PROGRAM, wx.DefaultPosition, (200, 200), self.PluginList)
 
-        self.boxInIndex = wx.ListBox(self, self.ID_POPUP, wx.DefaultPosition, wx.Size(200, 200))
+        self.boxInIndex = wx.ListBox(self, self.ID_POPUP, wx.DefaultPosition, (200, 200))
 
         self.btnAdd = wx.Button(self, self.ID_ADD, " ---> ")
         self.btnRemove = wx.Button(self, self.ID_REMOVE, " Remove ")

@@ -181,7 +181,7 @@ class DocumentPanel(PrefsPanel):
         PrefsPanel.__init__(self, parent, id, name, 10)
 
         self.radusestyles = wx.RadioBox(self, -1, "Styles:", wx.DefaultPosition, wx.DefaultSize, ["Don't Use Styles", "Use Styles", "Only Use \"Normal\", \"Caret Foreground\""], 1, wx.RA_SPECIFY_COLS)
-        self.boxdefaultsyntaxhighlighting = wx.Choice(self, -1, wx.Point(225, 135), wx.Size(-1, -1), ["Python", "C/C++", "HTML"])
+        self.boxdefaultsyntaxhighlighting = wx.Choice(self, -1, wx.Point(225, 135), (-1, -1), ["Python", "C/C++", "HTML"])
         self.chkonlyusedefaultsyntaxhighlighting = wx.CheckBox(self, -1, "")
         self.btnStyle = wx.Button(self, self.grandparent.ID_FILE_STYLE, " Edit Text Styles ")
         self.btnApplyProperty = wx.Button(self, self.grandparent.ID_APPLY_PROPERTY, " Apply Text Property To All Styles ")
@@ -193,12 +193,12 @@ class DocumentPanel(PrefsPanel):
         self.chkdocupdateindentation = wx.CheckBox(self, -1, "")
         self.chkdocusefileindentation = wx.CheckBox(self, -1, '')
         self.chkWhitespace = wx.CheckBox(self, -1, "")
-        self.txtcaretwidth = wx.TextCtrl(self, self.grandparent.ID_DOC_CARET_WIDTH, str(self.grandparent.prefs.doccaretwidth), wx.Point(225, 215), wx.Size(35, -1))
+        self.txtcaretwidth = wx.TextCtrl(self, self.grandparent.ID_DOC_CARET_WIDTH, str(self.grandparent.prefs.doccaretwidth), wx.Point(225, 215), (35, -1))
         self.chkhighlightcurrentline = wx.CheckBox(self, -1, "")
         self.chkignorectrlpageupdown = wx.CheckBox(self, -1, "")
         self.chkuseindentationguides = wx.CheckBox(self, -1, "")
         #Chris McDonough (I added txt prefix, update for local constants)
-        self.txtdoclonglinecol = wx.TextCtrl(self, self.grandparent.ID_LONGLINE_COL, str(self.grandparent.prefs.doclonglinecol), wx.Point(225, 215), wx.Size(35, -1))
+        self.txtdoclonglinecol = wx.TextCtrl(self, self.grandparent.ID_LONGLINE_COL, str(self.grandparent.prefs.doclonglinecol), wx.Point(225, 215), (35, -1))
         #/Chris McDonough
 
         self.chkscrollextrapage = wx.CheckBox(self, -1, "")
@@ -354,10 +354,10 @@ class DocumentationPanel(PrefsPanel):
         self.btnBrowseW = wx.Button(self, self.grandparent.ID_DOCUMENTATION_BROWSE_W, " &Browse ")
         self.btnBrowseR = wx.Button(self, self.grandparent.ID_DOCUMENTATION_BROWSE_R, " &Browse ")
 
-        self.txtbrowser = wx.TextCtrl(self, -1, "", wx.Point(225, 215), wx.Size(250, -1))
-        self.txtpython = wx.TextCtrl(self, -1, "", wx.Point(225, 215), wx.Size(250, -1))
-        self.txtwxwidgets = wx.TextCtrl(self, -1, "", wx.Point(225, 215), wx.Size(250, -1))
-        self.txtrehowto = wx.TextCtrl(self, -1, "", wx.Point(225, 215), wx.Size(250, -1))
+        self.txtbrowser = wx.TextCtrl(self, -1, "", wx.Point(225, 215), (250, -1))
+        self.txtpython = wx.TextCtrl(self, -1, "", wx.Point(225, 215), (250, -1))
+        self.txtwxwidgets = wx.TextCtrl(self, -1, "", wx.Point(225, 215), (250, -1))
+        self.txtrehowto = wx.TextCtrl(self, -1, "", wx.Point(225, 215), (250, -1))
 
         self.AddLabel("Browser:")
         self.AddTwoItems(self.txtbrowser, self.btnBrowse)
@@ -436,7 +436,7 @@ class DrScriptPanel(PrefsPanel):
 
         PrefsPanel.__init__(self, parent, id, name, 2)
 
-        self.txtdefaultdirectory = wx.TextCtrl(self, -1, self.grandparent.prefs.drscriptsdirectory,  wx.Point(15, 325), wx.Size(250, -1))
+        self.txtdefaultdirectory = wx.TextCtrl(self, -1, self.grandparent.prefs.drscriptsdirectory,  wx.Point(15, 325), (250, -1))
         self.DrScriptbtnBrowse = wx.Button(self, self.grandparent.ID_DRSCRIPT_BROWSE, " &Browse ")
         self.btnDStyle = wx.Button(self, self.grandparent.ID_DRSCRIPT_STYLE, " Edit DrScript Style ")
         self.chkloadexamples = wx.CheckBox(self, -1, "")
@@ -541,15 +541,15 @@ class FileTypesPanel(PrefsPanel):
 
         self.filetype = self.drframe.txtDocument.filetype
 
-        self.txtExtensions = wx.TextCtrl(self, self.ID_EXTENSIONS, '', wx.Point(225, 215), wx.Size(225, -1))
+        self.txtExtensions = wx.TextCtrl(self, self.ID_EXTENSIONS, '', wx.Point(225, 215), (225, -1))
 
         self.chkdocusetabs = wx.CheckBox(self, self.ID_USETABS, "")
         self.chkdocuseintellibackspace = wx.CheckBox(self, self.ID_USEINTELLIBACKSPACE, "")
         self.chkdocremovetrailingwhitespace = wx.CheckBox(self, self.ID_REMOVETRAILINGWHITESPACE, "")
         self.chkdocwordwrap = wx.CheckBox(self, self.ID_WORDWRAP, "")
         self.chkfolding = wx.CheckBox(self, self.ID_FOLDING, "")
-        self.txtdoccommentstring = wx.TextCtrl(self, self.ID_COMMENTSTRING, '', wx.Point(225, 215), wx.Size(35, -1))
-        self.txttabwidth = wx.TextCtrl(self, self.ID_TABWIDTH, '', wx.Point(225, 215), wx.Size(35, -1))
+        self.txtdoccommentstring = wx.TextCtrl(self, self.ID_COMMENTSTRING, '', wx.Point(225, 215), (35, -1))
+        self.txttabwidth = wx.TextCtrl(self, self.ID_TABWIDTH, '', wx.Point(225, 215), (35, -1))
         self.radFormat = wx.Choice(self, self.ID_EOLMODE, wx.Point(15, 80), wx.DefaultSize, [" Unix ('\\n')  "," DOS/Windows ('\\r\\n')  "," Mac ('\\r')  "])
 
         self.Add(self.cboFileType, "File Type:")
@@ -646,10 +646,10 @@ class FileTypesPanel(PrefsPanel):
 
     def OnUseIntelliBackspace(self, event):
         self.docuseintellibackspace[self.filetype] = int(self.chkdocuseintellibackspace.GetValue())
-        
+
     def OnRemoveTrailingWhitespace(self, event):
         self.docremovetrailingwhitespace[self.filetype] = int(self.chkdocremovetrailingwhitespace.GetValue())
-        
+
 
 class FindReplacePanel(PrefsPanel):
 
@@ -713,13 +713,13 @@ class GeneralPanel(PrefsPanel):
         self.cboEncoding = wx.ComboBox(self, -1, choices=self.encodings)
         self.chksaveonrun = wx.CheckBox(self, -1, "")
         self.chkchecksyntaxonsave = wx.CheckBox(self, -1, "")
-        self.txtchecksyntaxextensions = wx.TextCtrl(self, -1, self.grandparent.prefs.checksyntaxextensions, size=wx.Size(55, -1))
+        self.txtchecksyntaxextensions = wx.TextCtrl(self, -1, self.grandparent.prefs.checksyntaxextensions, size=(55, -1))
         self.chkpromptonsaveall = wx.CheckBox(self, -1, "")
         self.chkdoubleclicktoclosetab = wx.CheckBox(self, -1, "")
-        self.boxiconsize = wx.Choice(self, self.grandparent.ID_ICON_SIZE, wx.Point(225, 135), wx.Size(-1, -1), ["0", "16", "24"])
-        self.txtRecentFiles = wx.TextCtrl(self, self.grandparent.ID_TXT_RECENT_FILES, str(self.grandparent.prefs.recentfileslimit), wx.Point(225, 175), wx.Size(35, -1))
+        self.boxiconsize = wx.Choice(self, self.grandparent.ID_ICON_SIZE, wx.Point(225, 135), (-1, -1), ["0", "16", "24"])
+        self.txtRecentFiles = wx.TextCtrl(self, self.grandparent.ID_TXT_RECENT_FILES, str(self.grandparent.prefs.recentfileslimit), wx.Point(225, 175), (35, -1))
         self.chkcheckindentation = wx.CheckBox(self, -1, "")
-        self.txtpythonargs = wx.TextCtrl(self, -1, self.grandparent.prefs.pythonargs, wx.Point(225, 255), wx.Size(55, -1))
+        self.txtpythonargs = wx.TextCtrl(self, -1, self.grandparent.prefs.pythonargs, wx.Point(225, 255), (55, -1))
         self.chkenablefeedback = wx.CheckBox(self, -1, "")
         self.chkdebugmodus = wx.CheckBox(self, -1, "")
         self.chkalwayspromptonexit = wx.CheckBox(self, -1, "")
@@ -728,9 +728,9 @@ class GeneralPanel(PrefsPanel):
         self.chkvieweol = wx.CheckBox(self, -1, "")
 
 
-        self.txtdefaultuserprefsdirectory = wx.TextCtrl(self, -1, self.grandparent.GetParent().preferencesdirectory,  wx.Point(15, 325), wx.Size(250, -1))
+        self.txtdefaultuserprefsdirectory = wx.TextCtrl(self, -1, self.grandparent.GetParent().preferencesdirectory,  wx.Point(15, 325), (250, -1))
         self.btnBrowseUserPrefsDir = wx.Button(self, self.grandparent.ID_FILE_BROWSE_USER_PREFS_DIR, " &Browse ")
-        self.txtdefaultcurdirdirectory = wx.TextCtrl(self, -1, self.grandparent.prefs.defaultdirectory,  wx.Point(15, 375), wx.Size(250, -1))
+        self.txtdefaultcurdirdirectory = wx.TextCtrl(self, -1, self.grandparent.prefs.defaultdirectory,  wx.Point(15, 375), (250, -1))
         self.btnBrowseCurDir = wx.Button(self, self.grandparent.ID_FILE_BROWSE_CUR_DIR, " &Browse ")
 
         self.btnExportSetup = wx.Button(self, self.grandparent.ID_EXPORT_PREFS, " Export Preferences ")
@@ -874,7 +874,7 @@ class PluginsPanel(PrefsPanel):
     def __init__(self, parent, id, name):
         PrefsPanel.__init__(self, parent, id, name, 1)
 
-        self.txtdefaultdirectory = wx.TextCtrl(self, -1, self.grandparent.prefs.pluginsdirectory,  wx.Point(15, 325), wx.Size(250, -1))
+        self.txtdefaultdirectory = wx.TextCtrl(self, -1, self.grandparent.prefs.pluginsdirectory,  wx.Point(15, 325), (250, -1))
         self.PluginsbtnBrowse = wx.Button(self, self.grandparent.ID_PLUGINS_BROWSE, " &Browse ")
 
         self.AddLabel("Default Directory:")
@@ -902,7 +902,7 @@ class PrintPanel(PrefsPanel):
 
         self.chkdoclinenumbers = wx.CheckBox(self, -1, "")
         self.chkpromptlinenumbers = wx.CheckBox(self, -1, "")
-        self.txttabwidth = wx.TextCtrl(self, self.grandparent.ID_PRINT_TAB_WIDTH, str(self.grandparent.prefs.printtabwidth), wx.Point(225, 215), wx.Size(35, -1))
+        self.txttabwidth = wx.TextCtrl(self, self.grandparent.ID_PRINT_TAB_WIDTH, str(self.grandparent.prefs.printtabwidth), wx.Point(225, 215), (35, -1))
 
         self.Add(self.chkdoclinenumbers, "Document Line Numbers:")
         self.Add(self.chkpromptlinenumbers, "Prompt Line Numbers:")
@@ -946,18 +946,18 @@ class PromptPanel(PrefsPanel):
         self.radusestyles = wx.RadioBox(self, -1, "Styles:", wx.DefaultPosition, wx.DefaultSize, ["Don't Use Styles", "Use Styles", "Only Use \"Normal\", \"Caret Foreground\""], 1, wx.RA_SPECIFY_COLS)
         self.btnStyle = wx.Button(self, self.grandparent.ID_PROMPT_STYLE, " Edit Text Styles ")
         self.btnApplyProperty = wx.Button(self, self.grandparent.ID_PROMPT_APPLY_PROPERTY, " Apply Text Property To All Styles ")
-        self.txtmarginwidth = wx.TextCtrl(self, self.grandparent.ID_PROMPT_MARGIN_WIDTH, str(self.grandparent.prefs.promptmarginwidth), wx.Point(225, 215), wx.Size(35, -1))
+        self.txtmarginwidth = wx.TextCtrl(self, self.grandparent.ID_PROMPT_MARGIN_WIDTH, str(self.grandparent.prefs.promptmarginwidth), wx.Point(225, 215), (35, -1))
         self.chkVisible = wx.CheckBox(self, -1, "")
         self.chkpromptusetabs = wx.CheckBox(self, -1, "")
         self.chkwordwrap = wx.CheckBox(self, -1, "")
-        self.txtcaretwidth = wx.TextCtrl(self, self.grandparent.ID_PROMPT_CARET_WIDTH, str(self.grandparent.prefs.promptcaretwidth), wx.Point(225, 215), wx.Size(35, -1))
+        self.txtcaretwidth = wx.TextCtrl(self, self.grandparent.ID_PROMPT_CARET_WIDTH, str(self.grandparent.prefs.promptcaretwidth), wx.Point(225, 215), (35, -1))
         self.chkWhitespace = wx.CheckBox(self, -1, "")
         self.chkscrollextrapage = wx.CheckBox(self, -1, "")
-        self.sldrSize =  wx.Slider(self, -1, self.grandparent.prefs.promptsize, 25, 100, wx.Point(150, 55), wx.Size(75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
+        self.sldrSize =  wx.Slider(self, -1, self.grandparent.prefs.promptsize, 25, 100, wx.Point(150, 55), (75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
         self.sldrSize.SetTickFreq(25, 1)
-        self.txttabwidth = wx.TextCtrl(self, self.ID_TABWIDTH, '', wx.Point(225, 215), wx.Size(35, -1))
+        self.txttabwidth = wx.TextCtrl(self, self.ID_TABWIDTH, '', wx.Point(225, 215), (35, -1))
         self.radFormat = wx.Choice(self, -1, wx.Point(15, 80), wx.DefaultSize, [" Unix ('\\n')  "," DOS/Windows ('\\r\\n')  "," Mac ('\\r')  "])
-        self.txtStartupScript = wx.TextCtrl(self, -1, self.grandparent.prefs.promptstartupscript, wx.Point(225, 215), wx.Size(250, 150), wx.TE_MULTILINE)
+        self.txtStartupScript = wx.TextCtrl(self, -1, self.grandparent.prefs.promptstartupscript, wx.Point(225, 215), (250, 150), wx.TE_MULTILINE)
 
         self.Add(self.btnStyle)
         self.Add(self.btnApplyProperty)
@@ -1097,13 +1097,13 @@ class SidePanelPanel(PrefsPanel):
     def __init__(self, parent, id, name):
         PrefsPanel.__init__(self, parent, id, name, 4)
 
-        self.sldrSizeLeft =  wx.Slider(self, -1, self.grandparent.prefs.sidepanelleftsize, 15, 100, wx.Point(150, 55), wx.Size(75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
+        self.sldrSizeLeft =  wx.Slider(self, -1, self.grandparent.prefs.sidepanelleftsize, 15, 100, wx.Point(150, 55), (75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
         self.sldrSizeLeft.SetTickFreq(25, 1)
 
-        self.sldrSizeRight =  wx.Slider(self, -1, self.grandparent.prefs.sidepanelrightsize, 15, 100, wx.Point(150, 55), wx.Size(75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
+        self.sldrSizeRight =  wx.Slider(self, -1, self.grandparent.prefs.sidepanelrightsize, 15, 100, wx.Point(150, 55), (75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
         self.sldrSizeRight.SetTickFreq(25, 1)
 
-        self.sldrSizeTop =  wx.Slider(self, -1, self.grandparent.prefs.sidepaneltopsize, 15, 100, wx.Point(150, 55), wx.Size(75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
+        self.sldrSizeTop =  wx.Slider(self, -1, self.grandparent.prefs.sidepaneltopsize, 15, 100, wx.Point(150, 55), (75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
         self.sldrSizeTop.SetTick(15)
         self.sldrSizeTop.SetTickFreq(25, 1)
 
@@ -1129,7 +1129,7 @@ class SourceBrowserPanel(PrefsPanel):
 
         self.btnCStyle = wx.Button(self, self.grandparent.ID_CLASS_BROWSER_STYLE, " Edit Source Browser Style ")
         self.positionchooser = wx.RadioBox(self, -1, "", wx.DefaultPosition, wx.DefaultSize, ['Left', 'Right', 'Top'], 3, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
-        self.sldrSize =  wx.Slider(self, -1, self.grandparent.prefs.sourcebrowsersize, 1, 100, wx.Point(150, 55), wx.Size(75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
+        self.sldrSize =  wx.Slider(self, -1, self.grandparent.prefs.sourcebrowsersize, 1, 100, wx.Point(150, 55), (75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
         self.sldrSize.SetTickFreq(1, 1)
         self.chkIsVisible = wx.CheckBox(self, -1, "")
         self.chkcloseonactivate = wx.CheckBox(self, -1, "")
@@ -1179,7 +1179,7 @@ class drPrefsDialog(wx.Dialog):
 
     def __init__(self, parent, id, title):
 
-        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, wx.Size(640, 480), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (640, 480), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
 
@@ -1386,8 +1386,8 @@ class drPrefsDialog(wx.Dialog):
         self.prefs.recentfileslimit = int(self.prefs.recentfileslimit)
         self.prefs.iconsize = int(self.pnlGeneral.boxiconsize.GetStringSelection())
         self.prefs.pythonargs = self.pnlGeneral.txtpythonargs.GetValue()
-        
-        
+
+
         self.parent.preferencesdirectory = self.pnlGeneral.txtdefaultuserprefsdirectory.GetValue().replace('\\', '/')
         self.prefs.defaultdirectory = self.pnlGeneral.txtdefaultcurdirdirectory.GetValue().replace('\\', '/')
 
@@ -1400,10 +1400,10 @@ class drPrefsDialog(wx.Dialog):
 
 
         self.prefs.drscriptloadexamples = int(self.pnlDrScript.chkloadexamples.GetValue())
-        
+
         self.prefs.enablefeedback = int(self.pnlGeneral.chkenablefeedback.GetValue())
         self.prefs.debugmodus = wx.GetApp().debugmodus = int(self.pnlGeneral.chkdebugmodus.GetValue())
-        
+
         self.prefs.alwayspromptonexit = int(self.pnlGeneral.chkalwayspromptonexit.GetValue())
         self.prefs.backupfileonsave = int(self.pnlGeneral.chkbackupfileonsave.GetValue())
         self.prefs.checkindentation = int(self.pnlGeneral.chkcheckindentation.GetValue())

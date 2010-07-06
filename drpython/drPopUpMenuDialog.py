@@ -61,7 +61,7 @@ def GetPopUpMenuLabels(filename, frame):
 class drPopUpMenuDialog(wx.Dialog):
 
     def __init__(self, parent):
-        wx.Dialog.__init__(self, parent, -1, ("Customize Pop Up Menu"), wx.DefaultPosition, wx.Size(-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+        wx.Dialog.__init__(self, parent, -1, ("Customize Pop Up Menu"), wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
 
         wx.Yield()
 
@@ -159,9 +159,9 @@ class drPopUpMenuDialog(wx.Dialog):
 
         self.cboList = wx.ComboBox(self, self.ID_LIST, "Standard", wx.DefaultPosition, (200, -1), list, wx.CB_DROPDOWN|wx.CB_READONLY)
 
-        self.programmenu = wx.ListBox(self, self.ID_PROGRAM, wx.DefaultPosition, wx.Size(250, 300), programmenulist)
+        self.programmenu = wx.ListBox(self, self.ID_PROGRAM, wx.DefaultPosition, (250, 300), programmenulist)
 
-        self.popupmenu = wx.ListBox(self, self.ID_POPUP, wx.DefaultPosition, wx.Size(250, 300), popupmenulist)
+        self.popupmenu = wx.ListBox(self, self.ID_POPUP, wx.DefaultPosition, (250, 300), popupmenulist)
 
         self.btnUp = wx.Button(self, self.ID_UP, " Up ")
         self.btnAdd = wx.Button(self, self.ID_ADD, " ---> ")

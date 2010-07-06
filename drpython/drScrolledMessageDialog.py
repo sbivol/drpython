@@ -26,7 +26,7 @@ import wx
 import sys, traceback
 
 class ScrolledMessageDialog(wx.Dialog):
-    def __init__(self, parent, message, title, position = wx.DefaultPosition, size = wx.Size(400, 300)):
+    def __init__(self, parent, message, title, position = wx.DefaultPosition, size = (400, 300)):
         wx.Dialog.__init__(self, parent, -1, title, position, size, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.ID_CLOSE = 101
@@ -75,7 +75,7 @@ class ScrolledMessageDialog(wx.Dialog):
         if event.GetKeyCode() == wx.WXK_ESCAPE:
             self.Close(1)
 
-def ShowMessage(parent, message, title, position = wx.DefaultPosition, size = wx.Size(400, 300)):
+def ShowMessage(parent, message, title, position = wx.DefaultPosition, size = (400, 300)):
     d = ScrolledMessageDialog(parent, message, title, position, size)
     d.ShowModal()
     d.Destroy()

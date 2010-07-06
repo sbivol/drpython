@@ -408,11 +408,11 @@ class drFileDialog(wx.Dialog):
         #Components:
 
         #ShowRecentFiles is not used anymore.
-        self.cboFile = wx.ComboBox(self, self.ID_FILE, size=wx.Size(500, -1))
+        self.cboFile = wx.ComboBox(self, self.ID_FILE, size=(500, -1))
 
         self.btnOk = wx.Button(self, self.ID_OK, "  &Ok  ")
 
-        self.cboExtension = wx.ComboBox(self, self.ID_EXTENSION, size=wx.Size(250, -1))
+        self.cboExtension = wx.ComboBox(self, self.ID_EXTENSION, size=(250, -1))
 
         try:
             defaultlocale = locale.getdefaultlocale()[1]
@@ -423,7 +423,7 @@ class drFileDialog(wx.Dialog):
         else:
             encodings = ['<Default Encoding>', 'ascii', 'latin-1', 'cp1252', 'utf-8', 'utf-16']
 
-        self.cboEncoding = wx.ComboBox(self, self.ID_ENCODING, size=wx.Size(250, -1), choices=encodings)
+        self.cboEncoding = wx.ComboBox(self, self.ID_ENCODING, size=(250, -1), choices=encodings)
 
         if not self.parent.PLATFORM_IS_WIN:
             self.chkShowHiddenFiles = wx.CheckBox(self, self.ID_SHOW_HIDDEN_FILES, '  Show Hidden Files  ')
@@ -456,12 +456,12 @@ class drFileDialog(wx.Dialog):
         self.btnNewDirectory.SetToolTipString('New Directory')
         self.btnDeleteFile.SetToolTipString('Delete')
 
-        self.txtDirectory = wx.TextCtrl(self, self.ID_DIR, '', size=wx.Size(350, -1), style=wx.TE_PROCESS_ENTER)
+        self.txtDirectory = wx.TextCtrl(self, self.ID_DIR, '', size=(350, -1), style=wx.TE_PROCESS_ENTER)
 
         if MultipleSelection:
-            self.lstFiles = FileListCtrl(self, self.ID_LIST_FILES, wx.Size(500, 230), wx.LC_LIST)
+            self.lstFiles = FileListCtrl(self, self.ID_LIST_FILES, (500, 230), wx.LC_LIST)
         else:
-            self.lstFiles = FileListCtrl(self, self.ID_LIST_FILES, wx.Size(500, 230), wx.LC_LIST | wx.LC_SINGLE_SEL)
+            self.lstFiles = FileListCtrl(self, self.ID_LIST_FILES, (500, 230), wx.LC_LIST | wx.LC_SINGLE_SEL)
 
 
         self.btnOk.SetDefault()

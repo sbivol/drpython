@@ -119,7 +119,7 @@ class drBookmarksDialog(drTreeDialog):
                 return
         if self.datatree.GetItemText(sel)[0] == '>':
             d = wx.SingleChoiceDialog(self, "Add Bookmark:", "Add Bookmark", ["Select Directory", "Select File", "Type It In", "Select Current File"], wx.OK|wx.CANCEL)
-            d.SetSize(wx.Size(250, 200))
+            d.SetSize((250, 200))
             answer = d.ShowModal()
             d.Destroy()
             if answer == wx.ID_OK:

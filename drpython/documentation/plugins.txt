@@ -20,7 +20,7 @@ Note:
 - Plugins are not loaded on install.
 - Some plugins cannot be indexed. They can only be loaded at program startup.
 
-You have two options for installing a plugin. 
+You have two options for installing a plugin.
 
 Use the Wizard
 ---------------
@@ -29,13 +29,13 @@ Select Install Plugin from the Configure Plugins Menu
 (Under Options). You can either download from a mirror,
 or select a downloaded plugin to install from local media.
 
-When installing, you will be asked to select which plugins 
+When installing, you will be asked to select which plugins
 are:
 
-- **Loaded By Default** (These plugins will be loaded at 
+- **Loaded By Default** (These plugins will be loaded at
   startup. They are placed in the default index [default.idx].)
 - **Loaded From Index** (If supported (only supported plugins
-  will be listed here), these plugins are indexed. You can 
+  will be listed here), these plugins are indexed. You can
   then select them from the options submenu "Load Plugin(s)
   From Index".)
 
@@ -44,12 +44,12 @@ Install From Py
 
 If you are making your own plugin, or have the plugin files
 availible in unzipped format, simply locate the main plugin
-file (``PluginName.py``), and DrPython will do the rest. 
+file (``PluginName.py``), and DrPython will do the rest.
 
 Configuring a Plugin
 =====================
 
-You can (via Options:Configure Plugins) edit the Plugin 
+You can (via Options:Configure Plugins) edit the Plugin
 Source, or Create/Edit/Delete Index Files, which are simply
 lists of plugins to load when activated.
 
@@ -57,16 +57,16 @@ You can edit Plugin Preferences via the Plugin Preferences
 menu.
 
 You can edit shortcuts or add items to the pop up menu or
-toolbar via the standard dialogs, for all plugins which 
+toolbar via the standard dialogs, for all plugins which
 support each feature.
 
-All changes to a plugin's source take effect the next time 
-DrPython loads. Shortcuts, Preferences, etc are either 
+All changes to a plugin's source take effect the next time
+DrPython loads. Shortcuts, Preferences, etc are either
 immediate, or effective upon reload depending on the plugin.
 
 If a plugin is not loaded, you can still edit shortcuts and
 the pop up menu, but you will be unable to access the plugin
-functions unless the plugin is loaded. 
+functions unless the plugin is loaded.
 
 Uninstalling a Plugin
 ======================
@@ -77,9 +77,9 @@ Creating a Plugin
 ==================
 
 NOTE: If you write your own plugin, please note that you can
-access the entire DrPython application (via the DrFrame 
+access the entire DrPython application (via the DrFrame
 instance). This means a plugin can make stuff not work right,
-or can access an internal function that may be changed in a 
+or can access an internal function that may be changed in a
 future release. If you are adding a new component (such as a
 new menu item, and a new dialog), you should be fine.
 
@@ -89,31 +89,31 @@ Naming Convention
 If you want to distribute your plugin named *PluginName*,
 make sure that:
 
-1. All needed files are in a zip file: 
+1. All needed files are in a zip file:
    *PluginName*-*Version*.zip
 2. The main plugin file is named: *PluginName*.py
 3. The install script, if any, is named *PluginName*.py.install
 4. The index file, if any, is named: *PluginName*.idx
 
-The first thing you need to do is import the relevant 
+The first thing you need to do is import the relevant
 wxWidgets modules (usually just "wx").
 
 .. code-block:: Python
 
   import wx
-  
+
 Next, you need to define the "Plugin" function.
 
 .. code-block:: Python
 
   def Plugin(DrFrame):
 
-DrFrame is the variable for the DrFrame in the DrPython 
+DrFrame is the variable for the DrFrame in the DrPython
 program. It is the same variable as in DrScript.
 
 Now you can add something to the interface simply by using the
 underlying code in DrPython. To bind a function to an event,
-there are two ways. Let's take a look at the following code. 
+there are two ways. Let's take a look at the following code.
 
 .. code-block:: Python
 
@@ -137,42 +137,42 @@ there are two ways. Let's take a look at the following code.
 
       DrFrame.AddSeparatorToPopUpMenu(1)
 
-What this code does is the following. It adds an item to 
+What this code does is the following. It adds an item to
 the viewmenu (you can grab the menu names by looking in the
-DrPython source: ``drpython.py``). 
-DrFrame.GetNewId() makes sure a unique id number is 
-returned. (You only need an id number if the wx Component 
+DrPython source: ``drpython.py``).
+DrFrame.GetNewId() makes sure a unique id number is
+returned. (You only need an id number if the wx Component
 you are adding requires one. You need one for menus).
 
 The second step to adding a menu is to use the DrFrame
-function. There are two necessary steps. The first is to 
-define a function. If this function is going to access 
-DrFrame, it must be defined within the Plugin function 
+function. There are two necessary steps. The first is to
+define a function. If this function is going to access
+DrFrame, it must be defined within the Plugin function
 (which is only called once, when the plugin is loaded).
 
 The function you add must take one argument, ``event``.
-You can name them whatever you want. For example, 
+You can name them whatever you want. For example,
 ``MenuEvent`` the second will hold the wx Menu Event.
 
 Next, you must use the wxPython method Bind() to bind
-that function to the component you want. Consult the 
-wxPython documentation for usage. Here is a brief summary 
+that function to the component you want. Consult the
+wxPython documentation for usage. Here is a brief summary
 of Bind().
 
 | ``wxPythonWidget.Bind(wx.EVT_EVENTTYPE, Function, id=IdNumber)``
-| The idNumber argument is optional (recommended if the 
-  eventtype in question allows it, check the wxWidgets 
+| The idNumber argument is optional (recommended if the
+  eventtype in question allows it, check the wxWidgets
   documentation for that info). ``wx.EVT_EVENTTYPE``
   is the event type (wxWidgets documentation for a list).
-  Function is the function you are binding to the widget. 
-  
+  Function is the function you are binding to the widget.
+
 Keyboard Shortcuts
 -------------------
 
-To Tell DrPython to let a user access a function from 
-keyboard shortcuts, the pop up menu, or the toolbar, you 
-have several options. You can specify each separately 
-(or choose only one or two methods), or you can specify all 
+To Tell DrPython to let a user access a function from
+keyboard shortcuts, the pop up menu, or the toolbar, you
+have several options. You can specify each separately
+(or choose only one or two methods), or you can specify all
 at once.
 
 .. code-block:: Python
@@ -185,12 +185,12 @@ Here is a brief code example.
 
   DrFrame.AddPluginShortcutFunction("SearchInFiles", "Find In Files", OnFindInFiles)
 
-This will let the user add the function OnFindInFiles to 
+This will let the user add the function OnFindInFiles to
 keyboard shortcuts, the pop up menu, or the toolbar.
 
 For more info on what this means for each method, see below.
 
-To add a keyboard shortcut, you have two options. You can 
+To add a keyboard shortcut, you have two options. You can
 simply use "AddKeyEvent". It takes the following arguments.
 
 .. code-block:: Python
@@ -199,8 +199,8 @@ simply use "AddKeyEvent". It takes the following arguments.
 
 The default for all modifier keys (Control, Shift, Alt, Meta) is 0 (do not use).
 
-Keycodes can be tricky. For both lowercase and uppercase, 
-use the Python function ``ord()`` plus the uppercase letter. 
+Keycodes can be tricky. For both lowercase and uppercase,
+use the Python function ``ord()`` plus the uppercase letter.
 Add Shift=1 if you want to use uppercase.
 
 **Target**: Uppercase 'A'
@@ -245,16 +245,16 @@ For example:
 
       DrFrame.AddPluginShortcutFunction("examplenumber2", "Example Function", exampleFunction)
 
-Now, you can open the customize shortcuts dialog, and select 
-the "examplenumber2" plugin, to set the shortcut for the 
+Now, you can open the customize shortcuts dialog, and select
+the "examplenumber2" plugin, to set the shortcut for the
 function "exampleFunction" you just added.
 
 Note the use of the ShowMessage function.
 
-Show message calls the drScrolledMessageDialog. 
-DrFrame.ShowMessage(message, title) The 
+Show message calls the drScrolledMessageDialog.
+DrFrame.ShowMessage(message, title) The
 drScrolledMessageDialog automatically displays a traceback if
-one exists. 
+one exists.
 
 Pop up menu
 ------------
@@ -268,24 +268,24 @@ To allow the user to add to the pop up menu, use
 
 The NameOfTheCurrentPlugin is straightforward.
 
-This will allow the user to, via the PopUpMenu Dialog, add 
-a Plugin Function to the PopUpMenu (with the label 
+This will allow the user to, via the PopUpMenu Dialog, add
+a Plugin Function to the PopUpMenu (with the label
 *FunctionLabel*).
 
-Notes: If you uninstall the plugin, you have to manually 
-remove the item from the PopUpMenu list via the PopUpMenu 
+Notes: If you uninstall the plugin, you have to manually
+remove the item from the PopUpMenu list via the PopUpMenu
 Dialog.
 
-Each Plugin Item on the PopUpMenu is only loaded if that 
-plugin is loaded. So if the plugin is loaded via index, 
-when you load the plugin, the relevant item will show up on 
+Each Plugin Item on the PopUpMenu is only loaded if that
+plugin is loaded. So if the plugin is loaded via index,
+when you load the plugin, the relevant item will show up on
 the PopUpMenu. Even if the plugin is not loaded, the item is
 on the PopUpMenu List.
 
 Toolbar
 --------
 
-To allow the user to add to the ToolBar, use 
+To allow the user to add to the ToolBar, use
 ``AddPluginToolBarFunction``.
 
 .. code-block:: Python
@@ -293,26 +293,26 @@ To allow the user to add to the ToolBar, use
   AddPluginToolBarFunction(FunctionLabel, FunctionYouWantToAdd)
 
 This will allow the user to, via the Customize ToolBar Dialog,
-add a Plugin Function to the ToolBar (with the label 
+add a Plugin Function to the ToolBar (with the label
 *FunctionLabel*).
 
-Notes: If you uninstall the plugin, you have to manually 
+Notes: If you uninstall the plugin, you have to manually
 remove the item from the ToolBar list via the ToolBar Dialog.
 
 Each Plugin Item on the ToolBar will be loaded no matter what,
-so be sure to remove the entry if you remove the plugin (if 
+so be sure to remove the entry if you remove the plugin (if
 not, nothing will happen when you click the button.)
 
-To set icons, you have two options. One is to write an 
-install script that installs the icons onto the user's 
-harddrive, and then adds entries for each icon into the 
-custom icon data file in the user's DrPython preferences 
+To set icons, you have two options. One is to write an
+install script that installs the icons onto the user's
+harddrive, and then adds entries for each icon into the
+custom icon data file in the user's DrPython preferences
 directory.
 
 The other is to let the user set the icons manually.
 
-To add entries, you can either do so manually, or use the 
-following built in functions. 
+To add entries, you can either do so manually, or use the
+following built in functions.
 
 .. code-block:: Python
 
@@ -321,31 +321,31 @@ following built in functions.
 .. code-block:: Python
 
   RemovePluginIcon(Label)
-  
+
 Here is an example.
 
 .. code-block:: Python
 
   plugindir = DrFrame.GetPluginsDirectory()
   DrFrame.AddPluginIcon("Find In Files", "", plugindir + "/bitmaps/24/Find In Files.png")
-  
+
 Assuming you have copied the icon file to the proper location
-(in this case, in the plugin directory 
-``plugindir/bitmaps/24/``), this will add an entry into the 
-user's custom icon data file, so that if they have their 
-toolbar set to 24x24, and they add the Find In Files item, 
-it will display the "Find In Files.png" icon. This function 
+(in this case, in the plugin directory
+``plugindir/bitmaps/24/``), this will add an entry into the
+user's custom icon data file, so that if they have their
+toolbar set to 24x24, and they add the Find In Files item,
+it will display the "Find In Files.png" icon. This function
 is best called in a ``.install`` script.
 
 ``RemovePluginIcon`` is best called in the ``Uninstall``
-function, and removes the entry in question from the custom 
+function, and removes the entry in question from the custom
 icon data file.
 
 .. code-block:: Python
 
   DrFrame.RemovePluginIcon("Find In Files")
 
-Note: ``AddPluginIcon`` will overwrite any entries in the 
+Note: ``AddPluginIcon`` will overwrite any entries in the
 custom icon data file with the same label.
 
 Preferences
@@ -360,7 +360,7 @@ function.
   def OnPreferences(DrFrame):
 
 This function will be called (with DrFrame as the argument)
-from the Options menu. You can make your own Preferences 
+from the Options menu. You can make your own Preferences
 Dialog, and have it launched from this function.
 
 About Dialog
@@ -376,9 +376,9 @@ If you want to have an About dialog, or a Help dialog, use:
 
   def OnHelp(DrFrame):
 
-This function will be called (with DrFrame as the argument) 
+This function will be called (with DrFrame as the argument)
 from the Help menu. You can make your own Dialog, and have it
-launched from this function. 
+launched from this function.
 
 DrFrame Events
 ---------------
@@ -412,8 +412,8 @@ EVT_DRPY_NEW
 
 EVT_DRPY_NEW_PROMPT
   (Posted at the end of DrFrame.OnNewPrompt).
-  
-EVT_DRPY_PROMPT_GOTO  
+
+EVT_DRPY_PROMPT_GOTO
   (Posted when a line in the prompt output is double clicked (can be evaluated for goto).
 
 Usage is as below:
@@ -422,7 +422,7 @@ Usage is as below:
 
   DrFrame.PBind(DrFrame.EVT_DRPY_FILE_OPENED, CustomFunction)
 
-That's it.  Just bind the event to DrFrame.  By default, 
+That's it.  Just bind the event to DrFrame.  By default,
 no argument is passed to the function.  (There is no need to
 call event.Skip()).
 
@@ -459,10 +459,10 @@ first.
 DrFrame.PUnbind takes the same arguments as PBind, except you
 do not need the optional arguments bit.
 
-**Note: If a plugin runs code in OnNew, it is highly 
+**Note: If a plugin runs code in OnNew, it is highly
 recommended that the plugin is loaded by default, rather than
-via an index. Otherwise things can be a bit complicated if 
-multuiple documents are open when the plugin is loaded 
+via an index. Otherwise things can be a bit complicated if
+multuiple documents are open when the plugin is loaded
 (you can always handle this in your plugin code, however).**
 
 Adding to Panels
@@ -497,11 +497,11 @@ There are several important things to note:
    position (0 = Left, 1 = Right), and (optionally) the tab
    text for the target notebook.
 
-2. ``GetTargetNotebookPage`` returns the page itself 
-   (the parent of the Panel you create), and the index. 
-   The Index and the Position (Left, Right) are how you 
-   access that specific panel. In this case, the last two 
-   arguments to ``drSourceBrowserPanel`` are the position and 
+2. ``GetTargetNotebookPage`` returns the page itself
+   (the parent of the Panel you create), and the index.
+   The Index and the Position (Left, Right) are how you
+   access that specific panel. In this case, the last two
+   arguments to ``drSourceBrowserPanel`` are the position and
    the index.
 
 3. You need to call the target sash window's .SetPanel method
@@ -513,10 +513,10 @@ There are several important things to note:
 5. You have two options for toggling a panel.
 
    A. Simply call TogglePanel(Position, Index).
-   
+
    B. Call ``ShowPanel(Position, Index, ShowThePanel=True)``.
       (ShowThePanel is a boolean, enabled by default.).
-      
+
    If you choose B, you can use ``IsVisible(Position, Index)``
    to determine if the Panel is showing. In this case, if the
    panel is going to be shown, DrPython refreshes the Source
@@ -531,7 +531,7 @@ Here is the code for destroying the Panel.
       self.parent.txtDocument.SourceBrowser = None
       self.panelparent.ClosePanel(self.Position, self.Index)
 
-``ClosePanel(Position, Index)`` will destroy the panel 
+``ClosePanel(Position, Index)`` will destroy the panel
 completely, so any code after it will cause issues. This makes
 calling ``ClosePanel`` from code that gets called more than
 one (like ``wx.EVT_SIZE``) a bad idea.
@@ -542,7 +542,7 @@ using the value of variable holding the Panel in your code,
 be sure to set it to None before destroying the Panel itself.
 
 The full code can be found in the SourceBrowser code in the
-DrPython Core. 
+DrPython Core.
 
 Install/Uninstall Scripts
 ==========================
@@ -550,15 +550,15 @@ Install/Uninstall Scripts
 DrPython provides a method for automatic install script
 execution.
 
-If you have a plugin named ``example.py``, a file named 
-``example.py.install`` in the same directory will be 
+If you have a plugin named ``example.py``, a file named
+``example.py.install`` in the same directory will be
 automatically run on install.
 
 Install Script
 ---------------
 
-An install script is especially useful if you have files 
-you want to install to a specific location on the user's 
+An install script is especially useful if you have files
+you want to install to a specific location on the user's
 hard drive (eg, bitmaps for the toolbar).
 
 Here is an example.
@@ -592,24 +592,24 @@ Here is an example.
           DrFrame.AddPluginIcon("Example", plugindir + "/bitmaps/16/Example.png", plugindir + "/bitmaps/24/Example.png")
 
       return True
-    
-Note the return statement. This determines the behaviour 
+
+Note the return statement. This determines the behaviour
 after your plugin install script exits. If you return ``True``,
-DrPython will continue to install the plugin. This is good 
-if you just want to install some bitmaps, but otherwise want 
+DrPython will continue to install the plugin. This is good
+if you just want to install some bitmaps, but otherwise want
 DrPython to handle the rest.
 
-Returning ``False`` will tell DrPython to halt the 
+Returning ``False`` will tell DrPython to halt the
 installation. This is good if you want to let the user cancel,
-or if you want to manually install the plugin yourself. 
-Also note ``GetPluginsDirectory()``. This returns the user 
+or if you want to manually install the plugin yourself.
+Also note ``GetPluginsDirectory()``. This returns the user
 directory where plugins are stored once they are installed.
 
 Uninstall Script
 -----------------
 
-If you want specific behaviour on uninstall, write a method 
-in your plugin file called ``UnInstall``. 
+If you want specific behaviour on uninstall, write a method
+in your plugin file called ``UnInstall``.
 
 .. code-block:: Python
 
@@ -634,7 +634,7 @@ in your plugin file called ``UnInstall``.
 Again, note the return. ``UnInstall`` must take a DrFrame as
 the only argument. If this function returns ``True``,
 DrPython will continue with the rest of the uninstall process.
-If the function returns ``False``, DrPython will halt the 
+If the function returns ``False``, DrPython will halt the
 uninstall.
 
 Useful Methods
@@ -668,7 +668,7 @@ Runs the python interpreter in the prompt.
 
   ExecuteWithPython(command, statustext='', pythonargs='')
 
-Executes a command as an argument to python in the prompt, 
+Executes a command as an argument to python in the prompt,
 displaying optional statustext, and using optional additional
 arguments to the python interpreter (in addition to those set
 in preferences).
@@ -689,7 +689,7 @@ Returns a tuple of the filenames of each open Document.
 
   GetNewId()
 
-Returns a new wx Id, making sure the value is not anywhere 
+Returns a new wx Id, making sure the value is not anywhere
 near constants used by drpython.
 
 .. code-block:: Python
@@ -702,11 +702,11 @@ Returns the directory where the user's plugins are stored.
 
   GetPluginMenuLabel(plugin, functionlabel, menulabel='')
 
-You must first add the shortcuts with 
-(DrFrame.AddPluginFunction or 
-DrFrame.AddPluginShortcutFunction). Then use 
+You must first add the shortcuts with
+(DrFrame.AddPluginFunction or
+DrFrame.AddPluginShortcutFunction). Then use
 DrFrame.LoadShortcuts(plugin). When this function is called,
-it will return a properly formatted menu label that includes 
+it will return a properly formatted menu label that includes
 the corresponding shortcut.
 
 'plugin' is the name of the plugin.  'functionlabel' is the label given in 'AddPluginFunction'.
@@ -717,7 +717,7 @@ the corresponding shortcut.
 
   GetPreference(pref, key=None)
 
-Returns the value of preference 'pref', using the optional 
+Returns the value of preference 'pref', using the optional
 key 'key'. pref should be a string. key should be either a
 string or an integer as appropriate.
 
@@ -736,7 +736,7 @@ If this is called within a plugin, it will load the shortcuts
 (useful if you need to get the shortcuts to display in the
 menu).
 
-Otherwise, it is automatically called during plugin 
+Otherwise, it is automatically called during plugin
 initialization.
 
 It can only be called once for each plugin.
@@ -745,7 +745,7 @@ It can only be called once for each plugin.
 
   ShowMessage(msg, title='DrPython')
 
-Shows a message, with an optional title.  If there are any 
+Shows a message, with an optional title.  If there are any
 tracebacks to be had, shows them too.
 
 .. code-block:: Python

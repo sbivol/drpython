@@ -448,7 +448,7 @@ def _refresh(x):
 
 class drNotebook(wx.Notebook):
     def __init__(self, parent, id, images, closefunction):
-        wx.Notebook.__init__(self, parent, id, wx.DefaultPosition, wx.Size(-1, -1), wx.CLIP_CHILDREN)
+        wx.Notebook.__init__(self, parent, id, wx.DefaultPosition, (-1, -1), wx.CLIP_CHILDREN)
 
         self.parent = parent
 

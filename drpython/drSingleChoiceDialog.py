@@ -53,6 +53,7 @@ class drSingleChoiceDialog(wx.Dialog):
 
         if sort:
             self.choices.sort()
+            #self.choices.sort(lambda x,y: cmp(x.lower(), y.lower())) #case insensitve
 
         self.setupchoices()
 
@@ -154,16 +155,29 @@ class drSingleChoiceDialog(wx.Dialog):
             self.typedchoice = self.typedchoice[:-1]
             self.UpdateTypedChoice()
 
-        if keycode == wx.WXK_UP or keycode == wx.WXK_DOWN:
+        if keycode in [wx.WXK_DOWN, wx.WXK_UP, wx.WXK_PAGEDOWN, wx.WXK_PAGEUP, wx.WXK_HOME, wx.WXK_END]:
             i = self.listChoices.GetFocusedItem()
             if keycode == wx.WXK_UP:
                 i -= 1
             elif keycode == wx.WXK_DOWN:
                 i += 1
-            if (i < self.listChoices.GetItemCount()) and (i > -1):
-                self.listChoices.Select(i)
-                self.listChoices.Focus(i)
-                return
+            elif keycode == wx.WXK_HOME:
+                i = 0
+            elif keycode == wx.WXK_END:
+                i = self.listChoices.GetItemCount() - 1
+            elif keycode == wx.WXK_PAGEDOWN:
+                i += self.listChoices.CountPerPage
+            elif keycode == wx.WXK_PAGEUP:
+                i -= self.listChoices.CountPerPage
+            #min/max function?
+            if i < 0:
+                i = 0
+            if i >= self.listChoices.GetItemCount():
+                i = self.listChoices.GetItemCount() - 1
+            #if (i < self.listChoices.GetItemCount()) and (i > -1):
+            self.listChoices.Select(i)
+            self.listChoices.Focus(i)
+            return
 
         if keycode == wx.WXK_ESCAPE:
             self.OnbtnCancel(None)

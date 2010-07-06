@@ -107,7 +107,7 @@ def SetupToolBar(frame):
             bitmapFileArray = getBitmapFileArray(frame.ToolBarList, frame.bitmapdirectory, frame.prefs.iconsize, names, f24)
 
 
-        frame.toolbar.SetToolBitmapSize(wx.Size(frame.prefs.iconsize, frame.prefs.iconsize))
+        frame.toolbar.SetToolBitmapSize((frame.prefs.iconsize, frame.prefs.iconsize))
 
         ToolBarIdList = []
 

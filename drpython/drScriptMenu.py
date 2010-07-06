@@ -30,6 +30,7 @@ from drPrefsFile import ExtractPreferenceFromText
 import drShortcutsFile
 import drShortcuts
 from drMenu import drMenu
+from drSingleChoiceDialog import drSingleChoiceDialog
 
 def updatescripts(scriptfile, paths, titles):
     l = len(paths)
@@ -43,7 +44,7 @@ def updatescripts(scriptfile, paths, titles):
 class drNewShellDialog(wx.Dialog):
 
     def __init__(self, parent, title):
-        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), wx.Size(375, 250), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (375, 250), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.ID_SAVE = 1005
 
@@ -53,10 +54,10 @@ class drNewShellDialog(wx.Dialog):
 
         self.parent = parent
 
-        self.txtTitle = wx.TextCtrl(self, -1, "",  wx.Point(15, 325), wx.Size(250, -1))
-        self.txtCommand = wx.TextCtrl(self, -1, "",  wx.Point(15, 325), wx.Size(250, -1))
-        self.txtArguments = wx.TextCtrl(self, -1, "",  wx.Point(15, 325), wx.Size(250, -1))
-        self.txtDirectory = wx.TextCtrl(self, -1, "",  wx.Point(15, 325), wx.Size(250, -1))
+        self.txtTitle = wx.TextCtrl(self, -1, "",  wx.Point(15, 325), (250, -1))
+        self.txtCommand = wx.TextCtrl(self, -1, "",  wx.Point(15, 325), (250, -1))
+        self.txtArguments = wx.TextCtrl(self, -1, "",  wx.Point(15, 325), (250, -1))
+        self.txtDirectory = wx.TextCtrl(self, -1, "",  wx.Point(15, 325), (250, -1))
         self.chkRunInPrompt = wx.CheckBox(self, -1, "")
         self.chkRunInPrompt.SetValue(True)
 
@@ -400,7 +401,7 @@ class drScriptMenu(drMenu):
             filen = dlg.GetPath().replace("\\", "/")
             d = drNewShellDialog(self.parent, "New Shell Command")
             if self.parent.PLATFORM_IS_WIN:
-                d.SetSize(wx.Size(425, 350))
+                d.SetSize((425, 350))
             d.ShowModal()
             if d.GetExitStatus():
                 title, cmd, args, dir, inprompt = d.GetShellTuple()
@@ -459,6 +460,7 @@ class drScriptMenu(drMenu):
         d.Destroy()
 
     def OnEditScript(self, event):
+        print "onedit"
         if self.scripts:
             def tuplify(x, y):
                 return (x, y)
@@ -470,8 +472,9 @@ class drScriptMenu(drMenu):
             array.sort()
 
             titles = map(detuplify, array)
-            d = wx.SingleChoiceDialog(self.parent, "Select the Script to Edit:", "Edit Script", titles, wx.CHOICEDLG_STYLE)
-            #d.SetSize(wx.Size(250, 250))
+            #d = wx.SingleChoiceDialog(self.parent, "Sellect the Script to Edit:", "Edit Script", titles, wx.CHOICEDLG_STYLE)
+            d = drSingleChoiceDialog(self.parent, "Sellect the Script to Edit:", titles)
+            #d.SetSize((250, 250))
             answer = d.ShowModal()
             d.Destroy()
             if answer == wx.ID_OK:
@@ -495,8 +498,8 @@ class drScriptMenu(drMenu):
 
         if scripttext.find("DrFilename") > -1:
             scripttext = scripttext.replace("DrFilename", "self.parent.txtDocument.filename")
-        #if scripttext.find("DrScript") > -1:
-        #    scripttext = scripttext.replace("DrScript", "self.parent.DrScript")
+        if scripttext.find("DrScript") > -1:
+            scripttext = scripttext.replace("DrScript", "self.parent.DrScript")
         if scripttext.find("DrDocument") > -1:
             scripttext = scripttext.replace("DrDocument", "self.parent.txtDocument")
         if scripttext.find("DrPrompt") > -1:
@@ -508,14 +511,14 @@ class drScriptMenu(drMenu):
             code = compile((scripttext + '\n'), self.scriptfname, 'exec')
         except:
             drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling script."),
-                "Error", wx.DefaultPosition, wx.Size(550,300))
+                "Error", wx.DefaultPosition, (550,300))
             return
 
         try:
             exec(code)
         except:
             drScrolledMessageDialog.ShowMessage(self.parent, ("Error running script."),
-                "Error", wx.DefaultPosition, wx.Size(550,300))
+                "Error", wx.DefaultPosition, (550,300))
             return
 
     def setupMenu(self):

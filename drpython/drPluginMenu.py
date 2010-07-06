@@ -27,6 +27,7 @@ import wx
 import drScrolledMessageDialog
 import drFileDialog
 from drMenu import drMenu
+from drSingleChoiceDialog import drSingleChoiceDialog
 
 class drPluginConfigureMenu(drMenu):
     def __init__(self, parent):
@@ -56,7 +57,7 @@ class drPluginConfigureMenu(drMenu):
 
     def EditPlugin(self, plugin):
         pluginfile = os.path.join(self.parent.pluginsdirectory, plugin) + ".py"
-        
+
         #Patch From Franz, Check for already open.
         #(Slightly edited by Dan, if ... in replaces try ... except.
         self.parent.OpenOrSwitchToFile(pluginfile)
@@ -81,8 +82,9 @@ class drPluginConfigureMenu(drMenu):
         PluginList.sort()
 
         try:
-            d = wx.SingleChoiceDialog(self.parent, "Select the Plugin to Edit:", "Edit Plugin", PluginList, wx.CHOICEDLG_STYLE)
-            d.SetSize(wx.Size(250, 250))
+            #d = wx.SingleChoiceDialog(self.parent, "Select the Plugin to Edit:", "Edit Plugin", PluginList, wx.CHOICEDLG_STYLE)
+            d = drSingleChoiceDialog(self.parent, "Select the Plugin to Edit:", PluginList, wx.CHOICEDLG_STYLE)
+            d.SetSize((250, 250))
             answer = d.ShowModal()
             d.Destroy()
             if answer == wx.ID_OK:
@@ -123,7 +125,7 @@ class drPluginConfigureMenu(drMenu):
                 try:
                     code = compile((scripttext + '\n'), plugininstallfile, 'exec')
                 except:
-                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling install script."), "Error", wx.DefaultPosition, wx.Size(550,300))
+                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling install script."), "Error", wx.DefaultPosition, (550,300))
                     return
 
                 try:
@@ -133,7 +135,7 @@ class drPluginConfigureMenu(drMenu):
                     continueinstallation = Install(self.parent)
                     os.chdir(cwd)
                 except:
-                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error running install script."), "Error", wx.DefaultPosition, wx.Size(550,300))
+                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error running install script."), "Error", wx.DefaultPosition, (550,300))
                     return
             if not continueinstallation:
                 return

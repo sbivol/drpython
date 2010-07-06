@@ -30,7 +30,7 @@ from drText import DrText
 class drDynamicDrScriptDialog(wx.Dialog):
 
     def __init__(self, parent, text):
-        wx.Dialog.__init__(self, parent, -1, ("Dynamic DrScript"), wx.DefaultPosition, wx.Size(600, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, ("Dynamic DrScript"), wx.DefaultPosition, (600, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
@@ -87,13 +87,13 @@ class drDynamicDrScriptDialog(wx.Dialog):
             value = value.replace('\r', '\n')
             code = compile((value + '\n'), "Dynamic DrScript", 'exec')
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling dynamic script."), "Error", wx.DefaultPosition, wx.Size(550,300))
+            drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling dynamic script."), "Error", wx.DefaultPosition, (550,300))
             return
 
         try:
             exec(code)
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, ("Error running dynamic script."), "Error", wx.DefaultPosition, wx.Size(550,300))
+            drScrolledMessageDialog.ShowMessage(self.parent, ("Error running dynamic script."), "Error", wx.DefaultPosition, (550,300))
             return
 
     def GetText(self):

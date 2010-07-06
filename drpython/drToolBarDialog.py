@@ -73,7 +73,7 @@ def GetToolBarLabels(filename, frame):
 class drToolBarDialog(wx.Dialog):
 
     def __init__(self, parent):
-        wx.Dialog.__init__(self, parent, -1, "Customize ToolBar", wx.DefaultPosition, wx.Size(-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+        wx.Dialog.__init__(self, parent, -1, "Customize ToolBar", wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
         wx.Yield()
 
         self.parent = parent
@@ -180,9 +180,9 @@ class drToolBarDialog(wx.Dialog):
 
         self.cboList = wx.ComboBox(self, self.ID_LIST, "Standard", wx.DefaultPosition, (200, -1), list, wx.CB_DROPDOWN|wx.CB_READONLY)
 
-        self.programmenu = wx.ListBox(self, self.ID_PROGRAM, wx.DefaultPosition, wx.Size(250, 250), programmenulist)
+        self.programmenu = wx.ListBox(self, self.ID_PROGRAM, wx.DefaultPosition, (250, 250), programmenulist)
 
-        self.toolbaritems = wx.ListBox(self, self.ID_POPUP, wx.DefaultPosition, wx.Size(250, 250), ToolBarList)
+        self.toolbaritems = wx.ListBox(self, self.ID_POPUP, wx.DefaultPosition, (250, 250), ToolBarList)
 
         self.btnUp = wx.Button(self, self.ID_UP, " Up ")
         self.btnAdd = wx.Button(self, self.ID_ADD, " ---> ")
@@ -222,10 +222,10 @@ class drToolBarDialog(wx.Dialog):
         self.theSizer.Add(self.menubuttonSizer, 0, wx.SHAPED | wx.ALIGN_CENTER)
         self.theSizer.Add(self.toolbaritems, 0,  wx.SHAPED | wx.ALIGN_CENTER)
 
-        self.txt16 = wx.TextCtrl(self, -1, "<Default>", wx.DefaultPosition, wx.Size(200, -1), wx.TE_READONLY)
+        self.txt16 = wx.TextCtrl(self, -1, "<Default>", wx.DefaultPosition, (200, -1), wx.TE_READONLY)
         self.btn16 = wx.Button(self, self.ID_16, "Change")
 
-        self.txt24 = wx.TextCtrl(self, -1, "<Default>", wx.DefaultPosition, wx.Size(200, -1), wx.TE_READONLY)
+        self.txt24 = wx.TextCtrl(self, -1, "<Default>", wx.DefaultPosition, (200, -1), wx.TE_READONLY)
         self.btn24 = wx.Button(self, self.ID_24, "Change")
 
         self.theSizer.Add(wx.StaticText(self, -1, ""), 0, wx.ALIGN_CENTER | wx.SHAPED)
@@ -299,7 +299,7 @@ class drToolBarDialog(wx.Dialog):
 
     def OnbtnChange16(self, event):
         d = wx.SingleChoiceDialog(self.parent, 'Change Icon For 16x16:', "Change Icon", ["Default", "Select File"], wx.CHOICEDLG_STYLE)
-        d.SetSize(wx.Size(250, 250))
+        d.SetSize((250, 250))
         answer = d.ShowModal()
         d.Destroy()
         if answer == wx.ID_OK:
@@ -326,7 +326,7 @@ class drToolBarDialog(wx.Dialog):
 
     def OnbtnChange24(self, event):
         d = wx.SingleChoiceDialog(self.parent, 'Change Icon For 24x24:', "Change Icon", ["Default", "Select File"], wx.CHOICEDLG_STYLE)
-        d.SetSize(wx.Size(250, 250))
+        d.SetSize((250, 250))
         answer = d.ShowModal()
         d.Destroy()
         if answer == wx.ID_OK:

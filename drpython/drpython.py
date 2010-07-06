@@ -103,7 +103,7 @@ class drObject(wx.Object):
 class DrFrame(wx.Frame):
     def __init__(self, parent, id, title):
 
-        wx.Frame.__init__(self, parent, id, title, wx.DefaultPosition, wx.Size(680, 480), name="DrPython")
+        wx.Frame.__init__(self, parent, id, title, wx.DefaultPosition, (680, 480), name="DrPython")
         self.ignoreevents = False
 
         self.disableeventhandling = False
@@ -130,7 +130,7 @@ class DrFrame(wx.Frame):
 
         self.lastprogargs = ""
 
-        #self.DrScript = drObject()
+        self.DrScript = drObject()
         #self.DrPlugins = drObject()
 
         self.Printer = DrPrinter(self)
@@ -1501,8 +1501,8 @@ class DrFrame(wx.Frame):
             self.UpdateMenuAndToolbar()
             #The set size stuff ensures that wx.widgets repaints the tab.
             x, y = self.GetSizeTuple()
-            self.SetSize(wx.Size(x-1, y-1))
-            self.SetSize(wx.Size(x, y))
+            self.SetSize((x-1, y-1))
+            self.SetSize((x, y))
             self.txtDocument.untitlednumber = 1
 
         self.txtDocument.IsActive = True
@@ -1699,8 +1699,8 @@ class DrFrame(wx.Frame):
             self.promptnotebook.SetPageText(self.promptPosition, "Prompt")
             #The set size stuff ensures that wx.widgets repaints the tab.
             x, y = self.GetSizeTuple()
-            self.SetSize(wx.Size(x-1, y-1))
-            self.SetSize(wx.Size(x, y))
+            self.SetSize((x-1, y-1))
+            self.SetSize((x, y))
 
 
         self.promptnotebook.OnPageChanged(None)
@@ -2584,8 +2584,8 @@ class DrFrame(wx.Frame):
             self.reloaddocumentsmenu()
             #Refreshes the tab.
             x, y = self.documentnotebook.GetSizeTuple()
-            self.documentnotebook.SetSize(wx.Size(x+1, y+1))
-            self.documentnotebook.SetSize(wx.Size(x, y))
+            self.documentnotebook.SetSize((x+1, y+1))
+            self.documentnotebook.SetSize((x, y))
         else:
             return False
         return True
@@ -3066,8 +3066,8 @@ class DrFrame(wx.Frame):
         #This fixes the problem, by forcing drpython to reset the wx.STC instances.
         if self.prefs.docwordwrap:
             x, y = self.GetSizeTuple()
-            self.SetSize(wx.Size(x+1, y+1))
-            self.SetSize(wx.Size(x, y))
+            self.SetSize((x+1, y+1))
+            self.SetSize((x, y))
         #End of the chunk.
 
         self.reloaddocumentsmenu()

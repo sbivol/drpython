@@ -163,7 +163,7 @@ class drSourceBrowserPanel(wx.Panel):
 
         self.parent = parent.GetGrandParent().GetGrandParent()
 
-        self.classtree = drTree(self, -1, wx.Point(0, 0), wx.Size(400, 200), wx.TR_DEFAULT_STYLE|wx.TR_HIDE_ROOT, self.parent)
+        self.classtree = drTree(self, -1, wx.Point(0, 0), (400, 200), wx.TR_DEFAULT_STYLE|wx.TR_HIDE_ROOT, self.parent)
 
         self.btnClose = wx.Button(self, 101, "&Close")
         self.btnRefresh = wx.Button(self, 102, "&Refresh")

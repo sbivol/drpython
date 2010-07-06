@@ -54,7 +54,7 @@ class HtmlBrowser(wx.Dialog):
         _AddPage(file)
         note.SetSelection(0)
         #else nothing is displayed
-        event = wx.SizeEvent()
+        event = Event()
         self.GetEventHandler().ProcessEvent(event)
 
 
