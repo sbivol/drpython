@@ -471,7 +471,7 @@ class drScriptMenu(drMenu):
             array.sort()
 
             titles = map(detuplify, array)
-            #d = wx.SingleChoiceDialog(self.parent, "Sellect the Script to Edit:", "Edit Script", titles, wx.CHOICEDLG_STYLE)
+            #d = wx.SingleChoiceDialog(self.parent, "Select the Script to Edit:", "Edit Script", titles, wx.CHOICEDLG_STYLE)
             d = drSingleChoiceDialog(self.parent, "Sellect the Script to Edit:", titles)
             #d.SetSize((250, 250))
             answer = d.ShowModal()
