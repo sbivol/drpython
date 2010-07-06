@@ -1499,12 +1499,15 @@ class drFindReplaceInFilesPanel(wx.Panel):
         if not hasattr(self, "popupID1"):
             self.popupID1 = wx.NewId()
             self.popupID2 = wx.NewId()
+            self.popupID3 = wx.NewId()
             self.Bind(wx.EVT_MENU, self.OnPopupSelect, id = self.popupID1)
             self.Bind(wx.EVT_MENU, self.OnPopupDetail, id = self.popupID2)
+            self.Bind(wx.EVT_MENU, self.OnPopupCopyCurrentFilename, id = self.popupID3)
 
         menu = wx.Menu()
         menu.Append(self.popupID1, "Select")
         menu.Append(self.popupID2, "Detail")
+        menu.Append(self.popupID3, "Copy Current Filename")
         #changed 1.32
         lx, ly = self.listctrlresults.GetPosition()
         lx += self.x
@@ -1521,6 +1524,26 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
     def OnPopupDetail(self, event):
         self.OnDetail()
+
+    def OnCopyCurrentFilename (self):
+        if self.listctrlresults.GetItemCount() == 0:
+            return
+        index = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
+        if index == -1:
+            self.grandparent.ShowMessage ('No File selected', "Info")
+            return
+        #index = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
+        fname = self.GetFilenameFromIndex(index)
+
+        wx.TheClipboard.Open()
+        wx.TheClipboard.SetData(wx.TextDataObject(fname))
+        wx.TheClipboard.Close()
+        self.grandparent.SetStatusText("Copied current filename to Clipboard: '%s'" % fname, 2)
+        #else (come from popupmenu or select button or doubleclick) => take all marked files
+
+
+    def OnPopupCopyCurrentFilename (self, event):
+        self.OnCopyCurrentFilename ()
 
     #from wxPython Demo
     def OnRightDown(self, event):
@@ -1735,6 +1758,15 @@ class drFindReplaceInFilesPanel(wx.Panel):
                     pass
         self.cBoxSearchFor.SetValue(word)
 
+    def GetFilenameFromIndex(self, index):
+        item = self.listctrlresults.GetItem(index, 1)
+        path = item.GetText()
+        item = self.listctrlresults.GetItem(index, 2)
+        name = item.GetText()
+        fname = os.path.join (path, name)
+        fname = fname.replace("\\", "/")
+        return fname
+
     def OnActivateItem(self, event, jump_to_line = -1, fname = ""):
         if self.listctrlresults.GetItemCount() == 0:
             return
@@ -1747,13 +1779,8 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 if index == -1:
                     break
                 else:
+                    fname = self.GetFilenameFromIndex(index)
                     #index = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
-                    item = self.listctrlresults.GetItem(index, 1)
-                    path = item.GetText()
-                    item = self.listctrlresults.GetItem(index, 2)
-                    name = item.GetText()
-                    fname = os.path.join (path, name)
-                    fname = fname.replace("\\", "/")
                     filelist.append(fname)
         else:
             filelist = [fname]
@@ -2242,33 +2269,34 @@ class drFindReplaceInFilesPanel(wx.Panel):
         while (x < l) and self.search_thread_run:
             filename = os.path.normpath(cdir + "/" + dir_data[x])
             filename = filename.replace ('\\', '/')
-            v = query.match(dir_data[x])
-            if v is not None:
-                if v.group():
-                    self.SearchInFiles_count += 1
+            if not os.path.isdir(filename):
+                v = query.match(dir_data[x])
+                if v is not None:
+                    if v.group():
+                        self.SearchInFiles_count += 1
 
-                    try:
-                        if findtext != "":
-                            f = file(filename, 'r')
-                            text = f.read()
-                            if not case:
-                                text = text.lower()
-                            f.close()
-                        if self.grandparent.SEARCHINFILESPREFSoccurances:
-                            occ = 0
+                        try:
                             if findtext != "":
-                                occ = text.count(findtext)
-                            if findtext == "" or occ > 0:
-                                matches.append([filename, occ])
-                                self.SearchInFiles_findcount += 1
-                        else:
-                            if findtext == "" or text.find(findtext) > -1 :
-                                matches.append(filename)
-                                self.SearchInFiles_findcount += 1
-                    except:
-                        pass
-                    self.statusBar.SetStatusText("Current File: %s"  % filename, 1)
-                    self.statusBar.SetStatusText("%d/%d"  % (self.SearchInFiles_findcount, self.SearchInFiles_count), 2)
+                                f = file(filename, 'r')
+                                text = f.read()
+                                if not case:
+                                    text = text.lower()
+                                f.close()
+                            if self.grandparent.SEARCHINFILESPREFSoccurances:
+                                occ = 0
+                                if findtext != "":
+                                    occ = text.count(findtext)
+                                if findtext == "" or occ > 0:
+                                    matches.append([filename, occ])
+                                    self.SearchInFiles_findcount += 1
+                            else:
+                                if findtext == "" or text.find(findtext) > -1 :
+                                    matches.append(filename)
+                                    self.SearchInFiles_findcount += 1
+                        except:
+                            pass
+                        self.statusBar.SetStatusText("Current File: %s"  % filename, 1)
+                        self.statusBar.SetStatusText("%d/%d"  % (self.SearchInFiles_findcount, self.SearchInFiles_count), 2)
             if subdir:
                 if not os.path.islink(filename):
                     if os.path.isdir(filename):
@@ -2705,6 +2733,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.ID_CLOSE = wx.NewId()
         self.ID_PREFERENCES = wx.NewId()
         self.ID_VIEW = wx.NewId()
+        self.ID_COPYCURRENTFILENAME = wx.NewId()
         self.ID_EDIT = wx.NewId()
         self.ID_CURRENTFILES = wx.NewId()
 
@@ -2738,6 +2767,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
 
         self.viewmenu = wx.Menu()
         self.viewmenu.Append(self.ID_VIEW, "&Details")
+        self.viewmenu.Append(self.ID_COPYCURRENTFILENAME, "&Copy Currrent Filename")
         self.menuBar.Append(self.viewmenu,"&View")
 
         self.prefmenu = wx.Menu()
@@ -2765,6 +2795,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.Bind(wx.EVT_MENU,  self.OnEditFavorits, id = self.ID_EDITFAVORITS)
 
         self.Bind(wx.EVT_MENU,  self.OnView, id = self.ID_VIEW)
+        self.Bind(wx.EVT_MENU,  self.OnCopyCurrentFilename, id = self.ID_COPYCURRENTFILENAME)
 
         #wxpython bug? workaround: on the first onsize, the client data width is not correct
         #so call it here to get the data and set the columns
@@ -2843,12 +2874,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
         if index == -2:
             index = self.panel.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
         if index != -1:
-            item = self.panel.listctrlresults.GetItem(index, 1)
-            path = item.GetText()
-            item = self.panel.listctrlresults.GetItem(index, 2)
-            name = item.GetText()
-            fname = os.path.join (path, name)
-            fname = fname.replace ('\\', '/')
+            fname = self.panel.GetFilenameFromIndex(index)
             self.onviewdlg = OnViewDlg (self, -1, "Quick View Filtered : " + fname, (800, 600)
                 ,wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER, fname, index)
             self.onviewdlg.ShowModal()
@@ -2861,6 +2887,9 @@ class drFindReplaceInFilesFrame(wx.Frame):
                 self.panel.NewFindString = ""
         #else:
         #no item selected
+
+    def OnCopyCurrentFilename(self, event):
+        self.panel.OnCopyCurrentFilename()
 
     def LoadDialogSizeAndPosition(self, dialog, dialogfile):
         try:
