@@ -2772,7 +2772,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
         #bug on GTK(?): bug-report (thanks Dan Pozmanter)
         #problem: StatusBar isn't displayed immediatly
         if not parent.PLATFORM_IS_WIN:
-            evtsize = Event (self.GetSize())
+            evtsize = wx.SizeEvent (self.GetSize())
             wx.CallAfter (self.OnSize, evtsize)
 
     #this should force the statusbar to be displayed (?)
