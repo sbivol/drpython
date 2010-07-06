@@ -32,18 +32,18 @@ def _AddPage(href):
     if ext[0:4] == ".htm" or ext[0:5] == ".html":
         title = fname.title()
     note.SetPageText(np, title)
-    
+
 class HtmlPage(wx.html.HtmlWindow):
     def __init__(self, parent, id):
         wx.html.HtmlWindow.__init__(self, parent, id,
             style=wx.NO_FULL_REPAINT_ON_RESIZE)
         if "gtk2" in wx.PlatformInfo: self.SetStandardFonts()
-            
+
     def OnLinkClicked(self, link):
         href = link.GetHref()
         #print href
         _AddPage(href)
-    
+
 class HtmlBrowser(wx.Dialog):
     def __init__(self,  parent, file, title):
         global note, dir
@@ -54,7 +54,7 @@ class HtmlBrowser(wx.Dialog):
         _AddPage(file)
         note.SetSelection(0)
         #else nothing is displayed
-        event = Event()
+        event = wx.SizeEvent()
         self.GetEventHandler().ProcessEvent(event)
 
 
@@ -64,7 +64,6 @@ def ShowHtmlFile(parent, file, title=""):
     d = HtmlBrowser(parent, file, title)
     d.ShowModal()
     d.Destroy()
-    
 
 
-                        
+
