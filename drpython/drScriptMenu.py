@@ -472,7 +472,7 @@ class drScriptMenu(drMenu):
 
             titles = map(detuplify, array)
             #d = wx.SingleChoiceDialog(self.parent, "Select the Script to Edit:", "Edit Script", titles, wx.CHOICEDLG_STYLE)
-            d = drSingleChoiceDialog(self.parent, "Sellect the Script to Edit:", titles)
+            d = drSingleChoiceDialog(self.parent, "Select the Script to Edit:", titles, header="Edit Script")
             #d.SetSize((250, 250))
             answer = d.ShowModal()
             d.Destroy()
@@ -527,7 +527,7 @@ class drScriptMenu(drMenu):
         addscriptmenu.Append(self.ID_SHELL_COMMAND, "&Shell Command...")
 
         self.AppendMenu(self.ID_ADD_SCRIPT, "&Add Script", addscriptmenu)
-        self.Append(self.ID_EDIT_SCRIPT, "&Edit Script...")
+        self.Append(self.ID_EDIT_SCRIPT, "&Edit ...")
         self.Append(self.ID_DYNAMIC_SCRIPT, "&Dynamic DrScript...")
         self.AppendSeparator()
 

@@ -83,7 +83,7 @@ class drPluginConfigureMenu(drMenu):
 
         try:
             #d = wx.SingleChoiceDialog(self.parent, "Select the Plugin to Edit:", "Edit Plugin", PluginList, wx.CHOICEDLG_STYLE)
-            d = drSingleChoiceDialog(self.parent, "Select the Plugin to Edit:", PluginList, wx.CHOICEDLG_STYLE)
+            d = drSingleChoiceDialog(self.parent, "Select the Plugin to Edit:", PluginList, wx.CHOICEDLG_STYLE, header="Edit Plugin")
             d.SetSize((250, 250))
             answer = d.ShowModal()
             d.Destroy()

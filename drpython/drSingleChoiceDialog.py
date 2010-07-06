@@ -28,13 +28,14 @@ import wx
 
 
 class drSingleChoiceDialog(wx.Dialog):
-    def __init__(self, parent, title, choices, sort=True, point=wx.DefaultPosition, size=(250, 300), SetSizer=True):
+    def __init__(self, parent, title, choices, sort=True, point=wx.DefaultPosition, size=(250, 300), SetSizer=True, header=""):
         wx.Dialog.__init__(self, parent, -1, title, point, size, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
 
         self.ID_CHOICES = 101
-        self.ID_TXT_CHOICE = 102
+        self.ID_TXT_STATIC = 102
+        self.ID_TXT_CHOICE = 103
 
         self.ID_OK = 111
         self.ID_CANCEL = 112
@@ -45,7 +46,9 @@ class drSingleChoiceDialog(wx.Dialog):
 
         self.listChoices = wx.ListView(self, self.ID_CHOICES, (0, 0), (300, 300), style=wx.LC_REPORT|wx.LC_SINGLE_SEL|wx.LC_NO_HEADER)
 
-        self.txtChoice = wx.TextCtrl(self, self.ID_TXT_CHOICE, '', (0, 0), (250, -1), style=wx.TE_READONLY)
+        if header:
+            self.txtHeader = wx.StaticText(self, self.ID_TXT_STATIC, header, (0, 0), (300, -1))
+        self.txtChoice = wx.TextCtrl (self, self.ID_TXT_CHOICE, '', (0, 0), (250, -1), style=wx.TE_READONLY)
 
         self.choices = choices
 
@@ -77,6 +80,14 @@ class drSingleChoiceDialog(wx.Dialog):
         self.textSizer.Add(self.txtChoice, 1, wx.EXPAND)
         self.textSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
 
+        if header:
+            self.headerSizer = wx.BoxSizer(wx.HORIZONTAL)
+
+            self.headerSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
+            self.headerSizer.Add(self.txtHeader, 1, wx.EXPAND)
+            self.headerSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+
+
         self.listSizer = wx.BoxSizer(wx.HORIZONTAL)
 
         self.listSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
@@ -92,6 +103,9 @@ class drSingleChoiceDialog(wx.Dialog):
         self.commandSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
 
         self.theSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        if header:
+            self.theSizer.Add(self.headerSizer, 0, wx.EXPAND)
+            self.theSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
         self.theSizer.Add(self.textSizer, 0, wx.EXPAND)
         self.theSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
         self.theSizer.Add(self.listSizer, 9, wx.EXPAND)
@@ -217,3 +231,13 @@ class drSingleChoiceDialog(wx.Dialog):
         if self.listChoices.GetItemCount() > 0:
             self.listChoices.Select(0)
             self.listChoices.Focus(0)
+
+if __name__ == '__main__':
+    app = wx.App()
+    f = wx.Frame(None, -1)
+    f.Show()
+    d = drSingleChoiceDialog(f, "Test drSingleChoiceDialog:", ["a","b","c"], wx.CHOICEDLG_STYLE, header="Headertest") #optional headertest
+    answer = d.ShowModal()
+    d.Destroy()
+    wx.MessageBox(str(answer), "Result", wx.ICON_EXCLAMATION, parent=f)
+    app.MainLoop()
