@@ -32,6 +32,7 @@
   - find: ^.*, jump to next line, when search next
   - comment, uncomment for lua scripts
   - UniDialog for differences gtk and windows
+  - drSingleChoiceDialog: possibilty to deliver a third button (edit, but can be named otherwise too)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

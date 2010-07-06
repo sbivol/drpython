@@ -28,7 +28,7 @@ import wx
 
 
 class drSingleChoiceDialog(wx.Dialog):
-    def __init__(self, parent, title, choices, sort=True, point=wx.DefaultPosition, size=(250, 300), SetSizer=True, header=""):
+    def __init__(self, parent, title, choices, sort=True, point=wx.DefaultPosition, size=(250, 300), SetSizer=True, header="", editbutton=""):
         wx.Dialog.__init__(self, parent, -1, title, point, size, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
@@ -39,6 +39,8 @@ class drSingleChoiceDialog(wx.Dialog):
 
         self.ID_OK = 111
         self.ID_CANCEL = 112
+        if editbutton:
+            self.ID_EDIT = 113
 
         #/Constants
 
@@ -67,6 +69,8 @@ class drSingleChoiceDialog(wx.Dialog):
         #self.btnOk.SetDefault()
 
         self.btnCancel = wx.Button(self, self.ID_CANCEL, "  &Cancel  ")
+        if editbutton:
+            self.btnEdit = wx.Button(self, self.ID_EDIT, editbutton)
 
         #/Components
 
@@ -98,6 +102,9 @@ class drSingleChoiceDialog(wx.Dialog):
 
         self.commandSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
         self.commandSizer.Add(self.btnCancel, 0, wx.SHAPED | wx.ALIGN_LEFT)
+        if editbutton:
+            self.commandSizer.Add(wx.StaticText(self, -1, '  '), 1, wx.SHAPED | wx.ALIGN_RIGHT)
+            self.commandSizer.Add(self.btnEdit, 0, wx.SHAPED | wx.ALIGN_LEFT)
         self.commandSizer.Add(wx.StaticText(self, -1, '  '), 1, wx.EXPAND)
         self.commandSizer.Add(self.btnOk, 0, wx.SHAPED | wx.ALIGN_RIGHT)
         self.commandSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
@@ -124,6 +131,8 @@ class drSingleChoiceDialog(wx.Dialog):
 
         self.Bind(wx.EVT_BUTTON, self.OnbtnCancel, id=self.ID_CANCEL)
         self.Bind(wx.EVT_BUTTON, self.OnbtnOk, id=self.ID_OK)
+        if editbutton:
+            self.Bind(wx.EVT_BUTTON, self.OnbtnEdit, id=self.ID_EDIT)
 
         self.listChoices.Bind(wx.EVT_LEFT_DCLICK, self.OnbtnOk)
         self.txtChoice.Bind(wx.EVT_CHAR, self.OnChar)
@@ -149,6 +158,12 @@ class drSingleChoiceDialog(wx.Dialog):
 
     def GetStringSelection(self):
         return self.listChoices.GetItemText(self.listChoices.GetFirstSelected())
+
+    def OnbtnEdit(self, event):
+        if self.listChoices.GetItemCount() > 0:
+            self.EndModal(wx.ID_EDIT)
+        else:
+            self.EndModal(wx.ID_CANCEL)
 
     def OnbtnCancel(self, event):
         self.EndModal(wx.ID_CANCEL)
