@@ -29,6 +29,9 @@
   - edit plugin source now in Optionsmenu
   - double click on sidepanel tab caused exception: fixed
   - show in statusline the name of the current executed script
+  - find: ^.*, jump to next line, when search next
+  - comment, uncomment for lua scripts
+  - UniDialog for differences gtk and windows
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

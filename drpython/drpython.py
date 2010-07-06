@@ -1788,6 +1788,9 @@ class DrFrame(wx.Frame):
         else:
             tend = selend - 1
         docstring = self.prefs.doccommentstring[self.txtDocument.filetype]
+        if os.path.splitext(self.txtDocument.filename)[1] == ".lua":
+            docstring = "--"
+
         end = self.txtDocument.GetLineEndPosition(self.txtDocument.LineFromPosition(tend))
         #End Bugfix Chris Wilson
         eol = self.txtDocument.GetEndOfLineCharacter()
@@ -1836,15 +1839,20 @@ class DrFrame(wx.Frame):
         lpos = start
         newtext = ""
         l = len(self.txtDocument.GetText())
-        ldocstring = len(self.prefs.doccommentstring[self.txtDocument.filetype])
+
+        docstring = self.prefs.doccommentstring[self.txtDocument.filetype]
+        if os.path.splitext(self.txtDocument.filename)[1] == ".lua":
+            docstring = "--"
+
+        ldocstring = len(docstring)
         while lpos < end:
             lpos = self.txtDocument.PositionFromLine(startline)
             line = self.txtDocument.GetLine(startline)
-            lc = line.find(self.prefs.doccommentstring[self.txtDocument.filetype])
+            lc = line.find(docstring)
             if lc > -1:
                 prestyle = self.txtDocument.GetStyleAt(lpos + lc - 1)
                 style = self.txtDocument.GetStyleAt(lpos + lc)
-                if self.txtDocument.filetype == 1:
+                if self.txtDocument.filetype == 1 or os.path.splitext(self.txtDocument.filename)[1] == ".lua":
                     #if not ((not (prestyle == wx.stc.STC_C_COMMENTLINE) and not (prestyle == wx.stc.STC_C_COMMENT) and not\
                     #(prestyle == wx.stc.STC_C_COMMENTDOC)) and \
                     #((style == wx.stc.STC_C_COMMENTLINE) or (style == wx.stc.STC_C_COMMENT) or (style == wx.stc.STC_C_COMMENTDOC))):
