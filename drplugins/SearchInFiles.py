@@ -2335,6 +2335,8 @@ class drFindReplaceInFilesPanel(wx.Panel):
             return matches
 
         lookfornoext = False
+
+        splitexts = self.cBoxPattern.GetValue().split(";")
         if "*." in splitexts:
             lookfornoext = True
 

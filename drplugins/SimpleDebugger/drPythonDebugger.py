@@ -1,10 +1,10 @@
-#	Programmer:	Daniel Pozmanter
-#	E-mail:		drpython@bluebottle.com
-#	Note:		You must reply to the verification e-mail to get through.
+#   Programmer: Daniel Pozmanter
+#   E-mail:     drpython@bluebottle.com
+#   Note:       You must reply to the verification e-mail to get through.
 #
-#	Copyright 2003-2004 Daniel Pozmanter
+#   Copyright 2003-2004 Daniel Pozmanter
 #
-#	Distributed under the terms of the GPL (GNU Public License)
+#   Distributed under the terms of the GPL (GNU Public License)
 #
 #    DrPython is free software; you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
@@ -60,7 +60,7 @@ try:
   del sys.argv[1]
 except:
   PORT = 59009
-  
+
 HOST = 'localhost'
 
 socketclient = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -151,7 +151,7 @@ def find_function(funcname, filename):
 # text using value of line_prefix string.  A newline and arrow may
 # be to your liking.  You can set it once pdb is imported using the
 # command "pdb.line_prefix = '\n% '".
-# line_prefix = ': '	# Use this to get the old situation back
+# line_prefix = ': '    # Use this to get the old situation back
 line_prefix = '\n-> '   # Probably a better default
 
 class Pdb(bdb.Bdb, drCmd):
@@ -303,7 +303,7 @@ class Pdb(bdb.Bdb, drCmd):
     # break [ ([filename:]lineno | function) [, "condition"] ]
     if not arg:
       if self.breaks:  # There's at least one
-        Send("Num Type		 Disp Enb   Where")
+        Send("Num Type       Disp Enb   Where")
         for bp in bdb.Breakpoint.bpbynumber:
           if bp:
             bp.bpprint()
@@ -1141,7 +1141,7 @@ if __name__=='__main__':
     Send("usage: pdb.py scriptfile [arg] ...")
     sys.exit(2)
 
-  mainpyfile = filename = sys.argv[1]	 # Get script filename
+  mainpyfile = filename = sys.argv[1]    # Get script filename
   if not os.path.exists(filename):
     print 'Error:', `filename`, 'does not exist'
     sys.exit(1)
