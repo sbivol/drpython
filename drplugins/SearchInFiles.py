@@ -2266,37 +2266,52 @@ class drFindReplaceInFilesPanel(wx.Panel):
         if self.testIgnoreDirectories(cdir):
             return matches
 
+        splitexts = self.cBoxPattern.GetValue().split(";")
+
+        lookfornoext = False
+        if "*." in splitexts:
+            lookfornoext = True
+
+
         while (x < l) and self.search_thread_run:
             filename = os.path.normpath(cdir + "/" + dir_data[x])
             filename = filename.replace ('\\', '/')
             if not os.path.isdir(filename):
                 v = query.match(dir_data[x])
+                foundpattern = False
                 if v is not None:
                     if v.group():
-                        self.SearchInFiles_count += 1
+                        foundpattern = True
+                if not foundpattern:
+                    if lookfornoext:
+                        if filename[:-1] == '.' or filename.find('.') == -1:
+                            foundpattern = True
 
-                        try:
+                if foundpattern:
+                    self.SearchInFiles_count += 1
+
+                    try:
+                        if findtext != "":
+                            f = file(filename, 'r')
+                            text = f.read()
+                            if not case:
+                                text = text.lower()
+                            f.close()
+                        if self.grandparent.SEARCHINFILESPREFSoccurances:
+                            occ = 0
                             if findtext != "":
-                                f = file(filename, 'r')
-                                text = f.read()
-                                if not case:
-                                    text = text.lower()
-                                f.close()
-                            if self.grandparent.SEARCHINFILESPREFSoccurances:
-                                occ = 0
-                                if findtext != "":
-                                    occ = text.count(findtext)
-                                if findtext == "" or occ > 0:
-                                    matches.append([filename, occ])
-                                    self.SearchInFiles_findcount += 1
-                            else:
-                                if findtext == "" or text.find(findtext) > -1 :
-                                    matches.append(filename)
-                                    self.SearchInFiles_findcount += 1
-                        except:
-                            pass
-                        self.statusBar.SetStatusText("Current File: %s"  % filename, 1)
-                        self.statusBar.SetStatusText("%d/%d"  % (self.SearchInFiles_findcount, self.SearchInFiles_count), 2)
+                                occ = text.count(findtext)
+                            if findtext == "" or occ > 0:
+                                matches.append([filename, occ])
+                                self.SearchInFiles_findcount += 1
+                        else:
+                            if findtext == "" or text.find(findtext) > -1 :
+                                matches.append(filename)
+                                self.SearchInFiles_findcount += 1
+                    except:
+                        pass
+                    self.statusBar.SetStatusText("Current File: %s"  % filename, 1)
+                    self.statusBar.SetStatusText("%d/%d"  % (self.SearchInFiles_findcount, self.SearchInFiles_count), 2)
             if subdir:
                 if not os.path.islink(filename):
                     if os.path.isdir(filename):
@@ -2319,13 +2334,26 @@ class drFindReplaceInFilesPanel(wx.Panel):
         if self.testIgnoreDirectories(cdir):
             return matches
 
+        lookfornoext = False
+        if "*." in splitexts:
+            lookfornoext = True
+
         while x < l:
             filename = os.path.normpath(cdir + "/" + dir_data[x])
             filename = filename.replace ('\\', '/')
-            v = query.match(dir_data[x])
-            if v is not None:
+            if not os.path.isdir(filename):
+                v = query.match(dir_data[x])
+                foundpattern = False
+                if v is not None:
+                    if v.group():
+                        foundpattern = True
+                if not foundpattern:
+                    if lookfornoext:
+                        if filename[:-1] == '.' or filename.find('.') == -1:
+                            foundpattern = True
 
-                if v.group():
+                if foundpattern:
+
                     self.SearchInFiles_count += 1
                     try:
                         f = file(filename, 'r')
