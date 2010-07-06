@@ -460,7 +460,6 @@ class drScriptMenu(drMenu):
         d.Destroy()
 
     def OnEditScript(self, event):
-        print "onedit"
         if self.scripts:
             def tuplify(x, y):
                 return (x, y)

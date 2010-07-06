@@ -20,6 +20,10 @@
   - Edit Bookmarks: now it is possible to add the current file
   - same menu accelerator in gtk as in windows
   - take care (and asking) of doubled entries in bookmarks, when adding a new one
+  - replaced wx.size by tuple (as recommened in wxpython)
+  - edit plugin soruce dialog uses drSingleChoiceDialog (before wx.SingleChoiceDialog)
+  - edit drscripts source dialog uses drSingleChoiceDialog (before wx.SingleChoiceDialog)
+  - DrScript objeckt inserted again (need for example for script RuninTerminal.py)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
