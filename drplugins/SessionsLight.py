@@ -38,7 +38,7 @@ class SessionPrefsDialog(wx.Dialog):
 
     def __init__(self, parent, id):
         """Creates SessionsLight preferences dialog."""
-        wx.Dialog.__init__(self, parent, id, "SessionsLight Preferences", wx.Point(50, 50), wx.Size(350, 250),
+        wx.Dialog.__init__(self, parent, id, "SessionsLight Preferences", wx.Point(50, 50), (350, 250),
                            wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
@@ -53,10 +53,10 @@ class SessionPrefsDialog(wx.Dialog):
         self.ID_SAVE = 105
 
         self.txtRecent = wx.TextCtrl(self, self.ID_RECENT, str(self.parent.SessionsLight_Pref_Recentsessions),
-                                     wx.Point(225, 215), wx.Size(35, -1))
+                                     wx.Point(225, 215), (35, -1))
 
         self.txtFind = wx.TextCtrl(self, self.ID_FIND, str(self.parent.SessionsLight_Pref_FindHistory),
-                                   wx.Point(225, 215), wx.Size(35, -1))
+                                   wx.Point(225, 215), (35, -1))
 
         self.chkAutoFind = wx.CheckBox(self, -1, "")
         self.chkAutoFind.SetValue(self.parent.SessionsLight_Pref_AutoSaveFind)

@@ -82,7 +82,7 @@ def OnPreferences(DrFrame):
         else:
             return 0
 
-    d = wx.Dialog(DrFrame, -1, ("Customize CopyCutPasteExtend"), wx.DefaultPosition, wx.Size(320, 320), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+    d = wx.Dialog(DrFrame, -1, ("Customize CopyCutPasteExtend"), wx.DefaultPosition, (320, 320), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
     chkPutCursorToFirstRow = wx.CheckBox(d, -1, "Put cursor to first row after line copy/cut", wx.Point(20, 20))
     chkCopyCutAppendWholeLine = wx.CheckBox(d, -1, "Copy whole line in copy/cut append", wx.Point(20, 40))
 
@@ -122,7 +122,7 @@ def OnPreferences(DrFrame):
 
 class MultipleSelectiondlg(wx.Dialog):
     def __init__ (self, parent, choices):
-        wx.Dialog.__init__ (self, parent, -1, "Multiple ClipBoard", wx.DefaultPosition,  wx.Size(400, 300), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__ (self, parent, -1, "Multiple ClipBoard", wx.DefaultPosition,  (400, 300), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
         self.btnOk = wx.Button(self, wx.ID_OK, "&Ok", pos = (290, 50))
         self.btnCancel = wx.Button(self, wx.ID_CANCEL, "&Cancel", pos = (290, 100))
         self.list = wx.ListBox(self, 403, pos = (20, 35), size = (250, 200), choices = choices)

@@ -68,7 +68,7 @@ def OnPreferences(DrFrame):
         else:
             return 0
 
-    d = wx.Dialog(DrFrame, -1, "Abbreviatons Preferences", wx.DefaultPosition, wx.Size(192, 120), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+    d = wx.Dialog(DrFrame, -1, "Abbreviatons Preferences", wx.DefaultPosition, (192, 120), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
     chkSciteCompatible = wx.CheckBox(d, -1, "Scite Compatible", wx.Point(20, 20))
     wx.Button(d, wx.ID_CANCEL, "Cancel", wx.Point(10, 50))
     wx.Button(d, wx.ID_OK, "Ok", wx.Point(90, 50))
@@ -83,7 +83,7 @@ def OnPreferences(DrFrame):
 
 class ShowAbbreviationsDlg(wx.Dialog):
     def __init__ (self, parent, choices, suggest, reduce):
-        wx.Dialog.__init__ (self, parent, -1, "Show Abbreviations", wx.DefaultPosition,  wx.Size(600, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__ (self, parent, -1, "Show Abbreviations", wx.DefaultPosition,  (600, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
         self.btnOk = wx.Button(self, wx.ID_OK, "&Ok", pos = (500, 50))
         self.btnCancel = wx.Button(self, wx.ID_CANCEL, "&Cancel", pos = (500, 100))
         self.list = wx.ListCtrl(self, 403, (20, 35), (460, 315), wx.LC_REPORT|wx.SUNKEN_BORDER )#, choices = choices)

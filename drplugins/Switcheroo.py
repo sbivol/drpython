@@ -71,7 +71,7 @@ def UnInstall(DrFrame):
 
 class drSwitcherooDialog(wx.Dialog):
     def __init__(self, parent, id, title, stc):
-        wx.Dialog.__init__(self, parent, id, title, wx.Point(50, 50), wx.Size(375, 275), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, id, title, wx.Point(50, 50), (375, 275), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.stc = stc
 
@@ -87,9 +87,9 @@ class drSwitcherooDialog(wx.Dialog):
 
         self.parent = parent
 
-        self.txtA = drFindTextCtrl(self, id, "", wx.DefaultPosition, wx.Size(175, -1), self.OnbtnSwitch)
+        self.txtA = drFindTextCtrl(self, id, "", wx.DefaultPosition, (175, -1), self.OnbtnSwitch)
         self.txtA.SetFocus()
-        self.txtB = drFindTextCtrl(self, id, "", wx.DefaultPosition, wx.Size(175, -1), self.OnbtnSwitch)
+        self.txtB = drFindTextCtrl(self, id, "", wx.DefaultPosition, (175, -1), self.OnbtnSwitch)
 
         self.txtA.SetHistory(parent.SwitcherooHistory)
 

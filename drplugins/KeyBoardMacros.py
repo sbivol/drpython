@@ -74,7 +74,7 @@ def OnPreferences(DrFrame):
         else:
             return 0
 
-    d = wx.Dialog(DrFrame, -1, ("KeyBoard Macro Preferences"), wx.DefaultPosition, wx.Size(192, 120), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+    d = wx.Dialog(DrFrame, -1, ("KeyBoard Macro Preferences"), wx.DefaultPosition, (192, 120), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
     chkExtendedFunctions = wx.CheckBox(d, -1, "Extended Functions", wx.Point(20, 20))
     wx.Button(d, wx.ID_CANCEL, "Cancel", wx.Point(10, 50))
     wx.Button(d, wx.ID_OK, "Ok", wx.Point(90, 50))
@@ -90,7 +90,7 @@ def OnPreferences(DrFrame):
 
 class LoadMacroSelectiondlg(wx.Dialog):
     def __init__ (self, parent, choices):
-        wx.Dialog.__init__ (self, parent, -1, "Choose Macro", wx.DefaultPosition,  wx.Size(600, 300), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__ (self, parent, -1, "Choose Macro", wx.DefaultPosition,  (600, 300), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
         self.btnOk = wx.Button(self, wx.ID_OK, "&Ok", pos = (490, 50))
         self.btnCancel = wx.Button(self, wx.ID_CANCEL, "&Cancel", pos = (490, 100))
         self.list = wx.ListBox(self, 403, pos = (20, 35), size = (450, 200), choices = choices)

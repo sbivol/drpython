@@ -150,7 +150,7 @@ class FindAllPanel(wx.Panel):
 
     self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
-    self.boxResults = wx.ListBox(self, self.ID_RESULTS, wx.DefaultPosition, wx.Size(200, 200))
+    self.boxResults = wx.ListBox(self, self.ID_RESULTS, wx.DefaultPosition, (200, 200))
     self.theSizer.Add(self.boxResults, 9, wx.EXPAND)
 
     self.bSizer = wx.BoxSizer(wx.HORIZONTAL)
@@ -213,7 +213,7 @@ class FindAllPanel(wx.Panel):
 
 def OnPreferences(DrFrame):
   d = wx.SingleChoiceDialog(DrFrame, "Select default position:", "Preferences: Find All", ["Left Panel", "Right Panel", "Top Panel", "Bottom Panel"], wx.CHOICEDLG_STYLE)
-  d.SetSize(wx.Size(250, 250))
+  d.SetSize((250, 250))
   if d.ShowModal() == wx.ID_OK:
     DrFrame.CodemarksPanelPositon = d.GetSelection()
     f = file(DrFrame.pluginspreferencesdirectory + "/FindAll.preferences.dat", 'w')

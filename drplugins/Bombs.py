@@ -156,7 +156,7 @@ class BombsCanvas (wx.Panel):
         self.Refresh()
 
     def GetGridSizeInPixels(self):
-        return wx.Size(self.m_cellWidth * X_UNIT * self.m_game.GetWidth(),  self.m_cellHeight * Y_UNIT * self.m_game.GetHeight())
+        return (self.m_cellWidth * X_UNIT * self.m_game.GetWidth(),  self.m_cellHeight * Y_UNIT * self.m_game.GetHeight())
 
     def OnPaint(self, event):
         dc = wx.PaintDC (self)
@@ -412,7 +412,7 @@ class BombsCanvas (wx.Panel):
 
 class BombsFrame (wx.Frame):
     def __init__(self, game, parent = None):
-        wx.Frame.__init__(self, None, wx.ID_ANY, "wxBombs", wx.DefaultPosition, wx.Size(300, 300), wx.DEFAULT_DIALOG_STYLE | wx.MINIMIZE_BOX)
+        wx.Frame.__init__(self, None, wx.ID_ANY, "wxBombs", wx.DefaultPosition, (300, 300), wx.DEFAULT_DIALOG_STYLE | wx.MINIMIZE_BOX)
 
         self.m_game = game
         if parent:

@@ -46,7 +46,7 @@ class AutoSavePrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
 
         wx.Dialog.__init__(self, parent, id, "AutoSave", wx.Point(50, 50), \
-                        wx.Size(300, 130), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (300, 130), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
         self.chkautosaveactive = wx.CheckBox(self, -1, "AutoSave Active", pos = (20, 20))

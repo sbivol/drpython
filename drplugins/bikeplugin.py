@@ -20,51 +20,51 @@ class BikeFrame(wx.MiniFrame):
     def _init_ctrls(self, prnt):
         # generated method, don't edit
         wx.MiniFrame.__init__(self, id=wxID_BIKEFRAME, name='BikeFrame',
-            parent=prnt, pos=wx.Point(807, 74), size=wx.Size(353, 497),
+            parent=prnt, pos=wx.Point(807, 74), size=(353, 497),
             style=wx.DEFAULT_FRAME_STYLE, title='Bike Results')
-        self.SetClientSize(wx.Size(345, 463))
+        self.SetClientSize((345, 463))
         self.Bind(wx.EVT_CLOSE, self.OnBikeClose)
 
         self.findRefBtn = wx.Button(id=wxID_BIKEFRAMEFINDREFBTN,
             label='find References', name='findRefBtn', parent=self,
-            pos=wx.Point(8, 8), size=wx.Size(104, 23), style=0)
+            pos=wx.Point(8, 8), size=(104, 23), style=0)
         self.findRefBtn.Bind(wx.EVT_BUTTON, self.OnFindRef_Click,
             id=wxID_BIKEFRAMEFINDREFBTN)
 
         self.undoBtn = wx.Button(id=wxID_BIKEFRAMEUNDOBTN, label='undo',
             name='undoBtn', parent=self, pos=wx.Point(120, 40),
-            size=wx.Size(104, 23), style=0)
+            size=(104, 23), style=0)
         self.undoBtn.SetHelpText('undoes the effect of rename and extract')
         self.undoBtn.Bind(wx.EVT_BUTTON, self.undoBtn_Click,
             id=wxID_BIKEFRAMEUNDOBTN)
 
         self.renameBtn = wx.Button(id=wxID_BIKEFRAMERENAMEBTN, label='rename',
             name='renameBtn', parent=self, pos=wx.Point(232, 8),
-            size=wx.Size(104, 23), style=0)
+            size=(104, 23), style=0)
         self.renameBtn.Bind(wx.EVT_BUTTON, self.OnRenameBtn_Click,
             id=wxID_BIKEFRAMERENAMEBTN)
 
         self.findDefBtn = wx.Button(id=wxID_BIKEFRAMEFINDDEFBTN,
             label='find Definition', name='findDefBtn', parent=self,
-            pos=wx.Point(120, 8), size=wx.Size(104, 23), style=0)
+            pos=wx.Point(120, 8), size=(104, 23), style=0)
         self.findDefBtn.Bind(wx.EVT_BUTTON, self.OnFindDef_Click,
             id=wxID_BIKEFRAMEFINDDEFBTN)
 
         self.resultList = wx.ListCtrl(id=wxID_BIKEFRAMERESULTLIST,
             name='resultList', parent=self, pos=wx.Point(8, 80),
-            size=wx.Size(328, 208), style=wx.NO_BORDER | wx.LC_REPORT)
+            size=(328, 208), style=wx.NO_BORDER | wx.LC_REPORT)
         self.resultList.Bind(wx.EVT_LIST_ITEM_SELECTED, self.OnResultList_Click,
             id=wxID_BIKEFRAMERESULTLIST)
 
         self.extractMethodBtn = wx.Button(id=wxID_BIKEFRAMEEXTRACTMETHODBTN,
             label='extract method', name='extractMethodBtn', parent=self,
-            pos=wx.Point(8, 40), size=wx.Size(104, 23), style=0)
+            pos=wx.Point(8, 40), size=(104, 23), style=0)
         self.extractMethodBtn.Bind(wx.EVT_BUTTON, self.OnExtractMethodBtn_Click,
             id=wxID_BIKEFRAMEEXTRACTMETHODBTN)
 
         self.resultTextCtrl = wx.TextCtrl(id=wxID_BIKEFRAMERESULTTEXTCTRL,
             name='resultTextCtrl', parent=self, pos=wx.Point(8, 296),
-            size=wx.Size(328, 160), style=wx.TE_MULTILINE, value='')
+            size=(328, 160), style=wx.TE_MULTILINE, value='')
 
     def __init__(self, parent):
         self._init_ctrls(parent)

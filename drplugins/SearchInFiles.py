@@ -181,7 +181,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
 
         wx.Dialog.__init__(self, parent, id, "Search In Files Preferences", wx.Point(50, 50), \
-                        wx.Size(282, 540), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (282, 540), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
 
@@ -394,7 +394,7 @@ class drMyRegularExpressionDialog(drRegularExpressionDialog):
 class drMultipleItemQuestionDialog(wx.Dialog):
 
     def __init__(self, parent, title, results, iteritems):
-        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), wx.Size(790, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (790, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
         #proportional font would be better?
         #font f = wx.Font(9, wx.SWISS, wx.NORMAL, wx.NORMAL)
         #f.SetFaceName ("Courier")
@@ -1070,14 +1070,14 @@ class drFindReplaceInFilesPanel(wx.Panel):
             if "de" == c[:2]:
                 self.timeformat = '%d.%m.%Y %H:%M:%S'
 
-        self.cBoxSearchFor = drFindTextCtrl(self, self.ID_CBOXSEARCHFOR, "", wx.DefaultPosition, wx.Size(350, -1), None, True)
+        self.cBoxSearchFor = drFindTextCtrl(self, self.ID_CBOXSEARCHFOR, "", wx.DefaultPosition, (350, -1), None, True)
         self.cBoxSearchFor.SetBackgroundColour(wx.Colour(231, 239, 239))
 
 
         if IsReplace:
             self.ID_POPUP_REPLACE = 1021
             self.ID_UNDO_REPLACE = 1031
-            self.cBoxReplaceWith = drFindTextCtrl(self, self.ID_CBOXREPLACEWITH, "", wx.DefaultPosition, wx.Size(350, -1), None, True)
+            self.cBoxReplaceWith = drFindTextCtrl(self, self.ID_CBOXREPLACEWITH, "", wx.DefaultPosition, (350, -1), None, True)
             self.cBoxReplaceWith.SetBackgroundColour(wx.Colour(231, 239, 239))
             self.replacetrail = []
             self.filetrail = []
@@ -1085,10 +1085,10 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         self.cBoxPattern = drFindTextCtrl(self, self.ID_CBOXPATTERN, "", wx.DefaultPosition, wx.DefaultSize, None, True)
         self.cBoxPattern.SetBackgroundColour(wx.Colour(231, 239, 239))
-        self.cBoxDirectory = drFindTextCtrl(self, self.ID_CBOXDIRECTORY, "", wx.DefaultPosition, wx.Size(350, -1), None, True)
+        self.cBoxDirectory = drFindTextCtrl(self, self.ID_CBOXDIRECTORY, "", wx.DefaultPosition, (350, -1), None, True)
         self.cBoxDirectory.SetBackgroundColour(wx.Colour(231, 239, 239))
 
-        self.listctrlresults = FilesListCtrl(self, self.ID_RESULTS, wx.DefaultPosition, wx.Size(200, -1))
+        self.listctrlresults = FilesListCtrl(self, self.ID_RESULTS, wx.DefaultPosition, (200, -1))
         self.clearedimage = [True] * self.listctrlresults.GetColumnCount()
 
         self.il = wx.ImageList(16, 16)
@@ -2690,7 +2690,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
             if not parent.PLATFORM_IS_WIN:
                 height = 640 #hope, this is sufficient for linux
 
-        wx.Frame.__init__(self, parent, id, title, wx.Point(50, 50), wx.Size(740, height), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER | wx.MINIMIZE_BOX, name)
+        wx.Frame.__init__(self, parent, id, title, wx.Point(50, 50), (740, height), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER | wx.MINIMIZE_BOX, name)
         #(as option) call with parameter wx.FRAME_FLOAT_ON_PARENT (non modal frame)
         try:
             if os.path.exists (parent.pluginsdirectory + "/bitmaps/drpython_searchinfiles.png"):
@@ -2772,7 +2772,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
         #bug on GTK(?): bug-report (thanks Dan Pozmanter)
         #problem: StatusBar isn't displayed immediatly
         if not parent.PLATFORM_IS_WIN:
-            evtsize = wx.SizeEvent (self.GetSize())
+            evtsize = Event (self.GetSize())
             wx.CallAfter (self.OnSize, evtsize)
 
     #this should force the statusbar to be displayed (?)

@@ -79,7 +79,7 @@ For additional Information, please see changelog.txt and todo.txt.\n\n\
 if there are problems or you have suggestions, then please submit an email to francescoa@users.sourceforge.net.\n\n\
 Enjoy!\
 "
-    drScrolledMessageDialog.ShowMessage(DrFrame, HelpText, "Help", size = wx.Size(500, 480))
+    drScrolledMessageDialog.ShowMessage(DrFrame, HelpText, "Help", size = (500, 480))
 
 def OnPreferences(DrFrame):
     d = DocListPrefsDialog(DrFrame, -1)
@@ -91,7 +91,7 @@ class DocListPrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
 
         wx.Dialog.__init__(self, parent, id, "DocList Preferences", wx.Point(50, 50), \
-                        wx.Size(220, 160), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (220, 160), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
 
@@ -739,7 +739,7 @@ def Plugin(DrFrame):
     def OnDocumentList(event):
         if not DrFrame.txtDocumentArray:
             drScrolledMessageDialog.ShowMessage(DrFrame, \
-                "Nothing to do", "Documentument List", wx.DefaultPosition, wx.Size(200, 150))
+                "Nothing to do", "Documentument List", wx.DefaultPosition, (200, 150))
         else:
             d = drDocumentListDialog(DrFrame, -1, "Document List")
             d.Show()

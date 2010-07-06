@@ -130,7 +130,7 @@ class VariableWatchPanel(wx.Panel):
 		
 		self.theSizer = wx.BoxSizer(wx.VERTICAL)
 		
-		self.boxVariables = wx.ListCtrl(self, self.ID_VARIABLES, wx.DefaultPosition, wx.Size(200, 200), wx.LC_REPORT)
+		self.boxVariables = wx.ListCtrl(self, self.ID_VARIABLES, wx.DefaultPosition, (200, 200), wx.LC_REPORT)
 		self.theSizer.Add(self.boxVariables, 9, wx.EXPAND)
 		
 		self.boxVariables.InsertColumn(0, "Variable")
@@ -214,7 +214,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 
 	def __init__(self, parent, id):
 
-		wx.Dialog.__init__(self, parent, id, "Simple Debugger Preferences", wx.Point(50, 50), wx.Size(-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+		wx.Dialog.__init__(self, parent, id, "Simple Debugger Preferences", wx.Point(50, 50), (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 				
 		self.parent = parent
 		
@@ -226,7 +226,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 		
 		self.ID_BROWSE = 110
 		
-		self.txtpdb = wx.TextCtrl(self, -1, "", wx.Point(225, 215), wx.Size(250, -1))
+		self.txtpdb = wx.TextCtrl(self, -1, "", wx.Point(225, 215), (250, -1))
 		
 		self.positionchooser = drPositionChooser.drPositionChooser(self)
 
@@ -486,7 +486,7 @@ def Plugin(DrFrame):
 	
 	def OnRemoveWatch(event):
 		d = wx.SingleChoiceDialog(DrFrame, 'Remove Watch:', "SimpleDebugger", DrFrame.Watches, wx.CHOICEDLG_STYLE)
-		d.SetSize(wx.Size(250, 250))
+		d.SetSize((250, 250))
 		answer = d.ShowModal()
 		d.Destroy()
 		if (answer == wx.ID_OK):
