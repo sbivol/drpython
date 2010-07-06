@@ -470,8 +470,9 @@ class drNotebook(wx.Notebook):
         self.oldselection = 0
 
     def OnLeftDoubleClick(self, event):
-        if self.grandparent.prefs.doubleclicktoclosetab:
-            self.closefunction(None)
+        if isinstance (self, drDocNotebook): #otherwise exception
+            if self.grandparent.prefs.doubleclicktoclosetab:
+                self.closefunction(None)
 
 #*************************************************
 #Document Notebook
@@ -517,7 +518,7 @@ class drDocNotebook(drNotebook):
             self.grandparent.txtDocument.GetEventHandler().ProcessEvent(evt)
         else:
             event.Skip()
-        
+
     def OnPageChanged(self, event):
         if self.grandparent.ignoreevents:
             return
@@ -544,7 +545,7 @@ class drDocNotebook(drNotebook):
 
         self.grandparent.txtDocumentArray[i].IsActive = True
         self.grandparent.txtDocumentArray[i].OnModified(None)
-        
+
         wx.CallAfter (self.SetTab) #bug reported and patch supplied by Tiziano Mueller, which itself was supplied by a user, 25. Feb. 2008, thanks.
         if event is not None:
             event.Skip()

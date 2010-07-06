@@ -515,6 +515,7 @@ class drScriptMenu(drMenu):
 
         try:
             exec(code)
+            self.parent.SetStatusText("Executed Script: '" + self.titles[scriptindex] + "' (" + os.path.split(self.scripts[scriptindex])[1] + ")" , 2)
         except:
             drScrolledMessageDialog.ShowMessage(self.parent, ("Error running script."),
                 "Error", wx.DefaultPosition, (550,300))
