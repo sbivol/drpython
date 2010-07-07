@@ -157,7 +157,7 @@ class drScriptMenu(drMenu):
         self.setupMenu()
 
         self.ExampleScriptCount = 0
-
+        self.lastscriptfname = ""
         self.loadscripts()
 
     def getdrscriptmenulabel(self, label):
@@ -483,22 +483,21 @@ class drScriptMenu(drMenu):
         else:
             drScrolledMessageDialog.ShowMessage(self.parent, ("There aren't any scripts to edit.\nTry \"New Script\" or \"Add Script\" Instead."), "Error")
 
-    def OnScript(self, event):
-        scriptindex = event.GetId() - self.ID_SCRIPT_BASE
-
-        self.scriptfname = self.scripts[scriptindex]
+    def RunScript(self, scriptfname):
         #relativ path? => complete script filename
-        if not os.path.isabs(self.scriptfname):
-            self.scriptfname = os.path.join(self.parent.drscriptsdirectory, self.scriptfname)
+        if not os.path.isabs(scriptfname):
+            scriptfname = os.path.join(self.parent.drscriptsdirectory, scriptfname)
+        self.scriptfname = scriptfname
 
-        f = open(self.scriptfname, 'r')
+        #scriptindex
+        f = open(scriptfname, 'r')
         scripttext = f.read()
         f.close()
 
         if scripttext.find("DrFilename") > -1:
             scripttext = scripttext.replace("DrFilename", "self.parent.txtDocument.filename")
         if scripttext.find("DrScript") > -1:
-            scripttext = scripttext.replace("DrScript", "self.parent.DrScript")
+            scripttext = scripttext.replace("DrScript.", "self.parent.DrScript.")
         if scripttext.find("DrDocument") > -1:
             scripttext = scripttext.replace("DrDocument", "self.parent.txtDocument")
         if scripttext.find("DrPrompt") > -1:
@@ -507,19 +506,26 @@ class drScriptMenu(drMenu):
             scripttext = scripttext.replace("DrFrame", "self.parent")
 
         try:
-            code = compile((scripttext + '\n'), self.scriptfname, 'exec')
+            code = compile(scripttext + '\n', scriptfname, 'exec')
         except:
             drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling script."),
                 "Error", wx.DefaultPosition, (550,300))
             return
 
+        ind = self.scripts.index(scriptfname)
+        scriptdescription = "'" + self.titles[ind] + "' (" + os.path.split(self.scripts[ind])[1] + ")"
         try:
             exec(code)
-            self.parent.SetStatusText("Executed Script: '" + self.titles[scriptindex] + "' (" + os.path.split(self.scripts[scriptindex])[1] + ")" , 2)
+            self.lastscriptfname = scriptfname
+            self.parent.SetStatusText("Executed Script: " + scriptdescription , 2)
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, ("Error running script."),
-                "Error", wx.DefaultPosition, (550,300))
+            drScrolledMessageDialog.ShowMessage(self.parent, "Error running script: " + scriptdescription, "Error", wx.DefaultPosition, (550,300))
             return
+
+    def OnScript(self, event):
+        scriptindex = event.GetId() - self.ID_SCRIPT_BASE
+
+        self.RunScript(self.scripts[scriptindex])
 
     def setupMenu(self):
         addscriptmenu = wx.Menu()

@@ -33,6 +33,9 @@
   - comment, uncomment for lua scripts
   - UniDialog for differences gtk and windows
   - drSingleChoiceDialog: possibilty to deliver a third button (edit, but can be named otherwise too)
+  - goto class/block/def start: if the cursor was at the end of the file, it caused an endless loop (drpython freezed)
+  - reworked run script
+  - scriptmenu: replaced DrScript by DrScript. (otherwise some script code was not working properly)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

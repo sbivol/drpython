@@ -1958,19 +1958,13 @@ class DrFrame(wx.Frame):
 
     #for calling from plugins ord scripts
     def OnRunScript(self, lookscript):
-        scriptindex = -1
-        lookindex = 0
-        for script in self.drscriptmenu.scripts:
-            if lookscript in script:
-                scriptindex = lookindex
-                break
-            lookindex += 1
-        if scriptindex == -1:
+        #print lookscript, self.drscriptmenu.scripts
+        if not os.path.isabs(lookscript):
+            lookscript = os.path.join(self.drscriptsdirectory, lookscript)
+        if not lookscript in self.drscriptmenu.scripts:
             wx.MessageDialog(self, "'" + lookscript + "' not found", "Run DrScript", wx.ICON_EXCLAMATION).ShowModal()
         else:
-            event = wx.KeyEvent()
-            event.SetId(self.ID_SCRIPT_BASE + scriptindex)
-            self.drscriptmenu.OnScript(event)
+            self.drscriptmenu.RunScript(lookscript)
 
     #for calling from plugins ord scripts
     def OnRunPlugin(self, lookplugin):

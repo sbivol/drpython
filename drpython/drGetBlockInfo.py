@@ -23,6 +23,7 @@
 #Functions for getting information about blocks
 
 import re
+import wx
 
 reNotEmpty = re.compile('\S')
 
@@ -313,6 +314,9 @@ def GoToBlockEnd(Document, kword=''):
 def GoToBlockStart(Document, kword=''):
     lines = GetLines(Document)
     kwordl = len(kword)
+    #otherwise there is a endless loop cause drpython to freeze
+    if Document.GetCurrentPos() >= Document.GetLength() - 1:
+        Document.CmdKeyExecute(wx.stc.STC_CMD_CHARLEFT)
     l = GetKeyWordStart(lines, Document.GetCurrentLine(), kword, kwordl)
     i = GetLineIndentation(lines, l)
     if i < 0:
