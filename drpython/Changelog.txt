@@ -1,4 +1,23 @@
 <Release Number=3.11.3>
+  - corrected search with '^' in regex search
+</Release>
+<Release Number=3.11.2>
+  - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
+  - new DrPython event EVT_DRPY_PROMPT_GOTO for use in plugins
+  - fixed bug in self.SetCaretForeground: this does not affect wxPy 2.8, but 2.9
+  - fixed bug, added at the end: app.Unbind(wx.EVT_ACTIVATE_APP): this does not affect wxPy 2.8, but 2.9
+  - relocated error files handling (for wxPython 2.9)
+  - changed som wx.MessageBox (for wxPython 2.9: it needs a wx.OK or wx.CANCEL, ... additionally to wx.ICON_EXCLAMATION)
+  - remove migration help functions from DrPython 1.64 to 1.65
+  - prevent opening prompt when cp1252 is adusted (that lead to a crash)
+  - added support for running lua scripts, when "Program => run" is selected
+  - used checkiffileisHTML instead of own query
+  - for programdirectory: replaced os.path.abspath(sys.argv[0] by __file__, so drpython can be imported in pyhton
+      and a frame can be created.
+  - get rid of wx.GetApp().GetTopWidow() (also so drpython can be imported in pyhton).
+  - fixed: bug in Clear menu in edit bookmarks and edit scripts
+  - in prompt: only characters < ascii 127 are allowed (otherwise drpyhton crashed)
+  - prompt traceback: added for pattern recognition of lua error output
   - added event EVT_DRPY_PROMPT_GOTO
   - use default "firefox" instead of "mozilla" for viewing html sites
   - changed the function RemoveTrailingWhitespace (it was buggy)
@@ -7,12 +26,12 @@
   - added OnRunPlugin
   - added OnRunScript
   - updated regexp url
-  - own file directory for stored reg expressions.  
+  - own file directory for stored reg expressions.
   - bug in RectandleReplaceAll fixed
   - drscript: scriptfname as member variable (for access from scripts)
   - removed member variable DrScript from DrFrame (no use)
-  - fixed reg ex replacement with no prompt and more infos 
-  - corrected rectangle search without regular expressions  and with re regular expressions  
+  - fixed reg ex replacement with no prompt and more infos
+  - corrected rectangle search without regular expressions  and with re regular expressions
   - enable/disable checkboxes
   - finder pos for selection
   - selstart < selend when find in selection
@@ -36,24 +55,6 @@
   - goto class/block/def start: if the cursor was at the end of the file, it caused an endless loop (drpython freezed)
   - reworked run script
   - scriptmenu: replaced DrScript by DrScript. (otherwise some script code was not working properly)
-</Release>
-<Release Number=3.11.2>
-  - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
-  - new DrPython event EVT_DRPY_PROMPT_GOTO for use in plugins
-  - fixed bug in self.SetCaretForeground: this does not affect wxPy 2.8, but 2.9
-  - fixed bug, added at the end: app.Unbind(wx.EVT_ACTIVATE_APP): this does not affect wxPy 2.8, but 2.9
-  - relocated error files handling (for wxPython 2.9)
-  - changed som wx.MessageBox (for wxPython 2.9: it needs a wx.OK or wx.CANCEL, ... additionally to wx.ICON_EXCLAMATION)
-  - remove migration help functions from DrPython 1.64 to 1.65
-  - prevent opening prompt when cp1252 is adusted (that lead to a crash)
-  - added support for running lua scripts, when "Program => run" is selected
-  - used checkiffileisHTML instead of own query
-  - for programdirectory: replaced os.path.abspath(sys.argv[0] by __file__, so drpython can be imported in pyhton
-      and a frame can be created.
-  - get rid of wx.GetApp().GetTopWidow() (also so drpython can be imported in pyhton).
-  - fixed: bug in Clear menu in edit bookmarks and edit scripts
-  - in prompt: only characters < ascii 127 are allowed (otherwise drpyhton crashed)
-  - prompt traceback: added for pattern recognition of lua error output
 </Release>
 <Release Number=3.11.1>
   - add notes from the next release here.

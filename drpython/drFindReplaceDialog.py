@@ -157,14 +157,19 @@ class drFinder:
         endpos = self.targetEnd
 
         nextoffset = self.findpos
-        if findtext[0] == "^" and self.findpos != 0:
-            nextoffset = self.stc.GetText()[self.findpos:endpos].find("\n")
+        text = self.stc.GetText()
+        if findtext[0] == "^" and self.findpos > 0:
+            nextoffset = text[self.findpos:endpos].find("\n") + 1
             if nextoffset != -1:
                 nextoffset += self.findpos
-        matchedtext = regularexpression.search(self.stc.GetText()[nextoffset:endpos])
+                while text[nextoffset] == '\n':
+                    nextoffset += 1
+                    if nextoffset >= self.stc.GetTextLength() - 1:
+                        break
+        matchedtext = regularexpression.search(text[nextoffset:endpos])
 
         if matchedtext is None:
-            testforexist = regularexpression.search(self.stc.GetText())
+            testforexist = regularexpression.search(text)
             if testforexist is None:
                 drScrolledMessageDialog.ShowMessage(self.parent, ('Regular expression "' + findtext + '" not found.'), "DrPython Find")
                 return
