@@ -1027,7 +1027,10 @@ class drFindReplaceDialog(wx.Dialog):
         self.chkInSelection.SetValue(parent.prefs.findreplaceinselection)
         self.chkFromCursor.SetValue(parent.prefs.findreplacefromcursor)
 
-        self.chkInSelection.Enable(len(parent.txtDocument.GetSelectedText()) > 0)
+        currentselection = len(parent.txtDocument.GetSelectedText()) > 0
+        if not currentselection:
+            self.chkInSelection.SetValue(0)
+        self.chkInSelection.Enable(currentselection)
 
         if IsReplace:
             self.chkPromptOnReplace  = wx.CheckBox(self, -1, "Prompt on Replace")
@@ -1276,6 +1279,11 @@ class drFindReplaceDialog(wx.Dialog):
             self.chkFindBackwards.SetValue(OptionsArray[2])
             self.chkWholeWord.SetValue(OptionsArray[3])
             self.chkInSelection.SetValue(OptionsArray[4])
+            currentselection = len(self.parent.txtDocument.GetSelectedText()) > 0
+            if not currentselection:
+                self.chkInSelection.SetValue(0)
+            self.chkInSelection.Enable(currentselection)
+
             self.chkFromCursor.SetValue(OptionsArray[5])
 
             if self.IsReplace:

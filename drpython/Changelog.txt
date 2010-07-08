@@ -1,5 +1,6 @@
 <Release Number=3.11.3>
   - corrected search with '^' in regex search
+  - fixed bug in setoptions in drfindreplacedialog
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
