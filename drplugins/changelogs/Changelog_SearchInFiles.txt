@@ -14,10 +14,13 @@ Thanks:
     * Version 1.3.0: three new options
     * bugreport in wxmsw-unicode (but I didn't find a solution)
 
+Version: 1.3.6: 
+  - fixed bug in replaceinfiles without prompt (sometimes endless loop caused drpython hang)
+
 Version: 1.3.5: 
-    * fixed bug in displaying the result list in replaces files
-    * changed without prompt replace with regular expressions to use python re
-    * possible for non regex search/replace with escaping characters (re.escape)
+  - fixed bug in displaying the result list in replaces files
+  - changed without prompt replace with regular expressions to use python re
+  - possible for non regex search/replace with escaping characters (re.escape)
     
 Version: 1.3.4: 
   - New Menu Entry: Favorites for Directories: 

@@ -84,7 +84,7 @@ import  wx.gizmos   as  gizmos
 
 
 def OnAbout(DrFrame):
-    Version = '1.3.5'
+    Version = '1.3.6'
     NameAndVersion = "SearchInFiles:\n\nVersion: %s\n" % Version
     AboutString = NameAndVersion + \
     "Original (1.0.0) by Daniel Pozmanter\n\nReleased under the GPL.\n\
@@ -1955,7 +1955,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
         for i in self.directories:
             if os.path.exists(i):
                 self.replace_abort = False
-
                 fl, rt = self.runDirReplaceRE(finder, self.cBoxReplaceWith.GetValue(), i, os.listdir(i), self.q,
                             self.subdir, frame, self.grandparent.SEARCHINFILESPREFSbackupbeforereplace)
                 self.filelist += fl
@@ -2423,8 +2422,8 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
     def runDirReplaceRE(self, finder, replacetext, cdir, dir_data, query, subdir, frameprompt, backupfiles):
 
-        l = len(dir_data)
-        x = 0
+        curflen = len(dir_data)
+        curfptr = 0
 
         if not self.chkRegularExpression.GetValue():
             #replacetext = re.escape(replacetext)
@@ -2436,15 +2435,14 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         if self.testIgnoreDirectories(cdir):
             return matches, targets
-
-        while x < l:
+        while curfptr < curflen:
             if self.replace_abort:
                 break
 
-            filename = os.path.normpath(cdir + "/" + dir_data[x])
+            filename = os.path.normpath(cdir + "/" + dir_data[curfptr])
             filename = filename.replace ('\\', '/')
 
-            v = query.match(dir_data[x])
+            v = query.match(dir_data[curfptr])
             if v is not None:
                 if v.group():
                     try:
@@ -2499,7 +2497,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                     results = items
                                 if (frameprompt is None) or answer == 1:
                                     if frameprompt is None:
-                                        text, x = finder.subn(replacetext, text)
+                                        text, pos = finder.subn(replacetext, text)
                                         #todo append x and filename to list, to display at the end
                                     else: # prompt with answer yes
                                         starter = 0
@@ -2543,7 +2541,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                         except:
                             #Skip it.
                             pass
-            x = x + 1
+            curfptr = curfptr + 1
 
         return matches, targets
 

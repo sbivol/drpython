@@ -340,7 +340,11 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
         self.chkInSelection.SetValue(parent.prefs.findreplaceinselection)
         self.chkFromCursor.SetValue(parent.prefs.findreplacefromcursor)
 
-        self.chkInSelection.Enable(len(parent.txtDocument.GetSelectedText()) > 0)
+        currentselection = len(parent.txtDocument.GetSelectedText()) > 0
+        if not currentselection:
+            self.chkInSelection.SetValue(0)
+        self.chkInSelection.Enable(currentselection)
+
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
         self.theSizer.Add(self.chkAllWords, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
