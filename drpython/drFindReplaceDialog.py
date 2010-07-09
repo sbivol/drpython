@@ -56,7 +56,7 @@ class drFinder:
     #end limodou
 
     def DoFind(self, findtext, findflags, backwards=False):
-        self.parent.SetStatusText(findtext, 2)
+        #self.parent.SetStatusText(findtext, 2)
         self.RE = 0
         self.rectanglefind = 0
         doclength = self.stc.GetLength()
@@ -158,14 +158,19 @@ class drFinder:
 
         nextoffset = self.findpos
         text = self.stc.GetText()
-        if findtext[0] == "^" and self.findpos > 0:
-            nextoffset = text[self.findpos:endpos].find("\n") + 1
-            if nextoffset != -1:
-                nextoffset += self.findpos
-                while text[nextoffset] == '\n':
-                    nextoffset += 1
-                    if nextoffset >= self.stc.GetTextLength() - 1:
-                        break
+        if findtext[0] == "^":
+            self.parent.SetStatusText('find regex with \'^\' is a little tricky, it has problems with first and last line', 2)
+            if self.findpos > 0:
+                nextoffset = text[self.findpos:endpos].find("\n") + 1
+                if nextoffset != -1:
+                    nextoffset += self.findpos
+                    if nextoffset >= self.stc.GetTextLength():
+                        pass
+                    else:
+                        while text[nextoffset] == '\n':
+                            nextoffset += 1
+                            if nextoffset >= self.stc.GetTextLength():
+                                break
         matchedtext = regularexpression.search(text[nextoffset:endpos])
 
         if matchedtext is None:
@@ -1177,6 +1182,12 @@ class drFindReplaceDialog(wx.Dialog):
 
         if self.chkInSelection.GetValue():
             self.stc.Finder.SetFindPos(selstart)
+
+
+        statustext = "Search for: '" + self.txtSearchFor.GetText() + '\''
+        if self.IsReplace:
+            statustext += ", Replace by: '" + self.txtReplaceWith.GetText()  + '\''
+        self.parent.SetStatusText(statustext, 2)
 
         #Do Search
         if isRegularExpression:

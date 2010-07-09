@@ -1,6 +1,9 @@
 <Release Number=3.11.3>
   - corrected search with '^' in regex search
   - fixed bug in setoptions in drfindreplacedialog
+  - if findreplaceundercursor and no selection and wo cursor under word, the find dialog will be filled default with last find string
+  - info in status line about find string
+  - small correction in find '^' with regular expressions
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

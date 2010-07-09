@@ -2223,7 +2223,10 @@ class DrFrame(wx.Frame):
             d.SetFindString(stc.GetSelectedText())
         elif self.prefs.findreplaceundercursor:
             pos = stc.GetCurrentPos()
-            d.SetFindString(stc.GetTextRange(stc.WordStartPosition(pos, 1), stc.WordEndPosition(pos, 1)))
+            findstring = stc.GetTextRange(stc.WordStartPosition(pos, 1), stc.WordEndPosition(pos, 1)) #word under cursor
+            if not findstring:
+                findstring = self.FindHistory[-1]
+            d.SetFindString(findstring)
         d.Show(True)
 
     def OnMenuFindNext(self, event):
