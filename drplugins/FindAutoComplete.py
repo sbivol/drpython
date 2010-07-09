@@ -784,7 +784,10 @@ def Plugin(DrFrame):
             d.SetFindString(DrFrame.txtDocument.GetSelectedText())
         elif DrFrame.prefs.findreplaceundercursor:
             pos = DrFrame.txtDocument.GetCurrentPos()
-            d.SetFindString(DrFrame.txtDocument.GetTextRange(DrFrame.txtDocument.WordStartPosition(pos, 1), DrFrame.txtDocument.WordEndPosition(pos, 1)))
+            findstring = DrFrame.txtDocument.GetTextRange(DrFrame.txtDocument.WordStartPosition(pos, 1), DrFrame.txtDocument.WordEndPosition(pos, 1))
+            if not findstring:
+                findstring = DrFrame.FindHistory[-1]
+            d.SetFindString(findstring)
         else:
             d.SetFindString(DrFrame.txtDocument.Finder.GetFindText())
         d.Show(True)
