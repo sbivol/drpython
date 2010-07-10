@@ -4021,37 +4021,7 @@ class DrFrame(wx.Frame):
         d.Destroy()
         return dir
 
-
 #*******************************************************************************************************
-
-class DrApp(wx.App):
-
-    def OnInit(self):
-
-        #lc = wx.Locale(wx.LANGUAGE_DEFAULT)
-        #_ = wx.GetTranslation
-        #lc.AddCatalogLookupPathPrefix('locale')
-        #lc.AddCatalog('drpython')
-
-        frame = self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
-
-        self.frame.Show(True)
-
-        # import wx.py as py
-        # pyCrust = py.crust.Crust(self.frame)
-        # pyCrust.SetSize((400, 300))
-        # pyCrust.Show()
-
-        self.SetTopWindow(self.frame)
-
-        self.Bind(wx.EVT_ACTIVATE_APP, self.OnActivate)
-
-        return True
-
-    def OnActivate(self, event):
-        if event.GetActive():
-            self.frame.OnActivate()
-        event.Skip()
 
 class SysOutListener:
     def __init__(self):
@@ -4072,19 +4042,22 @@ class SysErrListener:
     def __init__(self):
         self.first = True
     def write(self, string):
-        did_not_exist = False
-        if not os.path.exists(err_file):
-            did_not_exist = True
-        f=open(err_file, 'a')
-        if self.first:
-            self.first = False
-            if did_not_exist:
-                first = open(firsterr_file, 'w')
-                first.close()
-            f.write('\n\n' + time.ctime() + ':\n')
-        f.write(string)
-        f.flush()
-        f.close()
+        #wx.MessageBox("string" + str(len(string)) + ord(string[0]), "my")
+        if len(string) > 1:
+            #print "write", string, len(string)
+            did_not_exist = False
+            if not os.path.exists(err_file):
+                did_not_exist = True
+            f=open(err_file, 'a')
+            if self.first:
+                self.first = False
+                if did_not_exist:
+                    first = open(firsterr_file, 'w')
+                    first.close()
+                f.write('\n\n' + time.ctime() + ':\n')
+            f.write(string)
+            f.flush()
+            f.close()
         #sys.__stderr__.write(string)
         #evt = wxStdOut(text=string)
         #wx.PostEvent(wx.GetApp().frame.output_window, evt)
@@ -4115,11 +4088,93 @@ def ShowErrAndRemoveErrFile (end=True):
         #app.MainLoop()
 
 
+#*******************************************************************************************************
+
+class DrApp(wx.App):
+
+    def OnIdle(self, event):
+        #print "idle"
+        #4 sec 50
+        #about every 80ms
+        #if this is checked about every 200 ms, it should be enough
+        # about 120 times in a second
+        self.idlecnt += 1
+        if self.idlecnt == 2:
+            self.idlecnt = 0
+            #print self.frame.datdirectory
+            #look, if someone wanted to start drpyhton
+            openfiletmp = os.path.join(os.path.expanduser('~'), "openfile.tmp")
+            if os.path.isfile(openfiletmp):
+                f = open(openfiletmp, 'r')
+                filename = f.read()
+                f.close()
+                #print filename
+                os.remove(openfiletmp)
+                self.frame.OpenOrSwitchToFile(filename)
+
+
+    def OnInit(self):
+        #print "oninit"
+        #self.initready = False
+        #lc = wx.Locale(wx.LANGUAGE_DEFAULT)
+        #_ = wx.GetTranslation
+        #lc.AddCatalogLookupPathPrefix('locale')
+        #lc.AddCatalog('drpython')
+        self.idlecnt = 0
+        self.name = "SingleApp-%s" % (wx.GetUserId())
+        self.instance = wx.SingleInstanceChecker(self.name)
+
+        singleinstancecheckeroption = "--s"
+        if singleinstancecheckeroption in sys.argv:
+            ind = sys.argv.index(singleinstancecheckeroption)
+            del sys.argv[ind]
+            if self.instance.IsAnotherRunning():
+                #at this time, there is no frame
+                openfiletmp = os.path.join(os.path.expanduser('~'), "openfile.tmp")
+                f = open(openfiletmp, 'w')
+                print len(sys.argv), sys.argv
+                filename = f.write(sys.argv[1])
+                f.close()
+                del self.instance
+                sys.exit(1)
+                #wx.MessageBox("Another instance is running", "ERROR")
+                return False
+
+        frame = self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
+
+        self.frame.Show(True)
+
+        # import wx.py as py
+        # pyCrust = py.crust.Crust(self.frame)
+        # pyCrust.SetSize((400, 300))
+        # pyCrust.Show()
+
+        self.SetTopWindow(self.frame)
+
+        self.Bind(wx.EVT_ACTIVATE_APP, self.OnActivate)
+        self.Bind (wx.EVT_IDLE, self.OnIdle)
+
+        #print "oninit - end"
+        #self.initready = True
+        return True
+
+    def OnActivate(self, event):
+        if event.GetActive():
+            self.frame.OnActivate()
+        event.Skip()
+
 def main():
     #print len (sys.argv)
     #for i in sys.argv:
     #    print i
     useredirecttofile = 1
+
+    checkredirect = "--r"
+    singleinstancecheckeroption = "--r"
+    if checkredirect in sys.argv:
+        ind = sys.argv.index(checkredirect)
+        del sys.argv[ind]
+
     if len(sys.argv) > 1:
         if sys.argv[1].find('--r0') == 0:
             useredirecttofile = 0
@@ -4147,6 +4202,7 @@ def main():
                 except:
                     print "Error opening file %r" % f
     app.MainLoop()
+    del app.instance
     app.Unbind(wx.EVT_ACTIVATE_APP) # needed for wxpython 2.9, else deadobject error, because of delivering event
     debugmodus = app.debugmodus
     if debugmodus:
@@ -4154,6 +4210,5 @@ def main():
 
 if __name__ == '__main__':
     main()
-
 
 
