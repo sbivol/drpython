@@ -104,9 +104,9 @@ def Plugin(DrFrame):
     ID_RUN_FROM_BUFFER = DrFrame.GetNewId()
 
     DrFrame.Bind(wx.EVT_MENU, OnRunFromBuffer, id=ID_RUN_FROM_BUFFER)
-    
+
     DrFrame.AddPluginFunction("RunFromBuffer", "Run From Buffer", OnRunFromBuffer)
-    
+
     DrFrame.LoadPluginShortcuts('RunFromBuffer')
     DrFrame.programmenu.AppendSeparator()
     DrFrame.programmenu.Append(ID_RUN_FROM_BUFFER, "Run From Buffer")
