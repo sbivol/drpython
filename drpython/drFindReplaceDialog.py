@@ -287,6 +287,7 @@ class drFinder:
 
     def DoFindNext(self):
         if not self.findtext:
+            drScrolledMessageDialog.ShowMessage(self.parent, 'No search string', "DrPython Find Next")
             return
         if not self.inselection:
             textlength = self.stc.GetTextLength()
@@ -308,6 +309,7 @@ class drFinder:
 
     def DoFindPrevious(self):
         if not self.findtext:
+            drScrolledMessageDialog.ShowMessage(self.parent, 'No search string', "DrPython Find Previous")
             return
         if not self.inselection:
             textlength = self.stc.GetTextLength()

@@ -6,6 +6,7 @@
   - small correction in find '^' with regular expressions
   - added singleinstance checker. with the option --s (singleinstance), you can edit a file without opening a new instance of drpython.
       useful when editing files with F4 for example in filemanagers.
+  - info, if no findstring is in find next/find previous.
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
