@@ -1,3 +1,6 @@
+- filter dma files for open dialog
+- possibility to add comments in dma files
+
 Version 0.1.1, 08.04.2007:
   - updated for DrPython 165.
 

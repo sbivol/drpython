@@ -361,10 +361,15 @@ def Plugin(DrFrame):
             if answer == wx.YES:
                 OnMacroSave(event)
 
-        macronames  = os.listdir (DrFrame.KeyBoardMacros_MacroDir)
+        files = os.listdir (DrFrame.KeyBoardMacros_MacroDir)
+        macronames = list()
+        for i in files:
+            if i.endswith(".dma"):
+                macronames.append(i)
         #case insensitive
         #split extension
         macronames = [i[:-4] for i in macronames]
+        #macronames = [i[:-4] for i in macronames if not os.path.isdir(i)]
         #todo: option or nocase compare?
         macronames.sort (lambda a, b: cmp(a.lower(), b.lower()))
         dlg = LoadMacroSelectiondlg (DrFrame, macronames)
@@ -379,9 +384,13 @@ def Plugin(DrFrame):
         dlg.Destroy()
         f= open(macroname, "r")
         DrFrame.KeyBoardMacros_macro_events_collected = []
-        for i in f.readlines():
+        for line in f.readlines():
+            #print i, len(i)
+            if len(line) <= 1 or line.find('#') > -1:
+                #print "ignored line:", line
+                continue
             DrFrame.KeyBoardMacros_macro_events_collected.append ([])
-            elements = i.split()
+            elements = line.split()
             DrFrame.KeyBoardMacros_macro_events_collected[-1].append (eval(elements[0]))
             DrFrame.KeyBoardMacros_macro_events_collected[-1].append (eval(elements[1]))
             DrFrame.KeyBoardMacros_macro_events_collected[-1].append (int(elements[2]))
