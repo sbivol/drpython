@@ -195,7 +195,11 @@ def Plugin(DrFrame):
                 f = file(DrFrame.pluginsdatdirectory + "/MultiClip.log", 'w')
                 #code from Sessions plugin (enable to write entries with lineendings
                 for x in DrFrame.CopyCutPasteExtend_multiclipbuffer:
-                    f.write(x + '\n\n\r\r\r\n')
+                    try:
+                        f.write(x + '\n\n\r\r\r\n')
+                    except:
+                        #print "cannot write x"
+                        pass
                 f.close()
 
 
