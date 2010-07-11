@@ -372,10 +372,10 @@ class DrFrame(wx.Frame):
 
         self.CreateStatusBar()
 
-        self.GetStatusBar().SetFieldsCount(3)
+        self.GetStatusBar().SetFieldsCount(4)
 
         #First field is hidden, to absorb wxMenuHighlight events from the menu and toolbar.
-        self.GetStatusBar().SetStatusWidths([-0, -6, -4])
+        self.GetStatusBar().SetStatusWidths([-0, -12, -12, -6])
 
         self.CreateMenus()
         #Sizer
