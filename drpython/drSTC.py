@@ -239,25 +239,29 @@ class DrStyledTextControl(wx.stc.StyledTextCtrl):
         self.ReplaceTarget(text)
 
     def SetToSpaces(self, tabwidth=-1, text=''):
+        print tabwidth
         if tabwidth < 0:
             tabwidth = self.grandparent.prefs.doctabwidth[self.filetype]
-        eol = self.GetEndOfLineCharacter()
-        regex = re.compile('(\S)|' + eol)
+        #eol = self.GetEndOfLineCharacter()
+        #regex = re.compile('(\S)|' + eol)
+        SetTheText = False
+        print "set", text
         if not text:
             text = self.GetText()
             SetTheText = True
-        else:
-            SetTheText = False
-        lines = text.split(eol)
-        new_lines = []
-        for line in lines:
-            result = regex.search(line + eol)
-            if result is not None:
-                end = result.start()
-                new_lines.append(line[0:end].expandtabs(tabwidth) + line[end:])
-            else:
-                new_lines.append(line)
-        newtext = string.join(new_lines, eol)
+        #lines = text.split(eol)
+        #new_lines = []
+        #for line in lines:
+        #    result = regex.search(line + eol)
+        #    if result is not None:
+        #        end = result.start()
+        #        new_lines.append(line[0:end].expandtabs(tabwidth) + line[end:])
+        #    else:
+        #        new_lines.append(line)
+        #newtext = string.join(new_lines, eol)
+        print "hi", tabwidth, text
+        newtext = text.expandtabs(tabwidth)
+
         self.indentationtype = -1
         self.SetupTabs(False)
         if SetTheText:

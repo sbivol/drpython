@@ -1412,7 +1412,7 @@ class DrFrame(wx.Frame):
                 self.SetStatusText('Passed Syntax Check', 2)
 
     def OnCleanUpSpaces(self, event):
-        d = wx.TextEntryDialog(self, "Replace a tab with how many spaces?:", "Replace Tabs With Spaces", str(self.prefs.doctabwidth[0]))
+        d = wx.TextEntryDialog(self, "Replace a tab with how many spaces?:", "Replace Tabs With Spaces", str(self.prefs.doctabwidth[self.txtDocument.filetype]))
         answer = d.ShowModal()
         value = d.GetValue()
         d.Destroy()
@@ -1435,7 +1435,7 @@ class DrFrame(wx.Frame):
             wx.EndBusyCursor()
 
     def OnCleanUpTabs(self, event):
-        d = wx.TextEntryDialog(self, "Number of spaces to replace with a tab:", "Replace Spaces With Tabs", str(self.prefs.doctabwidth[0]))
+        d = wx.TextEntryDialog(self, "Number of spaces to replace with a tab:", "Replace Spaces With Tabs", str(self.prefs.doctabwidth[self.txtDocument.filetype]))
         answer = d.ShowModal()
         value = d.GetValue()
         d.Destroy()
