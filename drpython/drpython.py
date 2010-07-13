@@ -1389,6 +1389,7 @@ class DrFrame(wx.Frame):
                                 else:
                                     Document.mtime = current_mtime
                 x += 1
+        self.txtDocument.SetFocus()
 
     def OnCheckIndentation(self, event):
         wx.BeginBusyCursor()

@@ -11,6 +11,7 @@
   - force opening file (needed, if opened externally by a filemanager with new)
   - simplified set 2 spaces function in drstc
   - OnCleanUpSpaces and OnCleanUpTabs used doctabwidth
+  - txtDocument.SetFocus in OnActivate (sometimes, the cursor was not visible after switching back to drpyhton)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
