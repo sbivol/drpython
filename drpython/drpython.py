@@ -2374,14 +2374,20 @@ class DrFrame(wx.Frame):
             modulefile = pathdictionary[selectedmodule]
             self.OpenOrSwitchToFile(modulefile)
 
-    def OpenOrSwitchToFile(self, filename, editRecentFiles=True, encoding='<Default Encoding>'):
+    def OpenOrSwitchToFile(self, filename, editRecentFiles=True, encoding='<Default Encoding>', force=False):
         filename = filename.replace("\\", "/")
         alreadyopen = self.GetAlreadyOpen()
         if filename.lower() in alreadyopen:
             self.setDocumentTo(alreadyopen.index(filename.lower()))
         else:
             if not os.path.exists(filename):
-                self.ShowMessage('"' + filename + '" Does Not Exist.', "File not found")
+                if not force:
+                    self.ShowMessage('"' + filename + '" Does Not Exist.', "File not found")
+                else:
+                    f = file(filename, 'w')
+                    f.write("")
+                    f.close()
+                    self.OpenFile(filename, True, editRecentFiles, encoding)
             else:
                 if len(self.txtDocument.filename) > 0 or self.txtDocument.GetModify():
                     self.OpenFile(filename, True, editRecentFiles, encoding)
@@ -4110,7 +4116,7 @@ class DrApp(wx.App):
                 f.close()
                 #print filename
                 os.remove(openfiletmp)
-                self.frame.OpenOrSwitchToFile(filename)
+                self.frame.OpenOrSwitchToFile(filename, force=True)
 
 
     def OnInit(self):
