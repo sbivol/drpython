@@ -196,11 +196,12 @@ def Plugin(DrFrame):
                         answer = wx.MessageBox((filename + ' is currently ' + "MIXED" + ".\nWould you like to change it to " \
                             + self.TABMESSAGE[u] + " ?" ), "Indentation Not Default", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
                         if answer == wx.OK:
-
+                            tabwidth = self.prefs.doctabwidth[self.txtDocument.filetype]
+                            #print "tabwidth", tabwidth
                             if indentation == 1:
-                                self.txtDocument.SetToTabs(4)
+                                self.txtDocument.SetToTabs(tabwidth)
                             else:
-                                self.txtDocument.SetToSpaces(2)
+                                self.txtDocument.SetToSpaces(tabwidth)
                 if indentation == -1:
                     usetabs = False
                 elif indentation == 1:
