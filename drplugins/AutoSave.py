@@ -84,7 +84,7 @@ def Plugin(DrFrame):
     self = DrFrame
 
     def OnActivate():
-        #print "activate"
+        print "activate"
         if self.prefs.docautoreload and DrFrame.AutoSave_AllowAutoSave:
             x = 0
             oldpos = self.docPosition
@@ -124,6 +124,10 @@ def Plugin(DrFrame):
                 x += 1
             if reloaded:
                 self.setDocumentTo(oldpos)
+                return
+
+        self.txtDocument.SetFocus()
+
         #print "bef children"
         #for i in self.GetChildren():
             #print i
