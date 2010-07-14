@@ -272,15 +272,15 @@ class drPreferences:
         self.autodetectencoding = 1
         self.defaultencoding = 'latin-1'
         self.saveonrun = 1
-        self.checksyntaxonsave = 1
-        self.checksyntaxextensions = ''
+        self.checksyntaxonsave = 0
+        self.checksyntaxextensions = 'py'
         self.promptonsaveall = 1
         self.doubleclicktoclosetab = 0
         self.iconsize = 16
         self.recentfileslimit = 10
         self.checkindentation = 0
-        self.vieweol = 1
-        self.checkeol = 1
+        self.vieweol = 0
+        self.checkeol = 0
         self.pythonargs = ""
         self.defaultdirectory = programdirectory
         self.enablefeedback = 1
@@ -290,7 +290,7 @@ class drPreferences:
         self.save = 0
 
         #File Dialog
-        self.usewxfiledialog = 0
+        self.usewxfiledialog = 1
         self.defaultextension = 1
         self.constantwildcard = '*.lnk'
         #self.windowsshortcutreplacetable = 'C:,/mnt/win_c#'
@@ -322,7 +322,7 @@ class drPreferences:
         self.docautoreload = 1
         self.docupdateindentation = 0
         self.docparenthesismatching = 1
-        self.docusefileindentation = 1
+        self.docusefileindentation = 0
         self.docwhitespaceisvisible = 0
         self.dochighlightcurrentline = 1
         self.docignorectrlpageupdown = 0

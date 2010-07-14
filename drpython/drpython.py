@@ -514,8 +514,6 @@ class DrFrame(wx.Frame):
 
         self.txtDocument.SetupPrefsDocument()
 
-        self.txtDocument.SetFocus()
-
         self.txtDocument.OnPositionChanged(None)
 
         self.txtPrompt.SetReadOnly(1)
@@ -549,7 +547,7 @@ class DrFrame(wx.Frame):
 
         #Load SourceBrowser:
         if self.prefs.sourcebrowserisvisible:
-            self.ShowSourceBrowser()
+            wx.CallAfter (self.ShowSourceBrowser)
 
         self.Bind(wx.EVT_END_PROCESS,  self.OnProcessEnded, id=-1)
 
@@ -557,6 +555,7 @@ class DrFrame(wx.Frame):
         self.Bind(wx.EVT_CLOSE, self.OnCloseW)
 
         self.LoadPlugins()
+        self.txtDocument.SetFocus()
 
     def Append_Menu(self, menu, id, s, LaunchesDialog = False, AmpersandAt = -1, absolutelabel=''):
         label = s
@@ -3527,6 +3526,8 @@ class DrFrame(wx.Frame):
         else:
             self.SourceBrowser.Browse()
             self.mainpanel.ShowPanel(self.SourceBrowser.position, self.SourceBrowser.Index, True)
+        self.txtDocument.SetFocus()
+
 
     def ShowPrompt(self, Visible = True):
         if Visible:

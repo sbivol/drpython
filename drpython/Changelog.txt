@@ -12,6 +12,9 @@
   - simplified set 2 spaces function in drstc
   - OnCleanUpSpaces and OnCleanUpTabs used doctabwidth
   - txtDocument.SetFocus in OnActivate (sometimes, the cursor was not visible after switching back to drpyhton)
+  - fixed bug with source browser: call wx.After
+  - fixed bug: no focus after startup on txtdocument (txtDocument.SetFocus)
+  - default settings changed
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
