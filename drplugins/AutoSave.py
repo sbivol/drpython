@@ -144,6 +144,7 @@ def Plugin(DrFrame):
             checksyntaxonsave = DrFrame.prefs.checksyntaxonsave
             DrFrame.prefs.checksyntaxonsave = False
             oldpos = self.docPosition
+            needsetdocumento = False
             x = 0
             for document in self.txtDocumentArray:
                 if self.txtDocumentArray[x].GetModify():
@@ -151,7 +152,8 @@ def Plugin(DrFrame):
                         self.SaveFile(x)
                         needsetdocumento = True
                 x += 1
-            # self.setDocumentTo(oldpos)
+            if needsetdocumento:
+                self.setDocumentTo(oldpos)
 
             #DrFrame.OnSaveAll(None)
             #DrFrame.prefs.promptonsaveall = promptonsaveall
