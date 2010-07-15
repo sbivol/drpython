@@ -52,6 +52,25 @@ def OnAbout(DrFrame):
 def OnHelp(DrFrame):
     drScrolledMessageDialog.ShowMessage(DrFrame, "Set and get postions in text.", "Help")
 
+def GeneratePosList (DrFrame):
+    DrFrame.PositionMarker_GeneratePosListPositionMarkList = list()
+    for document in DrFrame.txtDocumentArray:
+        lineNo = -2
+        if document.filename:
+            while True:
+                lineNo = document.MarkerNext(lineNo + 1, DrFrame.PositionMarker_BOOKMARKMASK)
+                if lineNo == -1:
+                    # goto next file
+                    break
+                else:
+                    #append
+                    #positionmarkentry = list()
+                    #positionmarkentry.append(document.filename)
+                    #positionmarkentry.append(lineNo)
+                    #DrFrame.GeneratePosListPositionMarkList.append (positionmarkentry)
+                    DrFrame.PositionMarker_GeneratePosListPositionMarkList.append (document.filename + " " + str(lineNo + 1))
+
+
 def Plugin(DrFrame):
 
     DrFrame.PositionMarker_BOOKMARKMASK = 4
@@ -102,28 +121,10 @@ def Plugin(DrFrame):
     def OnClearAllPositionMarkers (event):
         DrFrame.txtDocument.MarkerDeleteAll(DrFrame.PositionMarker_BOOKMARKNUMBER)
 
-    def GeneratePosList ():
-        DrFrame.PositionMarker_GeneratePosListPositionMarkList = list()
-        for document in DrFrame.txtDocumentArray:
-            lineNo = -2
-            if document.filename:
-                while True:
-                    lineNo = document.MarkerNext(lineNo + 1, DrFrame.PositionMarker_BOOKMARKMASK)
-                    if lineNo == -1:
-                        # goto next file
-                        break
-                    else:
-                        #append
-                        #positionmarkentry = list()
-                        #positionmarkentry.append(document.filename)
-                        #positionmarkentry.append(lineNo)
-                        #DrFrame.GeneratePosListPositionMarkList.append (positionmarkentry)
-                        DrFrame.PositionMarker_GeneratePosListPositionMarkList.append (document.filename + " " + str(lineNo + 1))
-
     def SwitchToPositionMarker(entry):
         findrightindex = entry.rfind(" ")
         if findrightindex != -1:
-            
+
             filename = entry[:findrightindex]
             linenr = int (entry[findrightindex+1:])
             #print entrynr, " ", filename, " ", linenr
@@ -145,14 +146,14 @@ def Plugin(DrFrame):
     def OnShowAllPositionMarkers (event):
 
         # collect bookmarks
-        GeneratePosList()
+        GeneratePosList(DrFrame)
         d = drSingleChoiceDialog(DrFrame, "Position List", DrFrame.PositionMarker_GeneratePosListPositionMarkList, sort=False)
         if DrFrame.PositionMarker_CurPosListPtr >= len(DrFrame.PositionMarker_GeneratePosListPositionMarkList):
             DrFrame.PositionMarker_CurPosListPtr = 0
 
         d.listChoices.Select(DrFrame.PositionMarker_CurPosListPtr)
         d.listChoices.Focus(DrFrame.PositionMarker_CurPosListPtr)
-        
+
         #current selection setzen
         d.SetSize((550, 300))
         answer = d.ShowModal()
@@ -162,7 +163,7 @@ def Plugin(DrFrame):
             #entrynr = d.listChoices.GetFirstSelected()
             #print entrynr
             #DrFrame.PositionMarker_CurPosListPtr = entrynr
-            
+
             DrFrame.PositionMarker_CurPosListPtr = DrFrame.PositionMarker_GeneratePosListPositionMarkList.index(d.GetStringSelection())
             #print DrFrame.PositionMarker_CurPosListPtr
             entry = d.GetStringSelection()
@@ -171,7 +172,7 @@ def Plugin(DrFrame):
 
     def OnGetNextGlobalPositionMarkers(event):
         #print DrFrame.PositionMarker_CurPosListPtr
-        GeneratePosList()
+        GeneratePosList(DrFrame)
         DrFrame.PositionMarker_CurPosListPtr += 1
         if DrFrame.PositionMarker_CurPosListPtr >= len(DrFrame.PositionMarker_GeneratePosListPositionMarkList):
             DrFrame.PositionMarker_CurPosListPtr = 0
@@ -184,7 +185,7 @@ def Plugin(DrFrame):
 
     def OnGetPreviousGlobalPositionMarkers(event):
         #print DrFrame.PositionMarker_CurPosListPtr
-        GeneratePosList()
+        GeneratePosList(DrFrame)
         DrFrame.PositionMarker_CurPosListPtr -= 1
         if DrFrame.PositionMarker_CurPosListPtr < 0:
             DrFrame.PositionMarker_CurPosListPtr = len(DrFrame.PositionMarker_GeneratePosListPositionMarkList) - 1
@@ -204,7 +205,7 @@ def Plugin(DrFrame):
     ID_GETNEXTGLOBALPOSITIONMARKER = DrFrame.GetNewId()
     ID_GETPREVIOUSGLOBALPOSITIONMARKER = DrFrame.GetNewId()
 
-    
+
     DrFrame.Bind(wx.EVT_MENU, OnTogglePositionMarker, id=ID_SETPOSITIONMARKER)
     DrFrame.Bind(wx.EVT_MENU, OnGotoNextPositionMarker, id=ID_GOTONEXTPOSITIONMARKER)
     DrFrame.Bind(wx.EVT_MENU, OnGotoPreviousPositionMarker, id=ID_GOTOPREVIOUSPOSITIONMARKER)
@@ -245,3 +246,4 @@ def Plugin(DrFrame):
 
     DrFrame.PositionMarker_CurPosListPtr = 1
     DrFrame.PositionMarker_GeneratePosListPositionMarkList = list()
+

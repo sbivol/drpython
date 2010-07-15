@@ -84,7 +84,7 @@ def Plugin(DrFrame):
     self = DrFrame
 
     def OnActivate():
-        print "activate"
+        #print "activate"
         if self.prefs.docautoreload and DrFrame.AutoSave_AllowAutoSave:
             x = 0
             oldpos = self.docPosition
@@ -171,6 +171,7 @@ def Plugin(DrFrame):
 
     def OnSwitchOffAutoSave (event):
         DrFrame.AutoSave_AllowAutoSave = False
+        #print "not allow autosave"
         event.Skip()
 
     if os.path.exists(DrFrame.pluginspreferencesdirectory + "/AutoSave.preferences.dat"):
