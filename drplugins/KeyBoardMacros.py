@@ -192,6 +192,33 @@ class DrMacroText(DrText):
             self.EventAppend (event)
         event.Skip()
 
+    def SetText (self, text):
+        #print "my set text"
+        #some things we can do; restore view whitespace, ...
+        #oldviewwhitespacestate = getview...
+
+        #save position marker
+        plugintolook = "PositionMarker"
+        posmarkerpluginloaded = plugintolook in self.grandparent.LoadedPlugins
+        if posmarkerpluginloaded:
+            pluginind = self.grandparent.LoadedPlugins.index(plugintolook)
+            self.grandparent.PluginModules[pluginind].SavePosListCurrentFile(self.grandparent)
+            #wx.MessageBox(str(self.grandparent.PositionMarker_GeneratePosListPositionMark), "Title")
+
+        #DrDocument.AddText(str("PositionMarker" in DrFrame.LoadedPlugins))
+        #DrDocument.AddText(str(DrFrame.LoadedPlugins.index("PositionMarkerr")))
+
+
+        #if installed that plugin
+        super(DrMacroText, self).SetText(text)
+
+        if posmarkerpluginloaded:
+            self.grandparent.PluginModules[pluginind].RestorePosListCurrentFile(self.grandparent)
+
+        #restore position marker
+        #print "end my set text"
+
+
     def EventAppend (self, event):
         self.grandparent.KeyBoardMacros_macro_events_collected.append([])
         self.grandparent.KeyBoardMacros_macro_events_collected[-1].append (event.m_altDown)

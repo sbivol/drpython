@@ -79,7 +79,8 @@ def Plugin(DrFrame):
     def OnAppIdle(event):
         #print DrFrame.AppIdle_counter, DrFrame, wx.GetApp()
         if DrFrame.AppIdle_AllowAppIdle:
-          if not DrFrame.AppIdle_ignoreevent:
+          #if not DrFrame.AppIdle_ignoreevent:
+          if 0:
               DrFrame.AppIdle_counter += 1
               if DrFrame.AppIdle_counter % 6 == 0:
                   #print "myappidle"

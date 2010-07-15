@@ -52,7 +52,24 @@ def OnAbout(DrFrame):
 def OnHelp(DrFrame):
     drScrolledMessageDialog.ShowMessage(DrFrame, "Set and get postions in text.", "Help")
 
+
+def RestorePosListCurrentFile (DrFrame):
+    for lineNo in DrFrame.PositionMarker_GeneratePosListPositionMark:
+        DrFrame.txtDocument.MarkerAdd(lineNo, DrFrame.PositionMarker_BOOKMARKNUMBER)
+
+def SavePosListCurrentFile (DrFrame):
+    DrFrame.PositionMarker_GeneratePosListPositionMark = list()
+    lineNo = -2
+    while True:
+        lineNo = DrFrame.txtDocument.MarkerNext(lineNo + 1, DrFrame.PositionMarker_BOOKMARKMASK)
+        if lineNo == -1:
+            break
+        else:
+            #DrFrame.PositionMarker_GeneratePosListPositionMark.append (DrFrame.txtDocument.filename + ";" + str(lineNo + 1))
+            DrFrame.PositionMarker_GeneratePosListPositionMark.append (lineNo)
+
 def GeneratePosList (DrFrame):
+    #wx.MessageDialog(DrFrame, "aaa", "b", wx.ICON_EXCLAMATION).ShowModal()
     DrFrame.PositionMarker_GeneratePosListPositionMarkList = list()
     for document in DrFrame.txtDocumentArray:
         lineNo = -2
