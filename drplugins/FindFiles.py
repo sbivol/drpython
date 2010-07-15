@@ -379,6 +379,7 @@ def Plugin(DrFrame):
             self.ID_PREFERENCES = 1012
             self.ID_SORTNAME_FOCUS = 1013
             self.ID_SORTPATH_FOCUS = 1014
+            self.ID_SORTEXT_FOCUS = 1015
 
             self.parent = parent
             self.allow = False
@@ -393,7 +394,8 @@ def Plugin(DrFrame):
             self.txtFileName = FileTextCtrl(self, 5002, "", wx.DefaultPosition, (550, -1))
             self.results = FileListCtrl (self, -1, wx.DefaultPosition, (550, 300), wx.LC_REPORT|wx.SUNKEN_BORDER )
             self.results.InsertColumn(0, "Filename",  wx.LIST_FORMAT_LEFT, 150)
-            self.results.InsertColumn(1, "Path",  wx.LIST_FORMAT_LEFT,400)
+            self.results.InsertColumn(1, "Ext",  wx.LIST_FORMAT_LEFT,70)
+            self.results.InsertColumn(2, "Path",  wx.LIST_FORMAT_LEFT,400)
             self.btnBrowse = wx.Button(self, self.ID_BROWSE, "&Browse", size = (90, -1))
             self.btnRefresh = wx.Button(self, self.ID_REFRESH, "&Refresh", size = (90, -1))
             self.chksubdir = wx.CheckBox(self, self.ID_CHKSUBDIR, "Sub&Dirs:", style = wx.ALIGN_RIGHT)
@@ -507,8 +509,9 @@ def Plugin(DrFrame):
             tbl = wx.AcceleratorTable([(wx.ACCEL_ALT, ord('Y'), self.ID_CBOXDIRECTORY_FOCUS)
                                         ,(wx.ACCEL_ALT, ord('N'), self.ID_CBOXFILENAME_FOCUS)
                                         ,(wx.ACCEL_ALT, ord('L'), self.ID_RESULTS_FOCUS)
+                                        ,(wx.ACCEL_NORMAL, wx.WXK_F2, self.ID_SORTPATH_FOCUS)
                                         ,(wx.ACCEL_NORMAL, wx.WXK_F3, self.ID_SORTNAME_FOCUS)
-                                        ,(wx.ACCEL_NORMAL, wx.WXK_F2, self.ID_SORTPATH_FOCUS)])
+                                        ,(wx.ACCEL_NORMAL, wx.WXK_F4, self.ID_SORTEXT_FOCUS)])
 
             self.SetAcceleratorTable(tbl)
 
@@ -530,6 +533,7 @@ def Plugin(DrFrame):
             self.Bind(wx.EVT_MENU,  self.OnResultsSetFocus, id = self.ID_RESULTS_FOCUS)
             self.Bind(wx.EVT_MENU,  self.OnSortName, id = self.ID_SORTNAME_FOCUS)
             self.Bind(wx.EVT_MENU,  self.OnSortPath, id = self.ID_SORTPATH_FOCUS)
+            self.Bind(wx.EVT_MENU,  self.OnSortExt,  id = self.ID_SORTEXT_FOCUS)
             self.Bind(wx.EVT_LIST_COL_CLICK, self.OnHeaderClick, id = -1)
             if self.parent.FindFiles_savesizeposition:
                 self.parent.LoadDialogSizeAndPosition(self, 'FindFiles.sizepos.dat', self.parent.pluginsdatdirectory)
@@ -547,6 +551,10 @@ def Plugin(DrFrame):
             self.SortHeader()
 
         def OnSortPath (self, event):
+            self.nCol = 2
+            self.SortHeader()
+
+        def OnSortExt (self, event):
             self.nCol = 1
             self.SortHeader()
 
@@ -801,7 +809,7 @@ def Plugin(DrFrame):
                     if nItem == -1:
                         break
 
-                    a = self.getColumnText(nItem, 1)
+                    a = self.getColumnText(nItem, 2)
                     if DrFrame.PLATFORM_IS_WIN:
                         a = a.replace("\\", "/")
 
@@ -867,7 +875,7 @@ def Plugin(DrFrame):
                         if DrFrame.FindFiles_filterfilemask != '':
                             if not os.path.splitext(i)[1][1:].lower() in pattern:
                                 continue
-                    self.listfiles.append ([os.path.split(i)[1], i])
+                    self.listfiles.append ([os.path.split(i)[1], os.path.splitext(i)[1][1:], i])
 
                     fname = self.listfiles[index][0]
                     idx = -1
@@ -878,7 +886,8 @@ def Plugin(DrFrame):
                             idx = self.modified
 
                     self.results.InsertImageStringItem(index, fname, idx)
-                    self.results.SetStringItem(index, 1, self.listfiles[index][1])
+                    self.results.SetStringItem(index, 1, self.listfiles[index][1])#os.path.splitext(i)[1][1:])
+                    self.results.SetStringItem(index, 2, self.listfiles[index][2])
                     self.results.SetItemData(index, index)
 
 
@@ -896,7 +905,7 @@ def Plugin(DrFrame):
                 farray = map(lambda x: x.filename, DrFrame.txtDocumentArray)
 
                 for i in DrFrame.FindFiles_AllFiles[self.cur_index][1]:
-                    self.listfiles.append ([os.path.split(i)[1], i])
+                    self.listfiles.append ([os.path.split(i)[1], os.path.splitext(i)[1][1:], i])
 
                     fname = self.listfiles[index][0]
                     idx = -1
@@ -907,7 +916,8 @@ def Plugin(DrFrame):
                             idx = self.modified
 
                     self.results.InsertImageStringItem(index, fname, -1)
-                    self.results.SetStringItem(index, 1, self.listfiles[index][1])
+                    self.results.SetStringItem(index, 1, self.listfiles[index][1])#os.path.splitext(i)[1][1:])
+                    self.results.SetStringItem(index, 2, self.listfiles[index][2])
                     self.results.SetItemData(index, index)
                     index += 1
                 self.results.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
