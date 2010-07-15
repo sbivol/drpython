@@ -46,3 +46,11 @@ def Plugin(DrFrame):
     #DrFrame.documentnotebook.SetTab()
 
   DrFrame.AddPluginFunction("RunTab1", "Run Tab1", OnRunTab1)
+
+  DrFrame.LoadPluginShortcuts('RunTab1')
+
+  ID_RUNTAB1 = DrFrame.GetNewId()
+  DrFrame.programmenu.AppendSeparator()
+  DrFrame.programmenu.Append(ID_RUNTAB1, DrFrame.GetPluginMenuLabel('RunTab1', 'RunTab1', 'Run Tab1'))
+
+  DrFrame.Bind(wx.EVT_MENU, OnRunTab1, id=ID_RUNTAB1)
