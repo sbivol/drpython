@@ -269,7 +269,7 @@ class drPluginAboutMenu(drPluginFunctionMenu):
             i = self.parent.LoadedPlugins.index(plugin)
             self.parent.PluginModules[i].OnAbout(self.parent)
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, ("Error With Help."), "Plugin Help Error")
+            drScrolledMessageDialog.ShowMessage(self.parent, "Error With About.", "Plugin About Error")
 
 class drPluginHelpMenu(drPluginFunctionMenu):
     def __init__(self, parent):

@@ -17,6 +17,10 @@
   - default settings changed
   - new class (file) drListbox: on gtk, keyboard keys don't zum to entry in list box, in windows do
   - in shortcutsdialog, the new drListbox is used
+  - some cleanup of unnecessary variable (ignoreevent, which was not used)
+  - plugin about error (wrong text)
+  - reload file (setselection (pos, pos) instead of setcurrenpos, because the text was selected from the begin until current pos otherwise)
+  - unbind event idle
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

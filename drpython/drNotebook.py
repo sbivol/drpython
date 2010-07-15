@@ -520,7 +520,8 @@ class drDocNotebook(drNotebook):
             event.Skip()
 
     def OnPageChanged(self, event):
-        if self.grandparent.ignoreevents:
+        #if self.grandparent.ignoreevents:
+        if self.grandparent.disableeventhandling:
             return
 
         if not self.grandparent.txtDocumentArray:

@@ -105,7 +105,7 @@ class DrFrame(wx.Frame):
     def __init__(self, parent, id, title):
 
         wx.Frame.__init__(self, parent, id, title, wx.DefaultPosition, (680, 480), name="DrPython")
-        self.ignoreevents = False
+        #self.ignoreevents = False
 
         self.disableeventhandling = False
         self.preferencesdirectory = ""
@@ -1716,7 +1716,6 @@ class DrFrame(wx.Frame):
         self.promptnotebook.OnPageChanged(None)
 
     def OnCloseW(self, event):
-        self.ignoreevents = True
         if event.CanVeto():
             try:
                 x = self.docPosition
@@ -1752,6 +1751,7 @@ class DrFrame(wx.Frame):
                     if not self.Ask("Are you sure you want to exit?   ", "DrPython"):
                         return
 
+        #self.ignoreevents = True
         self.disableeventhandling = True
         if self.prefs.rememberwindowsizeandposition:
             wasMaximized = 0
@@ -2463,7 +2463,7 @@ class DrFrame(wx.Frame):
             if self.txtDocument.filename:
                 pos = self.txtDocument.GetCurrentPos()
                 self.OpenFile(self.txtDocument.filename, False)
-                self.txtDocument.SetCurrentPos(pos)
+                self.txtDocument.SetSelection(pos,pos) #with setcurrentpos, begin of document until cursor pos are selected otherwise
         event.Skip()
 
     def OnRestoreFromBackup(self, event):
@@ -4102,10 +4102,9 @@ class DrApp(wx.App):
 
     def OnIdle(self, event):
         #print "idle"
-        #4 sec 50
-        #about every 80ms
-        #if this is checked about every 200 ms, it should be enough
-        # about 120 times in a second
+        #about every 80ms, one idle event (in 4 sec about 50 times)
+
+        #if this is checked about every 160 ms, it should be enough
         self.idlecnt += 1
         if self.idlecnt == 2:
             self.idlecnt = 0
@@ -4210,8 +4209,9 @@ def main():
                 except:
                     print "Error opening file %r" % f
     app.MainLoop()
-    del app.instance
     app.Unbind(wx.EVT_ACTIVATE_APP) # needed for wxpython 2.9, else deadobject error, because of delivering event
+    app.Unbind(wx.EVT_IDLE) # needed, else wx._core.PyDeadObjectError at the end
+    del app.instance
     debugmodus = app.debugmodus
     if debugmodus:
         ShowErrAndRemoveErrFile()
