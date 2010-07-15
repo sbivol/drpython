@@ -29,6 +29,7 @@ from drGetKeyDialog import drGetKeyDialog
 import drShortcutsFile
 import drShortcuts
 from drShortcuts import MatchControl, MatchShift, MatchAlt, MatchMeta
+from drListBox import *
 
 def ShortcutIsAlreadyTaken(TargetShortcut, ShortcutArrays, CurrentShortcut = None):
     if drShortcuts.GetKeycodeStringFromShortcut(TargetShortcut) == "":
@@ -254,7 +255,7 @@ class drShortcutsDialog(wx.Dialog):
 
         self.cboList = wx.ComboBox(self, self.ID_LIST, "Standard", wx.DefaultPosition, (200, -1), self.ShortcutList, wx.CB_DROPDOWN|wx.CB_READONLY)
 
-        self.boxShortcuts = wx.ListBox(self, self.ID_SHORTCUTS, wx.DefaultPosition, (200, 200), self.parent.ShortcutNames)
+        self.boxShortcuts = drListBox(self, self.ID_SHORTCUTS, wx.DefaultPosition, (200, 200), self.parent.ShortcutNames)
 
         self.pnlShortcut = drShortcutPanel(self, -1, (250, -1))
 
