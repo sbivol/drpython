@@ -23,6 +23,7 @@
   - unbind event idle
   - drscript shortcuts sorted for shortcuts dialog
   - plugin shortcuts sorted for shortcuts dialog
+  - hint "restart drpython for updating menu shortcuts", when saving shortcuts
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

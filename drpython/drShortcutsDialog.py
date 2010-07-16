@@ -512,6 +512,8 @@ class drShortcutsDialog(wx.Dialog):
         if self.parent.prefs.enablefeedback:
             drScrolledMessageDialog.ShowMessage(self, ("Succesfully saved shortcuts\nand updated the current instance of DrPython."), "Saved Shortcuts")
 
+        wx.MessageBox("To update the menu shortcuts, please restart DrPython", "Info")
+
     def OnbtnUpdate(self, event):
 
         self.update()
