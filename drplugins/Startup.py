@@ -29,7 +29,8 @@ def Plugin(DrFrame):
                 #access = 1
                 if not os.access(DrFrame.txtDocument.filename, os.W_OK):
                     text = text + " R/O"
-                text = text + " encoding: " + DrFrame.txtDocument.GetEncoding()
+                #text = text + " encoding: " + DrFrame.txtDocument.GetEncoding()
+                text = text + " '" + DrFrame.txtDocument.GetEncoding() + "'"
 
         #super(type(DrFrame), DrFrame).SetStatusText(text, col)
         #print text, col
