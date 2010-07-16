@@ -245,6 +245,7 @@ class drShortcutsDialog(wx.Dialog):
         drscripshortcutssorted = zip(*sorted(zip(self.parent.DrScriptShortcutNames, self.parent.DrScriptShortcuts), key=lambda x: x[0]))
         self.DrScriptShortcutNamesAlpha = list(drscripshortcutssorted[0])
         self.ShortcutsArray[2] = list(drscripshortcutssorted[1])
+        #end prepaire for alphabetical display
 
         self.ShortcutsArrayPos = 0
 
@@ -343,6 +344,8 @@ class drShortcutsDialog(wx.Dialog):
             l = len(p)
             if i > -1 and (i + 3 == l):
                 self.PluginList.append("<Plugin>:" + p[:i])
+
+        self.PluginList.sort()
 
         poplist = []
         #Load shortcuts from plugins.
@@ -486,7 +489,7 @@ class drShortcutsDialog(wx.Dialog):
         #DrScripts
         shortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
         try:
-            drShortcutsFile.WriteShortcuts(shortcutsfile, self.parent.DrScriptShortcuts, self.parent.DrScriptShortcutNames, "", False)
+            drShortcutsFile.WriteShortcuts(shortcutsfile, self.ShortcutsArray[2], self.parent.DrScriptShortcutNames, "", False)
         except:
             drScrolledMessageDialog.ShowMessage(self, ("There were some problems writing to:\n"  + shortcutsfile + "\nEither the file is having metaphysical issues, or you do not have permission to write.\nFor metaphysical issues, consult the documentation.\nFor permission issues, change the permissions on the directory to allow yourself write access.\nDrPython will now politely ignore your request to save.\nTry again when you have fixed the problem."), "Write Error")
             return
@@ -552,6 +555,8 @@ class drShortcutsDialog(wx.Dialog):
             ind = self.parent.DrScriptShortcutNames.index(scriptname)
             self.parent.DrScriptShortcuts[ind] = self.ShortcutsArray[2][i]
             i += 1
+        self.ShortcutsArray[2] = self.parent.DrScriptShortcuts
+        #end restore from alphabetical display
 
         self.parent.ShortcutsActionArray = []
         self.parent.ShortcutsArgumentsArray = []
