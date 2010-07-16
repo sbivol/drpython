@@ -485,6 +485,7 @@ class drScriptMenu(drMenu):
 
     def RunScript(self, scriptfname):
         #relativ path? => complete script filename
+        self.parent.SetStatusText("", 3) #clear last status line
         if not os.path.isabs(scriptfname):
             scriptfname = os.path.join(self.parent.drscriptsdirectory, scriptfname)
         self.scriptfname = scriptfname

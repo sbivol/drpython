@@ -7,7 +7,7 @@
   - added singleinstance checker. with the option --s (singleinstance), you can edit a file without opening a new instance of drpython.
       useful when editing files with F4 for example in filemanagers.
   - info, if no findstring is in find next/find previous.
-  - added thirst status bare area
+  - added third status bar area
   - force opening file (needed, if opened externally by a filemanager with new)
   - simplified set 2 spaces function in drstc
   - OnCleanUpSpaces and OnCleanUpTabs used doctabwidth
@@ -24,6 +24,8 @@
   - drscript shortcuts sorted for shortcuts dialog
   - plugin shortcuts sorted for shortcuts dialog
   - hint "restart drpython for updating menu shortcuts", when saving shortcuts
+  - status widths corrected
+  - cleared status line3, when executed a new script
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
