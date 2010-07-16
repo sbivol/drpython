@@ -155,7 +155,7 @@ class drShortcutPanel(wx.Panel):
             elif alreadytaken == 1:
                 takenby = self.parent.parent.STCShortcutNames[self.parent.ShortcutsArray[alreadytaken].index(newv)]
             elif alreadytaken == 2:
-                takenby = self.parent.parent.DrScriptShortcutNames[self.parent.ShortcutsArray[alreadytaken].index(newv)]
+                takenby = self.parent.DrScriptShortcutNamesAlpha[self.parent.ShortcutsArray[alreadytaken].index(newv)]
             else:
                 takenby = self.parent.PluginShortcutNameList[alreadytaken-3][self.parent.ShortcutsArray[alreadytaken].index(newv)]
             drScrolledMessageDialog.ShowMessage(self, ('The Shortcut "' + newv + \
@@ -241,8 +241,10 @@ class drShortcutsDialog(wx.Dialog):
         self.ShortcutsArray[1] = list(self.parent.STCShortcuts)
 
         #DrScript
-
-        self.ShortcutsArray[2] = list(self.parent.DrScriptShortcuts)
+        #prepaire for alphabetical display
+        drscripshortcutssorted = zip(*sorted(zip(self.parent.DrScriptShortcutNames, self.parent.DrScriptShortcuts), key=lambda x: x[0]))
+        self.DrScriptShortcutNamesAlpha = list(drscripshortcutssorted[0])
+        self.ShortcutsArray[2] = list(drscripshortcutssorted[1])
 
         self.ShortcutsArrayPos = 0
 
@@ -460,6 +462,7 @@ class drShortcutsDialog(wx.Dialog):
             self.pnlShortcut.SetShortcut(self.ShortcutsArray[self.ShortcutsArrayPos][sel], sel, self.ShortcutsArrayPos)
 
     def OnbtnSave(self, event):
+        self.update()
         #STC
         shortcutsfile = self.shortcutsdirectory + "/stcshortcuts.dat"
         try:
@@ -483,7 +486,7 @@ class drShortcutsDialog(wx.Dialog):
         #DrScripts
         shortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
         try:
-            drShortcutsFile.WriteShortcuts(shortcutsfile, self.ShortcutsArray[2], self.parent.DrScriptShortcutNames, "", False)
+            drShortcutsFile.WriteShortcuts(shortcutsfile, self.parent.DrScriptShortcuts, self.parent.DrScriptShortcutNames, "", False)
         except:
             drScrolledMessageDialog.ShowMessage(self, ("There were some problems writing to:\n"  + shortcutsfile + "\nEither the file is having metaphysical issues, or you do not have permission to write.\nFor metaphysical issues, consult the documentation.\nFor permission issues, change the permissions on the directory to allow yourself write access.\nDrPython will now politely ignore your request to save.\nTry again when you have fixed the problem."), "Write Error")
             return
@@ -502,8 +505,6 @@ class drShortcutsDialog(wx.Dialog):
                     return
 
             x = x + 1
-
-        self.update()
 
         if self.parent.prefs.enablefeedback:
             drScrolledMessageDialog.ShowMessage(self, ("Succesfully saved shortcuts\nand updated the current instance of DrPython."), "Saved Shortcuts")
@@ -528,7 +529,7 @@ class drShortcutsDialog(wx.Dialog):
             names = self.parent.STCShortcutNames
 
         elif sel == 2:
-            names = self.parent.DrScriptShortcutNames
+            names = self.DrScriptShortcutNamesAlpha
 
         else:
             names = self.PluginShortcutNameList[sel-3]
@@ -544,7 +545,13 @@ class drShortcutsDialog(wx.Dialog):
 
         self.parent.Shortcuts = self.ShortcutsArray[0]
         self.parent.STCShortcuts = self.ShortcutsArray[1]
-        self.parent.DrScriptShortcuts = self.ShortcutsArray[2]
+
+        #restore from alphabetical display
+        i = 0
+        for scriptname in self.DrScriptShortcutNamesAlpha:
+            ind = self.parent.DrScriptShortcutNames.index(scriptname)
+            self.parent.DrScriptShortcuts[ind] = self.ShortcutsArray[2][i]
+            i += 1
 
         self.parent.ShortcutsActionArray = []
         self.parent.ShortcutsArgumentsArray = []
