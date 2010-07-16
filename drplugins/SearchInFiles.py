@@ -1826,7 +1826,9 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 else:
                     #self.grandparent.txtDocument.ScrollToLine(1)
                     #self.grandparent.ScrollToColumn(1)
-                    wx.CallAfter (self.grandparent.OnMenuFindNext,event) #otherwise on gtk, sometimes it is scrolling to right
+                    print "fname: ", self.grandparent.txtDocument.filename, self.grandparent.txtDocument.GetCurrentPos(), jump_to_line
+                    #wx.CallAfter (self.grandparent.OnMenuFindNext,event) #otherwise on gtk, sometimes it is scrolling to right
+                    self.grandparent.OnMenuFindNext(event)
                     #self.grandparent.txtDocument.Finder.ScrollFewLinesAbove()
                     #self.grandparent.CenterCurrentLine (self.grandparent.txtDocument.GetCurrentLine())
 
