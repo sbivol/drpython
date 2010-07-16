@@ -22,14 +22,14 @@
 
 #Drag and Drop
 
-import wx, wx.stc
-
 #*******************************************************************************************************
 #Submitted by Slim Amamou
 #Modified by Daniel Pozmanter
 #Modified again by Dan for 3.7.0
 #   Reworked to add Text Drag and Drop Support
 #   Thanks to Robin Dunn for the code.
+
+import wx, wx.stc
 
 class drDropTarget(wx.DropTarget):
     def __init__(self, window):

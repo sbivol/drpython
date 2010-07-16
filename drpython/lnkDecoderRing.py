@@ -34,6 +34,8 @@
 #   This program could not have been written without the wonderful work of the people behind
 #   python and wxPython, in particular the Styled Text Control.  Thank you.  Hopefully this tool will be of use.
 
+# lnkDecoderRing
+
 #This loverly little file
 #let's people grab file attributes from the
 #.lnk file format (windows shortcut).

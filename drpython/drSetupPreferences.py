@@ -19,6 +19,9 @@
 #   You should have received a copy of the GNU General Public License
 #   along with this program; if not, write to the Free Software
 #   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+#This is a module for a gui for importing / exporting preferences.
+
 #
 #   Requirements(Dependencies):  Install Python, and wxPython.
 #
@@ -33,8 +36,6 @@
 #
 #   This program could not have been written without the wonderful work of the people behind
 #   python and wxPython, in particular the Styled Text Control.  Thank you.  Hopefully this tool will be of use.
-
-#This is a module for a gui for importing / exporting preferences.
 
 import wx
 import drZip

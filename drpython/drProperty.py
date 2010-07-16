@@ -20,6 +20,8 @@
 #    along with this program; if not, write to the Free Software
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+# style properties
+
 def convertStyleToColorArray(StyleString):
     ''' Returns a two arrays, one for the foreground, and one for the background '''
     #Returns the Red, Green Blue Values for a string formatted: #00FF33

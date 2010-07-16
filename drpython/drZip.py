@@ -34,6 +34,8 @@
 #   This program could not have been written without the wonderful work of the people behind
 #   python and wxPython, in particular the Styled Text Control.  Thank you.  Hopefully this tool will be of use.
 
+#drzip
+
 #This is a module to make adding
 #to / from zip files really easy.
 
