@@ -108,9 +108,12 @@ def Plugin(DrFrame):
                                     #answer = wx.MessageBox('"%s" has been modified by an outside source.\nThe file is changed also.\n Best to not reload, save to another filename and then compare it.\nWould you like to reload?' \
                                     #    % (Document.filename), "Reload File?", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
                                 else:
-                                    ok =  DrFrame.AskPlatformDependent('"%s" has been modified by an outside source.  \
-                                                                                 Would you like to reload?' % (Document.filename),
-                                                                           "Reload File?")
+                                    #ok =  DrFrame.AskPlatformDependent('"%s" has been modified by an outside source.  \
+                                    #                                             Would you like to reload?' % (Document.filename),
+                                    #                                       "Reload File from Activate?")
+                                    self.SetStatusText("Reloaded File: '... " + Document.filename [-20:] +"'", 3)
+                                    ok = True
+
                                     #wx.MessageBox('"%s" has been modified by an outside source.  Would you like to reload?' % (Document.filename), "Reload File?", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
                                 if ok:
                                     reloaded = True
