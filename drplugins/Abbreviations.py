@@ -221,7 +221,7 @@ def Plugin(DrFrame):
                         pos_completition += 1
                         #cnt += 1
                 if pos_completition == 1:
-                    for abb in DrFrame.Abbreviations_Abbreviations:
+                    for abb in DrFrame.Abbreviations_showabbrev:
                         if abb[0].lower().find (to_complete.lower()) == 0:
                             #clear entered word before
                             DrFrame.txtDocument.SetTargetStart (beg)
