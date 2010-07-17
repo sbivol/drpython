@@ -97,7 +97,6 @@ class ShowAbbreviationsDlg(wx.Dialog):
         for i in range (len(choices)):
             to_insert = True
             if reduce != 0:
-                #print suggest, reduce
                 if choices [i][0].lower().find (suggest.lower()) != 0:
                     to_insert = False
             if to_insert:
@@ -141,6 +140,17 @@ class ShowAbbreviationsDlg(wx.Dialog):
 
 def Plugin(DrFrame):
 
+    def GetFilteredAbbreviations():
+        cnt = 0
+        DrFrame.Abbreviations_showabbrev = []
+        for abb in DrFrame.Abbreviations_Abbreviations:
+            add = True
+            if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 0 or DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 1:
+                if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] != DrFrame.txtDocument.filetype:
+                    add = False
+            cnt += 1
+            if add:
+                DrFrame.Abbreviations_showabbrev.append(abb)
 
     def AddAbbreviation (text):
         #replace '\n' with eol character
@@ -178,6 +188,8 @@ def Plugin(DrFrame):
         end = DrFrame.txtDocument.WordEndPosition(pos, 1)
         DrFrame.txtDocument.SetWordChars (DrFrame.Abbreviations_old_word_chars)
 
+        GetFilteredAbbreviations()
+
         if beg == end:
             OnShowAbbreviations(event)
         else:
@@ -185,7 +197,7 @@ def Plugin(DrFrame):
             if DrFrame.Abbreviation_SciteCompatible:
                 for i in range (1, end - beg + 1):
                     to_complete = DrFrame.txtDocument.GetTextRange(end - i, end)
-                    for abb in DrFrame.Abbreviations_Abbreviations:
+                    for abb in DrFrame.Abbreviations_showabbrev:
                         if abb[0].lower().find (to_complete.lower()) == 0:
                             #clear entered word before
                             DrFrame.txtDocument.SetTargetStart (end - len(to_complete))
@@ -198,17 +210,16 @@ def Plugin(DrFrame):
                 #check multiple possible completitions
                 pos_completition = 0
                 cnt = 0
-                for abb in DrFrame.Abbreviations_Abbreviations:
+                for abb in DrFrame.Abbreviations_showabbrev:
                     if abb[0].lower().find (to_complete.lower()) == 0:
                         #ftpye = DrFrame.txtDocument.filetype
                         #if ftype == 0 or ftype = 1:
-                        if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 0 or DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 1:
-                            if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == DrFrame.txtDocument.filetype:
-                                pos_completition += 1
-                        else:
-                            pos_completition += 1
-                        cnt += 1
-                #print pos_completition
+                        #if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 0 or DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 1:
+                        #    if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == DrFrame.txtDocument.filetype:
+                        #        pos_completition += 1
+                        #else:
+                        pos_completition += 1
+                        #cnt += 1
                 if pos_completition == 1:
                     for abb in DrFrame.Abbreviations_Abbreviations:
                         if abb[0].lower().find (to_complete.lower()) == 0:
@@ -225,20 +236,10 @@ def Plugin(DrFrame):
     def OnShowAbbreviations (event, suggest = None, reduce = 0):
         ReloadAbbreviationsFile()
 
-        cnt = 0
-        showabbrev = []
-        for abb in DrFrame.Abbreviations_Abbreviations:
-            add = True
-            if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 0 or DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 1:
-                if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] != DrFrame.txtDocument.filetype:
-                    add = False
-            cnt += 1
-            if add:
-                showabbrev.append(abb)
+        GetFilteredAbbreviations()
 
-        #print len(showabbrev)
-        if len(showabbrev) > 0:
-            dlg = ShowAbbreviationsDlg (DrFrame, showabbrev, suggest, reduce)
+        if len(DrFrame.Abbreviations_showabbrev) > 0:
+            dlg = ShowAbbreviationsDlg (DrFrame, DrFrame.Abbreviations_showabbrev, suggest, reduce)
         else:
             wx.MessageBox("No Abbreviations!", "Show Abbreviations", wx.ICON_INFORMATION)
             return
