@@ -197,9 +197,17 @@ def Plugin(DrFrame):
             else:
                 #check multiple possible completitions
                 pos_completition = 0
+                cnt = 0
                 for abb in DrFrame.Abbreviations_Abbreviations:
                     if abb[0].lower().find (to_complete.lower()) == 0:
-                        pos_completition += 1
+                        #ftpye = DrFrame.txtDocument.filetype
+                        #if ftype == 0 or ftype = 1:
+                        if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 0 or DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 1:
+                            if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == DrFrame.txtDocument.filetype:
+                                pos_completition += 1
+                        else:
+                            pos_completition += 1
+                        cnt += 1
                 #print pos_completition
                 if pos_completition == 1:
                     for abb in DrFrame.Abbreviations_Abbreviations:
@@ -216,8 +224,21 @@ def Plugin(DrFrame):
 
     def OnShowAbbreviations (event, suggest = None, reduce = 0):
         ReloadAbbreviationsFile()
-        if DrFrame.Abbreviations_Abbreviations:
-            dlg = ShowAbbreviationsDlg (DrFrame, DrFrame.Abbreviations_Abbreviations, suggest, reduce)
+
+        cnt = 0
+        showabbrev = []
+        for abb in DrFrame.Abbreviations_Abbreviations:
+            add = True
+            if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 0 or DrFrame.Abbreviations_Abbreviationsfiletype[cnt] == 1:
+                if DrFrame.Abbreviations_Abbreviationsfiletype[cnt] != DrFrame.txtDocument.filetype:
+                    add = False
+            cnt += 1
+            if add:
+                showabbrev.append(abb)
+
+        #print len(showabbrev)
+        if len(showabbrev) > 0:
+            dlg = ShowAbbreviationsDlg (DrFrame, showabbrev, suggest, reduce)
         else:
             wx.MessageBox("No Abbreviations!", "Show Abbreviations", wx.ICON_INFORMATION)
             return
@@ -266,14 +287,20 @@ def Plugin(DrFrame):
             text = text.replace ('\r', '\n')
             entries = text.split ('\n')
             DrFrame.Abbreviations_Abbreviations = []
+            DrFrame.Abbreviations_Abbreviationsfiletype = []
+            curftype = 3
             for e in entries:
                 #e = e.strip()
                 if e.find ('#') == 0:
-                    if e.find ('##') != 0:
+                    if e.find ('# ') == 0:
                         #comment line: ignore this
                         continue
                     else:
-                        e = e [1:]
+                        #e = e [1:]
+                        if len (e.strip()) == 2:
+                            if e[1].isdigit():
+                                curftype = int(e[1])
+                                continue
                 equal_sign = re.compile ('[^=]=[^=]')
                 equal_sign_res = equal_sign.search (e)
                 delimiter = -1
@@ -295,6 +322,7 @@ def Plugin(DrFrame):
                 exp = e[delimiter + 1:]
                 #exp = exp.replace ('==', '=')
                 DrFrame.Abbreviations_Abbreviations.append ([abb, exp])
+                DrFrame.Abbreviations_Abbreviationsfiletype.append(curftype)
 
             #check for duplicated entries
             to_correct = False
@@ -310,7 +338,7 @@ def Plugin(DrFrame):
                     DrFrame.Abbreviations_Abbreviations.append ([z, g[z]])
 
             #lowercase sort
-            DrFrame.Abbreviations_Abbreviations.sort(CompareLowerCase)
+            #DrFrame.Abbreviations_Abbreviations.sort(CompareLowerCase)
 
     DrFrame.Abbreviations_AbbreviationsDir = DrFrame.pluginsdatdirectory + "/abbreviations"
     DrFrame.Abbreviations_AbbreviationsFile = DrFrame.Abbreviations_AbbreviationsDir + "/abbreviations.txt"
