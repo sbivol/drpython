@@ -102,15 +102,15 @@ def Plugin(DrFrame):
                         if Document.mtime > -1:
                             if current_mtime > Document.mtime:
                                 if Document.GetModify():
-                                  ok =  DrFrame.AskPlatformDependent('"%s" has been modified by an outside source.\nThe file is changed also.\n\
-                                                                            Best to not reload, save to another filename and then compare it.\nWould you like to reload?',
-                                                                         "Reload File?")
+                                  ok =  DrFrame.Ask('"%s" has been modified by an outside source.\nThe file is changed also.\n\
+                                                     Best to not reload, save to another filename and then compare it.\nWould you like to reload?',
+                                                     "Reload File?")
                                     #answer = wx.MessageBox('"%s" has been modified by an outside source.\nThe file is changed also.\n Best to not reload, save to another filename and then compare it.\nWould you like to reload?' \
                                     #    % (Document.filename), "Reload File?", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
                                 else:
-                                    #ok =  DrFrame.AskPlatformDependent('"%s" has been modified by an outside source.  \
-                                    #                                             Would you like to reload?' % (Document.filename),
-                                    #                                       "Reload File from Activate?")
+                                    #ok =  DrFrame.Ask('"%s" has been modified by an outside source.  \
+                                    #                    Would you like to reload?' % (Document.filename),
+                                    #                    "Reload File from Activate?")
                                     self.SetStatusText("Reloaded File: '... " + Document.filename [-20:] +"'", 3)
                                     ok = True
 
