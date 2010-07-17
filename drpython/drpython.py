@@ -3922,7 +3922,7 @@ class DrFrame(wx.Frame):
         self.optionsmenu.AppendMenu(self.ID_CONFIGURE_PLUGINS, "C&onfigure Plugins", self.pluginsconfiguremenu)
         self.optionsmenu.AppendMenu(self.ID_PLUGIN_PREFS, "Pl&ugin Preferences", self.pluginsprefsmenu)
         self.optionsmenu.AppendMenu(self.ID_LOAD_PLUGIN, "&Load Plugin(s) From Index", self.pluginsindexmenu)
-        self.optionsmenu.Append(self.ID_EDIT_PLUGIN, "Edit &Plugin Source...")
+        self.optionsmenu.Append(self.ID_EDIT_PLUGIN, "E&dit Plugin Source...")
         self.pluginshelpmenu = drPluginHelpMenu(self)
         self.pluginsaboutmenu = drPluginAboutMenu(self)
 
