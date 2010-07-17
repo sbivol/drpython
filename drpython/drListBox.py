@@ -69,3 +69,14 @@ class drListBox(wx.ListBox):
         #todo: compare with windows
         self.SetFirstItem(i1)
         #event.Skip()
+
+
+if __name__ == '__main__':
+    app = wx.App()
+    win = wx.Frame(None, title="Hello drListBox Test!")
+    w = drListBox(win, choices=["APython", "DPython", "DrPython", "DwxPython", "ZPython"])
+    w.SetFocus()
+    w.SetSelection(0)
+    win.Show()
+    app.MainLoop()
+

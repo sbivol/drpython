@@ -249,10 +249,8 @@ class drSingleChoiceDialog(wx.Dialog):
 
 if __name__ == '__main__':
     app = wx.App()
-    f = wx.Frame(None, -1)
-    f.Show()
-    d = drSingleChoiceDialog(f, "Test drSingleChoiceDialog:", ["a","b","c"], wx.CHOICEDLG_STYLE, header="Headertest") #optional headertest
-    answer = d.ShowModal()
-    d.Destroy()
-    wx.MessageBox(str(answer), "Result", wx.ICON_EXCLAMATION, parent=f)
+    w = drSingleChoiceDialog(None, "Test drSingleChoiceDialog:", ["a","b","c"], wx.CHOICEDLG_STYLE, header="Headertest") #optional headertest
+    w.ShowModal()
+    w.Destroy()
     app.MainLoop()
+
