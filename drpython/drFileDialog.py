@@ -631,11 +631,6 @@ class drFileDialog(wx.Dialog):
             filename = self.GetPath()
             if os.path.exists(filename):
                 msg = 'File "' + filename + '" already exists.  Overwrite?'
-#                d = wx.MessageDialog(self, msg, "OverWrite File?", wx.YES_NO | wx.ICON_QUESTION)
-#                answer = d.ShowModal()
-#                d.Destroy()
-#                if answer == wx.ID_NO:
-#                    return
                 if not self.parent.Ask(msg, "OverWrite File?"):
                     return
         self.OnCloseW(None)

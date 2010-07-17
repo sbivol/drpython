@@ -633,18 +633,9 @@ class DrFrame(wx.Frame):
         answer = wx.MessageBox(question, title, wx.YES_NO | wx.ICON_QUESTION)
         return (answer == wx.YES)
 
-        #ugly hack: on windows and gtk, yes no behaves different (on gtk, you can escape with ESC, on gtk it is the other side
-    def AskPlatformDependent(self, question, title='DrPython'):
-        if self.PLATFORM_IS_WIN:
-            ok = wx.OK
-            stylemsgbox = wx.OK | wx.CANCEL
-        else:
-            ok = wx.YES
-            stylemsgbox = wx.YES_NO
-
-        answer = wx.MessageBox(question, title, stylemsgbox | wx.ICON_QUESTION)
-        return answer == ok
-
+    def AskExitingDrPython(self):
+        if self.Ask('Would you like to quit DrPython?'):
+            sys.exit()
 
     def checkiffileisCPP(self, filename):
         return self.refiletypeiscpp.search(filename) is not None
@@ -1306,11 +1297,6 @@ class DrFrame(wx.Frame):
             sys.setdefaultencoding(self.prefs.defaultencoding)
             wx.SetDefaultPyEncoding(self.prefs.defaultencoding)
 
-    def AskExitingDrPython(self):
-        answer = wx.MessageBox('Would you like to quit DrPython?', "DrPython", wx.YES_NO | wx.ICON_QUESTION)
-        if answer == wx.YES:
-            sys.exit()
-
     def LoadRecentFiles(self):
         f = self.datdirectory + "/recent_files.log"
         if not os.path.exists(f):
@@ -1589,7 +1575,7 @@ class DrFrame(wx.Frame):
             temp.close()
             os.chdir(cwd)
             # pop up a message to say it generated the file
-            wx.MessageBox('PyDoc: \n'+msg+'\nLocation: '+dir, 'PyDoc', wx.OK)
+            wx.MessageBox('PyDoc: \n'+msg+'\nLocation: '+dir, 'PyDoc', wx.ICON_EXCLAMATION)
         else:
             wx.MessageBox ("Please specify a valid directory!", "PyDoc All", wx.ICON_INFORMATION)
 
@@ -1625,9 +1611,9 @@ class DrFrame(wx.Frame):
             temp.close()
             # pop up a message to say it generated the file
             os.chdir(cwd)
-            wx.MessageBox('PyDoc: '+msg+'Location: '+dir, 'PyDoc', wx.OK)
+            wx.MessageBox('PyDoc: '+msg+'Location: '+dir, 'PyDoc', wx.ICON_EXCLAMATION)
         else:
-            wx.MessageBox ("Please specify a valid directory!", "PyDoc Current File", wx.ICON_INFORMATION, self)
+            wx.MessageBox ("Please specify a valid directory!", "PyDoc Current File", wx.ICON_INFORMATION)
 
     def OnViewPyDoc(self, event):
         """ Pop up PoyDoc view window, which allows the user to view pydoc in a browser for all
@@ -1956,7 +1942,7 @@ class DrFrame(wx.Frame):
             if answer == wx.ID_OK:
                 self.EditPlugin(d.GetStringSelection())
         except:
-            drScrolledMessageDialog.ShowMessage(self, "Error Editing Plugin", "Edit Plugin Error")
+            self.ShowMessage("Error Editing Plugin", "Edit Plugin Error")
 
 
     #for calling from plugins ord scripts
@@ -1965,7 +1951,7 @@ class DrFrame(wx.Frame):
         if not os.path.isabs(lookscript):
             lookscript = os.path.join(self.drscriptsdirectory, lookscript)
         if not lookscript in self.drscriptmenu.scripts:
-            wx.MessageDialog(self, "'" + lookscript + "' not found", "Run DrScript", wx.ICON_EXCLAMATION).ShowModal()
+            wx.MessageBox("'" + lookscript + "' not found", "Run DrScript", wx.ICON_EXCLAMATION)
         else:
             self.drscriptmenu.RunScript(lookscript)
 
@@ -2146,9 +2132,9 @@ class DrFrame(wx.Frame):
                     self.CenterCurrentLine(v)
                     self.txtDocument.GotoLine(v)
                 else:
-                    drScrolledMessageDialog.ShowMessage(self, "That line does not exist", "DrPython Error")
+                    self.ShowMessage("That line does not exist", "DrPython Error")
             except StandardError:
-                drScrolledMessageDialog.ShowMessage(self, "You must enter an integer (1, 2, 3, etc)", "DrPython Error")
+                self.ShowMessage("You must enter an integer (1, 2, 3, etc)", "DrPython Error")
 
     def OnGoToBlockEnd(self, event):
         drGetBlockInfo.GoToBlockEnd(self.txtDocument)
@@ -2479,7 +2465,7 @@ class DrFrame(wx.Frame):
                     self.txtDocument.filename = old
                     self.txtDocument.OnModified(None)
         else:
-            self.ShowMessage(("No Backup File For: \"" + self.txtDocument.filename + "\""), "DrPython Error")
+            self.ShowMessage("No Backup File For: \"" + self.txtDocument.filename + "\"", "DrPython Error")
 
     def OnRun(self, event):
         #patch [ 1367222 ] Improved Run Command + HTML Browser
@@ -2583,7 +2569,7 @@ class DrFrame(wx.Frame):
                 dlg.SetDirectory(self.ddirectory)
             except:
                 #franz: ddirectory
-                self.ShowMessage(("Error Setting Default Directory To: " + self.ddirectory), "DrPython Error")
+                self.ShowMessage("Error Setting Default Directory To: " + self.ddirectory, "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
             old = self.txtDocument.filename
             if self.txtDocument.untitlednumber > 0:
@@ -2645,7 +2631,7 @@ class DrFrame(wx.Frame):
             try:
                 dlg.SetDirectory(self.ddirectory)
             except:
-                self.ShowMessage(("Error Setting Default Directory To: " + self.ddirectory), "DrPython Error")
+                self.ShowMessage("Error Setting Default Directory To: " + self.ddirectory, "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
             cfilename = dlg.GetPath().replace("\\", "/")
             self.ddirectory = os.path.dirname(cfilename)
@@ -2653,7 +2639,7 @@ class DrFrame(wx.Frame):
                 shutil.copyfile(self.txtDocument.filename, cfilename)
                 self.ShowMessage("Saved %s to %s" % (self.txtDocument.filename, cfilename), "Save as Copy")
             except IOError:
-                self.ShowMessage(("Error copying file to: " + cfilename), "DrPython Error")
+                self.ShowMessage("Error copying file to: " + cfilename, "DrPython Error")
         dlg.Destroy()
 
     def OnSavePrompt(self, event):
@@ -2663,7 +2649,7 @@ class DrFrame(wx.Frame):
                 dlg.SetDirectory(self.ddirectory)
             except:
                 #franz: ddirectory
-                self.ShowMessage(("Error Setting Default Directory To: " + self.ddirectory), "DrPython Error")
+                self.ShowMessage("Error Setting Default Directory To: " + self.ddirectory, "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
             pfilename = dlg.GetPath().replace("\\", "/")
             self.ddirectory = os.path.dirname(pfilename)
@@ -2674,7 +2660,7 @@ class DrFrame(wx.Frame):
                 cfile.write(ctext)
                 cfile.close()
             except:
-                self.ShowMessage(("Error Writing: " + pfilename), "DrPython Error")
+                self.ShowMessage("Error Writing: " + pfilename, "DrPython Error")
             dlg.Destroy()
 
     def OnSelectAll(self, event):
@@ -2781,7 +2767,7 @@ class DrFrame(wx.Frame):
             try:
                 from wx.lib.inspection import InspectionTool
             except:
-                self.ShowMessage(("Inspect Tool not found\nPlease check your wxPython version!"), "DrPython Error")
+                self.ShowMessage("Inspect Tool not found\nPlease check your wxPython version!", "DrPython Error")
                 return
 
             if not InspectionTool().initialized:
@@ -2889,7 +2875,7 @@ class DrFrame(wx.Frame):
         try:
             cfile = file(filename, 'rb')
         except:
-            self.ShowMessage("Error Opening: " + filename , "DrPython Error")
+            self.ShowMessage("Error Opening: " + filename, "DrPython Error")
             wx.EndBusyCursor()
             return
         if (self.txtDocument.untitlednumber > 0) and not OpenInNewTab:
@@ -3223,9 +3209,9 @@ class DrFrame(wx.Frame):
 
             changed = False
             if nr_clines > 0:
-            #    answer = wx.MessageBox("File %s has trailing Whitespaces\nCorrect?" % self.txtDocument.filename, "Remove trailing Whitespace", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
             #file has trailing whitespaces
                 #if answer == wx.OK:
+                #if self.Ask("File %s has trailing Whitespaces\nCorrect?" % self.txtDocument.filename, "Remove trailing Whitespace")
                 if 1:
                     changed = True
                     newtext = string.join(new_lines, eol)
@@ -3320,7 +3306,7 @@ class DrFrame(wx.Frame):
                 try:
                     shutil.copyfile(self.txtDocumentArray[docPos].filename, self.txtDocumentArray[docPos].filename+".bak")
                 except:
-                    self.ShowMessage(("Error Backing up to: " + self.txtDocumentArray[docPos].filename + ".bak"), "DrPython Error")
+                    self.ShowMessage("Error Backing up to: " + self.txtDocumentArray[docPos].filename + ".bak", "DrPython Error")
 
             if encoding == 'FromText':
                 encoding = self.txtDocumentArray[docPos].GetEncoding()
@@ -3336,7 +3322,7 @@ class DrFrame(wx.Frame):
             #Save Stat Info:
             self.txtDocumentArray[docPos].mtime = int(os.stat(self.txtDocumentArray[docPos].filename).st_mtime)
         except:
-            self.ShowMessage(("Error Writing: " + self.txtDocumentArray[docPos].filename), "DrPython Error")
+            self.ShowMessage("Error Writing: " + self.txtDocumentArray[docPos].filename, "DrPython Error")
             return False
 
         self.txtDocumentArray[docPos].SetSavePoint()
@@ -4053,7 +4039,6 @@ class SysErrListener:
     def __init__(self):
         self.first = True
     def write(self, string):
-        #wx.MessageBox("string" + str(len(string)) + ord(string[0]), "my")
         if len(string) > 1:
             #print "write", string, len(string)
             did_not_exist = False
@@ -4085,7 +4070,7 @@ def ShowErrAndRemoveErrFile (end=True):
             import  wx.lib.dialogs
             f = open (err_file)
             if not end:
-                wx.MessageBox("There were errors in previous startup!", "Show Errors", wx.OK)
+                wx.MessageBox("There were errors in previous startup!", "Show Errors", wx.ICON_EXCLAMATION)
             dlg = wx.lib.dialogs.ScrolledMessageDialog(None, f.read(), err_file + " File")
             dlg.ShowModal()
             dlg.Destroy()

@@ -26,6 +26,7 @@
   - hint "restart drpython for updating menu shortcuts", when saving shortcuts
   - status widths corrected
   - cleared status line3, when executed a new script
+  - code cleanup (Messagebox, Showmessage)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
