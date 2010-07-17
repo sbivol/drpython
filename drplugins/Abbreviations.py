@@ -86,9 +86,12 @@ class ShowAbbreviationsDlg(wx.Dialog):
         wx.Dialog.__init__ (self, parent, -1, "Show Abbreviations", wx.DefaultPosition,  (600, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
         self.btnOk = wx.Button(self, wx.ID_OK, "&Ok", pos = (500, 50))
         self.btnCancel = wx.Button(self, wx.ID_CANCEL, "&Cancel", pos = (500, 100))
+        self.btnEdit = wx.Button(self, wx.ID_EDIT, "&Edit", pos = (500, 150))
         self.list = wx.ListCtrl(self, 403, (20, 35), (460, 315), wx.LC_REPORT|wx.SUNKEN_BORDER )#, choices = choices)
         self.list.InsertColumn(0, "Abbreviation",  wx.LIST_FORMAT_LEFT, 120)
         self.list.InsertColumn(1, "Expansion",  wx.LIST_FORMAT_LEFT, 336)
+
+        self.parent = parent
 
         index = 0
         for i in range (len(choices)):
@@ -105,6 +108,7 @@ class ShowAbbreviationsDlg(wx.Dialog):
 
         self.Bind(wx.EVT_BUTTON,  self.OnbtnOk, id = wx.ID_OK)
         self.Bind(wx.EVT_BUTTON,  self.OnbtnCancel, id = wx.ID_CANCEL)
+        self.Bind(wx.EVT_BUTTON,  self.OnbtnEdit, id = wx.ID_EDIT)
         self.Bind(wx.EVT_LISTBOX_DCLICK, self.OnbtnOk)
         #try to jump to next possible completition
         if suggest and reduce == 0:
@@ -128,6 +132,11 @@ class ShowAbbreviationsDlg(wx.Dialog):
         self.EndModal(1)
 
     def OnbtnCancel (self, event):
+        self.EndModal(0)
+
+    def OnbtnEdit (self, event):
+        #DrFrame.OpenOrSwitchToFile(DrFrame.Abbreviations_AbbreviationsFile, editRecentFiles=False)
+        self.parent.OnRunPlugin("Abbreviations:Edit Abbreviations")
         self.EndModal(0)
 
 def Plugin(DrFrame):
@@ -356,5 +365,4 @@ def Plugin(DrFrame):
     DrFrame.editmenu.AppendSeparator()
     DrFrame.editmenu.AppendMenu(DrFrame.GetNewId(), "Abbreviations", abbreviationsmenu)
 
-    
-    
+
