@@ -31,6 +31,34 @@
 #import sys
 #sys.path.append('c:/Eigene Dateien/python/drpython')
 
+#example of definition
+# | is the cursor position
+# \| if | is needed in text
+#in={{test \| test1= |\| test2= \| test3= \| test4= \| test5= \| test6= \| test7=}}
+#adds
+#test | test1= | test2= | test3= | test4= | test5= | test6= | test7=}}
+#cursor pos is: ...test1= 'here is the cursor' test2 = | test3....
+## The '|' marke the position the caret will be after expansion. (commentline)
+##0 defines abbrevtions area for filetype 0 (python)...
+#example
+##0
+#(s=(self, event):
+
+
+#small example
+## common,txt
+#name=My Full Name
+## (c++ definitions)
+##1
+#i=if (|)\n{\n}
+#lod=LogDebug(LOG << "|");
+## (python definitions)
+##0
+#(s=(self, event):
+#DrA=DrDocument.AddText(|)
+#wb=wx.MessageBox("|msg", "Title")
+
+
 import wx
 import os
 import drPrefsFile
@@ -157,7 +185,7 @@ def Plugin(DrFrame):
         text = text.replace ('\\n', DrFrame.txtDocument.GetEndOfLineCharacter())
         #reg_target_cursor_pos = re.compile("[^|]\|[^|]") #cursorpos
         #better solution
-        reg_target_cursor_pos = re.compile("(?<!\|)\|(?!\|)")
+        reg_target_cursor_pos = re.compile(r"[^\\]\|")
         res = reg_target_cursor_pos.search(text)
 
         doubletest = reg_target_cursor_pos.findall(text)
@@ -165,13 +193,13 @@ def Plugin(DrFrame):
             wx.MessageBox("Double Cursor Pos: Please check abbreviations file!", "Abbreviations", wx.ICON_INFORMATION)
         delimiter_pos =  -1
         if res:
-            delimiter_pos = res.start()
-            correct = text.count ('||', 0, delimiter_pos)
-            delimiter_pos -= correct
-            #print delimiter_pos
+            delimiter_pos = res.start() + 1
 
-        text = text.replace ('||', '|')
+        korr = text.count("\|", 0, delimiter_pos)
+        text = text.replace ('\|', '|')
         if delimiter_pos != -1:
+            if korr:
+                delimiter_pos -= korr
             oldpos = DrFrame.txtDocument.GetCurrentPos()
             #remove '|' char
             text = text[:delimiter_pos] + text[delimiter_pos + 1:]
