@@ -186,7 +186,9 @@ def Plugin(DrFrame):
             drScrolledMessageDialog.ShowMessage(DrFrame, "No Tag found for '%s'" % stag, "CTags")
             return
 
+        basepath = os.path.split (DrFrame.CTags_CTagsLocation) [0]
         b = g.groups() [0]
+        b= os.path.join(basepath, b)
         if DrFrame.PLATFORM_IS_GTK:
             pass
             #b = b + '/' + g.groups() [0]
@@ -272,7 +274,7 @@ def Plugin(DrFrame):
         if DrFrame.CTags_CurrentPointer < MAX_HIST - 1 and DrFrame.CTags_CurrentPointer <= (len (DrFrame.CTags_LastPos)) - 1:
 
             DrFrame.CTags_CurrentPointer += 1
-            
+
             try:
                 filename = DrFrame.CTags_LastPos[DrFrame.CTags_CurrentPointer][0]
             except:
