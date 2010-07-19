@@ -316,7 +316,7 @@ def Plugin(DrFrame):
                     except:
                         self.ShowMessage('Error Creating "' + f + '"')
             if os.path.exists(f):
-                self.OpenFile(f, False)
+                self.OpenOrSwitchToFile(f)
                 self.txtDocument.OnModified(None)
                 x = 2
                 l = len(sys.argv)
@@ -324,7 +324,7 @@ def Plugin(DrFrame):
                     f = sys.argv[x]
                     if self.PLATFORM_IS_WIN:
                         f = f.replace("\\", "/")
-                    self.OpenFile(f, True)
+                    self.OpenOrSwitchToFile(f)
                     self.txtDocument.OnModified(None)
                     x = x + 1
         else:
@@ -476,7 +476,6 @@ def Plugin(DrFrame):
     # Init of Macro Plugin
     InitMacroPlugin ()
 
-    #DrFrame.OpenFile = OpenMacroFile
     DrFrame.OnNew = OnMacroNew
 
     #vars

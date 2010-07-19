@@ -333,18 +333,15 @@ def Plugin(DrFrame):
                         if l > 1:
                             filename = filenames[0].replace("\\", "/")
                             DrFrame.SetStatusText("Currently loading:'%s' File:%d/%d" % (filename, x + 1, l), 2)
-                            DrFrame.OpenFile(filename, len(old) > 0)
+                            DrFrame.OpenOrSwitchToFile(filename)
                         while x < l:
                             filename = filenames[x].replace("\\", "/")
                             DrFrame.SetStatusText("Currently loading:'%s' File:%d/%d" % (filename, x + 1, l), 2)
-                            DrFrame.OpenFile(filename, True)
+                            DrFrame.OpenOrSwitchToFile(filename)
                             x = x + 1
                         if l <= 1:
                             filename = filenames[0].replace("\\", "/")
-                            if old or DrFrame.txtDocument.GetModify():
-                                DrFrame.OpenFile(filename, True)
-                            else:
-                                DrFrame.OpenFile(filename, False)
+                            DrFrame.OpenOrSwitchToFile(filename)
                     #/Load the Files
 
                     #Load the Active Document, taking into consideration documents loaded from commandline.

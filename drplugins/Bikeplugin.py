@@ -139,7 +139,7 @@ class BikeFrame(wx.MiniFrame):
         if idx!=-1 :
             self.DrFrame.setDocumentTo(idx)
         else :
-            self.DrFrame.OpenFile(self.results[event.m_itemIndex].filename,True)
+            self.DrFrame.OpenOrSwitchToFile(self.results[event.m_itemIndex].filename)
 
         activeDocument = self.DrFrame.GetActiveSTC()
         lineNum = self.results[event.m_itemIndex].lineno-1
@@ -181,7 +181,7 @@ class BikeFrame(wx.MiniFrame):
         openFiles = map(os.path.abspath,self.DrFrame.GetAlreadyOpen())
         for fileName in savedFiles :
             if openFiles.count(os.path.abspath(fileName)) > 0 :
-                self.DrFrame.OpenOrSwitchToFile(fileName, editRecentFiles=False)
+                self.DrFrame.OpenOrSwitchToFile(fileName) #, editRecentFiles=False)
 
 
     def undoBtn_Click(self, event):

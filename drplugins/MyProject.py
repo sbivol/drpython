@@ -108,17 +108,14 @@ def Plugin(DrFrame):
                     x = 1
                     if l > 1:
                         filename = filenames[0].replace("\\", "/")
-                        DrFrame.OpenFile(filename, len(old) > 0)
+                        DrFrame.OpenOrSwitchToFile(filename)
                     while x < l:
                         filename = filenames[x].replace("\\", "/")
-                        DrFrame.OpenFile(filename, True)
+                        DrFrame.OpenOrSwitchToFile(filename)
                         x = x + 1
                     if l <= 1:
                         filename = filenames[0].replace("\\", "/")
-                        if old or DrFrame.txtDocument.GetModify():
-                            DrFrame.OpenFile(filename, True)
-                        else:
-                            DrFrame.OpenFile(filename, False)
+                        DrFrame.OpenOrSwitchToFile(filename)
             else:
                 DrFrame.ShowMessage("No File in Project: " + projectfilename, "Projects")
             DrFrame.documentnotebook.SetSelection (0)

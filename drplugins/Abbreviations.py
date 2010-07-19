@@ -162,7 +162,6 @@ class ShowAbbreviationsDlg(wx.Dialog):
         self.EndModal(0)
 
     def OnbtnEdit (self, event):
-        #DrFrame.OpenOrSwitchToFile(DrFrame.Abbreviations_AbbreviationsFile, editRecentFiles=False)
         self.parent.OnRunPlugin("Abbreviations:Edit Abbreviations")
         self.EndModal(0)
 
@@ -293,7 +292,7 @@ def Plugin(DrFrame):
         AddAbbreviation (text)
 
     def OnEditAbbreviations (event):
-        DrFrame.OpenOrSwitchToFile(DrFrame.Abbreviations_AbbreviationsFile, editRecentFiles=False)
+        DrFrame.OpenOrSwitchToFile(DrFrame.Abbreviations_AbbreviationsFile) #, editRecentFiles=False)
 
     def CompareLowerCase(n1, n2):
         if n1[0].lower() == n2[0].lower():

@@ -404,7 +404,7 @@ def Plugin(DrFrame):
     def OnProcessEnded(event):
         #First, check for any leftover output.
         try:
-            DrFrame.OpenFile(DrFrame.txtDocument.debugfile, False, False)
+            DrFrame.OpenOrSwitchToFile(DrFrame.txtDocument.debugfile) #, False)
             DrFrame.txtPrompt.DebuggerConnection.close()
         except:
             pass
@@ -616,7 +616,7 @@ def Plugin(DrFrame):
 
             ### windows case insensitive/backslash fix
             if (os.path.normcase(filename) != os.path.normcase(DrFrame.txtDocument.filename)):
-                DrFrame.OpenOrSwitchToFile(filename, editRecentFiles=False)
+                DrFrame.OpenOrSwitchToFile(filename)#, editRecentFiles=False)
             try:
                 currentline = int(linenumber)-1
                 DrFrame.txtDocument.GotoLine(currentline)
