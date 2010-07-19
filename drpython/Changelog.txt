@@ -28,6 +28,8 @@
   - cleared status line3, when executed a new script
   - code cleanup (Messagebox, Showmessage)
   - shortcut "edit &plugin source" changed to "e&dit plugin source" (p was assigned two times)
+  - changed to DrFrame.OpenOrSwitchToFile(a)
+  - OpenOrSwitchToFile with  editRecentFiles almost everytime
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

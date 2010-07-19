@@ -536,7 +536,7 @@ class DrFrame(wx.Frame):
                     except:
                         self.ShowMessage('Error Creating "' + f + '"')
             if os.path.exists(f):
-                self.OpenFile(f, False)
+                self.OpenOrSwitchToFile(f)
                 self.txtDocument.OnModified(None)
                 x = 2
                 l = len(sys.argv)
@@ -544,7 +544,7 @@ class DrFrame(wx.Frame):
                     f = sys.argv[x]
                     if self.PLATFORM_IS_WIN:
                         f = f.replace("\\", "/")
-                    self.OpenFile(f, True)
+                    self.OpenOrSwitchToFile(f)
                     self.txtDocument.OnModified(None)
                     x = x + 1
 
@@ -1373,7 +1373,7 @@ class DrFrame(wx.Frame):
                             if current_mtime != Document.mtime:
                                 if self.Ask('"%s" has been modified by an outside source.  Would you like to reload?' % (Document.filename), "Reload File?"):
                                     self.setDocumentTo(x)
-                                    self.OpenFile(Document.filename, False)
+                                    self.OpenOrSwitchToFile(Document.filename)
                                 else:
                                     Document.mtime = current_mtime
                 x += 1
@@ -2363,27 +2363,6 @@ class DrFrame(wx.Frame):
             modulefile = pathdictionary[selectedmodule]
             self.OpenOrSwitchToFile(modulefile)
 
-    def OpenOrSwitchToFile(self, filename, editRecentFiles=True, encoding='<Default Encoding>', force=False):
-        filename = filename.replace("\\", "/")
-        alreadyopen = self.GetAlreadyOpen()
-        if filename.lower() in alreadyopen:
-            self.setDocumentTo(alreadyopen.index(filename.lower()))
-        else:
-            if not os.path.exists(filename):
-                if not force:
-                    self.ShowMessage('"' + filename + '" Does Not Exist.', "File not found")
-                else:
-                    f = file(filename, 'w')
-                    f.write("")
-                    f.close()
-                    self.OpenFile(filename, True, editRecentFiles, encoding)
-            else:
-                if len(self.txtDocument.filename) > 0 or self.txtDocument.GetModify():
-                    self.OpenFile(filename, True, editRecentFiles, encoding)
-                else:
-                    self.OpenFile(filename, False, editRecentFiles, encoding)
-
-
     def OnOpenRecentFile(self, event):
         recentmenuindex = event.GetId() - self.ID_RECENT_FILES_BASE
         self.OpenOrSwitchToFile(self.recentfiles[recentmenuindex])
@@ -2451,7 +2430,7 @@ class DrFrame(wx.Frame):
         if self.Ask("This will reload the current file.\nAny changes will be lost.\nAre you sure you want to do this?", "DrPython"):
             if self.txtDocument.filename:
                 pos = self.txtDocument.GetCurrentPos()
-                self.OpenFile(self.txtDocument.filename, False)
+                self.OpenOrSwitchToFile(self.txtDocument.filename)
                 self.txtDocument.SetSelection(pos,pos) #with setcurrentpos, begin of document until cursor pos are selected otherwise
         event.Skip()
 
@@ -2461,7 +2440,7 @@ class DrFrame(wx.Frame):
                 if self.txtDocument.filename:
                     old = self.txtDocument.filename
                     filename = self.txtDocument.filename + ".bak"
-                    self.OpenFile(filename, False, False)
+                    self.OpenOrSwitchToFile(filename, False)
                     self.txtDocument.filename = old
                     self.txtDocument.OnModified(None)
         else:
@@ -3112,6 +3091,27 @@ class DrFrame(wx.Frame):
         self.PPost(self.EVT_DRPY_FILE_OPENED)
 
         wx.EndBusyCursor()
+
+    def OpenOrSwitchToFile(self, filename, editRecentFiles=True, encoding='<Default Encoding>', force=False):
+        filename = filename.replace("\\", "/")
+        alreadyopen = self.GetAlreadyOpen()
+        if filename.lower() in alreadyopen:
+            self.setDocumentTo(alreadyopen.index(filename.lower()))
+        else:
+            if not os.path.exists(filename):
+                if not force:
+                    self.ShowMessage('"' + filename + '" Does Not Exist.', "File not found")
+                else:
+                    f = file(filename, 'w')
+                    f.write("")
+                    f.close()
+                    self.OpenFile(filename, True, editRecentFiles, encoding)
+            else:
+                if len(self.txtDocument.filename) > 0 or self.txtDocument.GetModify():
+                    self.OpenFile(filename, True, editRecentFiles, encoding)
+                else:
+                    self.OpenFile(filename, False, editRecentFiles, encoding)
+
 
     def PBind(self, eventtype, function, *args):
         self.drpyevents.append((eventtype, function, args))
@@ -4189,11 +4189,11 @@ def main():
     # load files from command line parameters
     #print "hallo"#test print
     if len(sys.argv) > 1:
-        app.frame.OpenFile(sys.argv[1], False)
+        app.frame.OpenOrSwitchToFile(sys.argv[1])
         if len(sys.argv) > 2:
             for f in sys.argv[2:]:
                 try:
-                    app.frame.OpenFile(f, True)
+                    app.frame.OpenOrSwitchToFile(f)
                 except:
                     print "Error opening file %r" % f
     app.MainLoop()

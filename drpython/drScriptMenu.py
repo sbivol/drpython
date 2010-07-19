@@ -381,11 +381,8 @@ class drScriptMenu(drMenu):
             except:
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Problem saving script.\n"), "Error")
 
-            old = self.parent.txtDocument.filename
-            if (len(old) > 0) or (self.parent.txtDocument.GetModify()):
-                self.parent.OpenFile(filename, True)
-            else:
-                self.parent.OpenFile(filename, False)
+            self.parent.OpenOrSwitchToFile(filename)
+
         dlg.Destroy()
 
     def OnAddShellCommand(self, event):
@@ -479,7 +476,7 @@ class drScriptMenu(drMenu):
             if answer == wx.ID_OK:
                 i = d.GetSelection()
                 filename = array[i][1].replace("\\", "/")
-                self.parent.OpenOrSwitchToFile(filename, editRecentFiles=False)
+                self.parent.OpenOrSwitchToFile(filename) #, editRecentFiles=False)
         else:
             drScrolledMessageDialog.ShowMessage(self.parent, ("There aren't any scripts to edit.\nTry \"New Script\" or \"Add Script\" Instead."), "Error")
 
