@@ -307,7 +307,7 @@ def Plugin(DrFrame):
             #create new and load again
             DrFrame.SetStatusText ("Refreshing CTags File", 2)
             if os.path.exists (DrFrame.CTags_CTagsExeLocation):
-                os.system("%s -R -N --sort=yes" % DrFrame.CTags_CTagsExeLocation)
+                os.system("%s -R -N --links=no --sort=yes" % DrFrame.CTags_CTagsExeLocation)
             else:
                 DrFrame.ShowMessage("Exe File %s does not exist\nPlease check Preferences" % DrFrame.CTags_CTagsExeLocation, "CTags Error Refreshing")
 
