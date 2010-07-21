@@ -122,8 +122,8 @@ def Plugin(DrFrame):
                                     self.OpenOrSwitchToFile(Document.filename)
                                     self.txtDocument.SetSelection(pos,pos)
                                 else:
-                                    Document.mtime = current_mtime
                                     self.setDocumentTo(oldpos)
+                                Document.mtime = current_mtime
                 x += 1
             if reloaded:
                 self.setDocumentTo(oldpos)
