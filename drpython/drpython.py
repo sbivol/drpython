@@ -1373,7 +1373,7 @@ class DrFrame(wx.Frame):
                             if current_mtime != Document.mtime:
                                 if self.Ask('"%s" has been modified by an outside source.  Would you like to reload?' % (Document.filename), "Reload File?"):
                                     self.setDocumentTo(x)
-                                    self.OpenOrSwitchToFile(Document.filename)
+                                    self.OpenFile(Document.filename, False)
                                 else:
                                     Document.mtime = current_mtime
                 x += 1
