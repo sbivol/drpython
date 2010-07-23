@@ -31,6 +31,7 @@
   - changed to DrFrame.OpenOrSwitchToFile(a)
   - OpenOrSwitchToFile with  editRecentFiles almost everytime
   - fixed bug reload files in onautoreload
+  - fixed bug (find if no history => traceback)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

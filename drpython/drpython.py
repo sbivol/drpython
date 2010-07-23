@@ -2214,7 +2214,8 @@ class DrFrame(wx.Frame):
             pos = stc.GetCurrentPos()
             findstring = stc.GetTextRange(stc.WordStartPosition(pos, 1), stc.WordEndPosition(pos, 1)) #word under cursor
             if not findstring:
-                findstring = self.FindHistory[-1]
+                if self.FindHistory:
+                    findstring = self.FindHistory[-1]
             d.SetFindString(findstring)
         d.Show(True)
 
