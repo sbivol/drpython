@@ -329,7 +329,9 @@ class DrFrame(wx.Frame):
         #Sizer
         self.bSizer = wx.BoxSizer(wx.VERTICAL)
 
-        self.windowArray = []
+        #ugly workaround: in gtk, if a messagebox is shown, an activate app event is delivered, but only on gtk, not on windows
+        #if someone want to do some actions based on this event, it is annoying
+        self.ignore_activate_app_event = False
 
         self.recentfiles = []
 
@@ -754,6 +756,12 @@ class DrFrame(wx.Frame):
             stc.CmdKeyExecute(wx.stc.STC_CMD_CUT)
         elif objid == self.ID_DELETE:
             stc.CmdKeyExecute(wx.stc.STC_CMD_CLEAR)
+
+    def DrMessageBox(self, msg, title, style):
+        self.ignore_activate_app_event = True
+        answer = wx.MessageBox(msg, title, style)
+        self.ignore_activate_app_event = False
+        return answer
 
     def dynamicdrscript(self, event):
         self.drscriptmenu.OnDynamicScript(event)
@@ -3300,8 +3308,9 @@ class DrFrame(wx.Frame):
         #Edited slightly by Dan (one if statement, string format).
         if (not os.access(self.txtDocumentArray[docPos].filename, os.W_OK)) and \
             (os.path.exists(self.txtDocumentArray[docPos].filename)):
-            self.ShowMessage('Error: Write Access: "%s"' % (self.txtDocumentArray[docPos].filename), 'Save Error')
-            return False
+              if not self.PLATFORM_IS_GTK: #because try for gtk below
+                  self.ShowMessage('Error: Write Access: "%s"' % (self.txtDocumentArray[docPos].filename), 'Save Error')
+                  return False
         try:
             if self.prefs.backupfileonsave and not IsSaveAs:
                 try:
@@ -3316,9 +3325,43 @@ class DrFrame(wx.Frame):
 
             ctext = drEncoding.DecodeText(self, self.txtDocumentArray[docPos].GetText(), encoding)
 
-            cfile = file(self.txtDocumentArray[docPos].filename, 'wb')
-            cfile.write(ctext)
-            cfile.close()
+            #gtk and root file stuff
+            alreadysaved = False
+            if self.PLATFORM_IS_GTK:
+              if (not os.access(self.txtDocumentArray[docPos].filename, os.W_OK)) and \
+                  (os.path.exists(self.txtDocumentArray[docPos].filename)):
+                  answer = self.DrMessageBox("Maybe this file: '" + self.txtDocumentArray[docPos].filename + \
+                           "' is a file with root rights\nDo you want to try to save it as root file?",
+                          "Cannot save file", wx.YES_NO | wx.ICON_QUESTION)
+                  #self.ShowMessage("Error Writing: " + self.txtDocumentArray[docPos].filename, "DrPython Error")
+                  if answer == wx.YES:
+                      savetmpfile = os.path.join(os.path.expanduser('~'), "savetmpfile.tmp")
+                      tmpfile = file(savetmpfile, 'wb')
+                      tmpfile.write(ctext)
+                      tmpfile.close()
+
+                      drSaveRootFile = os.path.join(self.programdirectory, "drSaveRootFile.py")
+                      backupfile = self.prefs.backupfileonsave and not IsSaveAs
+                      retvalue = os.system("gksudo python %s %s %s %d" % (drSaveRootFile, self.txtDocumentArray[docPos].filename, savetmpfile, backupfile))
+                      #print retvalue 0... success, otherwise the passwd was wrong (retvalue 768) or (cancel retvalue 256)
+                      #a) return value didn't work b) environment variable also not => so 3) simply ask, if file is still there, so the success can be discovered
+                      if not os.path.exists(savetmpfile): #success opened the possibilty to save that file
+                          alreadysaved = True
+                      else:
+                        #wx.MessageBox("tmpfile still existed, there must be some problems, deleting herewith", "Info")
+                        if retvalue != 0:
+                            #wx.MessageBox("The file was not saved (if the reason was not a wrong passwd, there must be some problems), deleting herewith", "Info")
+                            wx.MessageBox("The file was not saved, there must be some problems, deleting herewith", "Info")
+                        os.remove(savetmpfile)
+
+                  if not alreadysaved:
+                      #answer = wx.MessageBox("Root file was not saved (return)", "Info")
+                      return
+
+            if not alreadysaved:
+                cfile = file(self.txtDocumentArray[docPos].filename, 'wb')
+                cfile.write(ctext)
+                cfile.close()
 
             #Save Stat Info:
             self.txtDocumentArray[docPos].mtime = int(os.stat(self.txtDocumentArray[docPos].filename).st_mtime)

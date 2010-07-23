@@ -32,6 +32,11 @@
   - OpenOrSwitchToFile with  editRecentFiles almost everytime
   - fixed bug reload files in onautoreload
   - fixed bug (find if no history => traceback)
+  - DrFrame.windowArray removed (not used)
+  - Added DrMessageBox and the variable DrFrame.ignore_activate_app_event; reason: if in gtk a messagebox is shown, the application loses the focus and a ACTIVATE_APP is fired again;
+      so a variable should prohibit this
+  - Handling for linux root files (otherwise, they cannot be saved); called python programm again with gksudo to save that file
+  - for that a new file drSaveRootFile.py was added
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
