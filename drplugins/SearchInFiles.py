@@ -1592,9 +1592,9 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 sort_column = 2
             elif keycode == wx.WXK_F4:
                 sort_column = 3
-            elif keycode == wx.WXK_F5:
+            elif keycode == wx.WXK_F6: #size
                 sort_column = 4
-            elif keycode == wx.WXK_F6:
+            elif keycode == wx.WXK_F5: #date, time (as in old norton command, total commander, krusader, gnome-commander, ....
                 sort_column = 5
             elif keycode == wx.WXK_F7:
                 sort_column = 6
