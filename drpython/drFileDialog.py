@@ -1014,9 +1014,12 @@ class drFileDialog(wx.Dialog):
             directory = self.parent.userhomedirectory
         self.lstFiles.SetDirectoryTo(directory, self.wildcards[self.currentextension])
 
+    def SetFilename(self, filename):
+        self.cboFile.SetValue(filename)
+
 class drWxFileDialog(wx.FileDialog):
-    def __init__(self, parent, title, message, defaultdir, wildcard, style):
-        wx.FileDialog.__init__(self, parent, title, message, defaultdir, wildcard, style)
+    def __init__(self, parent, message, defaultDir, defaultFile, wildcard, style):
+        wx.FileDialog.__init__(self, parent, message, defaultDir, defaultFile, wildcard, style)
 
     def GetEncoding(self):
         return '<Default Encoding>'

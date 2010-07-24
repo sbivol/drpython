@@ -55,7 +55,7 @@ class ScrolledMessageDialog(wx.Dialog):
         #[ 1357735 ] Change from Text to Html Messages; don't know wheter to apply or not
         #self.txtMessage = wx.html.HtmlWindow(self, -1, wx.DefaultPosition, wx.DefaultSize, wx.html.HW_SCROLLBAR_AUTO)
         #self.txtMessage.AppendToPage('<body bgcolor="#FFFFF0">'+message+'</body>')
-        
+
         self.theSizer.Add(self.txtMessage, 9, wx.EXPAND)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
         self.theSizer.Add(self.cmdSizer, 0, wx.SHAPED | wx.ALIGN_CENTER)
@@ -68,6 +68,9 @@ class ScrolledMessageDialog(wx.Dialog):
 
         self.btnClose.Bind(wx.EVT_KEY_DOWN, self.OnKeyDown)
 
+        if wx.Platform == '__WXGTK__':
+            self.SetFocus() # important on gtk, otherwise the dialog cannot be closed with the escape key
+
     def OnbtnClose(self, event):
         self.Close(1)
 
@@ -79,3 +82,11 @@ def ShowMessage(parent, message, title, position = wx.DefaultPosition, size = (4
     d = ScrolledMessageDialog(parent, message, title, position, size)
     d.ShowModal()
     d.Destroy()
+
+if __name__ == '__main__':
+    app = wx.App()
+    w = ShowMessage(None, "Test text for dialog", "DrScrolledMessageDialog")
+    #w.ShowModal()
+    #w.Destroy()
+    app.MainLoop()
+

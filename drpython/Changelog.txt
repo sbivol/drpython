@@ -37,6 +37,11 @@
       so a variable should prohibit this
   - Handling for linux root files (otherwise, they cannot be saved); called python programm again with gksudo to save that file
   - for that a new file drSaveRootFile.py was added
+  - save file as: now per default suggests current filename
+  - changed drscrolledmessagedialog, so the user can close the dialog also on gtk with escape key
+  - drscrolledmessagedialog has now a testcode (run drscrolledmessagedialog.py to test it directly)
+  - added Shortcutfunction for plugins: AddPluginShortcut_PopUpMenu_Function (adds shortcuts and popup functionality)
+  - small change in menu: Load Plugin(s) => Load Plugin (anyway onle one plugin can be loaded at the same time)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

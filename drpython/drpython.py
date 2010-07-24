@@ -627,6 +627,11 @@ class DrFrame(wx.Frame):
         self.PluginPopUpMenuLabels.append(label)
         self.PluginPopUpMenuFunctions.append(function)
 
+
+    def AddPluginShortcut_PopUpMenu_Function(self, plugin, label, function):
+        self.AddPluginShortcutFunction(plugin, label, function)
+        self.AddPluginPopUpMenuFunction(plugin, label, function)
+
     def AddPluginToolBarFunction(self, label, function):
         self.PluginToolBarLabels.append("<Plugin>:"+label)
         self.PluginToolBarFunctions.append(function)
@@ -2558,6 +2563,7 @@ class DrFrame(wx.Frame):
             except:
                 #franz: ddirectory
                 self.ShowMessage("Error Setting Default Directory To: " + self.ddirectory, "DrPython Error")
+        dlg.SetFilename(os.path.split(self.txtDocument.filename)[1])
         if dlg.ShowModal() == wx.ID_OK:
             old = self.txtDocument.filename
             if self.txtDocument.untitlednumber > 0:
@@ -3965,7 +3971,7 @@ class DrFrame(wx.Frame):
         self.optionsmenu.AppendSeparator()
         self.optionsmenu.AppendMenu(self.ID_CONFIGURE_PLUGINS, "C&onfigure Plugins", self.pluginsconfiguremenu)
         self.optionsmenu.AppendMenu(self.ID_PLUGIN_PREFS, "Pl&ugin Preferences", self.pluginsprefsmenu)
-        self.optionsmenu.AppendMenu(self.ID_LOAD_PLUGIN, "&Load Plugin(s) From Index", self.pluginsindexmenu)
+        self.optionsmenu.AppendMenu(self.ID_LOAD_PLUGIN, "&Load Plugin From Index", self.pluginsindexmenu)
         self.optionsmenu.Append(self.ID_EDIT_PLUGIN, "E&dit Plugin Source...")
         self.pluginshelpmenu = drPluginHelpMenu(self)
         self.pluginsaboutmenu = drPluginAboutMenu(self)
