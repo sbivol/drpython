@@ -2230,6 +2230,8 @@ class DrFrame(wx.Frame):
                 if self.FindHistory:
                     findstring = self.FindHistory[-1]
             d.SetFindString(findstring)
+        else:
+            d.SetFindString(stc.Finder.GetFindText())
         d.Show(True)
 
     def OnMenuFindNext(self, event):
@@ -2242,10 +2244,22 @@ class DrFrame(wx.Frame):
         stc = self.GetActiveSTC()
         d = drFindReplaceDialog(self, -1, "Replace", stc, 1)
         d.SetOptions(self.ReplaceOptions)
+
         if stc.GetSelectionStart() < stc.GetSelectionEnd():
-            d.SetFindString(stc.GetTextRange(stc.GetSelectionStart(), stc.GetSelectionEnd()))
+            d.SetFindString(stc.GetSelectedText())
+
+        elif self.prefs.findreplaceundercursor:
+            pos = stc.GetCurrentPos()
+            findstring = stc.GetTextRange(stc.WordStartPosition(pos, 1), stc.WordEndPosition(pos, 1)) #word under cursor
+            if not findstring:
+                if self.FindHistory:
+                    findstring = DrFrame.FindHistory[-1]
+            d.SetFindString(findstring)
         else:
             d.SetFindString(stc.Finder.GetFindText())
+        if len(self.ReplaceHistory) > 0:
+            d.txtReplaceWith.SetValue(self.ReplaceHistory[-1])
+
         d.Show(True)
 
     def OnNew(self, event):

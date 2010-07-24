@@ -42,6 +42,8 @@
   - drscrolledmessagedialog has now a testcode (run drscrolledmessagedialog.py to test it directly)
   - added Shortcutfunction for plugins: AddPluginShortcut_PopUpMenu_Function (adds shortcuts and popup functionality)
   - small change in menu: Load Plugin(s) => Load Plugin (anyway onle one plugin can be loaded at the same time)
+  - suggest last find string, if no matching findstring exist (when findundercursor option is not set)
+  - suggest last replace option in replace dialog per default
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
