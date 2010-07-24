@@ -786,7 +786,8 @@ def Plugin(DrFrame):
             pos = DrFrame.txtDocument.GetCurrentPos()
             findstring = DrFrame.txtDocument.GetTextRange(DrFrame.txtDocument.WordStartPosition(pos, 1), DrFrame.txtDocument.WordEndPosition(pos, 1))
             if not findstring:
-                findstring = DrFrame.FindHistory[-1]
+                if DrFrame.FindHistory:
+                    findstring = DrFrame.FindHistory[-1]
             d.SetFindString(findstring)
         else:
             d.SetFindString(DrFrame.txtDocument.Finder.GetFindText())
@@ -801,10 +802,17 @@ def Plugin(DrFrame):
             d.SetFindString(DrFrame.txtDocument.GetSelectedText())
         elif DrFrame.prefs.findreplaceundercursor:
             pos = DrFrame.txtDocument.GetCurrentPos()
-            d.SetFindString(DrFrame.txtDocument.GetTextRange(DrFrame.txtDocument.WordStartPosition(pos, 1), DrFrame.txtDocument.WordEndPosition(pos, 1)))
+            findstring = DrFrame.txtDocument.GetTextRange(DrFrame.txtDocument.WordStartPosition(pos, 1), DrFrame.txtDocument.WordEndPosition(pos, 1))
+            if not findstring:
+                if DrFrame.FindHistory:
+                    findstring = DrFrame.FindHistory[-1]
+            d.SetFindString(findstring)
         else:
             d.SetFindString(DrFrame.txtDocument.Finder.GetFindText())
+        if len(DrFrame.ReplaceHistory) > 0:
+            d.txtReplaceWith.SetValue(DrFrame.ReplaceHistory[-1])
         d.Show(True)
+
         #todo: insert regular expressions is not working aoutherwise
         #d.ShowModal()
 
