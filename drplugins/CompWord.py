@@ -185,13 +185,9 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnCompWordPrevious, id = ID_COMPWORDPREVIOUS)
     DrFrame.Bind(wx.EVT_MENU, OnCompWordList, id = ID_COMPWORDLIST)
 
-    DrFrame.AddPluginShortcutFunction("CompWord", "CompWord Next", OnCompWordNext)
-    DrFrame.AddPluginShortcutFunction("CompWord", "CompWord Previous", OnCompWordPrevious)
-    DrFrame.AddPluginShortcutFunction("CompWord", "CompWord List", OnCompWordList)
-
-    DrFrame.AddPluginPopUpMenuFunction("CompWord", "CompWord Next", OnCompWordNext)
-    DrFrame.AddPluginPopUpMenuFunction("CompWord", "CompWord Previous", OnCompWordPrevious)
-    DrFrame.AddPluginPopUpMenuFunction("CompWord", "CompWord List", OnCompWordList)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("CompWord", "CompWord Next", OnCompWordNext)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("CompWord", "CompWord Previous", OnCompWordPrevious)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("CompWord", "CompWord List", OnCompWordList)
 
     DrFrame.LoadPluginShortcuts('CompWord')
     compwordmenu = wx.Menu()

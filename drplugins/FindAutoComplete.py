@@ -860,18 +860,11 @@ def Plugin(DrFrame):
         DrFrame.FindAutoComplete_useintellireplacedefault = drPrefsFile.GetPrefFromText(DrFrame.FindAutoComplete_useintellireplacedefault, text, "findautocomplete.useintellireplacedefault", True)
 
 
-    DrFrame.AddPluginShortcutFunction("FindAutoComplete", "Find Autocomplete", OnFindAutoComplete)
-    DrFrame.AddPluginShortcutFunction("FindAutoComplete", "Replace Autocomplete", OnReplaceAutoComplete)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("FindAutoComplete", "Find Autocomplete", OnFindAutoComplete)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("FindAutoComplete", "Replace Autocomplete", OnReplaceAutoComplete)
     if DrFrame.FindAutoComplete_quickfindtext:
-        DrFrame.AddPluginShortcutFunction("FindAutoComplete", "Next Find Text", OnNextFindText)
-        DrFrame.AddPluginShortcutFunction("FindAutoComplete", "Previous Find Text", OnPreviousFindText)
-
-    DrFrame.AddPluginPopUpMenuFunction("FindAutoComplete", "Find Autocomplete", OnFindAutoComplete)
-    DrFrame.AddPluginPopUpMenuFunction("FindAutoComplete", "Replace Autocomplete", OnReplaceAutoComplete)
-    if DrFrame.FindAutoComplete_quickfindtext:
-        DrFrame.AddPluginPopUpMenuFunction("FindAutoComplete", "Next Find Text", OnNextFindText)
-        DrFrame.AddPluginPopUpMenuFunction("FindAutoComplete", "Previous Find Text", OnPreviousFindText)
-
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("FindAutoComplete", "Next Find Text", OnNextFindText)
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("FindAutoComplete", "Previous Find Text", OnPreviousFindText)
 
     DrFrame.searchmenu.AppendSeparator()
 

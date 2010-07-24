@@ -206,8 +206,7 @@ def Plugin(DrFrame):
 
     DrFrame.Bind(wx.EVT_MENU, OnIncrementalSearch, id = ID_INCREMENTALSEARCH)
 
-    DrFrame.AddPluginShortcutFunction("IncrementalSearch", "Incremental Search", OnIncrementalSearch)
-    DrFrame.AddPluginPopUpMenuFunction("IncrementalSearch", "Incremental Search", OnIncrementalSearch)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("IncrementalSearch", "Incremental Search", OnIncrementalSearch)
 
     DrFrame.LoadPluginShortcuts('IncrementalSearch')
     DrFrame.searchmenu.AppendSeparator()

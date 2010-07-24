@@ -231,21 +231,13 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnGetNextGlobalPositionMarkers, id=ID_GETNEXTGLOBALPOSITIONMARKER)
     DrFrame.Bind(wx.EVT_MENU, OnGetPreviousGlobalPositionMarkers, id=ID_GETPREVIOUSGLOBALPOSITIONMARKER)
 
-    DrFrame.AddPluginShortcutFunction("PositionMarker", "Toggle Position Marker", OnTogglePositionMarker)
-    DrFrame.AddPluginShortcutFunction("PositionMarker", "Goto Next Position Marker", OnGotoNextPositionMarker)
-    DrFrame.AddPluginShortcutFunction("PositionMarker", "Goto Previous Position Marker", OnGotoPreviousPositionMarker)
-    DrFrame.AddPluginShortcutFunction("PositionMarker", "Clear All Position Markers", OnClearAllPositionMarkers)
-    DrFrame.AddPluginShortcutFunction("PositionMarker", "Show All Position Markers", OnShowAllPositionMarkers)
-    DrFrame.AddPluginShortcutFunction("PositionMarker", "Get Next Global Position Markers", OnGetNextGlobalPositionMarkers)
-    DrFrame.AddPluginShortcutFunction("PositionMarker", "Get Previous Global Position Markers", OnGetPreviousGlobalPositionMarkers)
-
-    DrFrame.AddPluginPopUpMenuFunction("PositionMarker", "Toggle Position Marker", OnTogglePositionMarker)
-    DrFrame.AddPluginPopUpMenuFunction("PositionMarker", "Goto Next Position Marker", OnGotoNextPositionMarker)
-    DrFrame.AddPluginPopUpMenuFunction("PositionMarker", "Goto Previous Position Marker", OnGotoPreviousPositionMarker)
-    DrFrame.AddPluginPopUpMenuFunction("PositionMarker", "Clear All Position Markers", OnClearAllPositionMarkers)
-    DrFrame.AddPluginPopUpMenuFunction("PositionMarker", "Show All Position Markers", OnShowAllPositionMarkers)
-    DrFrame.AddPluginPopUpMenuFunction("PositionMarker", "Get Next Global Position Markers", OnGetNextGlobalPositionMarkers)
-    DrFrame.AddPluginPopUpMenuFunction("PositionMarker", "Get Previous Global Position Markers", OnGetPreviousGlobalPositionMarkers)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("PositionMarker", "Toggle Position Marker", OnTogglePositionMarker)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("PositionMarker", "Goto Next Position Marker", OnGotoNextPositionMarker)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("PositionMarker", "Goto Previous Position Marker", OnGotoPreviousPositionMarker)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("PositionMarker", "Clear All Position Markers", OnClearAllPositionMarkers)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("PositionMarker", "Show All Position Markers", OnShowAllPositionMarkers)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("PositionMarker", "Get Next Global Position Markers", OnGetNextGlobalPositionMarkers)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("PositionMarker", "Get Previous Global Position Markers", OnGetPreviousGlobalPositionMarkers)
 
     DrFrame.LoadPluginShortcuts('PositionMarker')
 

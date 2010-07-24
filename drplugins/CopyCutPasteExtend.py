@@ -605,27 +605,16 @@ def Plugin(DrFrame):
         DrFrame.Bind(wx.EVT_MENU, OnPreviousMultiClip, id = ID_PREVIOUSMULTICLIP)
         DrFrame.Bind(wx.EVT_MENU, OnShowMultiClip, id = ID_SHOWMULTICLIP)
 
-    DrFrame.AddPluginShortcutFunction("CopyCutPasteExtend", "Copy Special", OnCopySpecial)
-    DrFrame.AddPluginShortcutFunction("CopyCutPasteExtend", "Cut Special", OnCutSpecial)
-    DrFrame.AddPluginShortcutFunction("CopyCutPasteExtend", "Copy Append", OnCopyAppend)
-    DrFrame.AddPluginShortcutFunction("CopyCutPasteExtend", "Cut Append", OnCutAppend)
-    DrFrame.AddPluginShortcutFunction("CopyCutPasteExtend", "Alternative Paste", OnAlternativePaste)
-    DrFrame.AddPluginShortcutFunction("CopyCutPasteExtend", "Copy Current Word", OnCopyCurrentWordToClip)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Copy Special", OnCopySpecial)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Cut Special", OnCutSpecial)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Copy Append", OnCopyAppend)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Cut Append", OnCutAppend)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Alternative Paste", OnAlternativePaste)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Copy Current Word", OnCopyCurrentWordToClip)
     if DrFrame.CopyCutPasteExtend_UseMultipleClipBoards:
-        DrFrame.AddPluginShortcutFunction("CopyCutPasteExtend", "Next MultiClip", OnNextMultiClip)
-        DrFrame.AddPluginShortcutFunction("CopyCutPasteExtend", "Previous MultiClip", OnPreviousMultiClip)
-        DrFrame.AddPluginShortcutFunction("CopyCutPasteExtend", "Show MultiClip", OnShowMultiClip)
-
-    DrFrame.AddPluginPopUpMenuFunction("CopyCutPasteExtend", "Copy Special", OnCopySpecial)
-    DrFrame.AddPluginPopUpMenuFunction("CopyCutPasteExtend", "Cut Special", OnCutSpecial)
-    DrFrame.AddPluginPopUpMenuFunction("CopyCutPasteExtend", "Copy Append", OnCopyAppend)
-    DrFrame.AddPluginPopUpMenuFunction("CopyCutPasteExtend", "Cut Append", OnCutAppend)
-    DrFrame.AddPluginPopUpMenuFunction("CopyCutPasteExtend", "Alternative Paste", OnAlternativePaste)
-    DrFrame.AddPluginPopUpMenuFunction("CopyCutPasteExtend", "Copy Current Word", OnCopyCurrentWordToClip)
-    if DrFrame.CopyCutPasteExtend_UseMultipleClipBoards:
-        DrFrame.AddPluginPopUpMenuFunction("CopyCutPasteExtend", "Next MultiClip", OnNextMultiClip)
-        DrFrame.AddPluginPopUpMenuFunction("CopyCutPasteExtend", "Previous MultiClip", OnPreviousMultiClip)
-        DrFrame.AddPluginPopUpMenuFunction("CopyCutPasteExtend", "Show MultiClip", OnShowMultiClip)
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Next MultiClip", OnNextMultiClip)
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Previous MultiClip", OnPreviousMultiClip)
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Show MultiClip", OnShowMultiClip)
 
     DrFrame.LoadPluginShortcuts('CopyCutPasteExtend')
 

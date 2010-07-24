@@ -546,8 +546,7 @@ def Plugin(DrFrame):
 
     DrFrame.Bind(wx.EVT_MENU, OnBombs, id = ID_BOMBS)
 
-    DrFrame.AddPluginShortcutFunction("Bombs", "Bombs", OnBombs)
-    DrFrame.AddPluginPopUpMenuFunction("Bombs", "Bombs", OnBombs)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("Bombs", "Bombs", OnBombs)
     DrFrame.LoadPluginShortcuts('Bombs')
 
     DrFrame.miscmenu.Append(ID_BOMBS, DrFrame.GetPluginMenuLabel('Bombs', 'Bombs', 'Bombs'))

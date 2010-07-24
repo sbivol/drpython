@@ -839,15 +839,10 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnMoveDocumentRight, id = ID_MOVEDOCUMENTRIGHT)
     DrFrame.Bind(wx.EVT_MENU, OnToggleDocuments, id = ID_TOGGLEDOCUMENTS)
 
-    DrFrame.AddPluginShortcutFunction("DocList", "Document List", OnDocumentList)
-    DrFrame.AddPluginShortcutFunction("DocList", "Move Document Left", OnMoveDocumentLeft)
-    DrFrame.AddPluginShortcutFunction("DocList", "Move Document Right", OnMoveDocumentRight)
-    DrFrame.AddPluginShortcutFunction("DocList", "Toggle Documents", OnToggleDocuments)
-
-    DrFrame.AddPluginPopUpMenuFunction("DocList", "Document List", OnDocumentList)
-    DrFrame.AddPluginPopUpMenuFunction("DocList", "Move Document Left", OnMoveDocumentLeft)
-    DrFrame.AddPluginPopUpMenuFunction("DocList", "Move Document Right", OnMoveDocumentRight)
-    DrFrame.AddPluginPopUpMenuFunction("DocList", "Toggle Documents", OnToggleDocuments)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("DocList", "Document List", OnDocumentList)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("DocList", "Move Document Left", OnMoveDocumentLeft)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("DocList", "Move Document Right", OnMoveDocumentRight)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("DocList", "Toggle Documents", OnToggleDocuments)
 
     DrFrame.LoadPluginShortcuts('DocList')
 

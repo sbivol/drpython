@@ -404,13 +404,9 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnShowAbbreviations, id = ID_SHOWABBREVIATIONS)
     DrFrame.Bind(wx.EVT_MENU, OnEditAbbreviations, id = ID_EDITABBREVIATIONS)
 
-    DrFrame.AddPluginShortcutFunction("Abbreviations", "Insert Abbreviation", OnInsertAbbreviation)
-    DrFrame.AddPluginShortcutFunction("Abbreviations", "Show Abbreviations", OnShowAbbreviations)
-    DrFrame.AddPluginShortcutFunction("Abbreviations", "Edit Abbreviations", OnEditAbbreviations)
-
-    DrFrame.AddPluginPopUpMenuFunction("Abbreviations", "Insert Abbreviation", OnInsertAbbreviation)
-    DrFrame.AddPluginPopUpMenuFunction("Abbreviations", "Show Abbreviations", OnShowAbbreviations)
-    DrFrame.AddPluginPopUpMenuFunction("Abbreviations", "Edit Abbreviations", OnEditAbbreviations)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("Abbreviations", "Insert Abbreviation", OnInsertAbbreviation)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("Abbreviations", "Show Abbreviations", OnShowAbbreviations)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("Abbreviations", "Edit Abbreviations", OnEditAbbreviations)
 
     DrFrame.LoadPluginShortcuts('Abbreviations')
 

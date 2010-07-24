@@ -352,17 +352,11 @@ def Plugin(DrFrame):
         DrFrame.Bind(wx.EVT_MENU, OnSearchTagForward, id = ID_SEARCHTAGFORWARD)
         DrFrame.Bind(wx.EVT_MENU, OnRefreshTagFile, id = ID_REFRESHTAGFILE)
 
-        DrFrame.AddPluginShortcutFunction("CTags", "Search For Tag", OnSearchForTag)
-        DrFrame.AddPluginShortcutFunction("CTags", "Search For Tag Manually", OnSearchForTagManually)
-        DrFrame.AddPluginShortcutFunction("CTags", "Search Tag Backward", OnSearchTagBackward)
-        DrFrame.AddPluginShortcutFunction("CTags", "Search Tag Forward", OnSearchTagForward)
-        DrFrame.AddPluginShortcutFunction("CTags", "Refresh Tag File", OnRefreshTagFile)
-
-        DrFrame.AddPluginPopUpMenuFunction("CTags", "Search For Tag", OnSearchForTag)
-        DrFrame.AddPluginPopUpMenuFunction("CTags", "Search For Tag Manually", OnSearchForTagManually)
-        DrFrame.AddPluginPopUpMenuFunction("CTags", "Search Tag Backward", OnSearchTagBackward)
-        DrFrame.AddPluginPopUpMenuFunction("CTags", "Search Tag Forward", OnSearchTagForward)
-        DrFrame.AddPluginPopUpMenuFunction("CTags", "Refresh Tag File", OnRefreshTagFile)
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("CTags", "Search For Tag", OnSearchForTag)
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("CTags", "Search For Tag Manually", OnSearchForTagManually)
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("CTags", "Search Tag Backward", OnSearchTagBackward)
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("CTags", "Search Tag Forward", OnSearchTagForward)
+        DrFrame.AddPluginShortcut_PopUpMenu_Function("CTags", "Refresh Tag File", OnRefreshTagFile)
 
         DrFrame.LoadPluginShortcuts('CTags')
         ctagsmenu = wx.Menu()

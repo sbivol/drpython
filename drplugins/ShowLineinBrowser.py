@@ -45,10 +45,7 @@ def Plugin(DrFrame):
         treeindex=browsepanel.ItemsIndex[i]
         browsetree.SelectItem(treeindex, True)
 
-
-
-    DrFrame.AddPluginShortcutFunction("ShowLineinBrowser", "Show Line in Browser", OnShowLineinBrowser)
-    DrFrame.AddPluginPopUpMenuFunction("ShowLineinBrowser", "Show Line in Browser", OnShowLineinBrowser)
+    DrFrame.AddPluginShortcut_PopUpMenu_Function("ShowLineinBrowser", "Show Line in Browser", OnShowLineinBrowser)
 
     DrFrame.LoadPluginShortcuts('ShowLineinBrowser')
 
