@@ -121,6 +121,7 @@ def GetPreferencesDictionary():
 ('docwhitespaceisvisible', 'doc.whitespace.is.visible.on.startup', 1),
 ('dochighlightcurrentline', 'doc.highlight.current.line', 1),
 ('docignorectrlpageupdown', 'doc.ignore.ctrlpageupdown', 1),
+('docignoretextfunctionkeys', 'doc.ignore.textfunctionkeys', 1),
 ('doccaretwidth', 'doc.caret.width', 1),
 ('doccommentmode', 'doc.comment.mode', 1),
 ('docusestyles', 'doc.use.styles', 1),
@@ -326,6 +327,7 @@ class drPreferences:
         self.docwhitespaceisvisible = 0
         self.dochighlightcurrentline = 1
         self.docignorectrlpageupdown = 0
+        self.docignoretextfunctionkeys = 0
         self.doccaretwidth = 1
         self.doccommentmode = 0
         self.docusestyles = 1

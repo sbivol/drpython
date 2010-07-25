@@ -392,10 +392,10 @@ class drSimpleStyleDialog(wx.Dialog):
             self.boxFonts.Select(i)
             #self.boxFonts.EnsureVisible(i) # Bug: Doesn't work
             self.boxFonts.SetFirstItem(i)
-            
-            
-            
-            
+
+
+
+
         except:
             drScrolledMessageDialog.ShowMessage(self, ("Something awful happened trying to \nset the font to the default."), "Error")
             self.boxFonts.SetSelection(0)
@@ -824,6 +824,10 @@ class drStyleDialog(wx.Dialog):
 
     def OnSelectStyle(self, event):
         current = self.boxStyle.GetSelection()
+        #strange, in gtk after the above lines (when select langauge, the current selection seems to be -1, should be 0)
+        #so simply ignore that event, if the selection is out of the borders
+        if current == -1:
+            return
         seltext = self.boxStyle.GetStringSelection()
 
         if self.last > -1:

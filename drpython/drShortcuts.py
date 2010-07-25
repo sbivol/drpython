@@ -723,6 +723,18 @@ def RunShortcuts(frame, event, stc, SplitView):
         frame.DrScriptShortcutsAction(event)
         return -1
 
-    event.Skip()
+    ignoreevent = False
+
+    if frame.prefs.docignoretextfunctionkeys:
+      if event.GetKeyCode() >= wx.WXK_F1 and event.GetKeyCode() <= wx.WXK_F24: #it inserts character, most users don't want
+          ignoreevent = True
+
+    if frame.prefs.docignorectrlpageupdown:
+        if event.GetKeyCode() in [wx.WXK_PAGEUP, wx.WXK_PAGEDOWN]:
+            if wx.GetKeyState(wx.WXK_CONTROL):
+                ignoreevent = True
+
+    if not ignoreevent:
+        event.Skip()
 
     return -1

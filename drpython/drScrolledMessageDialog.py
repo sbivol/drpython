@@ -85,8 +85,9 @@ def ShowMessage(parent, message, title, position = wx.DefaultPosition, size = (4
 
 if __name__ == '__main__':
     app = wx.App()
-    w = ShowMessage(None, "Test text for dialog", "DrScrolledMessageDialog")
-    #w.ShowModal()
-    #w.Destroy()
+    d = ScrolledMessageDialog(None, "Test text for dialog", "DrScrolledMessageDialog")
+    d.ShowModal()
+    d.Destroy()
+    #w = ShowMessage(None, "Test text for dialog", "DrScrolledMessageDialog")
     app.MainLoop()
 

@@ -44,6 +44,9 @@
   - small change in menu: Load Plugin(s) => Load Plugin (anyway onle one plugin can be loaded at the same time)
   - suggest last find string, if no matching findstring exist (when findundercursor option is not set)
   - suggest last replace option in replace dialog per default
+  - added document preference: ignore text function keys: if a F key (for example F4) is not assigned, a character is inserted. this can be switched off
+  - avoid horizontal scrolling with ctrl-pageup/down, if not wished (preferneces document ignore ctrl-pageup/down)
+  - fixed bug (traceback) in style dialog
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

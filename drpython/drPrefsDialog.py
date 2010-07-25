@@ -199,6 +199,7 @@ class DocumentPanel(PrefsPanel):
         self.txtcaretwidth = wx.TextCtrl(self, self.grandparent.ID_DOC_CARET_WIDTH, str(self.grandparent.prefs.doccaretwidth), wx.Point(225, 215), (35, -1))
         self.chkhighlightcurrentline = wx.CheckBox(self, -1, "")
         self.chkignorectrlpageupdown = wx.CheckBox(self, -1, "")
+        self.chkignoretextfunctionkeys = wx.CheckBox(self, -1, "")
         self.chkuseindentationguides = wx.CheckBox(self, -1, "")
         #Chris McDonough (I added txt prefix, update for local constants)
         self.txtdoclonglinecol = wx.TextCtrl(self, self.grandparent.ID_LONGLINE_COL, str(self.grandparent.prefs.doclonglinecol), wx.Point(225, 215), (35, -1))
@@ -226,6 +227,7 @@ class DocumentPanel(PrefsPanel):
         self.Add(self.txtcaretwidth, "Caret Width:")
         self.Add(self.chkhighlightcurrentline, "Highlight Current Line:")
         self.Add(self.chkignorectrlpageupdown, "Ignore Ctrl Pageup/down:")
+        self.Add(self.chkignoretextfunctionkeys, "Ignore Text Function Keys:")
         self.Add(self.raddoccommentmode)
 
         self.SetPanelSizer()
@@ -255,6 +257,7 @@ class DocumentPanel(PrefsPanel):
         self.txtcaretwidth.SetValue(str(self.grandparent.prefs.doccaretwidth))
         self.chkhighlightcurrentline.SetValue(self.grandparent.prefs.dochighlightcurrentline)
         self.chkignorectrlpageupdown.SetValue(self.grandparent.prefs.docignorectrlpageupdown)
+        self.chkignoretextfunctionkeys.SetValue(self.grandparent.prefs.docignoretextfunctionkeys)
         self.raddoccommentmode.SetSelection(self.grandparent.prefs.doccommentmode)
 
     def Ontxtdoclonglinecol(self, event):
@@ -292,10 +295,10 @@ class DocumentPanel(PrefsPanel):
             self.txtcaretwidth.SetValue(str(self.grandparent.prefs.doccaretwidth))
             return
         if y > 256:
-            drScrolledMessageDialog.ShowMessage(self, ("DrPython does not recommend going this high.  You can of course..."), "Hmmmm")
+            drScrolledMessageDialog.ShowMessage(self, "DrPython does not recommend going this high.  You can of course...", "Hmmmm")
 
     def OnbtnStyle(self, event):
-        d = drStyleDialog(self, -1, ("Edit Styles"))
+        d = drStyleDialog(self, -1, "Edit Styles")
         d.ShowModal()
         if d.ClickedOk():
             self.grandparent.prefs.PythonStyleDictionary, self.grandparent.prefs.CPPStyleDictionary, self.grandparent.prefs.HTMLStyleDictionary = d.GetArrays()
@@ -1005,7 +1008,7 @@ class PromptPanel(PrefsPanel):
         self.txtStartupScript.SetValue(self.grandparent.prefs.promptstartupscript)
 
     def OnbtnStyle(self, event):
-        d = drStyleDialog(self, -1, ("Edit Prompt Styles"), True)
+        d = drStyleDialog(self, -1, "Edit Prompt Styles", True)
         d.ShowModal()
         if d.ClickedOk():
             self.grandparent.prefs.txtPromptStyleDictionary = d.GetArrays()
@@ -1452,6 +1455,7 @@ class drPrefsDialog(wx.Dialog):
 
         self.prefs.dochighlightcurrentline = int(self.pnlDocument.chkhighlightcurrentline.GetValue())
         self.prefs.docignorectrlpageupdown = int(self.pnlDocument.chkignorectrlpageupdown.GetValue())
+        self.prefs.docignoretextfunctionkeys = int(self.pnlDocument.chkignoretextfunctionkeys.GetValue())
         #Chris McDonough (I added the txt prefix)
         self.prefs.doclonglinecol = self.pnlDocument.txtdoclonglinecol.GetValue()
         if not self.prefs.doclonglinecol:
