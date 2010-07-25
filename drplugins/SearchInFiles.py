@@ -2019,8 +2019,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
             self.statusBar.SetStatusText("", 1)
         self.SetSearchResultandHistory ()
 
-
-
     def thousand_separate(self, strValue, cDelimiter = '.'):
         nLen = len(strValue)
         nCommas = (nLen-1)/3
@@ -2175,7 +2173,13 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 else:
                     self.search_thread_run = False
                     self.btnFind.SetLabel ("&Search")
-        self.listctrlresults.SetFocus()
+        if self.filelist:
+            self.listctrlresults.SetFocus()
+        else: #empty
+            #so
+            #1) user can immediatly change the search string
+            #2) user can quit hitting esc key
+            wx.FutureCall(100, self.cBoxSearchFor.SetFocus)
 
     def OnbtnUndoReplace(self, event):
         if self.replacetrail:
