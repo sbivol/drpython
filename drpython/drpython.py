@@ -592,6 +592,7 @@ class DrFrame(wx.Frame):
         self.AddPluginPopUpMenuFunction(plugin, label, function)
         self.AddPluginToolBarFunction(label, function)
 
+    #todo: comment out? the function don't seem to be used anywhere
     def AddPluginIcon(self, name, location16, location24):
         ctbfile = self.datdirectory + "/toolbar.custom.icons.dat"
         if not os.path.exists(ctbfile):
@@ -612,6 +613,7 @@ class DrFrame(wx.Frame):
         location24 + "</24>\n")
         f.close()
 
+    #todo: comment out? the function don't seem to be used anywhere
     def AddPluginShortcutFunction(self, plugin, label, function):
         self.PluginShortcutFunctionNames.append(plugin + ":" + label)
         self.PluginShortcutFunctions.append(function)

@@ -46,6 +46,7 @@ def ShortcutIsAlreadyTaken(TargetShortcut, ShortcutArrays, CurrentShortcut = Non
         i += 1
     return -1
 
+#todo: comment out? the function don't seem to be used anywhere
 def GetShortcuts(filename, frame):
     try:
         f = file(filename, 'r')
@@ -354,6 +355,7 @@ class drShortcutsDialog(wx.Dialog):
             if plugin.find("<Plugin>") > -1:
                 pluginfile = os.path.join(self.parent.pluginsdirectory, plugin[plugin.find(':')+1:] + ".py")
                 shortcutfile = os.path.join(self.parent.pluginsshortcutsdirectory, plugin[plugin.find(':')+1:] + ".shortcuts.dat")
+                #todo: comment out? the function don't seem to be used anywhere
                 list = GetShortcuts(pluginfile, self)
                 plist = self.parent.GetPluginLabels(pluginfile, True)
                 for p in plist:
