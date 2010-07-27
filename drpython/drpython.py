@@ -4191,6 +4191,11 @@ class DrApp(wx.App):
                 sys.exit(1)
                 #wx.MessageBox("Another instance is running", "ERROR")
                 return False
+            else:
+                answer = wx.MessageBox("If you want to open that file with Drpython please start DrPython regulary before.\
+                               \nDo you want to continue?\n(no is recommended) ", "DrPython Info", wx.YES_NO|wx.NO_DEFAULT)
+                if answer == wx.NO:
+                    return False
 
         frame = self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
 

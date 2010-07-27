@@ -52,6 +52,7 @@
   - dialog after successful save a copy only, if enable feedback is turned on
   - cleanup addpluginfunction(s)
   - removedAddPluginShortcut_PopUpMenu_Function
+  - warning and the possibility to exit drpython, if called with singleinstancechecker without running another instance.
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
