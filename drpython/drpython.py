@@ -588,15 +588,9 @@ class DrFrame(wx.Frame):
         self.PluginAction.append(function)
 
     def AddPluginFunction(self, plugin, label, function):
-        self.PluginShortcutFunctionNames.append(plugin + ":" + label)
-        self.PluginShortcutFunctions.append(function)
-
-        self.PluginPopUpMenuNames.append(plugin)
-        self.PluginPopUpMenuLabels.append(label)
-        self.PluginPopUpMenuFunctions.append(function)
-
-        self.PluginToolBarLabels.append("<Plugin>:"+label)
-        self.PluginToolBarFunctions.append(function)
+        self.AddPluginShortcutFunction(plugin, label, function)
+        self.AddPluginPopUpMenuFunction(plugin, label, function)
+        self.AddPluginToolBarFunction(label, function)
 
     def AddPluginIcon(self, name, location16, location24):
         ctbfile = self.datdirectory + "/toolbar.custom.icons.dat"
@@ -626,11 +620,6 @@ class DrFrame(wx.Frame):
         self.PluginPopUpMenuNames.append(plugin)
         self.PluginPopUpMenuLabels.append(label)
         self.PluginPopUpMenuFunctions.append(function)
-
-
-    def AddPluginShortcut_PopUpMenu_Function(self, plugin, label, function):
-        self.AddPluginShortcutFunction(plugin, label, function)
-        self.AddPluginPopUpMenuFunction(plugin, label, function)
 
     def AddPluginToolBarFunction(self, label, function):
         self.PluginToolBarLabels.append("<Plugin>:"+label)

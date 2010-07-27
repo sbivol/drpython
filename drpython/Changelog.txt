@@ -50,6 +50,8 @@
   - drscrolledmessagedialog (quit also with return key)
   - save a copy suggests per default current file name
   - dialog after successful save a copy only, if enable feedback is turned on
+  - cleanup addpluginfunction(s)
+  - removedAddPluginShortcut_PopUpMenu_Function
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
