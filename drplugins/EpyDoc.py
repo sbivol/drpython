@@ -213,11 +213,11 @@ def Plugin(DrFrame):
 
     #------------------------------------------------------------------------------------
     ID_EPYDOC = DrFrame.GetNewId()
-    
+
     DrFrame.LoadPluginShortcuts('EpyDoc')
-    
+
     DrFrame.programmenu.AppendSeparator()
     DrFrame.programmenu.Append(ID_EPYDOC, "Epydoc All", " Creates Documentation with Epydoc")
-    #DrFrame.AddPluginFunction("Epydoc", "Epydoc", OnEpydocAll)
     DrFrame.Bind(wx.EVT_MENU, OnEpydocAll, id=ID_EPYDOC)
-    DrFrame.AddPluginShortcutFunction("Epydoc", "Epydoc All", OnEpydocAll)
+
+    DrFrame.AddPluginFunction("Epydoc", "Epydoc All", OnEpydocAll)

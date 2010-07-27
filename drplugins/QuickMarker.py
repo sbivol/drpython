@@ -84,8 +84,8 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnGetQuickMarker, id=ID_GETQUICKMARKER)
     DrFrame.Bind(wx.EVT_MENU, OnSetQuickMarker, id=ID_SETQUICKMARKER)
 
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("QuickMarker", "Get Quickmarker", OnGetQuickMarker)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("QuickMarker", "Set Quickmarker", OnSetQuickMarker)
+    DrFrame.AddPluginFunction("QuickMarker", "Get Quickmarker", OnGetQuickMarker)
+    DrFrame.AddPluginFunction("QuickMarker", "Set Quickmarker", OnSetQuickMarker)
 
     DrFrame.LoadPluginShortcuts('QuickMarker')
     quickmarkermenu = wx.Menu()

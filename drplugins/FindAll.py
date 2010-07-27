@@ -247,8 +247,7 @@ def Plugin(DrFrame):
 
   DrFrame.Bind(wx.EVT_MENU, OnFindAll, id=ID_FIND_ALL)
 
-
-  DrFrame.AddPluginShortcut_PopUpMenu_Function("FindAll", "Find All", OnFindAll)
+  DrFrame.AddPluginFunction("FindAll", "Find All", OnFindAll)
 
   DrFrame.LoadPluginShortcuts('FindAll')
 

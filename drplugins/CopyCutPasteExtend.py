@@ -605,16 +605,16 @@ def Plugin(DrFrame):
         DrFrame.Bind(wx.EVT_MENU, OnPreviousMultiClip, id = ID_PREVIOUSMULTICLIP)
         DrFrame.Bind(wx.EVT_MENU, OnShowMultiClip, id = ID_SHOWMULTICLIP)
 
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Copy Special", OnCopySpecial)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Cut Special", OnCutSpecial)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Copy Append", OnCopyAppend)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Cut Append", OnCutAppend)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Alternative Paste", OnAlternativePaste)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Copy Current Word", OnCopyCurrentWordToClip)
+    DrFrame.AddPluginFunction("CopyCutPasteExtend", "Copy Special", OnCopySpecial)
+    DrFrame.AddPluginFunction("CopyCutPasteExtend", "Cut Special", OnCutSpecial)
+    DrFrame.AddPluginFunction("CopyCutPasteExtend", "Copy Append", OnCopyAppend)
+    DrFrame.AddPluginFunction("CopyCutPasteExtend", "Cut Append", OnCutAppend)
+    DrFrame.AddPluginFunction("CopyCutPasteExtend", "Alternative Paste", OnAlternativePaste)
+    DrFrame.AddPluginFunction("CopyCutPasteExtend", "Copy Current Word", OnCopyCurrentWordToClip)
     if DrFrame.CopyCutPasteExtend_UseMultipleClipBoards:
-        DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Next MultiClip", OnNextMultiClip)
-        DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Previous MultiClip", OnPreviousMultiClip)
-        DrFrame.AddPluginShortcut_PopUpMenu_Function("CopyCutPasteExtend", "Show MultiClip", OnShowMultiClip)
+        DrFrame.AddPluginFunction("CopyCutPasteExtend", "Next MultiClip", OnNextMultiClip)
+        DrFrame.AddPluginFunction("CopyCutPasteExtend", "Previous MultiClip", OnPreviousMultiClip)
+        DrFrame.AddPluginFunction("CopyCutPasteExtend", "Show MultiClip", OnShowMultiClip)
 
     DrFrame.LoadPluginShortcuts('CopyCutPasteExtend')
 

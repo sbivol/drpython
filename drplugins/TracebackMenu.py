@@ -117,7 +117,7 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnAddTracebacks, id=ID_ADD_TRACEBACKS)
     DrFrame.Bind(wx.EVT_MENU, OnRemoveTracebacks, id=ID_REMOVE_TRACEBACKS)
 
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("TracebackMenu", "OnInsertTraceback", OnInsertTraceback)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("TracebackMenu", "OnAddTracebacks", OnAddTracebacks)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("TracebackMenu", "OnRemoveTracebacks", OnRemoveTracebacks)
+    DrFrame.AddPluginFunction("TracebackMenu", "OnInsertTraceback", OnInsertTraceback)
+    DrFrame.AddPluginFunction("TracebackMenu", "OnAddTracebacks", OnAddTracebacks)
+    DrFrame.AddPluginFunction("TracebackMenu", "OnRemoveTracebacks", OnRemoveTracebacks)
 

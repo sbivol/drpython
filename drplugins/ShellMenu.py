@@ -71,5 +71,5 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnRunInPrompt, id=ID_IN_PROMPT)
     DrFrame.Bind(wx.EVT_MENU, OnRunWithShell, id=ID_WX_SHELL)
 
-    DrFrame.AddPluginShortcutFunction("ShellMenu", "OnRunInPrompt", OnRunInPrompt)
-    DrFrame.AddPluginShortcutFunction("ShellMenu", "OnRunWithShell", OnRunWithShell)
+    DrFrame.AddPluginFunction("ShellMenu", "OnRunInPrompt", OnRunInPrompt)
+    DrFrame.AddPluginFunction("ShellMenu", "OnRunWithShell", OnRunWithShell)

@@ -391,10 +391,6 @@ def Plugin(DrFrame):
     DrFrame.AddPluginFunction("CodeMarksPlus", "Toggle CodeMarksPlus", onToggleCodeMarks)
     DrFrame.AddPluginFunction("CodeMarksPlus", "Add Codemark", OnAddCodemark)
 
-    #Franz:
-    DrFrame.AddPluginPopUpMenuFunction("CodeMarksPlus", "Toggle CodeMarksPlus", onToggleCodeMarks)
-    DrFrame.AddPluginPopUpMenuFunction("CodeMarksPlus", "Add Codemark", OnAddCodemark)
-
     DrFrame.LoadPluginShortcuts('CodeMarksPlus')
 
     DrFrame.viewmenu.AppendSeparator()

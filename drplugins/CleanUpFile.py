@@ -320,7 +320,7 @@ def Plugin(DrFrame):
 
     ID_CLEANUPFILE = DrFrame.GetNewId()
 
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("CleanUpFile", "Cleanup File", OnCheckAndCleanUpFile)
+    DrFrame.AddPluginFunction("CleanUpFile", "Cleanup File", OnCheckAndCleanUpFile)
 
     DrFrame.editmenu.AppendSeparator()
     DrFrame.LoadPluginShortcuts('CleanUpFile')

@@ -1138,7 +1138,7 @@ def Plugin(DrFrame):
 
     DrFrame.Bind(wx.EVT_MENU, OnFindFiles, id = ID_FINDFILES)
 
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("FindFiles", "Find Files", OnFindFiles)
+    DrFrame.AddPluginFunction("FindFiles", "Find Files", OnFindFiles)
 
     DrFrame.LoadPluginShortcuts('FindFiles')
     DrFrame.searchmenu.AppendSeparator()

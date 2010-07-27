@@ -94,9 +94,9 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnShowPluginTemplate, id = ID_SHOWPLUGINTEMPLATE)
     DrFrame.Bind(wx.EVT_MENU, OnEditPluginTemplate, id = ID_EDITPLUGINTEMPLATE)
 
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("PluginTemplate", "Insert PluginTemplate", OnInsertPluginTemplate)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("PluginTemplate", "Show PluginTemplate", OnShowPluginTemplate)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("PluginTemplate", "Edit PluginTemplate", OnEditPluginTemplate)
+    DrFrame.AddPluginFunction("PluginTemplate", "Insert PluginTemplate", OnInsertPluginTemplate)
+    DrFrame.AddPluginFunction("PluginTemplate", "Show PluginTemplate", OnShowPluginTemplate)
+    DrFrame.AddPluginFunction("PluginTemplate", "Edit PluginTemplate", OnEditPluginTemplate)
 
     DrFrame.LoadPluginShortcuts('PluginTemplate')
 

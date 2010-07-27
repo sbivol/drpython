@@ -56,9 +56,9 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnScrollToMiddle, id = ID_SCROLL_TO_MIDDLE)
     DrFrame.Bind(wx.EVT_MENU, OnScrollToEnd, id = ID_SCROLL_TO_END)
 
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("ScrollFunctions", "Scroll To Begin", OnScrollToBegin)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("ScrollFunctions", "Scroll To Middle", OnScrollToMiddle)
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("ScrollFunctions", "Scroll To End", OnScrollToEnd)
+    DrFrame.AddPluginFunction("ScrollFunctions", "Scroll To Begin", OnScrollToBegin)
+    DrFrame.AddPluginFunction("ScrollFunctions", "Scroll To Middle", OnScrollToMiddle)
+    DrFrame.AddPluginFunction("ScrollFunctions", "Scroll To End", OnScrollToEnd)
 
     DrFrame.LoadPluginShortcuts('ScrollFunctions')
     scrollmenu = wx.Menu()

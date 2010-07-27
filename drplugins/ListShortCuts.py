@@ -413,7 +413,7 @@ def Plugin(DrFrame):
 
     DrFrame.Bind(wx.EVT_MENU, OnListShortCuts, id = ID_LISTSHORTCUTS)
 
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("ListShortCuts", "List ShortCuts", OnListShortCuts)
+    DrFrame.AddPluginFunction("ListShortCuts", "List ShortCuts", OnListShortCuts)
 
     DrFrame.LoadPluginShortcuts('ListShortCuts')
     DrFrame.optionsmenu.AppendSeparator()

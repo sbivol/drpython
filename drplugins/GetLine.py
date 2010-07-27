@@ -128,7 +128,7 @@ def Plugin(DrFrame):
 
     DrFrame.Bind(wx.EVT_MENU, OnGetLine, id = ID_GETLINE)
 
-    DrFrame.AddPluginShortcut_PopUpMenu_Function("GetLine", "Get Line", OnGetLine)
+    DrFrame.AddPluginFunction("GetLine", "Get Line", OnGetLine)
 
     DrFrame.LoadPluginShortcuts('GetLine')
     DrFrame.editmenu.AppendSeparator()
