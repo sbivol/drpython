@@ -47,6 +47,9 @@
   - added document preference: ignore text function keys: if a F key (for example F4) is not assigned, a character is inserted. this can be switched off
   - avoid horizontal scrolling with ctrl-pageup/down, if not wished (preferneces document ignore ctrl-pageup/down)
   - fixed bug (traceback) in style dialog
+  - drscrolledmessagedialog (quit also with return key)
+  - save a copy suggests per default current file name
+  - dialog after successful save a copy only, if enable feedback is turned on
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

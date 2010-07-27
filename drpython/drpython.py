@@ -2640,12 +2640,14 @@ class DrFrame(wx.Frame):
                 dlg.SetDirectory(self.ddirectory)
             except:
                 self.ShowMessage("Error Setting Default Directory To: " + self.ddirectory, "DrPython Error")
+        dlg.SetFilename(os.path.split(self.txtDocument.filename)[1])
         if dlg.ShowModal() == wx.ID_OK:
             cfilename = dlg.GetPath().replace("\\", "/")
             self.ddirectory = os.path.dirname(cfilename)
             try:
                 shutil.copyfile(self.txtDocument.filename, cfilename)
-                self.ShowMessage("Saved %s to %s" % (self.txtDocument.filename, cfilename), "Save as Copy")
+                if self.prefs.enablefeedback:
+                    self.ShowMessage("Saved %s to %s" % (self.txtDocument.filename, cfilename), "Save as Copy")
             except IOError:
                 self.ShowMessage("Error copying file to: " + cfilename, "DrPython Error")
         dlg.Destroy()

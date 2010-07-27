@@ -75,7 +75,7 @@ class ScrolledMessageDialog(wx.Dialog):
         self.Close(1)
 
     def OnKeyDown(self, event):
-        if event.GetKeyCode() == wx.WXK_ESCAPE:
+        if event.GetKeyCode() in [wx.WXK_ESCAPE, wx.WXK_RETURN]:
             self.Close(1)
 
 def ShowMessage(parent, message, title, position = wx.DefaultPosition, size = (400, 300)):
