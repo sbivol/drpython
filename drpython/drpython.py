@@ -4194,7 +4194,7 @@ class DrApp(wx.App):
             else:
                 answer = wx.MessageBox("If you want to open that file with Drpython please start DrPython regulary before.\
                                \nDo you want to continue?\n(no is recommended) ", "DrPython Info", wx.YES_NO|wx.NO_DEFAULT)
-                if answer == wx.NO:
+                if answer != wx.YES:
                     return False
 
         frame = self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
