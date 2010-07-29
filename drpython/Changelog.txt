@@ -53,6 +53,7 @@
   - cleanup addpluginfunction(s)
   - removedAddPluginShortcut_PopUpMenu_Function
   - warning and the possibility to exit drpython, if called with singleinstancechecker without running another instance.
+  - save (after saving it jumps to the beginning of line, instead of keeping current pos) annoying behaviour fixed
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
