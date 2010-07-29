@@ -158,9 +158,14 @@ def Plugin(DrFrame):
                 newtext = string.join(new_lines, eol)
                 #save current line
                 curline = self.txtDocument.GetCurrentLine()
+                col = self.txtDocument.GetColumn(self.txtDocument.GetCurrentPos())
                 self.txtDocument.SetText(newtext)
                 #jump to saved current line
                 self.txtDocument.GotoLine(curline)
+                newpos = self.txtDocument.GetCurrentPos() + col
+                self.txtDocument.SetSelection (newpos, newpos)
+                #self.txtDocument.SetCurrentPos (self.txtDocument.GetCurrentPos() + col)
+
         return nr_clines > 0
 
 
