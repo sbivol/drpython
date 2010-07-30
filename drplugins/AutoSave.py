@@ -141,36 +141,38 @@ def Plugin(DrFrame):
 
     def OnDeActivate():
         #print "ondeactivate"
-        if not DrFrame.ignore_activate_app_event:
-            if DrFrame.AutoSave_AllowAutoSave:
-                #promptonsaveall = DrFrame.prefs.promptonsaveall
-                #DrFrame.prefs.promptonsaveall = False
-                checksyntaxonsave = DrFrame.prefs.checksyntaxonsave
-                DrFrame.prefs.checksyntaxonsave = False
-                oldpos = self.docPosition
-                needsetdocumento = False
-                x = 0
-                for document in self.txtDocumentArray:
-                    if self.txtDocumentArray[x].GetModify():
-                        if self.txtDocumentArray[x].filename:
-                            self.SaveFile(x)
-                            needsetdocumento = True
-                    x += 1
-                if needsetdocumento:
-                    self.setDocumentTo(oldpos)
+        if DrFrame.AutoSave_AllowAutoSave:
+            #promptonsaveall = DrFrame.prefs.promptonsaveall
+            #DrFrame.prefs.promptonsaveall = False
+            checksyntaxonsave = DrFrame.prefs.checksyntaxonsave
+            DrFrame.prefs.checksyntaxonsave = False
+            oldpos = self.docPosition
+            needsetdocumento = False
+            x = 0
+            for document in self.txtDocumentArray:
+                if self.txtDocumentArray[x].GetModify():
+                    if self.txtDocumentArray[x].filename:
+                        self.SaveFile(x)
+                        needsetdocumento = True
+                x += 1
+            if needsetdocumento:
+                self.setDocumentTo(oldpos)
 
-                #DrFrame.OnSaveAll(None)
-                #DrFrame.prefs.promptonsaveall = promptonsaveall
-                DrFrame.prefs.checksyntaxonsave = checksyntaxonsave
+            #DrFrame.OnSaveAll(None)
+            #DrFrame.prefs.promptonsaveall = promptonsaveall
+            DrFrame.prefs.checksyntaxonsave = checksyntaxonsave
 
     def OnMyActivate(event):
         #print self
         #print "act"
-        if event.GetActive():
-            #print "acta"
-            OnActivate()
-        else:
-            OnDeActivate()
+        if not DrFrame.ignore_activate_app_event:
+            DrFrame.ignore_activate_app_event = True
+            if event.GetActive():
+                #print "acta"
+                OnActivate()
+            else:
+                OnDeActivate()
+            DrFrame.ignore_activate_app_event = False
         event.Skip()
 
     def OnSwitchOffAutoSave (event):
