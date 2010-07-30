@@ -18,6 +18,7 @@ Version: 1.3.7:
   - sort fixed bug in replaceinfiles without prompt (sometimes endless loop caused drpython hang)
   - date, time (as in old norton command, total commander, krusader, gnome-commander, ....f5 date/time, f6 size
   - if nothing is found, the focus is again in the findtextctr.: 2 Advantages: 1) user can cancel the dialog with esc here 2) the user can immediatly change the find text
+  - correct wrong path (if delivered with filename)
 
 Version: 1.3.6:
   - fixed bug in replaceinfiles without prompt (sometimes endless loop caused drpython hang)

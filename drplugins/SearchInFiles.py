@@ -2007,7 +2007,12 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 findtext = self.cBoxSearchFor.GetValue().lower()
             for i in self.directories:
                 if os.path.exists(i):
-                    self.filelist += self.runDir(findtext, i, os.listdir(i), self.q, self.subdir, case)
+                    dirname = i
+                    if not os.path.isdir(i):
+                        dirname = os.path.dirname(i)
+                        self.grandparent.ShowMessage ('Not a dir, use %s now.' % dirname, "Note")
+                        self.cBoxDirectory.SetValue(dirname)
+                    self.filelist += self.runDir(findtext, dirname, os.listdir(dirname), self.q, self.subdir, case)
                 else:
                     self.grandparent.ShowMessage ('Directory %s does not exist.' % i, "Note")
                     self.should_append_history = False
