@@ -100,7 +100,7 @@ def Plugin(DrFrame):
                         current_mtime = int(os.stat(Document.filename).st_mtime)
                         #Check Stat Info:
                         if Document.mtime > -1:
-                            if current_mtime > Document.mtime:
+                            if current_mtime != Document.mtime:
                                 if Document.GetModify():
                                   ok =  DrFrame.Ask('"%s" has been modified by an outside source.\nThe file is changed also.\n\
                                                      Best to not reload, save to another filename and then compare it.\nWould you like to reload?',
