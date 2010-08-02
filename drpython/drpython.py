@@ -2449,7 +2449,7 @@ class DrFrame(wx.Frame):
         if self.Ask("This will reload the current file.\nAny changes will be lost.\nAre you sure you want to do this?", "DrPython"):
             if self.txtDocument.filename:
                 pos = self.txtDocument.GetCurrentPos()
-                self.OpenOrSwitchToFile(self.txtDocument.filename)
+                self.OpenFile(self.txtDocument.filename, False)
                 self.txtDocument.SetSelection(pos,pos) #with setcurrentpos, begin of document until cursor pos are selected otherwise
         event.Skip()
 
@@ -2459,7 +2459,7 @@ class DrFrame(wx.Frame):
                 if self.txtDocument.filename:
                     old = self.txtDocument.filename
                     filename = self.txtDocument.filename + ".bak"
-                    self.OpenOrSwitchToFile(filename, False)
+                    self.OpenFile(filename, False, False)
                     self.txtDocument.filename = old
                     self.txtDocument.OnModified(None)
         else:
