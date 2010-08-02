@@ -56,7 +56,8 @@
   - save (after saving it jumps to the beginning of line, instead of keeping current pos) annoying behaviour fixed
   - bug fixed (reload and load from backup) didn't really reload the files
   - removed complicated query in uncommentregion
-  - encoding error: display the position of the causing character (about)
+  - encoding error: display the position of the causing character (about) (if debugmodus is switched on)
+  - load plugin from index menu is now sorted
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

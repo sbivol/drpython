@@ -100,7 +100,27 @@ def DecodeTextWith(text, encoding):
         text = text.encode(encoding)
         return text
     except:
-        pass
+
+#***DRPYTHON TRACEBACK***
+      if wx.GetApp().debugmodus:
+          import sys, traceback
+          slist = traceback.format_tb(sys.exc_info()[2])
+          l = len(slist)
+          x = 0
+          rstring = ""
+          while x < l:
+            rstring = rstring + slist[x]
+            x = x + 1
+
+          errstring = str(sys.exc_info()[1])
+          findstring = "in position "
+          l = len (findstring)
+          pos=errstring.find(findstring)
+          posnumber = errstring[pos+l:errstring[pos:].find(':')+pos]
+          charpos = int (posnumber)
+          wx.MessageBox("pos: %d text(middle): ['%s']" % (charpos, text[charpos-10:charpos+10]), "Decode Text Error pos")
+#***END DRPYTHON TRACEBACK***
+      pass
 
     return None
 
@@ -131,7 +151,6 @@ def DecodeText(frame, text, encoding='<Default Encoding>'):
         if defaultencoding:
             etext = DecodeTextWith(text, frame.prefs.defaultencoding)
             if etext is None:
-                text = text.encode(encoding) #for better error detection
                 frame.ShowMessage('There was an error using the encoding "%s".' % (frame.prefs.defaultencoding), 'Decoding Error')
             else:
                 return etext

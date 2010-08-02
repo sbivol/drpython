@@ -198,15 +198,31 @@ class drPluginIndexMenu(wx.Menu):
         #/Franz
 
         x = 0
+        loadpluginsfromindexfiles = []
         for f in files:
             if f.find(".idx") > -1 and f != "default.idx":
                 index = os.path.join (self.parent.pluginsdirectory, f)
                 if not (index in self.loadedindexes):
                     if not os.path.splitext(os.path.basename(index))[0] in pluginstoload:
                         self.indexes.append(index)
-                        self.Append(self.ID_LOAD_PLUGIN_BASE + x, str(os.path.basename(f)))
-                        self.parent.Bind(wx.EVT_MENU, self.OnLoadPluginsFromIndex, id=self.ID_LOAD_PLUGIN_BASE+x)
+                        loadpluginsfromindexfiles.append(os.path.basename(f))
+                        #self.Append(self.ID_LOAD_PLUGIN_BASE + x, str(os.path.basename(f)))
+                        #self.parent.Bind(wx.EVT_MENU, self.OnLoadPluginsFromIndex, id=self.ID_LOAD_PLUGIN_BASE+x)
                         x = x + 1
+
+
+        #sort alphabetically (after self.indexes after loadpluginsfromindexfiles)
+        loadpluginsfromindexfiles, self.indexes = zip(*sorted(zip(loadpluginsfromindexfiles,self.indexes)))
+
+        loadpluginsfromindexfiles=list(loadpluginsfromindexfiles)
+        self.indexes=list(self.indexes)
+
+        x = 0
+        for f in loadpluginsfromindexfiles:
+            self.indexes.append(index)
+            self.Append(self.ID_LOAD_PLUGIN_BASE + x, str(f))
+            self.parent.Bind(wx.EVT_MENU, self.OnLoadPluginsFromIndex, id=self.ID_LOAD_PLUGIN_BASE+x)
+            x = x + 1
 
     def reloadMenu(self):
         mnuitems = self.GetMenuItems()
