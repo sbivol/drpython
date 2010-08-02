@@ -1854,11 +1854,11 @@ class DrFrame(wx.Frame):
                     else:
                         newtext += line[0:lc] + line[lc+ldocstring:]
                 else:
-                    if not ((not (prestyle == wx.stc.STC_P_COMMENTLINE) and not (prestyle == wx.stc.STC_P_COMMENTBLOCK))\
-                    and ((style == wx.stc.STC_P_COMMENTLINE) or (style == wx.stc.STC_P_COMMENTBLOCK))):
-                        newtext += line
-                    else:
-                        newtext += line[0:lc] + line[lc+ldocstring:]
+                    #if not ((not (prestyle == wx.stc.STC_P_COMMENTLINE) and not (prestyle == wx.stc.STC_P_COMMENTBLOCK))\
+                    #and ((style == wx.stc.STC_P_COMMENTLINE) or (style == wx.stc.STC_P_COMMENTBLOCK))):
+                    #    newtext += line
+                    #else:
+                    newtext += line[0:lc] + line[lc+ldocstring:]
             else:
                 newtext += line
             startline += 1
@@ -2928,7 +2928,7 @@ class DrFrame(wx.Frame):
                 self.txtDocument.SetText(oof)
                 self.txtDocument.SetEncoding(e)
             except:
-                self.ShowMessage('There was an error opening the document %s.' % (filename), 'Open Error')
+                self.ShowMessage('There was an error opening the document %s.' % filename, 'Open Error')
                 wx.EndBusyCursor()
                 self.OnClose(None)
                 return
@@ -4230,7 +4230,6 @@ def main():
     useredirecttofile = 1
 
     checkredirect = "--r"
-    singleinstancecheckeroption = "--r"
     if checkredirect in sys.argv:
         ind = sys.argv.index(checkredirect)
         del sys.argv[ind]

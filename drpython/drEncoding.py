@@ -131,6 +131,7 @@ def DecodeText(frame, text, encoding='<Default Encoding>'):
         if defaultencoding:
             etext = DecodeTextWith(text, frame.prefs.defaultencoding)
             if etext is None:
+                text = text.encode(encoding) #for better error detection
                 frame.ShowMessage('There was an error using the encoding "%s".' % (frame.prefs.defaultencoding), 'Decoding Error')
             else:
                 return etext
