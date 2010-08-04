@@ -1746,6 +1746,8 @@ class DrFrame(wx.Frame):
 
         #self.ignoreevents = True
         self.disableeventhandling = True
+        wx.GetApp().Unbind(wx.EVT_ACTIVATE_APP) # needed for wxpython 2.9, else deadobject error, because of delivering event
+        wx.GetApp().Unbind(wx.EVT_IDLE) # needed, else wx._core.PyDeadObjectError at the end
         if self.prefs.rememberwindowsizeandposition:
             wasMaximized = 0
             if self.IsMaximized(): #only to get the right values
@@ -4261,8 +4263,6 @@ def main():
                 except:
                     print "Error opening file %r" % f
     app.MainLoop()
-    app.Unbind(wx.EVT_ACTIVATE_APP) # needed for wxpython 2.9, else deadobject error, because of delivering event
-    app.Unbind(wx.EVT_IDLE) # needed, else wx._core.PyDeadObjectError at the end
     del app.instance
     debugmodus = app.debugmodus
     if debugmodus:
@@ -4270,5 +4270,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+
 
 
