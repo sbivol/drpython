@@ -161,6 +161,8 @@ def Plugin(DrFrame):
             #DrFrame.OnSaveAll(None)
             #DrFrame.prefs.promptonsaveall = promptonsaveall
             DrFrame.prefs.checksyntaxonsave = checksyntaxonsave
+        else:
+            print "DrFrame.AutoSave_AllowAutoSave"
 
     def OnMyActivate(event):
         #print self
@@ -173,6 +175,8 @@ def Plugin(DrFrame):
             else:
                 OnDeActivate()
             DrFrame.ignore_activate_app_event = False
+        else:
+            print "DrFrame.ignore_activate_app_event"
         event.Skip()
 
     def OnSwitchOffAutoSave (event):
