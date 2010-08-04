@@ -59,6 +59,7 @@
   - encoding error: display the position of the causing character (about) (if debugmodus is switched on)
   - load plugin from index menu is now sorted
   - earlier unbind of wx.app event handlers
+  - lesser undo steps in autoindent
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

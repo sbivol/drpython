@@ -93,6 +93,7 @@ class DrText(drSTC.DrStyledTextControl):
         self.Bind(wx.stc.EVT_STC_MARGINCLICK, self.OnMarginClick, id=id)
 
     def _autoindent(self):
+        self.BeginUndoAction()
         pos = self.GetCurrentPos()
 
         #Strip trailing whitespace first.
@@ -155,6 +156,7 @@ class DrText(drSTC.DrStyledTextControl):
         #Ensure proper keyboard navigation:
         self.CmdKeyExecute(wx.stc.STC_CMD_CHARLEFT)
         self.CmdKeyExecute(wx.stc.STC_CMD_CHARRIGHT)
+        self.EndUndoAction()
 
     def CheckIndentationFor(self, type):
         text = self.GetText()
