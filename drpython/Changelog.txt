@@ -60,6 +60,7 @@
   - load plugin from index menu is now sorted
   - earlier unbind of wx.app event handlers
   - lesser undo steps in autoindent
+  - small change in drscriptmenu, so other files can be called as scriptfiles
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

@@ -510,8 +510,12 @@ class drScriptMenu(drMenu):
                 "Error", wx.DefaultPosition, (550,300))
             return
 
-        ind = self.scripts.index(scriptfname)
-        scriptdescription = "'" + self.titles[ind] + "' (" + os.path.split(self.scripts[ind])[1] + ")"
+
+        if scriptfname in self.scripts:
+            ind = self.scripts.index(scriptfname)
+            scriptdescription = "'" + self.titles[ind] + "' (" + os.path.split(self.scripts[ind])[1] + ")"
+        else:
+            scriptdescription = " no description: script file: '%s%' not registered in DrPython Scripts"
         try:
             exec(code)
             self.lastscriptfname = scriptfname
