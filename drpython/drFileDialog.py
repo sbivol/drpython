@@ -887,8 +887,12 @@ class drFileDialog(wx.Dialog):
                 return
         if not self.IsASaveDialog:
             if not os.path.exists(filename):
-                self.parent.ShowMessage('"' + filename + '" does not exist.', 'Error')
-                return
+                if wx.MessageBox('"' + filename + '" does not exist.\Do you want to create it?',
+                    "Warning", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION) == wx.YES:
+                    f = file (filename, "w")
+                    f.close()
+                else:
+                    return
         if os.path.isdir(filename):
             self.cboFile.SetValue('')
             self.lstFiles.SetDirectoryTo(filename, self.wildcards[self.currentextension])

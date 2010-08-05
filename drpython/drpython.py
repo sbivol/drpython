@@ -2326,6 +2326,13 @@ class DrFrame(wx.Frame):
             filenames = map(lambda x: x.replace("\\", '/'), filenames)
 
             for fname in filenames:
+                if not os.path.exists(fname):
+                    if wx.MessageBox('"' + fname + '" does not exist.\Do you want to create it?',
+                        "Warning", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION) == wx.YES:
+                        f = file (fname, "w")
+                        f.close()
+                    else:
+                        continue
                 self.OpenOrSwitchToFile(fname, encoding=dlg.GetEncoding())
 
         dlg.Destroy()

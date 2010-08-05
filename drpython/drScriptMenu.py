@@ -515,7 +515,7 @@ class drScriptMenu(drMenu):
             ind = self.scripts.index(scriptfname)
             scriptdescription = "'" + self.titles[ind] + "' (" + os.path.split(self.scripts[ind])[1] + ")"
         else:
-            scriptdescription = " no description: script file: '%s%' not registered in DrPython Scripts"
+            scriptdescription = " no description: script file: '%s' not registered in DrPython Scripts" % scriptfname
         try:
             exec(code)
             self.lastscriptfname = scriptfname
