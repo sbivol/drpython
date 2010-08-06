@@ -63,6 +63,7 @@
   - small change in drscriptmenu, so other files can be called as scriptfiles
   - fixed small bug in drscriptmenu (messagebox)
   - filedialog => open: if file do not exist, ask to create it
+  - RunScript: replaced by better code: thanks BlackJack, from german python forum
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

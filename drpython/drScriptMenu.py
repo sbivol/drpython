@@ -487,42 +487,32 @@ class drScriptMenu(drMenu):
             scriptfname = os.path.join(self.parent.drscriptsdirectory, scriptfname)
         self.scriptfname = scriptfname
 
-        #scriptindex
-        f = open(scriptfname, 'r')
-        scripttext = f.read()
-        f.close()
-
-        if scripttext.find("DrFilename") > -1:
-            scripttext = scripttext.replace("DrFilename", "self.parent.txtDocument.filename")
-        if scripttext.find("DrScript") > -1:
-            scripttext = scripttext.replace("DrScript.", "self.parent.DrScript.")
-        if scripttext.find("DrDocument") > -1:
-            scripttext = scripttext.replace("DrDocument", "self.parent.txtDocument")
-        if scripttext.find("DrPrompt") > -1:
-            scripttext = scripttext.replace("DrPrompt", "self.parent.txtPrompt")
-        if scripttext.find("DrFrame") > -1:
-            scripttext = scripttext.replace("DrFrame", "self.parent")
-
-        try:
-            code = compile(scripttext + '\n', scriptfname, 'exec')
-        except:
-            drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling script."),
-                "Error", wx.DefaultPosition, (550,300))
-            return
-
-
+        #replaced by better code: thanks BlackJack, from german python forum
         if scriptfname in self.scripts:
             ind = self.scripts.index(scriptfname)
             scriptdescription = "'" + self.titles[ind] + "' (" + os.path.split(self.scripts[ind])[1] + ")"
         else:
             scriptdescription = " no description: script file: '%s' not registered in DrPython Scripts" % scriptfname
+
+        namespace = {
+            'DrFilename': self.parent.txtDocument.filename,
+            'DrScript': self.parent.DrScript,
+            'DrDocument': self.parent.txtDocument,
+            'DrPrompt': self.parent.txtPrompt,
+            'DrFrame': self.parent,
+            'self': self
+            }
+
         try:
-            exec(code)
+            with open(scriptfname) as script_file:
+                exec script_file in namespace
             self.lastscriptfname = scriptfname
             self.parent.SetStatusText("Executed Script: " + scriptdescription , 2)
-        except:
-            drScrolledMessageDialog.ShowMessage(self.parent, "Error running script: " + scriptdescription, "Error", wx.DefaultPosition, (550,300))
-            return
+        except Exception, error:
+            drScrolledMessageDialog.ShowMessage(self.parent, 'Error running script: ', 'Error: ' + str(error), wx.DefaultPosition, (550, 300))
+            if wx.MessageBox("Do you want to edit/correct that script '%s'?" % scriptfname, "DrPython", wx.YES_NO) == wx.YES:
+                self.parent.OpenOrSwitchToFile(scriptfname)
+
 
     def OnScript(self, event):
         scriptindex = event.GetId() - self.ID_SCRIPT_BASE
