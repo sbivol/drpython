@@ -425,7 +425,7 @@ class drFileDialog(wx.Dialog):
 
         self.cboEncoding = wx.ComboBox(self, self.ID_ENCODING, size=(250, -1), choices=encodings)
 
-        if not self.parent.PLATFORM_IS_WIN:
+        if 1: #not self.parent.PLATFORM_IS_WIN:
             self.chkShowHiddenFiles = wx.CheckBox(self, self.ID_SHOW_HIDDEN_FILES, '  Show Hidden Files  ')
 
         self.btnCancel = wx.Button(self, self.ID_CANCEL, "  &Cancel  ")
@@ -534,7 +534,7 @@ class drFileDialog(wx.Dialog):
         self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
         self.commandSizer.Add(self.btnDir, 0, wx.SHAPED)
 
-        if not self.parent.PLATFORM_IS_WIN:
+        if 1: #not self.parent.PLATFORM_IS_WIN:
             self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
             self.commandSizer.Add(self.chkShowHiddenFiles, 1, wx.SHAPED | wx.ALIGN_RIGHT)
         else:
@@ -606,7 +606,7 @@ class drFileDialog(wx.Dialog):
 
         self.Bind(wx.EVT_COMBOBOX, self.OnExtension, id=self.ID_EXTENSION)
 
-        if not self.parent.PLATFORM_IS_WIN:
+        if 1: #not self.parent.PLATFORM_IS_WIN:
             self.Bind(wx.EVT_CHECKBOX, self.OnShowHiddenFiles, id=self.ID_SHOW_HIDDEN_FILES)
 
         self.Bind(wx.EVT_LIST_ITEM_SELECTED, self.OnFileSelected, id=self.ID_LIST_FILES)

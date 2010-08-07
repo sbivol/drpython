@@ -64,6 +64,8 @@
   - fixed small bug in drscriptmenu (messagebox)
   - filedialog => open: if file do not exist, ask to create it
   - RunScript: replaced by better code: thanks BlackJack, from german python forum
+  - fixed bug in drNotebook (promptarray out of index)
+  - enable in drfiledialog in windows show the hidden files
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
