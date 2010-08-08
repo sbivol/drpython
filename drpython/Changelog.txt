@@ -68,9 +68,9 @@
   - enable in drfiledialog in windows show the hidden files
   - traceback, when load plugin from index manuall or save it to default.idx, if currently no other plugin is installed or loaded (thanks for bug report, Blackjack)
   - with needs a future import for python 2.5 (bug report and fix by Blackjack, thanks)
-  - Problem with AutoComp (FindAndComplete) (hopefully fixed)
+  - Problem with AutoComp (FindAndComplete) (hopefully fixed, thanks for reporting, BlackJack)
   - changed redirect option from --r0 to --r
-  - fixed no sort issue in findandcomplete show
+  - fixed no sort issue in findandcomplete show (hint from BlackJack)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
