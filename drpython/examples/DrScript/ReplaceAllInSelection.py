@@ -3,6 +3,8 @@
 #By Daniel Pozmanter
 #Released under the GPL
 
+import wx
+
 target = ""
 newtext = ""
 d = wx.TextEntryDialog(DrFrame, "Replace What?:", "Replace All In Selection", "")

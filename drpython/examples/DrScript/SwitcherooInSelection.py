@@ -4,6 +4,8 @@
 #By Daniel Pozmanter
 #Released under the GPL
 
+import wx
+
 target = ""
 newtext = ""
 d = wx.TextEntryDialog(DrFrame, "Switch What?:", "Switch All In Selection", "")

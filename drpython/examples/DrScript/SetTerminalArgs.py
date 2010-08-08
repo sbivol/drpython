@@ -5,6 +5,7 @@
 #By Daniel Pozmanter
 #Released under the GPL
 
+import wx
 import os
 
 pathtoterminal = "/usr/bin/X11/rxvt"
