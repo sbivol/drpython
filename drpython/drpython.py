@@ -125,7 +125,7 @@ class DrFrame(wx.Frame):
                                       "Creating Directory!", wx.ICON_INFORMATION)
                         os.makedirs(self.preferencesdirectory)
                     del sys.argv[x]
-                    x -= 1
+                    break
                 x += 1
 
         self.InitializeConstants()
@@ -525,31 +525,6 @@ class DrFrame(wx.Frame):
 
         self.txtPrompt.SetupPrefsPrompt()
 
-        #Arguments To Program
-        if len(sys.argv) > 1:
-            f = sys.argv[1]
-            if self.PLATFORM_IS_WIN:
-                f = f.replace("\\", "/")
-            if not os.path.exists(f):
-                if self.Ask('"' + f + '" Does not exist.  Create?', 'File Does Not Exist'):
-                    try:
-                        fobj = file(f, 'wb')
-                        fobj.close()
-                    except:
-                        self.ShowMessage('Error Creating "' + f + '"')
-            if os.path.exists(f):
-                self.OpenOrSwitchToFile(f)
-                self.txtDocument.OnModified(None)
-                x = 2
-                l = len(sys.argv)
-                while x < l:
-                    f = sys.argv[x]
-                    if self.PLATFORM_IS_WIN:
-                        f = f.replace("\\", "/")
-                    self.OpenOrSwitchToFile(f)
-                    self.txtDocument.OnModified(None)
-                    x = x + 1
-
         #Load SourceBrowser:
         if self.prefs.sourcebrowserisvisible:
             wx.CallAfter (self.ShowSourceBrowser)
@@ -560,6 +535,20 @@ class DrFrame(wx.Frame):
         self.Bind(wx.EVT_CLOSE, self.OnCloseW)
 
         self.LoadPlugins()
+
+        #Filenames to open from the commandline
+        for f in sys.argv[1:]:
+            if not os.path.exists(f):
+                if self.Ask('"' + f + '" Does not exist.  Create?', 'File Does Not Exist'):
+                    try:
+                        fh = file(f, 'wb')
+                        fh.close()
+                    except:
+                        self.ShowMessage('Error Creating "' + f + '"')
+                        continue
+                else:
+                  continue
+            self.OpenOrSwitchToFile(f)
         self.txtDocument.SetFocus()
 
     def Append_Menu(self, menu, id, s, LaunchesDialog = False, AmpersandAt = -1, absolutelabel=''):
@@ -3126,6 +3115,7 @@ class DrFrame(wx.Frame):
     def OpenOrSwitchToFile(self, filename, editRecentFiles=True, encoding='<Default Encoding>', force=False):
         filename = filename.replace("\\", "/")
         alreadyopen = self.GetAlreadyOpen()
+        filename = os.path.abspath(filename)
         if filename.lower() in alreadyopen:
             self.setDocumentTo(alreadyopen.index(filename.lower()))
         else:
@@ -4196,18 +4186,12 @@ class DrApp(wx.App):
                 #at this time, there is no frame
                 openfiletmp = os.path.join(os.path.expanduser('~'), "openfile.tmp")
                 f = open(openfiletmp, 'w')
-                print len(sys.argv), sys.argv
-                filename = f.write(sys.argv[1])
+                filename = f.write(sys.argv[-1])
                 f.close()
                 del self.instance
                 sys.exit(1)
                 #wx.MessageBox("Another instance is running", "ERROR")
                 return False
-            else:
-                answer = wx.MessageBox("If you want to open that file with Drpython please start DrPython regulary before.\
-                               \nDo you want to continue?\n(no is recommended) ", "DrPython Info", wx.YES_NO|wx.NO_DEFAULT)
-                if answer != wx.YES:
-                    return False
 
         frame = self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
 
@@ -4238,15 +4222,13 @@ def main():
     #    print i
     useredirecttofile = 1
 
-    checkredirect = "--r"
+    checkredirect = "--r0"
     if checkredirect in sys.argv:
         ind = sys.argv.index(checkredirect)
         del sys.argv[ind]
+        useredirecttofile = 0
 
-    if len(sys.argv) > 1:
-        if sys.argv[1].find('--r0') == 0:
-            useredirecttofile = 0
-            del sys.argv[1]
+    useredirecttofile = 0
     if useredirecttofile:
         sys.stdout = SysOutListener()
         sys.stderr = SysErrListener()
@@ -4261,14 +4243,7 @@ def main():
     #6 / 0        #test for syserr
     # load files from command line parameters
     #print "hallo"#test print
-    if len(sys.argv) > 1:
-        app.frame.OpenOrSwitchToFile(sys.argv[1])
-        if len(sys.argv) > 2:
-            for f in sys.argv[2:]:
-                try:
-                    app.frame.OpenOrSwitchToFile(f)
-                except:
-                    print "Error opening file %r" % f
+
     app.MainLoop()
     del app.instance
     debugmodus = app.debugmodus

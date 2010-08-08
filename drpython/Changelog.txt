@@ -67,6 +67,8 @@
   - fixed bug in drNotebook (promptarray out of index)
   - enable in drfiledialog in windows show the hidden files
   - traceback, when load plugin from index manuall or save it to default.idx, if currently no other plugin is installed or loaded (thanks for bug report, Blackjack)
+  - with needs a future import for python 2.5 (bug report and fix by Blackjack, thanks)
+
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
@@ -122,6 +124,7 @@
   - goto class/block/def start: if the cursor was at the end of the file, it caused an endless loop (drpython freezed)
   - reworked run script
   - scriptmenu: replaced DrScript by DrScript. (otherwise some script code was not working properly)
+  - changed, fixed and simplified command line args handling
 </Release>
 <Release Number=3.11.1>
   - add notes from the next release here.

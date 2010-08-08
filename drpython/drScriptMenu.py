@@ -22,6 +22,8 @@
 
 #drScript Menu
 
+from __future__ import with_statement #for python 2.5, thanks BlackJack for the report
+
 import os.path
 import wx
 import drFileDialog
