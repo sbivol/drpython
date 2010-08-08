@@ -212,7 +212,9 @@ class drPluginIndexMenu(wx.Menu):
 
 
         #sort alphabetically (after self.indexes after loadpluginsfromindexfiles)
-        loadpluginsfromindexfiles, self.indexes = zip(*sorted(zip(loadpluginsfromindexfiles,self.indexes)))
+        #only if they are not empty
+        if self.indexes and loadpluginsfromindexfiles:
+            loadpluginsfromindexfiles, self.indexes = zip(*sorted(zip(loadpluginsfromindexfiles,self.indexes)))
 
         loadpluginsfromindexfiles=list(loadpluginsfromindexfiles)
         self.indexes=list(self.indexes)

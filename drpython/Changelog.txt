@@ -66,6 +66,7 @@
   - RunScript: replaced by better code: thanks BlackJack, from german python forum
   - fixed bug in drNotebook (promptarray out of index)
   - enable in drfiledialog in windows show the hidden files
+  - traceback, when load plugin from index manuall or save it to default.idx, if currently no other plugin is installed or loaded (thanks for bug report, Blackjack)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
