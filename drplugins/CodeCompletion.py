@@ -379,9 +379,9 @@ def Plugin(DrFrame):
     except:
         DrFrame.CodeCompletionLoadFlag = 1
 
-        DrFrame.AddKeyEvent(CheckKey, wx.WXK_UP)
-        DrFrame.AddKeyEvent(CheckKey, wx.WXK_DOWN)
-        DrFrame.AddKeyEvent(CheckKey, wx.WXK_RETURN)
+        #DrFrame.AddKeyEvent(CheckKey, wx.WXK_UP)
+        #DrFrame.AddKeyEvent(CheckKey, wx.WXK_DOWN)
+        #DrFrame.AddKeyEvent(CheckKey, wx.WXK_RETURN)
         DrFrame.AddKeyEvent(OnAutoComplete, ord('.'))
         DrFrame.AddKeyEvent(OnAutoCompleteRestore, wx.WXK_SPACE,Control=1)
         DrFrame.AddKeyEvent(OnCallTip, ord('('), Shift=1)
