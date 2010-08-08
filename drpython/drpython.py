@@ -551,6 +551,10 @@ class DrFrame(wx.Frame):
             self.OpenOrSwitchToFile(f)
         self.txtDocument.SetFocus()
 
+        self.AddKeyEvent(self.CheckKey, wx.WXK_UP)
+        self.AddKeyEvent(self.CheckKey, wx.WXK_DOWN)
+        self.AddKeyEvent(self.CheckKey, wx.WXK_RETURN) #needed for AutoComp like FindAndComplete
+
     def Append_Menu(self, menu, id, s, LaunchesDialog = False, AmpersandAt = -1, absolutelabel=''):
         label = s
         item = wx.MenuItem(menu, id, label, label)
@@ -635,6 +639,12 @@ class DrFrame(wx.Frame):
 
     def checkiffileisPython(self, filename):
         return self.refiletypeispy.search(filename) is not None
+
+    def CheckKey(self,event):
+        if self.GetActiveSTC().AutoCompActive():
+            event.Skip()
+            return 1
+        return 0
 
     def CheckSyntax(self, docnumber=-1):
         if docnumber == -1:
@@ -2009,7 +2019,7 @@ class DrFrame(wx.Frame):
                     t = i + preresult.start() + 1
                     #If t == pos, then you do not want to stop
                     #at the character.
-                    if t < pos:
+                    if t <= pos:
                         i = t
 
         #Find Non Whitespace Characters.
@@ -2047,6 +2057,7 @@ class DrFrame(wx.Frame):
                 e_i = e_i + 1
 
         r = findandcompleteregex.findall(sorted_text)
+        r.sort()
 
         results = ""
         tr = []
@@ -4222,13 +4233,12 @@ def main():
     #    print i
     useredirecttofile = 1
 
-    checkredirect = "--r0"
+    checkredirect = "--r"
     if checkredirect in sys.argv:
         ind = sys.argv.index(checkredirect)
         del sys.argv[ind]
         useredirecttofile = 0
 
-    useredirecttofile = 0
     if useredirecttofile:
         sys.stdout = SysOutListener()
         sys.stderr = SysErrListener()
@@ -4236,7 +4246,7 @@ def main():
     if os.path.exists(firsterr_file):
         os.remove (firsterr_file)
         ShowErrAndRemoveErrFile(False)
-    if useredirecttofile:
+    if useredirecttofile: #assign again, else after DrApp it
         sys.stdout = SysOutListener()
         sys.stderr = SysErrListener()
     #print "test" #test for sysout
