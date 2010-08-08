@@ -272,34 +272,34 @@ def Plugin(DrFrame):
                     x = x + 1
 
             filenames = drPrefsFile.ExtractPreferenceFromText(text, "Files").rstrip().split('\n')
-            if len(sys.argv) > 1:
-                cmdlineactivedoc = None
-                # Add Files from command line.  Let's not forget those!
-                testfilenames = {}
-                for fidx in xrange(0,len(filenames)):
-                    testfilename = filenames[fidx].strip().replace('\\','/').lower()
-                    # Store document position of session files...
-                    testfilenames[testfilename]=fidx
-                cmdlinefiles=[]
-                # When commandline filenames are specified, we assume the last file is
-                # the document we want active.  The following loop will check to see
-                # if the document(s) specified in the command line are in the session,
-                # and remember the active position.  Documents not in the session will
-                # be loaded after the session files, and the active document will be
-                # set appropriately.
-                cmdlineactivedoc=None
-                for clidx in xrange(1,len(sys.argv)):
-                    cmdfile = sys.argv[clidx].strip().replace("\\","/")
-                    if os.path.exists(cmdfile):
-                        comparetosessionfile = cmdfile.lower()
-                        if testfilenames.has_key(comparetosessionfile):
-                            cmdlineactivedoc=testfilenames[comparetosessionfile]
-                        else:
-                            cmdlinefiles.append(cmdfile)
-                            cmdlineactivedoc = -1
+            #~ if len(sys.argv) > 1:
+                #~ cmdlineactivedoc = None
+                #~ # Add Files from command line.  Let's not forget those!
+                #~ testfilenames = {}
+                #~ for fidx in xrange(0,len(filenames)):
+                    #~ testfilename = filenames[fidx].strip().replace('\\','/').lower()
+                    #~ # Store document position of session files...
+                    #~ testfilenames[testfilename]=fidx
+                #~ cmdlinefiles=[]
+                #~ # When commandline filenames are specified, we assume the last file is
+                #~ # the document we want active.  The following loop will check to see
+                #~ # if the document(s) specified in the command line are in the session,
+                #~ # and remember the active position.  Documents not in the session will
+                #~ # be loaded after the session files, and the active document will be
+                #~ # set appropriately.
+                #~ cmdlineactivedoc=None
+                #~ for clidx in xrange(1,len(sys.argv)):
+                    #~ cmdfile = sys.argv[clidx].strip().replace("\\","/")
+                    #~ if os.path.exists(cmdfile):
+                        #~ comparetosessionfile = cmdfile.lower()
+                        #~ if testfilenames.has_key(comparetosessionfile):
+                            #~ cmdlineactivedoc=testfilenames[comparetosessionfile]
+                        #~ else:
+                            #~ cmdlinefiles.append(cmdfile)
+                            #~ cmdlineactivedoc = -1
 
-                filenames = filenames + cmdlinefiles
-                # /Add Files from command line.
+                #~ filenames = filenames + cmdlinefiles
+                #~ # /Add Files from command line.
 
             if ignoreAuto or DrFrame.SessionsLight_Pref_AutoSaveFilesRecentsessions:
 
@@ -350,14 +350,14 @@ def Plugin(DrFrame):
                     DrFrame.ShowMessage("No File in Session: " + sessionfile, "Sessions")
                     ActiveDocument = 0
 
-                if len(sys.argv) > 1:
+                #~ if len(sys.argv) > 1:
 
-                    if cmdlineactivedoc==-1:
-                        ActiveDocument = len(filenames)-1
-                    elif cmdlineactivedoc==None:
-                        ActiveDocument = drPrefsFile.GetPrefFromText(0, text, "Active.Document", True)
-                    else:
-                        ActiveDocument = cmdlineactivedoc
+                    #~ if cmdlineactivedoc==-1:
+                        #~ ActiveDocument = len(filenames)-1
+                    #~ elif cmdlineactivedoc==None:
+                        #~ ActiveDocument = drPrefsFile.GetPrefFromText(0, text, "Active.Document", True)
+                    #~ else:
+                        #~ ActiveDocument = cmdlineactivedoc
                 if ActiveDocument >= len(DrFrame.txtDocumentArray) or ActiveDocument < 0:
                     ActiveDocument = 0
                 try:
@@ -623,10 +623,10 @@ def Plugin(DrFrame):
             f = file(prefslast, 'r')
             text = f.read()
             f.close()
-            #LoadSession(text, False)
+            LoadSession(text, False)
             #since 2.9.0, direct (immediatly) call of LoadSession isn't working anymore
             #wx.FutureCall(500, LoadSession,text, False)
-            wx.CallAfter(LoadSession,text, False)
+            #wx.CallAfter(LoadSession,text, False)
         else:
             LoadSession(DrFrame.SessionsLight_PrefsDir + "/Default.dsf", False)
 
