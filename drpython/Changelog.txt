@@ -71,6 +71,8 @@
   - Problem with AutoComp (FindAndComplete) (hopefully fixed, thanks for reporting, BlackJack)
   - changed redirect option from --r0 to --r
   - fixed no sort issue in findandcomplete show (hint from BlackJack)
+  - added minimal help, when called with --help
+  - central version number
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

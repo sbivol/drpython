@@ -39,7 +39,6 @@
 #
 #   Replaced all rstrip('\n') with rstrip(), thanks Christof Ecker: (drpython.py and DrPrefs.py).
 #
-#   Version: 3.11.3
 
 #franz: stat is not used
 import sys, os, shutil, re, string, traceback
@@ -74,6 +73,7 @@ from drMenu import drMenu
 import pydoc
 import tempfile
 import time
+import drVersion
 
 logdir = os.path.expanduser("~").replace("\\", "/")
 if sys.platform == "win32":
@@ -4227,11 +4227,25 @@ class DrApp(wx.App):
             self.frame.OnActivate()
         event.Skip()
 
+def print_help():
+    print "DrPython - " + drVersion.DRPY_VER
+    print "usage: drpython [arguments] [files... ]"
+    print ""
+    print "arguments:"
+    print "--s: open as single instance"
+    print "--r: redirect to stdout"
+    print "--preferencespath: choose an alternative preferencesdirectory"
+
 def main():
     #print len (sys.argv)
     #for i in sys.argv:
     #    print i
     useredirecttofile = 1
+
+    checkhelp = "--help"
+    if checkhelp in sys.argv:
+        print_help()
+        sys.exit(1)
 
     checkredirect = "--r"
     if checkredirect in sys.argv:
