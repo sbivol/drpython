@@ -623,8 +623,8 @@ class drPromptNotebook(drNotebook):
             if event is not None:
                 event.Skip()
             return
-        if oldselection < l:
-            if len(self.grandparent.txtPromptArray) > oldselection:
+        if self.oldselection < l:
+            if len(self.grandparent.txtPromptArray) > self.oldselection:
                 if self.grandparent.txtPromptArray[self.oldselection].pid > -1:
                     self.SetPageImage(self.oldselection, 1)
                 else:
