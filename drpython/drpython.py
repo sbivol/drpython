@@ -1498,9 +1498,9 @@ class DrFrame(wx.Frame):
             else:
                 self.setDocumentTo(self.docPosition, 1)
             #11/24:
-            if oldpos > self.docPosition:
-                if self.txtDocument.Finder:
-                    self.txtDocument.Finder.Copy(oldfinder)
+            #if oldpos > self.docPosition:
+            if self.txtDocument.Finder:
+                self.txtDocument.Finder.Copy(oldfinder)
         else:
             #Clear the current document:
             self.txtDocument.SetText("")
