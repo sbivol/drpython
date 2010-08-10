@@ -90,6 +90,7 @@ class DrText(drSTC.DrStyledTextControl):
             self.Bind(wx.EVT_LEFT_UP, self.OnPositionChanged)
         self.Bind(wx.EVT_UPDATE_UI,  self.OnUpdateUI, id=id)
         self.Bind(wx.EVT_KEY_DOWN, self.OnKeyDown)
+        self.Bind(wx.EVT_CHAR, self.OnChar)
         self.Bind(wx.stc.EVT_STC_MARGINCLICK, self.OnMarginClick, id=id)
 
     def _autoindent(self):
@@ -193,6 +194,79 @@ class DrText(drSTC.DrStyledTextControl):
         if self.filename:
             return os.path.split(self.filename)[1]
         return "Untitled " + str(self.untitlednumber)
+
+    def OnChar (self, event):
+        self.grandparent.currentevent = event
+        self.grandparent.PPost(self.grandparent.EVT_DRPY_DRTEXT_ONCHAR_START)
+        event.Skip()
+
+    def OnKeyDown(self, event):
+        self.grandparent.currentevent = event
+        self.grandparent.PPost(self.grandparent.EVT_DRPY_DRTEXT_ONKEY_DOWN_START)
+        if event.GetKeyCode() == wx.stc.wx.WXK_NUMPAD_ENTER:
+            result = wx.stc.wx.WXK_NUMPAD_ENTER
+            self.CmdKeyExecute(wx.stc.STC_CMD_NEWLINE)
+        else:
+            result = self.grandparent.RunShortcuts(event, self, self.DisableShortcuts)
+        if result > -1:
+            if (result == wx.stc.STC_CMD_NEWLINE or result == wx.stc.wx.WXK_NUMPAD_ENTER) and (self.grandparent.prefs.docautoindent):
+                self._autoindent()
+            if result == wx.stc.STC_CMD_TAB:
+                #Check Indentation for trailing spaces
+                pos = self.GetCurrentPos()
+
+                linenumber = self.LineFromPosition(pos)
+                lpos = pos - self.PositionFromLine(linenumber) - 1
+
+                #Only at the end of a line.
+                end = self.GetLineEndPosition(linenumber)
+                if pos != end:
+                    return
+
+                ltext = self.GetLine(linenumber).rstrip(self.GetEndOfLineCharacter())
+
+                #only proceed if the text up to this point is whitespace.
+                if self.renonwhitespace.search(ltext[:lpos]) is not None:
+                    return
+
+                #Get the position of where the full indentation ends:
+                lnws = len(ltext.rstrip())
+                fiendsat = lnws + (ltext[lnws:].count(self.addchar) * len(self.addchar))
+
+                #Get the diff betwixt this and the current pos:
+                difftwixt = len(ltext) - fiendsat
+
+                if difftwixt > 0:
+                    #Check to make sure you are just looking at spaces:
+                    target = ltext[fiendsat:]
+                    for a in target:
+                        if a != ' ':
+                            return
+
+                    #Remove the extra spaces
+                    self.SetTargetStart(pos - difftwixt)
+                    self.SetTargetEnd(pos)
+                    self.ReplaceTarget('')
+                    #/Check Indentation for trailing spaces
+            elif result == wx.stc.STC_CMD_DELETEBACK:
+                #if self.indentationtype == -1:
+                if self.indentationtype == -1 and self.grandparent.prefs.docuseintellibackspace[self.filetype]:
+                    pos = self.GetCurrentPos() - 1
+                    if chr(self.GetCharAt(pos)) == ' ':
+                        x = 0
+                        l = self.grandparent.prefs.doctabwidth[self.filetype]
+                        while x < l:
+                            c = chr(self.GetCharAt(pos))
+                            if c == ' ':
+                                self.CmdKeyExecute(wx.stc.STC_CMD_DELETEBACK)
+                            else:
+                                x = l
+                            x += 1
+                            pos = pos - 1
+                    else:
+                        event.Skip()
+                else:
+                    event.Skip()
 
     def OnModified(self, event):
         if self.grandparent.disableeventhandling:
@@ -339,68 +413,6 @@ class DrText(drSTC.DrStyledTextControl):
                 self.BraceHighlight(braceAtCaret, braceOpposite)
         event.Skip()
 
-    def OnKeyDown(self, event):
-        result = self.grandparent.RunShortcuts(event, self, self.DisableShortcuts)
-        if result > -1:
-            if (result == wx.stc.STC_CMD_NEWLINE) and (self.grandparent.prefs.docautoindent):
-                self._autoindent()
-            if result == wx.stc.STC_CMD_TAB:
-                #Check Indentation for trailing spaces
-                pos = self.GetCurrentPos()
-
-                linenumber = self.LineFromPosition(pos)
-                lpos = pos - self.PositionFromLine(linenumber) - 1
-
-                #Only at the end of a line.
-                end = self.GetLineEndPosition(linenumber)
-                if pos != end:
-                    return
-
-                ltext = self.GetLine(linenumber).rstrip(self.GetEndOfLineCharacter())
-
-                #only proceed if the text up to this point is whitespace.
-                if self.renonwhitespace.search(ltext[:lpos]) is not None:
-                    return
-
-                #Get the position of where the full indentation ends:
-                lnws = len(ltext.rstrip())
-                fiendsat = lnws + (ltext[lnws:].count(self.addchar) * len(self.addchar))
-
-                #Get the diff betwixt this and the current pos:
-                difftwixt = len(ltext) - fiendsat
-
-                if difftwixt > 0:
-                    #Check to make sure you are just looking at spaces:
-                    target = ltext[fiendsat:]
-                    for a in target:
-                        if a != ' ':
-                            return
-
-                    #Remove the extra spaces
-                    self.SetTargetStart(pos - difftwixt)
-                    self.SetTargetEnd(pos)
-                    self.ReplaceTarget('')
-                    #/Check Indentation for trailing spaces
-            elif result == wx.stc.STC_CMD_DELETEBACK:
-                #if self.indentationtype == -1:
-                if self.indentationtype == -1 and self.grandparent.prefs.docuseintellibackspace[self.filetype]:
-                    pos = self.GetCurrentPos() - 1
-                    if chr(self.GetCharAt(pos)) == ' ':
-                        x = 0
-                        l = self.grandparent.prefs.doctabwidth[self.filetype]
-                        while x < l:
-                            c = chr(self.GetCharAt(pos))
-                            if c == ' ':
-                                self.CmdKeyExecute(wx.stc.STC_CMD_DELETEBACK)
-                            else:
-                                x = l
-                            x += 1
-                            pos = pos - 1
-                    else:
-                        event.Skip()
-                else:
-                    event.Skip()
-
     def OnMarginClick(self, event):
         # fold and unfold as needed
         if event.GetMargin() == 2:
@@ -420,6 +432,11 @@ class DrText(drSTC.DrStyledTextControl):
             self.indentationstring = "->MIXED"
         elif self.indentationtype == -1:
             self.indentationstring = "->SPACES"
+
+    def SetText (self, text):
+        self.grandparent.PPost(self.grandparent.EVT_DRPY_SETTEXT_START)
+        super(DrText, self).SetText(text)
+        self.grandparent.PPost(self.grandparent.EVT_DRPY_SETTEXT_END)
 
     def SetupLineNumbersMargin(self):
         if self.grandparent.prefs.docshowlinenumbers:

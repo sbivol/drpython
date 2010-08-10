@@ -28,8 +28,6 @@
 
 import wx, wx.html, wx.lib.stattext
 import sys, string
-from drpython import DRPY_VER
-
 
 class drStaticLink(wx.Panel):
 
@@ -187,7 +185,7 @@ Python Platform: %s''' % (wx.VERSION_STRING, wxplatform, version, sys.platform)
 
 class drAboutDialog(wx.Dialog):
 
-    def __init__(self, parent):
+    def __init__(self, parent, app_version):
         wx.Dialog.__init__(self, parent, -1, ("About DrPython"), wx.DefaultPosition, (500, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
@@ -200,7 +198,7 @@ class drAboutDialog(wx.Dialog):
 
         self.btnClose = wx.Button(self, 101, "&Close")
 
-        stext = wx.lib.stattext.GenStaticText(self, -1, 'DrPython - ' + DRPY_VER)
+        stext = wx.lib.stattext.GenStaticText(self, -1, 'DrPython - ' + app_version)
         stext.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
@@ -230,7 +228,7 @@ class drAboutDialog(wx.Dialog):
     def OnbtnClose(self, event):
         self.EndModal(0)
 
-def Show(parent):
-    d = drAboutDialog(parent)
+def Show(parent, app_version):
+    d = drAboutDialog(parent, app_version)
     d.ShowModal()
     d.Destroy()

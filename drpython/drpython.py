@@ -2832,7 +2832,7 @@ class DrFrame(wx.Frame):
 
     def OnViewAbout(self, event):
         import drAboutDialog
-        drAboutDialog.Show(self)
+        drAboutDialog.Show(self, DRPY_VER)
 
     def OnViewHelp(self, event):
         self.ViewURLInBrowser(self.programdirectory + "/documentation/help.html")

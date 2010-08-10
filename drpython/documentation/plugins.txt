@@ -416,6 +416,18 @@ EVT_DRPY_NEW_PROMPT
 EVT_DRPY_PROMPT_GOTO
   (Posted when a line in the prompt output is double clicked (can be evaluated for goto).
 
+EVT_DRPY_SETTEXT_START
+  (Posted at the start of DrText.SetText).
+
+EVT_DRPY_SETTEXT_END
+  (Posted at the end of DrText.SetText).
+
+EVT_DRPY_DRTEXT_ONKEY_DOWN_START
+  (Posted at the start of DrText.OnKeyDown).
+
+EVT_DRPY_DRTEXT_ONCHAR_START
+  (Posted at the end of DrText.OnKeyDown).
+
 Usage is as below:
 
 .. code-block:: Python

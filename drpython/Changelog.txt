@@ -73,7 +73,12 @@
   - fixed no sort issue in findandcomplete show (hint from BlackJack)
   - added minimal help, when called with --help
   - central version number in one file
-  - (added some drpython events (for the documents using stc control(
+  - added some drpython events (for the documents using stc control
+      (EVT_DRPY_SETTEXT_START, EVT_DRPY_SETTEXT_END, EVT_DRPY_DRTEXT_ONKEY_DOWN_START, EVT_DRPY_DRTEXT_ONCHAR_START)
+  - DrText EVT_CHAR: with eventhandler, DRPY_Event can be used
+  - DrText EVT_KEY_DOWN: with eventhandler, DRPY_Event can be used
+  - DrText: SetText (is derived from stc), 2 (before and after) DRPY Events can be used
+  - Versionstring is now again in drpython.py (only once in drpython source), passed to drAboutDialog
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
