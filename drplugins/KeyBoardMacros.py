@@ -116,7 +116,6 @@ class LoadMacroSelectiondlg(wx.Dialog):
         self.EndModal(0)
 
 #this function should be in Plugin, its only because of wanting to use lambda functions
-
 def OnMacroDisplayName(DrFrame, event):
     #DrFrame=wx.GetApp().GetTopWindow()
     if DrFrame.KeyBoardMacros_CurrentMacroName == '':
