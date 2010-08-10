@@ -213,6 +213,13 @@ def Plugin(DrFrame):
         SwitchToPositionMarker(entry)
         #print DrFrame.PositionMarker_CurPosListPtr
 
+    def OnSavePositionMarks():
+        #print "OnSavePositionMarks"
+        SavePosListCurrentFile(DrFrame)
+
+    def OnRestorePositionMarks():
+        #print "OnRestorePositionMarks"
+        RestorePosListCurrentFile(DrFrame)
 
     ID_SETPOSITIONMARKER = DrFrame.GetNewId()
     ID_GOTONEXTPOSITIONMARKER = DrFrame.GetNewId()
@@ -255,4 +262,6 @@ def Plugin(DrFrame):
 
     DrFrame.PositionMarker_CurPosListPtr = 1
     DrFrame.PositionMarker_GeneratePosListPositionMarkList = list()
+    DrFrame.PBind(DrFrame.EVT_DRPY_SETTEXT_START, OnSavePositionMarks)
+    DrFrame.PBind(DrFrame.EVT_DRPY_SETTEXT_END, OnRestorePositionMarks)
 

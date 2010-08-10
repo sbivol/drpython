@@ -310,10 +310,12 @@ def Plugin(DrFrame):
                     docpositions = drPrefsFile.ExtractPreferenceFromText(text, "Document.Positions").rstrip().split('\n')
                     dpositions = []
 
+                    cur_f_pointer = 0
                     for i in range(len(filenames)):
                         if os.path.exists(filenames[i]):
-                            fnames.append(filenames[i])
-                            dpositions.append(docpositions[i])
+                            fnames.append(filenames[cur_f_pointer])
+                            dpositions.append(docpositions[cur_f_pointer])
+                            cur_f_pointer += 1
                         else:
                             ActiveDocument -= 1
                             DrFrame.ShowMessage("File does not exist: " + filenames[i], "Sessions")
@@ -428,6 +430,7 @@ def Plugin(DrFrame):
             DrFrame.SessionsLight_recentsessions = []
             DestroyRecentSessionMenu()
             CreateRecentSessionMenu()
+            WriteRecentSessions()
 
     def OnCloseAutoSave(event):
         """This is called on exiting DrPython."""
