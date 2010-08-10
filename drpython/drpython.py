@@ -73,7 +73,8 @@ from drMenu import drMenu
 import pydoc
 import tempfile
 import time
-import drVersion
+
+DRPY_VER = "3.11.3"
 
 logdir = os.path.expanduser("~").replace("\\", "/")
 if sys.platform == "win32":
@@ -291,6 +292,13 @@ class DrFrame(wx.Frame):
         self.EVT_DRPY_NEW = 7
         self.EVT_DRPY_NEW_PROMPT = 8
         self.EVT_DRPY_PROMPT_GOTO = 9
+        self.EVT_DRPY_SETTEXT_START = 10
+        self.EVT_DRPY_SETTEXT_END = 11
+        self.EVT_DRPY_DRTEXT_ONKEY_DOWN_START = 12
+        self.EVT_DRPY_DRTEXT_ONCHAR_START = 13
+
+
+
 
         #Plugin Arrays:
 
@@ -4228,7 +4236,7 @@ class DrApp(wx.App):
         event.Skip()
 
 def print_help():
-    print "DrPython - " + drVersion.DRPY_VER
+    print "DrPython - " + DRPY_VER
     print "usage: drpython [arguments] [files... ]"
     print ""
     print "arguments:"

@@ -26,9 +26,10 @@
 #  replaced all occurences of 'wx.StaticText' with 'wx.lib.stattext.GenStaticText'
 #  because wx.StaticText displayed some lines truncated when wxPython is run with wxGTK
 
-import drVersion
 import wx, wx.html, wx.lib.stattext
 import sys, string
+from drpython import DRPY_VER
+
 
 class drStaticLink(wx.Panel):
 
@@ -199,7 +200,7 @@ class drAboutDialog(wx.Dialog):
 
         self.btnClose = wx.Button(self, 101, "&Close")
 
-        stext = wx.lib.stattext.GenStaticText(self, -1, 'DrPython - ' + drVersion.DRPY_VER)
+        stext = wx.lib.stattext.GenStaticText(self, -1, 'DrPython - ' + DRPY_VER)
         stext.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)

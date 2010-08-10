@@ -72,7 +72,8 @@
   - changed redirect option from --r0 to --r
   - fixed no sort issue in findandcomplete show (hint from BlackJack)
   - added minimal help, when called with --help
-  - central version number
+  - central version number in one file
+  - (added some drpython events (for the documents using stc control(
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
