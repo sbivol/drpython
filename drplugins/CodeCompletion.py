@@ -122,7 +122,7 @@ import sys, re, os.path, inspect
 reword = re.compile('(\w+\.)*\w+\Z', re.I | re.M)
 
 reas = re.compile('[a-zA-Z.]*\s* as \s*[a-zA-Z.]*', re.M)
-reassignments = re.compile('[a-zA-Z.]*\s*=\s*[a-zA-Z.]*', re.M)
+reassignments = re.compile('[a-zA-Z.]*\s*=\s*[a-zA-Z."]*', re.M)
 
 def _isastring(text):
     text = text.strip()
@@ -161,7 +161,7 @@ Franz Steinhaeusler and Dan Kruger for bug fixes and improvements.'''
 def GetAlias(stc, word):
     #First, find interesting lines to look at:
     text = stc.GetText()
-
+    #print "word:", word, "text:", text
     p = word.find('.')
     if p > -1:
         wword = word[:p]
@@ -207,24 +207,26 @@ def GetMembers(word, filename='', prepend=''):
             exec(compile("import " + word, filename, 'exec'))
         except:
             pass
-        exec(compile("members = dir(" + word + ")", filename, 'exec'))
+        if word:
+            exec(compile("members = dir(" + word + ")", filename, 'exec'))
+        #else no valid results
     except:
         return ''
 
-
-    #
-
+    #print "members = dir(" + word + ")"
 
     if not prepend:
         prepend = word
-    members.sort()
+    #members.sort()
+    members = [members[i] for i in xrange(len(members)) if members[i] not in members[:i]] #unique
+    members.sort(key=lambda entry: entry[0].lower())
     members.reverse()
 
     results = ''
-
     for m in members:
-        results = prepend + '.' + m + ' ' + results
-
+        #results = prepend + '.' + m + ' ' + results
+        results = m + ' ' + results
+    #print results
     return results.rstrip()
 
 def GetWordOfInterest(stc, AutoComplete=False):
@@ -258,7 +260,6 @@ def GetWordOfInterest(stc, AutoComplete=False):
     else:
         start = i + result.start()
     word = text[start:pos]
-
     if AutoComplete:
         return word, GetAlias(stc, word)
     return GetAlias(stc, word)
@@ -319,11 +320,14 @@ def Plugin(DrFrame):
             #This crashes wxPython resp. drPython
             return
         if Restore==True:
-            oldword=word
             p=word.rfind('.')
             if p:
+                begpos = len (word) - p - 1
                 word=word[:p]
-                wordalias = word
+                p=wordalias.rfind('.')
+                wordalias = wordalias[:p]
+            else:
+                return
         if wordalias != word:
             results = GetMembers(wordalias, prepend=word)
         else:
@@ -333,11 +337,11 @@ def Plugin(DrFrame):
         if stc.CallTipActive():
             stc.CallTipCancel()
 
-        if Restore==True:
-            stc.AutoCompShow(len(oldword), results)
-        else:
-            stc.AutoCompShow(len(word), results)
         stc.AutoCompSetIgnoreCase(True)
+        if Restore==True:
+            stc.AutoCompShow(begpos, results)
+        else:
+            stc.AutoCompShow(-1, results)
 
 
 
