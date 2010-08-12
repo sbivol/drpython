@@ -77,10 +77,11 @@ def OnHelp(DrFrame):
 def Plugin(DrFrame):
 
     def OnAppIdle(event):
+        #print "on appidle"
         #print DrFrame.AppIdle_counter, DrFrame, wx.GetApp()
         if DrFrame.AppIdle_AllowAppIdle:
           #if not DrFrame.AppIdle_ignoreevent:
-          if 0:
+          if 1:
               DrFrame.AppIdle_counter += 1
               if DrFrame.AppIdle_counter % 6 == 0:
                   #print "myappidle"
@@ -98,12 +99,13 @@ def Plugin(DrFrame):
                   ## end possibility 2
 
                   if DrFrame.Positiontestcounter != len(DrFrame.PositionMarker_GeneratePosListPositionMarkList):
-                      DrFrame.AppIdle_ignoreevent = True
-                      oldpositiontestcounter = DrFrame.Positiontestcounter
-                      DrFrame.Positiontestcounter = len(DrFrame.PositionMarker_GeneratePosListPositionMarkList)
-                      #wx.MessageBox("Length changed from %d to %d" % (oldpositiontestcounter,
-                      #    len(DrFrame.PositionMarker_GeneratePosListPositionMarkList)), "Attention Posititionmarker")
-                      DrFrame.AppIdle_ignoreevent = False #avoid blocking this with messageboxes
+                        DrFrame.AppIdle_ignoreevent = True
+                        oldpositiontestcounter = DrFrame.Positiontestcounter
+                        DrFrame.Positiontestcounter = len(DrFrame.PositionMarker_GeneratePosListPositionMarkList)
+                        if DrFrame.Positiontestcounter == 0:
+                            wx.MessageBox("Length changed from %d to %d" % (oldpositiontestcounter,
+                                len(DrFrame.PositionMarker_GeneratePosListPositionMarkList)), "Attention Posititionmarker")
+                        DrFrame.AppIdle_ignoreevent = False #avoid blocking this with messageboxes
 
         DrFrame.AppIdle_OnIdle(event)
         event.Skip()
