@@ -1,2 +1,11 @@
+Version 0.3.0:
+  12 Aug 2010 update by Franz Steinhaeusler:
+  Version: 0.3.0 (Franz Steinhaeusler)
+  complete rewrite: large parts of code are taken from Cody Precord's Editra
+  thanks
+  Experimental AutoCompManager (shows a listbox, which is sortable)
+  it is a long plugin, but I want to keep it in one single file, as all other plugins
+  anyway it is the only longer plugin
+
 Version 0.2.2:
   07.04.2007: update for wxPython 2.8 and DrPython 1.65.
