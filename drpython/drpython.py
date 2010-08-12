@@ -1370,7 +1370,7 @@ class DrFrame(wx.Frame):
                 self.ShowMessage("'drscript.shortcuts.dat' (%d Entries) and 'drscript.dat' (%d Entries) file are out of sync." % (shortcutslen, namelen),
                                   "DrScript Shortcuts Error")
 
-    def OnActivate(self):
+    def OnActivate(self, event):
         if self.prefs.docautoreload:
             x = 0
             for Document in self.txtDocumentArray:
@@ -1389,6 +1389,13 @@ class DrFrame(wx.Frame):
                                     Document.mtime = current_mtime
                 x += 1
         self.txtDocument.SetFocus()
+
+    def OnDeActivate(self, event):
+        if self.txtDocument.AutoCompActive():
+           self.txtDocument.AutoCompCancel()
+        if self.txtDocument.CallTipActive():
+           self.txtDocument.CallTipCancel()
+        event.Skip()
 
     def OnCheckIndentation(self, event):
         wx.BeginBusyCursor()
@@ -4232,7 +4239,9 @@ class DrApp(wx.App):
 
     def OnActivate(self, event):
         if event.GetActive():
-            self.frame.OnActivate()
+            self.frame.OnActivate(event)
+        else:
+            self.frame.OnDeActivate(event)
         event.Skip()
 
 def print_help():

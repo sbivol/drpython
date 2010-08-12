@@ -80,6 +80,8 @@
   - DrText: SetText (is derived from stc), 2 (before and after) DRPY Events can be used
   - Versionstring is now again in drpython.py (only once in drpython source), passed to drAboutDialog
   - corrected bug with finder: sometimes, after closing a document, the finder (the findstring, ...) was lost, fixed
+  - called new event function (EVT_ACTIVATE_APP) on deactivate
+  - used EVT_ACTIVATE_APP for AutoCompCancel CallTipCancel, if they were open at this time
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
