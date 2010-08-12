@@ -49,7 +49,8 @@ def OnAbout(DrFrame):
     drScrolledMessageDialog.ShowMessage(DrFrame, AboutString, "About")
 
 def OnHelp(DrFrame):
-    drScrolledMessageDialog.ShowMessage(DrFrame, "CTags", "Help")
+    drScrolledMessageDialog.ShowMessage(DrFrame, "CTags\n\nYou can scan manually for example:\n \
+/usr/bin/ctags -R -N --sort=yes /usr/local/include <ctags location dir>", "Help")
 
 def OnPreferences(DrFrame):
     d = CTagsPrefsDialog(DrFrame, -1)
@@ -297,7 +298,8 @@ def Plugin(DrFrame):
 
     def OnRefreshTagFile (self):
 
-        answer = wx.MessageBox("Refresh CTags File takes longer time!", "Refresh CTags File?", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
+        answer = wx.MessageBox("Refresh CTags File takes longer time!\n\nYou can scan manually for example:\n \
+/usr/bin/ctags -R -N --sort=yes /usr/local/include <ctags location dir>", "Refresh CTags File?", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
         if answer == wx.OK:
 
             old_dir = os.getcwd()
@@ -307,7 +309,10 @@ def Plugin(DrFrame):
             #create new and load again
             DrFrame.SetStatusText ("Refreshing CTags File", 2)
             if os.path.exists (DrFrame.CTags_CTagsExeLocation):
-                os.system("%s -R -N --links=no --sort=yes" % DrFrame.CTags_CTagsExeLocation)
+                print "%s -R -N --sort=yes /usr/local/include %s" % (DrFrame.CTags_CTagsExeLocation, DrFrame.CTags_CTagsLocation)
+                #os.system("%s -R -N --sort=yes /usr/local/include %s" % (DrFrame.CTags_CTagsExeLocation, npath))
+                os.system("%s -R -N --sort=yes %s" % (DrFrame.CTags_CTagsExeLocation, npath))
+                #ctags -R -N --sort=yes /usr/local/include ~/workspace
             else:
                 DrFrame.ShowMessage("Exe File %s does not exist\nPlease check Preferences" % DrFrame.CTags_CTagsExeLocation, "CTags Error Refreshing")
 
@@ -367,4 +372,4 @@ def Plugin(DrFrame):
         ctagsmenu.Append(ID_REFRESHTAGFILE, DrFrame.GetPluginMenuLabel('CTags', 'Refresh Tag File', 'Refresh Tag File'))
 
         DrFrame.searchmenu.AppendSeparator()
-        DrFrame.searchmenu.AppendMenu(DrFrame.GetNewId(), "CTags", ctagsmenu)
+        DrFrame.searchmenu.AppendMenu(DrFrame.GetNewId(), "&CTags", ctagsmenu)
