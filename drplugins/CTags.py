@@ -73,6 +73,7 @@ class CTagsPrefsDialog(wx.Dialog):
 
         self.txtCtagsExeLocation = wx.TextCtrl(self, self.ID_CTAGSEXE, self.parent.CTags_CTagsExeLocation)
         self.txtCtagsLocation = wx.TextCtrl(self, self.ID_CTAGS, self.parent.CTags_CTagsLocation)
+        self.txtCtagsSecondDir = wx.TextCtrl(self, self.ID_CTAGS, self.parent.CTags_CTagsSecondDir)
 
         self.btnClose = wx.Button(self, self.ID_CLOSE, "   &Close   ")
 
@@ -86,6 +87,9 @@ class CTagsPrefsDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "CTags Location:"), 1, wx.SHAPED)
         self.theSizer.Add(self.txtCtagsLocation, 1, wx.GROW)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "CTags Second Dir:"), 1, wx.SHAPED)
+        self.theSizer.Add(self.txtCtagsSecondDir, 1, wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
         self.SetAutoLayout(True)
         self.SetSizer(self.theSizer)
@@ -96,12 +100,14 @@ class CTagsPrefsDialog(wx.Dialog):
 
         self.parent.CTags_CTagsExeLocation = self.txtCtagsExeLocation.GetValue()
         self.parent.CTags_CTagsLocation = self.txtCtagsLocation.GetValue()
+        self.parent.CTags_CTagsSecondDir = self.txtCtagsSecondDir.GetValue()
 
         preffile = self.parent.pluginspreferencesdirectory + "/CTags.preferences.dat"
         f = file(preffile, 'w')
 
         f.write("<ctags.CTagsExeLocation>" + self.parent.CTags_CTagsExeLocation + "</ctags.CTagsExeLocation>\n")
         f.write("<ctags.CTagsLocation>" + self.parent.CTags_CTagsLocation + "</ctags.CTagsLocation>\n")
+        f.write("<ctags.CTagsSecondDir>" + self.parent.CTags_CTagsSecondDir + "</ctags.CTagsSecondDir>\n")
 
         f.close()
         if self.GetParent().prefs.enablefeedback:
@@ -309,9 +315,10 @@ def Plugin(DrFrame):
             #create new and load again
             DrFrame.SetStatusText ("Refreshing CTags File", 2)
             if os.path.exists (DrFrame.CTags_CTagsExeLocation):
-                print "%s -R -N --sort=yes /usr/local/include %s" % (DrFrame.CTags_CTagsExeLocation, DrFrame.CTags_CTagsLocation)
+                command = "%s -R -N --sort=yes %s %s" % (DrFrame.CTags_CTagsExeLocation, DrFrame.CTags_CTagsSecondDir, npath)
+                #print command
                 #os.system("%s -R -N --sort=yes /usr/local/include %s" % (DrFrame.CTags_CTagsExeLocation, npath))
-                os.system("%s -R -N --sort=yes %s" % (DrFrame.CTags_CTagsExeLocation, npath))
+                os.system(command)
                 #ctags -R -N --sort=yes /usr/local/include ~/workspace
             else:
                 DrFrame.ShowMessage("Exe File %s does not exist\nPlease check Preferences" % DrFrame.CTags_CTagsExeLocation, "CTags Error Refreshing")
@@ -329,6 +336,7 @@ def Plugin(DrFrame):
 
     DrFrame.CTags_CTagsExeLocation = ''
     DrFrame.CTags_CTagsLocation = ''
+    DrFrame.CTags_CTagsSecondDir = ''
     DrFrame.CTags_LastPos = []
     for i in range (MAX_HIST - 1):
         DrFrame.CTags_LastPos.append ([])
@@ -340,6 +348,8 @@ def Plugin(DrFrame):
 
         DrFrame.CTags_CTagsExeLocation = drPrefsFile.GetPrefFromText(DrFrame.CTags_CTagsExeLocation, text, "ctags.CTagsExeLocation", False)
         DrFrame.CTags_CTagsLocation = drPrefsFile.GetPrefFromText(DrFrame.CTags_CTagsLocation, text, "ctags.CTagsLocation", False)
+        DrFrame.CTags_CTagsSecondDir = drPrefsFile.GetPrefFromText(DrFrame.CTags_CTagsSecondDir, text, "ctags.CTagsSecondDir", False)
+        #print DrFrame.CTags_CTagsSecondDir
 
         DrFrame.CTags_Readed = False
 
