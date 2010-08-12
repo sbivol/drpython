@@ -83,7 +83,7 @@ def Plugin(DrFrame):
 
     self = DrFrame
 
-    def OnActivate():
+    def OnActivate(event):
         #print "activate"
         if self.prefs.docautoreload and DrFrame.AutoSave_AllowAutoSave:
             x = 0
@@ -139,7 +139,7 @@ def Plugin(DrFrame):
                 ##i.SetFocus()
                 #break
 
-    def OnDeActivate():
+    def OnDeActivate(event):
         #print "ondeactivate"
         if DrFrame.AutoSave_AllowAutoSave:
             #promptonsaveall = DrFrame.prefs.promptonsaveall
@@ -161,8 +161,9 @@ def Plugin(DrFrame):
             #DrFrame.OnSaveAll(None)
             #DrFrame.prefs.promptonsaveall = promptonsaveall
             DrFrame.prefs.checksyntaxonsave = checksyntaxonsave
-        else:
-            print "DrFrame.AutoSave_AllowAutoSave"
+        #else:
+        #    print "DrFrame.AutoSave_AllowAutoSave is not set"
+        DrFrame.OnDeActivate(event)
 
     def OnMyActivate(event):
         #print self
@@ -171,9 +172,9 @@ def Plugin(DrFrame):
             DrFrame.ignore_activate_app_event = True
             if event.GetActive():
                 #print "acta"
-                OnActivate()
+                OnActivate(event)
             else:
-                OnDeActivate()
+                OnDeActivate(event)
             DrFrame.ignore_activate_app_event = False
         else:
             print "DrFrame.ignore_activate_app_event"
