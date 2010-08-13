@@ -43,7 +43,7 @@ def Plugin(DrFrame):
 
     DrFrame.OrigStatusText = DrFrame.SetStatusText
     DrFrame.SetStatusText = MySetStatusText
-
+    DrFrame.SetStatusWidths([-0, -12, -10, -10])
     #change, so they do not conflict with assigned shortcuts
     #DrFrame.menuBar.SetMenuLabel(0, "File")
     #DrFrame.menuBar.SetMenuLabel(2, "Search")
