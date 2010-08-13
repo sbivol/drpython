@@ -32,6 +32,11 @@ def Plugin(DrFrame):
                 #text = text + " encoding: " + DrFrame.txtDocument.GetEncoding()
                 text = text + " '" + DrFrame.txtDocument.GetEncoding() + "'"
 
+                if "SessionsLight" in DrFrame.LoadedPlugins:
+                    #text += " Session:"
+                    text += " '" + os.path.splitext(os.path.basename(DrFrame.SessionsLight_CurrentSession))[0] + "'"
+                    #print os.path.splitext(os.path.basename(DrFrame.SessionsLight_CurrentSession))[0]
+
         #super(type(DrFrame), DrFrame).SetStatusText(text, col)
         #print text, col
         DrFrame.OrigStatusText (text, col)
