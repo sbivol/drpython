@@ -1286,10 +1286,13 @@ def GetCommandStr(DrFrame, forcalltip=False):
                     #print "exit"
                     break
             else:
-                break
+                if not line[curr_pos] in ["_"]:
+                    break
 
     if curr_pos == -1:
         curr_pos = 0
+    else:
+        curr_pos += 1
 
     cmd = line[curr_pos:end_pos]
     #print cmd
