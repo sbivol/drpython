@@ -1445,6 +1445,8 @@ def ShowAutoCompOpt(DrFrame, command):
             #todo: mit punkt aufgerufen abfragen (auf -1, weil punkt noch nicht da ist)
             #print "pos", pos, pos1
             self.AutoCompSetIgnoreCase(True)
+            self.AutoCompSetCancelAtStart(False) #so annoying disapearing of the autocomp list will be avoided
+            
             #self.AutoCompShow(pos - self.WordStartPosition(pos, True), lst)
             self.AutoCompShow(pos - pos1 - 1, lst)
 
