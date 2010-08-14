@@ -1338,7 +1338,13 @@ def _GetCompletionInfo(DrFrame, command, calltip=False):
             sys.path.pop(0)
 
         if calltip:
-            return cmpl.get_completions(command + '(', '', calltip)
+            #return cmpl.get_completions(command + '(', '', calltip)
+            cmpls = cmpl.get_completions(command + '(', '', calltip)
+            if not cmpls:
+                DrFrame.SetStatusText("No Calltip found", 3) #so the user knows, he had called the function, but nothing was sound
+            else:
+                DrFrame.SetStatusText("", 3) #clear possible former entry
+            return cmpls
         else:
             # Get Auto-completion List
             #print "completer2a"
@@ -1375,6 +1381,10 @@ def _GetCompletionInfo(DrFrame, command, calltip=False):
 
 #                sigs = [ sig['word'].rstrip('(.') for sig in complst ]
             sigs.sort(lambda x, y: cmp(x.Name.upper(), y.Name.upper()))
+            if not sigs:
+                DrFrame.SetStatusText("No Code Completion found", 3)
+            else:
+                DrFrame.SetStatusText("", 3)
             return sigs
             #print "completer2d"
 
@@ -1382,8 +1392,10 @@ def _GetCompletionInfo(DrFrame, command, calltip=False):
         dbg("[pycomp][err] _GetCompletionInfo: %s, %s" % \
                   (sys.exc_info()[0], sys.exc_info()[1]))
         if calltip:
+            DrFrame.SetStatusText("No Calltip found", 3)
             return u""
         else:
+            DrFrame.SetStatusText("No Code Completion found", 3)
             return []
 
 
@@ -1446,7 +1458,7 @@ def ShowAutoCompOpt(DrFrame, command):
             #print "pos", pos, pos1
             self.AutoCompSetIgnoreCase(True)
             self.AutoCompSetCancelAtStart(False) #so annoying disapearing of the autocomp list will be avoided
-            
+
             #self.AutoCompShow(pos - self.WordStartPosition(pos, True), lst)
             self.AutoCompShow(pos - pos1 - 1, lst)
 
