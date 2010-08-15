@@ -409,9 +409,11 @@ def Plugin(DrFrame):
     DrFrame.KeyBoardMacros_macro_events_collected = []
     DrFrame.KeyBoardMacros_MacroDir = DrFrame.pluginsdatdirectory + "/macros"
     DrFrame.KeyBoardMacros_Recording = False
-    DrFrame.KeyBoardMacros_CurrentMacroName = ""
     DrFrame.KeyBoardMacros_FileSignature = "# Keyboard Macro File"
     DrFrame.KeyboardMacrosLoadLastPointer = 0
+
+    #maybe a litte confusing, why 2 variables (DrFrame.KeyBoardMacros_CurrentMacroName): here is only the file (it can be loaded as textfile without loaded as macro)
+    DrFrame.KeyBoardMacros_CurrentMacroName = ""
     DrFrame.KeyBoardMacros_macrofilename = ""
 
     if os.path.exists(DrFrame.pluginspreferencesdirectory + "/keyboardmacros.preferences.dat"):
