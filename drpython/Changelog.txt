@@ -82,6 +82,8 @@
   - corrected bug with finder: sometimes, after closing a document, the finder (the findstring, ...) was lost, fixed
   - called new event function (EVT_ACTIVATE_APP) on deactivate
   - used EVT_ACTIVATE_APP for AutoCompCancel CallTipCancel, if they were open at this time
+  - changed: classbrower: only python files, ignore all other (anyway senseless results for example in txt files,
+      else no other classbrowser (for example c++) is supported (yet)
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

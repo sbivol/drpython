@@ -54,7 +54,7 @@ class drTree(wx.TreeCtrl):
 
         style = self.grandparent.prefs.sourcebrowserstyle
         yarrr = convertStyleStringToWXFontArray(style)
-        
+
         if self.grandparent.prefs.sourcebrowseruseimages==1:
             imagesize = (16,16)
 
@@ -94,14 +94,14 @@ class drTree(wx.TreeCtrl):
 
         self.Bind(wx.EVT_TREE_ITEM_ACTIVATED,  self.OnItemActivated, id=id)
         self.Bind(wx.EVT_TREE_ITEM_RIGHT_CLICK,  self.OnItemActivated, id=id)
-        
+
         self.Bind(wx.EVT_TREE_ITEM_EXPANDED, self.OnExpandedCollapse, id=id)
         self.Bind(wx.EVT_TREE_ITEM_COLLAPSED, self.OnExpandedCollapse, id=id)
 
     def OnExpandedCollapse(self,event):
         event.Skip()
         #AB: it is necesserary to do something to refresh scroll bars
-        
+
     def OnCompareItems(self, item1, item2):
         #Overriding Base, Return -1 for <, 0 for ==, +1 for >
         t1 = self.GetItemText(item1).lower()
@@ -208,11 +208,16 @@ class drSourceBrowserPanel(wx.Panel):
         #AB end
 
     def Browse(self):
+
         #Submitted Patch:  Christian Daven
         self.classtree.Freeze()
         #/Submitted Patch:  Christian Daven
 
         self.classtree.DeleteAllItems()
+
+        if self.parent.txtDocument.filetype != 0: # no python file
+            self.classtree.Thaw()
+            return 1 #without sense; destroys class tree font format?
 
         self.root = self.classtree.AddRoot("")
 
