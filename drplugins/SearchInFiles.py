@@ -42,7 +42,7 @@
 #Modifications by Franz Steinhaeusler for version 1.1.8, until 12.10.2004
 
 #Modifications by Franz Steinhaeusler for version 1.1.9, until 12.10.2004
-#Modifications by Franz Steinhaeusler for versione 1.1.9.1, until 14.10.2004
+#Modifications by Franz Steinhaeusler for version 1.1.9.1, until 14.10.2004
 #Modifications by Franz Steinhaeusler for version 1.1.9.2, until 15.10.2004
 #Modifications by Franz Steinhaeusler for version 1.2.0, until 16.10.2004
 #Modifications by Franz Steinhaeusler for version 1.2.1, until 17.10.2004
@@ -60,6 +60,7 @@
 #patch from Master_Jaf for searching currently open files; thanks.
 #Modifications by Franz Steinhaeusler for version 1.3.3, 08.04.2007
 #Modifications by Franz Steinhaeusler for version 1.3.4, 19.02.2008
+#Modifications by Franz Steinhaeusler for version 1.3.7, until 15.08.2010
 
 #for Changes please see Changelog.txt
 
@@ -880,11 +881,8 @@ class ViewStc(wx.stc.StyledTextCtrl):
                                 if self.panel.NewFindString != "":
                                     self.parent.Destroy()
                             else:
-                                print "yes1"
                                 if event.GetKeyCode() in [ord ('>'),ord('<')]:
-                                    print "yes2"
                                     if event.ControlDown():
-                                        print "yes3"
                                         back = False
                                         if event.ShiftDown():
                                             back = True
