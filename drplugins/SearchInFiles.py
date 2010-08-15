@@ -42,7 +42,7 @@
 #Modifications by Franz Steinhaeusler for version 1.1.8, until 12.10.2004
 
 #Modifications by Franz Steinhaeusler for version 1.1.9, until 12.10.2004
-#Modifications by Franz Steinhaeusler for version 1.1.9.1, until 14.10.2004
+#Modifications by Franz Steinhaeusler for versione 1.1.9.1, until 14.10.2004
 #Modifications by Franz Steinhaeusler for version 1.1.9.2, until 15.10.2004
 #Modifications by Franz Steinhaeusler for version 1.2.0, until 16.10.2004
 #Modifications by Franz Steinhaeusler for version 1.2.1, until 17.10.2004
@@ -839,7 +839,7 @@ class ViewStc(wx.stc.StyledTextCtrl):
                 if event.GetKeyCode() == wx.WXK_RETURN:
                     self.OnActivate(None)
                 else:
-                    if event.GetKeyCode() == ord ("E"):
+                    if event.GetKeyCode() in [ord ("e"), ord ("E")]:
 
                         if self.filtered:
                             self.filtered = False
@@ -880,6 +880,16 @@ class ViewStc(wx.stc.StyledTextCtrl):
                                 if self.panel.NewFindString != "":
                                     self.parent.Destroy()
                             else:
+                                print "yes1"
+                                if event.GetKeyCode() in [ord ('>'),ord('<')]:
+                                    print "yes2"
+                                    if event.ControlDown():
+                                        print "yes3"
+                                        back = False
+                                        if event.ShiftDown():
+                                            back = True
+                                    if not self.filtered:
+                                        self.DoLookForwardBackward(back)
                                 event.Skip()
 
     def OnActivate(self, event):
@@ -896,6 +906,59 @@ class ViewStc(wx.stc.StyledTextCtrl):
             return 0
         line = int (line[0:line.find (':')])
         return line
+
+    def MarkNewText(self, findpos, findtext):
+        endpos = findpos + len(findtext)
+        self.GotoPos(findpos)
+        self.SetSelectionStart(findpos)
+        self.SetSelectionEnd(endpos)
+        self.EnsureCaretVisible()
+
+    def findnext (self):
+        findtext = self.GetSelectedText()
+        findpos = self.FindText(self.GetCurrentPos(), self.GetTextLength(), findtext, 0)
+        if findpos != -1:
+            self.MarkNewText(findpos, findtext)
+
+    def findprevious (self):
+        findtext = self.GetSelectedText()
+        findpos = self.FindText(self.GetCurrentPos()-1, 0, findtext, 0)
+        if findpos != -1:
+            self.MarkNewText(findpos, findtext)
+
+    def DoLookForwardBackward(self, back):
+        x, y = self.GetSelection()
+
+        if x == y:
+            #nothing selected
+            gcp = self.GetCurrentPos()
+            st = 0
+            end = 0
+            #is there any word under cursor?
+            #if not, look until one is found
+            while st == end:
+                st = self.WordStartPosition(gcp, 1)
+                end = self.WordEndPosition(gcp, 1)
+                if back:
+                    gcp -= 1
+                    if gcp <= 0:
+                        break
+                else:
+                    gcp += 1
+                    if gcp >= self.GetTextLength():
+                        break
+
+            if st != end:
+                #word found
+                self.SetSelection(st, end)
+
+        else:
+            #take the current selection
+            if back:
+                self.findprevious()
+            else:
+                self.findnext()
+
 
 class OnViewDlg(wx.Dialog):
     def __init__(self, parent, id, title, size, style, fname, index):
@@ -1036,6 +1099,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.ID_CHK_REGEX = 1010
         self.ID_CREATERE = 1011
         self.ID_DETAIL = 1012
+        self.ID_CHK_FILENAME_SEARCH = 1013
         self.ID_POPUP_FIND = 1020
         self.ID_RESULTS = 1030
         self.ID_CBOXSEARCHFOR = 1040
@@ -1125,6 +1189,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         if IsReplace:
             self.chkPromptOnReplace  = MyCheckBox(self, -1, "Prompt on Replace")
             self.chkPromptOnReplace.SetValue(grandparent.SEARCHINFILESPREFSpromptonreplace)
+        self.chkFilenameSearch = MyCheckBox(self, self.ID_CHK_FILENAME_SEARCH, "File&name Search")
         self.btnDetail = wx.Button(self, self.ID_DETAIL, "&Detail", size = (90, -1))
         self.btnSelect = wx.Button(self, self.ID_SELECT, "Selec&t", size = (90, -1))
         if IsReplace:
@@ -1139,6 +1204,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
             self.chkRegularExpression.SetValue(grandparent.SEARCHINFILESPREFSregularexpression)
             self.btnCreateRE.Enable(grandparent.SEARCHINFILESPREFSregularexpression)
+            self.chkFilenameSearch.Enable(0)
         else:
             self.chkRegularExpression.SetValue(grandparent.SEARCHINFILESPREFSregularexpression)
             self.btnCreateRE.Enable(grandparent.SEARCHINFILESPREFSregularexpression)
@@ -1266,14 +1332,17 @@ class drFindReplaceInFilesPanel(wx.Panel):
         commandSizer.Add((0, 5), 0, wx.ALL, 0)
 
         commandSizer.Add(self.chkRegularExpression, 0, wx.ALL, 0)
-        commandSizer.Add((0, 15), 0, wx.ALL, 0)
+        commandSizer.Add((0, 5), 0, wx.ALL, 0)
         commandSizer.Add(self.chkMatchCase, 0, wx.ALL, 0)
         commandSizer.Add((0, 5), 0, wx.ALL, 0)
         commandSizer.Add(self.chkSubDirectories, 0, wx.ALL, 0)
         if IsReplace:
             commandSizer.Add((0, 5), 0, wx.ALL, 0)
             commandSizer.Add(self.chkPromptOnReplace, 0, wx.ALL, 0)
+        commandSizer.Add((0, 5), 0, wx.ALL, 0)
+        commandSizer.Add(self.chkFilenameSearch, 0, wx.ALL, 0)
         commandSizer.Add((0, 15), 0, wx.ALL, 0)
+
         commandSizer.Add(self.btnDetail, 0, wx.ALL, 0)
         commandSizer.Add((0, 15), 0, wx.ALL, 0)
         commandSizer.Add(self.btnSelect, 0, wx.ALL, 0)
@@ -1338,6 +1407,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.Bind(wx.EVT_LIST_ITEM_ACTIVATED,  self.OnActivateItem, id=self.ID_RESULTS)
 
         self.Bind(wx.EVT_CHECKBOX,  self.OnCheckRegularExpression, id=self.ID_CHK_REGEX)
+        self.Bind(wx.EVT_CHECKBOX,  self.OnCheckFileSearch, id=self.ID_CHK_FILENAME_SEARCH)
 
         self.Bind(wx.EVT_BUTTON,  self.OnbtnPopUpFind, id=self.ID_POPUP_FIND)
         self.Bind(wx.EVT_IDLE,  self.OnIdle)
@@ -1500,14 +1570,17 @@ class drFindReplaceInFilesPanel(wx.Panel):
             self.popupID1 = wx.NewId()
             self.popupID2 = wx.NewId()
             self.popupID3 = wx.NewId()
+            self.popupID4= wx.NewId()
             self.Bind(wx.EVT_MENU, self.OnPopupSelect, id = self.popupID1)
             self.Bind(wx.EVT_MENU, self.OnPopupDetail, id = self.popupID2)
             self.Bind(wx.EVT_MENU, self.OnPopupCopyCurrentFilename, id = self.popupID3)
+            self.Bind(wx.EVT_MENU, self.OnPopupDeleteCurrentFile, id = self.popupID4)
 
         menu = wx.Menu()
         menu.Append(self.popupID1, "Select")
         menu.Append(self.popupID2, "Detail")
         menu.Append(self.popupID3, "Copy Current Filename")
+        menu.Append(self.popupID4, "Delete Current File")
         #changed 1.32
         lx, ly = self.listctrlresults.GetPosition()
         lx += self.x
@@ -1544,6 +1617,23 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
     def OnPopupCopyCurrentFilename (self, event):
         self.OnCopyCurrentFilename ()
+
+    def OnDeleteCurrentFile(self):
+        if self.listctrlresults.GetItemCount() == 0:
+            return
+        index = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
+        if index == -1:
+            self.grandparent.ShowMessage ('No File selected', "Info")
+            return
+        #index = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
+        fname = self.GetFilenameFromIndex(index)
+        if wx.MessageBox("Do you want to delete that File: '" + fname + "'?", "Delete File", wx.YES_NO | wx.ICON_QUESTION | wx.NO_DEFAULT) == wx.YES:
+            os.remove(fname)
+            self.listctrlresults.DeleteItem(index)
+
+    def OnPopupDeleteCurrentFile(self, event):
+        self.OnDeleteCurrentFile()
+
 
     #from wxPython Demo
     def OnRightDown(self, event):
@@ -2213,6 +2303,14 @@ class drFindReplaceInFilesPanel(wx.Panel):
     def OnCheckRegularExpression(self, event):
         usingRegularExpressions = self.chkRegularExpression.GetValue()
         self.btnCreateRE.Enable(usingRegularExpressions)
+        if not usingRegularExpressions and not self.IsReplace():
+            self.chkFilenameSearch.Enable(1)
+        else:
+            self.chkFilenameSearch.Enable(0)
+
+    def OnCheckFileSearch(self, event):
+        self.chkRegularExpression.Enable(not self.chkFilenameSearch.GetValue())
+        #self.cBoxSearchFor.Enable(not self.chkFilenameSearch.GetValue())
 
     #**********************************************************************
     #Dan: Taken from the findf script I wrote to use in bash:
@@ -2278,11 +2376,11 @@ class drFindReplaceInFilesPanel(wx.Panel):
         if "*." in splitexts:
             lookfornoext = True
 
-
         while (x < l) and self.search_thread_run:
             filename = os.path.normpath(cdir + "/" + dir_data[x])
             filename = filename.replace ('\\', '/')
             if not os.path.isdir(filename):
+
                 v = query.match(dir_data[x])
                 foundpattern = False
                 if v is not None:
@@ -2297,23 +2395,33 @@ class drFindReplaceInFilesPanel(wx.Panel):
                     self.SearchInFiles_count += 1
 
                     try:
-                        if findtext != "":
-                            f = file(filename, 'r')
-                            text = f.read()
-                            if not case:
-                                text = text.lower()
-                            f.close()
-                        if self.grandparent.SEARCHINFILESPREFSoccurances:
-                            occ = 0
-                            if findtext != "":
-                                occ = text.count(findtext)
-                            if findtext == "" or occ > 0:
-                                matches.append([filename, occ])
+                        if self.chkFilenameSearch.GetValue():
+                            if os.path.basename(filename).find(findtext) > -1:
                                 self.SearchInFiles_findcount += 1
+                                if self.grandparent.SEARCHINFILESPREFSoccurances:
+                                    matches.append([filename, 0])
+                                else:
+                                    matches.append(filename)
+
                         else:
-                            if findtext == "" or text.find(findtext) > -1 :
-                                matches.append(filename)
-                                self.SearchInFiles_findcount += 1
+                            if findtext != "":
+                                f = file(filename, 'r')
+                                text = f.read()
+                                if not case:
+                                    text = text.lower()
+                                f.close()
+
+                            if self.grandparent.SEARCHINFILESPREFSoccurances:
+                                occ = 0
+                                if findtext != "":
+                                    occ = text.count(findtext)
+                                if findtext == "" or occ > 0:
+                                    matches.append([filename, occ])
+                                    self.SearchInFiles_findcount += 1
+                            else:
+                                if findtext == "" or text.find(findtext) > -1:
+                                    matches.append(filename)
+                                    self.SearchInFiles_findcount += 1
                     except:
                         pass
                     self.statusBar.SetStatusText("Current File: %s"  % filename, 1)
@@ -2744,9 +2852,9 @@ class drFindReplaceInFilesFrame(wx.Frame):
 
     def __init__(self, parent, id, title, IsReplace = 0, name =''):
 
-        height = 420
+        height = 440
         if not parent.PLATFORM_IS_WIN:
-            height = 480 #suggestion from Dan (thanks) for GTK or Linux
+            height = 500 #suggestion from Dan (thanks) for GTK or Linux
 
         if IsReplace:
             height = 570
@@ -2769,6 +2877,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.ID_PREFERENCES = wx.NewId()
         self.ID_VIEW = wx.NewId()
         self.ID_COPYCURRENTFILENAME = wx.NewId()
+        self.ID_DELETECURRENTFILE = wx.NewId()
         self.ID_EDIT = wx.NewId()
         self.ID_CURRENTFILES = wx.NewId()
 
@@ -2802,7 +2911,8 @@ class drFindReplaceInFilesFrame(wx.Frame):
 
         self.viewmenu = wx.Menu()
         self.viewmenu.Append(self.ID_VIEW, "&Details")
-        self.viewmenu.Append(self.ID_COPYCURRENTFILENAME, "&Copy Currrent Filename")
+        self.viewmenu.Append(self.ID_COPYCURRENTFILENAME, "&Copy Current Filename")
+        self.viewmenu.Append(self.ID_DELETECURRENTFILE, "&Delete Current File")
         self.menuBar.Append(self.viewmenu,"&View")
 
         self.prefmenu = wx.Menu()
@@ -2831,6 +2941,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
 
         self.Bind(wx.EVT_MENU,  self.OnView, id = self.ID_VIEW)
         self.Bind(wx.EVT_MENU,  self.OnCopyCurrentFilename, id = self.ID_COPYCURRENTFILENAME)
+        self.Bind(wx.EVT_MENU,  self.OnDeleteCurrentFile, id = self.ID_DELETECURRENTFILE)
 
         #wxpython bug? workaround: on the first onsize, the client data width is not correct
         #so call it here to get the data and set the columns
@@ -2925,6 +3036,9 @@ class drFindReplaceInFilesFrame(wx.Frame):
 
     def OnCopyCurrentFilename(self, event):
         self.panel.OnCopyCurrentFilename()
+
+    def OnDeleteCurrentFile(self, event):
+        self.panel.OnDeleteCurrentFile()
 
     def LoadDialogSizeAndPosition(self, dialog, dialogfile):
         try:

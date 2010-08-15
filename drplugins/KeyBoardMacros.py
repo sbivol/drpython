@@ -321,6 +321,7 @@ def Plugin(DrFrame):
             if fname.lower()[-4:] != '.dma':
                 fname += '.dma'
             DrFrame.KeyBoardMacros_CurrentMacroName = os.path.splitext (os.path.basename(fname)) [0]
+            DrFrame.KeyBoardMacros_macrofilename = fname
         else:
             return
         DrFrame.KeyBoardMacros_macro_recorded = False
