@@ -538,6 +538,12 @@ def Plugin(DrFrame):
             if self.parent.FindFiles_savesizeposition:
                 self.parent.LoadDialogSizeAndPosition(self, 'FindFiles.sizepos.dat', self.parent.pluginsdatdirectory)
 
+            # for wxMSW
+            self.results.Bind(wx.EVT_COMMAND_RIGHT_CLICK, self.OnRightClick)
+            # for wxGTK
+            self.results.Bind(wx.EVT_RIGHT_UP, self.OnRightClick)
+
+
             self.allow = True
 
             if DrFrame.FindFiles_lastentered != '':
@@ -1042,6 +1048,98 @@ def Plugin(DrFrame):
                 self.WriteSavedFiles()
                 self.OnRefreshFileList ()
 
+        def OnPopUpItemSelected(self, event, action=0):
+            if self.results.GetItemCount () > 0:
+                cnt = 0
+                nItem = -1
+                for i in range (self.results.GetItemCount()):
+                    cnt += 1
+                    nItem = self.results.GetNextItem(nItem, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
+                    if nItem == -1:
+                        break
+                    selectedfile = self.results.GetItem(nItem, 2).GetText()
+
+                    print "%d. item: %s" % (cnt, selectedfile)
+
+                    if action == 0:
+                        self.OnItemSelected(None)
+
+                        #opencurrent fil
+                    elif action == 4:
+                        if not os.path.exists(): #it could be deleted in the meantime
+                            wx.MessageBox("File: '" + selectedfile + "' does not exist anymore", "Delete File")
+                        else:
+                            if wx.MessageBox("Do you want to delete that File: '" + selectedfile + "'?", "Delete File", wx.YES_NO | wx.ICON_QUESTION | wx.NO_DEFAULT) == wx.YES:
+                                os.remove(selectedfile)
+                                self.DeleteItem(nItem)
+                            wx.MessageBox("Please refresh again", "Delete File")
+                    elif action > 0 and action < 4:
+                        if action == 1:
+                            selectedfile = selectedfile
+                        elif action == 2: #only filename
+                            selectedfile = os.path.basename(selectedfile)
+                        #elif action == 3: # directiory
+                        else: # directiory
+                            selectedfile = os.path.dirname(selectedfile)
+                        #else:
+                        #    selectedfile = "" # fut
+                        wx.TheClipboard.Open()
+                        wx.TheClipboard.SetData(wx.TextDataObject(selectedfile))
+                        wx.TheClipboard.Close()
+
+                    #else:
+                        #pass
+            else:
+                wx.MessageBox("No Item selected", "Info")
+
+
+        def OnPopupOpenCurrentFile(self, event):
+            self.OnPopUpItemSelected(event, action=0)
+
+        def OnPopupCopyCurrentFilenameAndPath (self, event):
+            self.OnPopUpItemSelected(event, action=1)
+
+        def OnPopupCopyCurrentFilename (self, event):
+            self.OnPopUpItemSelected(event, action=2)
+
+        def OnPopupCopyCurrentPath (self, event):
+            self.OnPopUpItemSelected(event, action=3)
+
+        def OnPopupRemoveFilename (self, event):
+            self.OnPopUpItemSelected(event, action=4)
+
+        def OnRightClick(self, event):
+            # only do this part the first time so the events are only bound once
+            if not hasattr(self, "popupID1"):
+                self.popupID1 = wx.NewId()
+                self.popupID2 = wx.NewId()
+                self.popupID3 = wx.NewId()
+                self.popupID4 = wx.NewId()
+                self.popupID5 = wx.NewId()
+                self.Bind(wx.EVT_MENU, self.OnPopupOpenCurrentFile, id = self.popupID1)
+                self.Bind(wx.EVT_MENU, self.OnPopupCopyCurrentFilenameAndPath, id = self.popupID2)
+                self.Bind(wx.EVT_MENU, self.OnPopupCopyCurrentPath, id = self.popupID3)
+                self.Bind(wx.EVT_MENU, self.OnPopupCopyCurrentFilename, id = self.popupID4)
+                self.Bind(wx.EVT_MENU, self.OnPopupRemoveFilename, id = self.popupID5)
+
+            menu = wx.Menu()
+            menu.Append(self.popupID1, "Open Current File")
+            menu.Append(self.popupID2, "Copy Current Path+Filename")
+            menu.Append(self.popupID3, "Copy Current Path")
+            menu.Append(self.popupID4, "Copy Current Filename")
+            menu.Append(self.popupID5, "Delete Current File")
+
+            #self.x, self.y = self.GetPosition()
+            lx, ly = self.results.GetPosition()
+            lx += event.GetX()
+            ly += event.GetY()
+
+            self.PopupMenu(menu, (lx, ly))
+            menu.Destroy()
+
+
+
+
 #----------------------------------------------------------------------
         def getSmallUpArrowData(self):
             return \
@@ -1143,5 +1241,3 @@ def Plugin(DrFrame):
     DrFrame.LoadPluginShortcuts('FindFiles')
     DrFrame.searchmenu.AppendSeparator()
     DrFrame.searchmenu.Append(ID_FINDFILES, DrFrame.GetPluginMenuLabel('FindFiles', 'Find Files', 'Find Files'))
-
-
