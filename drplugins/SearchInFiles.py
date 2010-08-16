@@ -1568,17 +1568,24 @@ class drFindReplaceInFilesPanel(wx.Panel):
             self.popupID1 = wx.NewId()
             self.popupID2 = wx.NewId()
             self.popupID3 = wx.NewId()
-            self.popupID4= wx.NewId()
+            self.popupID4 = wx.NewId()
+            self.popupID5 = wx.NewId()
+            self.popupID6 = wx.NewId()
             self.Bind(wx.EVT_MENU, self.OnPopupSelect, id = self.popupID1)
             self.Bind(wx.EVT_MENU, self.OnPopupDetail, id = self.popupID2)
-            self.Bind(wx.EVT_MENU, self.OnPopupCopyCurrentFilename, id = self.popupID3)
-            self.Bind(wx.EVT_MENU, self.OnPopupDeleteCurrentFile, id = self.popupID4)
+            self.Bind(wx.EVT_MENU, self.OnPopupCopyCurrentFilenameAndPath, id = self.popupID3)
+            self.Bind(wx.EVT_MENU, self.OnPopupCopyCurrentPath, id = self.popupID4)
+            self.Bind(wx.EVT_MENU, self.OnPopupCopyCurrentFilename, id = self.popupID5)
+            self.Bind(wx.EVT_MENU, self.OnPopupDeleteCurrentFile, id = self.popupID6)
+
 
         menu = wx.Menu()
         menu.Append(self.popupID1, "Select")
         menu.Append(self.popupID2, "Detail")
-        menu.Append(self.popupID3, "Copy Current Filename")
-        menu.Append(self.popupID4, "Delete Current File")
+        menu.Append(self.popupID3, "Copy Current Path+Filename")
+        menu.Append(self.popupID4, "Copy Current Path")
+        menu.Append(self.popupID5, "Copy Current Filename")
+        menu.Append(self.popupID6, "Delete Current File")
         #changed 1.32
         lx, ly = self.listctrlresults.GetPosition()
         lx += self.x
@@ -1596,7 +1603,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
     def OnPopupDetail(self, event):
         self.OnDetail()
 
-    def OnCopyCurrentFilename (self):
+    def OnCopyCurrentFilename (self, mode):
         if self.listctrlresults.GetItemCount() == 0:
             return
         index = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
@@ -1606,6 +1613,11 @@ class drFindReplaceInFilesPanel(wx.Panel):
         #index = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
         fname = self.GetFilenameFromIndex(index)
 
+        if mode == 1:
+            fname = os.path.basename(fname)
+        elif mode == 2:
+            fname = os.path.dirname(fname)
+
         wx.TheClipboard.Open()
         wx.TheClipboard.SetData(wx.TextDataObject(fname))
         wx.TheClipboard.Close()
@@ -1613,8 +1625,15 @@ class drFindReplaceInFilesPanel(wx.Panel):
         #else (come from popupmenu or select button or doubleclick) => take all marked files
 
 
+    def OnPopupCopyCurrentFilenameAndPath (self, event):
+        self.OnCopyCurrentFilename(0)
+
     def OnPopupCopyCurrentFilename (self, event):
-        self.OnCopyCurrentFilename ()
+        self.OnCopyCurrentFilename(1)
+
+    def OnPopupCopyCurrentPath (self, event):
+        self.OnCopyCurrentPath(2)
+
 
     def OnDeleteCurrentFile(self):
         if self.listctrlresults.GetItemCount() == 0:
