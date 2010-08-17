@@ -14,6 +14,17 @@ Thanks:
     * Version 1.3.0: three new options
     * bugreport in wxmsw-unicode (but I didn't find a solution)
 
+Version: 1.3.8:
+  - its now possible to stop the current search (menu ctrl-s)
+  - the statusbar is updated seldom (this speeds up search dramatically)
+  - statusbar can be updated everytime with menu ctrl-t
+  - aligned static text in the middle vertical
+  - per default sort in path order and show sort symbol
+  - displays during the search and at the end (total number of files, number of files which match the pattern, number of files found the search criteria)
+  - fixed bug, when found file is not a file, which can be displayed correctly (it was an index error before)
+  - display a busycursor and infotext, when filling the listcontrol (this can last longer)
+  - fixed typo (wx.wx.SafeYield)
+
 Version: 1.3.7:
   - sort fixed bug in replaceinfiles without prompt (sometimes endless loop caused drpython hang)
   - date, time (as in old norton command, total commander, krusader, gnome-commander, ....f5 date/time, f6 size

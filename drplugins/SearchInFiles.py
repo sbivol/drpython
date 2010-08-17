@@ -85,7 +85,7 @@ import  wx.gizmos   as  gizmos
 
 
 def OnAbout(DrFrame):
-    Version = '1.3.7'
+    Version = '1.3.8'
     NameAndVersion = "SearchInFiles:\n\nVersion: %s\n" % Version
     AboutString = NameAndVersion + \
     "Original (1.0.0) by Daniel Pozmanter\n\nReleased under the GPL.\n\
@@ -1213,7 +1213,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         self.statusBar = wx.StatusBar(self, -1)
         self.statusBar.SetFieldsCount(3)
-        self.statusBar.SetStatusWidths ([-3, -12, -3])
+        self.statusBar.SetStatusWidths ([-4, -12, -4])
 
         self.grandparent.SearchInFiles_historypathnames = []
         self.grandparent.SearchInFiles_historyextnames = []
@@ -1221,6 +1221,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.grandparent.SearchInFiles_historyreplacenames = []
         self.grandparent.SearchInFiles_favoritenames = []
         focusonlistctrlresults = False
+        self.stop = False
 
         if os.path.exists(self.grandparent.SearchInFiles_searchhistfile):
             f = file(self.grandparent.SearchInFiles_searchhistfile, 'r')
@@ -1353,25 +1354,25 @@ class drFindReplaceInFilesPanel(wx.Panel):
         topSizer = wx.FlexGridSizer(0, 2, 5, 5)
         topSizer.AddGrowableCol(1)
         if self.grandparent.PLATFORM_IS_GTK:
-            topSizer.Add(wx.StaticText(self, -1, "search For: "), 0)
+            topSizer.Add(wx.StaticText(self, -1, "search For: "), flag = wx.ALIGN_CENTRE_VERTICAL)
         else:
-            topSizer.Add(wx.StaticText(self, -1, "Search &For: "), 0)
+            topSizer.Add(wx.StaticText(self, -1, "Search &For: "), flag = wx.ALIGN_CENTRE_VERTICAL)
         topSizer.Add(self.cBoxSearchFor, 1, wx.GROW)
         if IsReplace:
             if self.grandparent.PLATFORM_IS_GTK:
-                topSizer.Add(wx.StaticText(self, -1, "replace With: "), 0)
+                topSizer.Add(wx.StaticText(self, -1, "replace With: "), flag = wx.ALIGN_CENTRE_VERTICAL)
             else:
-                topSizer.Add(wx.StaticText(self, -1, "Replace &With: "), 0)
+                topSizer.Add(wx.StaticText(self, -1, "Replace &With: "), flag = wx.ALIGN_CENTRE_VERTICAL)
             topSizer.Add(self.cBoxReplaceWith, 1, wx.GROW)
         if self.grandparent.PLATFORM_IS_GTK:
-            topSizer.Add(wx.StaticText(self, -1, "file Pattern:"), 0)
+            topSizer.Add(wx.StaticText(self, -1, "file Pattern:"), flag = wx.ALIGN_CENTRE_VERTICAL)
         else:
-            topSizer.Add(wx.StaticText(self, -1, "File &Pattern:"), 0)
+            topSizer.Add(wx.StaticText(self, -1, "File &Pattern:"), flag = wx.ALIGN_CENTRE_VERTICAL)
         topSizer.Add(self.cBoxPattern, 1, wx.GROW)
         if self.grandparent.PLATFORM_IS_GTK:
-            topSizer.Add(wx.StaticText(self, -1, "directorY:"), 0)
+            topSizer.Add(wx.StaticText(self, -1, "directorY:"), flag = wx.ALIGN_CENTRE_VERTICAL)
         else:
-            topSizer.Add(wx.StaticText(self, -1, "Director&y:"), 0)
+            topSizer.Add(wx.StaticText(self, -1, "Director&y:"), flag = wx.ALIGN_CENTRE_VERTICAL)
         topSizer.Add(self.cBoxDirectory, 1, wx.GROW)
 
 
@@ -1737,17 +1738,19 @@ class drFindReplaceInFilesPanel(wx.Panel):
             self.clearedimage [self.nCol] = False
         else:
             if self.oldsortcolumn == -1:
-                if self.grandparent.SEARCHINFILESPREFSsavesorting:
-                    if self.sort_asc:
-                        idx = self.sm_up
-                    else:
-                        idx = self.sm_dn
-
-                    self.listctrlresults.SetColumnImage(self.nCol, idx)
-                    self.clearedimage [self.nCol] = False
-                    self.oldsortcolumn = self.nCol
+                if not self.grandparent.SEARCHINFILESPREFSsavesorting:
+                    self.sort_asc = True
+                    self.nCol = 1
+                if self.sort_asc:
+                    idx = self.sm_up
                 else:
-                    return
+                    idx = self.sm_dn
+
+                self.listctrlresults.SetColumnImage(self.nCol, idx)
+                self.clearedimage [self.nCol] = False
+                self.oldsortcolumn = self.nCol
+                #else:
+                #    return
 
         self.listctrlresults.SortItems(self.columnSorter)
 
@@ -1757,7 +1760,10 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
 
     def getColumnText(self, index, col):
-        return self.listctrldata[index][col]
+        try:
+            return self.listctrldata[index][col]
+        except IndexError:
+            print "index error: ", index, col, self.listctrldata[index], self.listctrldata[506], self.listctrldata[507], self.listctrldata[508]
 
     def columnSorter(self, key1, key2):
         if not self.sort_asc:
@@ -1928,7 +1934,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 else:
                     #self.grandparent.txtDocument.ScrollToLine(1)
                     #self.grandparent.ScrollToColumn(1)
-                    print "fname: ", self.grandparent.txtDocument.filename, self.grandparent.txtDocument.GetCurrentPos(), jump_to_line
+                    #print "fname: ", self.grandparent.txtDocument.filename, self.grandparent.txtDocument.GetCurrentPos(), jump_to_line
                     #wx.CallAfter (self.grandparent.OnMenuFindNext,event) #otherwise on gtk, sometimes it is scrolling to right
                     self.grandparent.OnMenuFindNext(event) #otherwise on gtk, sometimes it is scrolling to right
                     self.grandparent.txtDocument.SetXOffset(0)
@@ -2080,11 +2086,15 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
     def DoSearch (self):
 
+        t = time.time()
+        self.stop = False
+
         self.filelist = []
         if not self.CheckBeforeSearchAndReplace():
             return
-        self.SearchInFiles_count = 0
-        self.SearchInFiles_findcount = 0
+        self.SearchInFiles_whole_count = 0
+        self.SearchInFiles_matchdirpattern_count = 0
+        self.SearchInFiles_find_count = 0
         case = self.chkMatchCase.GetValue()
         if self.chkRegularExpression.GetValue():
             if case:
@@ -2105,8 +2115,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
                     self.grandparent.ShowMessage ('Directory %s does not exist.' % i, "Note")
                     self.should_append_history = False
 
-            self.statusBar.SetStatusText("%d Files total"  % self.SearchInFiles_count, 2)
-            self.statusBar.SetStatusText("", 1)
         else:
             if case:
                 findtext = self.cBoxSearchFor.GetValue()
@@ -2127,8 +2135,11 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 if not self.search_thread_run:
                     break
 
-            self.statusBar.SetStatusText("%d Files total"  % self.SearchInFiles_count, 2)
-            self.statusBar.SetStatusText("", 1)
+        self.statusBar.SetStatusText("%d Files pattern, %d Files total"  % (self.SearchInFiles_matchdirpattern_count, self.SearchInFiles_whole_count), 2)
+        self.statusBar.SetStatusText("", 1)
+
+        t = time.time() - t
+        #wx.MessageBox(str(t), "Title")
         self.SetSearchResultandHistory ()
 
     def thousand_separate(self, strValue, cDelimiter = '.'):
@@ -2145,7 +2156,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
     def PrepaireData (self, items):
         self.listctrldata = []
         for i in items:
-            self.listctrldata.append ([])
             if self.grandparent.SEARCHINFILESPREFSoccurances:
                 j = i[0]
             else:
@@ -2181,6 +2191,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                     #borrowed from drFileDialog.py
                     mmode = str(oct(stat.S_IMODE(st.st_mode)))
 
+                self.listctrldata.append ([])
 
                 self.listctrldata[-1].append (loaded)
                 self.listctrldata[-1].append (path)
@@ -2218,15 +2229,23 @@ class drFindReplaceInFilesPanel(wx.Panel):
                         self.listctrlresults.SetStringItem(index, 7, data[7])
 
                     self.listctrlresults.SetItemData(index, index)
-
                     index += 1
+                #else:
+                #    print index
+
 
     def SetSearchResultandHistory (self):
+        self.statusBar.SetStatusText(str(len(self.filelist)) + " Files Found")
+        wx.BeginBusyCursor()
+        self.statusBar.SetStatusText("Preparing data...", 1)
         self.filelist.sort()
+        #for i in self.filelist:
+        #    print i
         self.PrepaireData (self.filelist)
         self.Set()
         self.SortHeader(True)
         self.OnSize (None)
+        wx.EndBusyCursor()
 
         if self.listctrlresults.GetItemCount() > 0:
             self.listctrlresults.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
@@ -2235,7 +2254,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
         else:
             self.cBoxSearchFor.SetFocus()
             wx.CallAfter (self.cBoxSearchFor.SetInsertionPointEnd)
-        self.statusBar.SetStatusText(str(len(self.filelist)) + " Files Found")
         if self.should_append_history:
             if self.grandparent.SEARCHINFILESPREFSusefindhistory:
                 self.cBoxSearchFor.AppendToHistory(self.grandparent.SearchInFiles_historysearchnames)
@@ -2261,7 +2279,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         if not self.grandparent.SEARCHINFILESPREFSsearchinthread:
 #           wx.Yield() #don't know, if needed. let it here.
-            wx.wx.SafeYield() #don't know, if needed. let it here.
+            wx.SafeYield() #don't know, if needed. let it here.
 
         self.btnFind.SetLabel ("&Search")
         self.in_searchthread = False
@@ -2384,6 +2402,10 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         matches = []
 
+        if self.stop:
+            #print "return immediatly"
+            return matches
+
         if self.testIgnoreDirectories(cdir):
             return matches
 
@@ -2394,7 +2416,8 @@ class drFindReplaceInFilesPanel(wx.Panel):
             lookfornoext = True
 
         while (x < l) and self.search_thread_run:
-            filename = os.path.normpath(cdir + "/" + dir_data[x])
+            #filename = os.path.normpath(os.path.join(cdir, + "/" + dir_data[x])
+            filename = os.path.normpath(os.path.join(cdir, dir_data[x]))
             filename = filename.replace ('\\', '/')
             if not os.path.isdir(filename):
 
@@ -2408,13 +2431,14 @@ class drFindReplaceInFilesPanel(wx.Panel):
                         if filename[:-1] == '.' or filename.find('.') == -1:
                             foundpattern = True
 
+                self.SearchInFiles_whole_count += 1
                 if foundpattern:
-                    self.SearchInFiles_count += 1
+                    self.SearchInFiles_matchdirpattern_count += 1
 
                     try:
                         if self.chkFilenameSearch.GetValue():
                             if os.path.basename(filename).find(findtext) > -1:
-                                self.SearchInFiles_findcount += 1
+                                self.SearchInFiles_find_count += 1
                                 if self.grandparent.SEARCHINFILESPREFSoccurances:
                                     matches.append([filename, 0])
                                 else:
@@ -2434,15 +2458,19 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                     occ = text.count(findtext)
                                 if findtext == "" or occ > 0:
                                     matches.append([filename, occ])
-                                    self.SearchInFiles_findcount += 1
+                                    self.SearchInFiles_find_count += 1
                             else:
                                 if findtext == "" or text.find(findtext) > -1:
                                     matches.append(filename)
-                                    self.SearchInFiles_findcount += 1
+                                    self.SearchInFiles_find_count += 1
                     except:
                         pass
-                    self.statusBar.SetStatusText("Current File: %s"  % filename, 1)
-                    self.statusBar.SetStatusText("%d/%d"  % (self.SearchInFiles_findcount, self.SearchInFiles_count), 2)
+                    #print "yield"
+                    if self.SearchInFiles_matchdirpattern_count % 1000 == 0 or self.grandparent.UpdateStatusbarEveryTime:
+                        wx.Yield() # no more often called because of performance reasons
+                        self.statusBar.SetStatusText("Current File: %s"  % filename, 1)
+                        self.statusBar.SetStatusText("%d/%d/%d"  % (self.SearchInFiles_find_count, \
+                                                      self.SearchInFiles_matchdirpattern_count, self.SearchInFiles_whole_count), 2)
             if subdir:
                 if not os.path.islink(filename):
                     if os.path.isdir(filename):
@@ -2472,7 +2500,8 @@ class drFindReplaceInFilesPanel(wx.Panel):
             lookfornoext = True
 
         while x < l:
-            filename = os.path.normpath(cdir + "/" + dir_data[x])
+            filename = os.path.normpath(os.path.join(cdir, dir_data[x]))
+            #filename = os.path.normpath(cdir + "/" + dir_data[x])
             filename = filename.replace ('\\', '/')
             if not os.path.isdir(filename):
                 v = query.match(dir_data[x])
@@ -2485,9 +2514,10 @@ class drFindReplaceInFilesPanel(wx.Panel):
                         if filename[:-1] == '.' or filename.find('.') == -1:
                             foundpattern = True
 
+                self.SearchInFiles_whole_count += 1
                 if foundpattern:
 
-                    self.SearchInFiles_count += 1
+                    self.SearchInFiles_matchdirpattern_count += 1
                     try:
                         f = file(filename, 'r')
                         text = f.read()
@@ -2498,25 +2528,27 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                 y = finder.findall(text)
                                 if y:
                                     matches.append([filename, len(y)])
-                                    self.SearchInFiles_findcount += 1
+                                    self.SearchInFiles_find_count += 1
                             else:
                                 matches.append([filename, 0])
-                                self.SearchInFiles_findcount += 1
+                                self.SearchInFiles_find_count += 1
                         else:
                             if findtext != "":
                                 y = finder.search(text)
                                 if y is not None:
                                     if y.group():
                                         matches.append(filename)
-                                        self.SearchInFiles_findcount += 1
+                                        self.SearchInFiles_find_count += 1
                             else:
                                 matches.append(filename)
-                                self.SearchInFiles_findcount += 1
+                                self.SearchInFiles_find_count += 1
 
                     except:
                         pass
-                    self.statusBar.SetStatusText("Current File:%s"  % filename, 1)
-                    self.statusBar.SetStatusText("%d/%d"  % (self.SearchInFiles_findcount, self.SearchInFiles_count), 2)
+                    if self.SearchInFiles_matchdirpattern_count % 1000 == 0:
+                        self.statusBar.SetStatusText("Current File:%s"  % filename, 1)
+                        self.statusBar.SetStatusText("%d/%d/%d"  % (self.SearchInFiles_find_count, \
+                                                      self.SearchInFiles_matchdirpattern_count, self.SearchInFiles_whole_count), 2)
             if subdir:
                 if not os.path.islink(filename):
                     if os.path.isdir(filename):
@@ -2796,8 +2828,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
         stream = cStringIO.StringIO(self.getFileModifiedData())
         return wx.ImageFromStream(stream)
 
-#----------------------------------------------------------------------
-
     def getSmallUpArrowData(self):
         return \
 '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x10\x00\x00\x00\x10\x08\x06\
@@ -2904,6 +2934,8 @@ class drFindReplaceInFilesFrame(wx.Frame):
 
         self.ID_ABOUT = wx.NewId()
         self.ID_HELP = wx.NewId()
+        self.ID_STOP = wx.NewId()
+        self.ID_STATUSBAR = wx.NewId()
 
         self.panel = drFindReplaceInFilesPanel(self, id, parent, IsReplace)
         self.panel.closing = 0
@@ -2938,6 +2970,11 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.prefmenu.Enable(self.ID_SAVESIZEPOS, self.parent.SEARCHINFILESPREFSsavesizeposition)
         self.menuBar.Append(self.prefmenu,"&Options")
 
+        self.runningmenu = wx.Menu()
+        self.runningmenu.Append(self.ID_STOP, "&Stop\tCtrl-S")
+        self.runningmenu.Append(self.ID_STATUSBAR, "S&tatusbar On/Off\tCtrl-T")
+        self.menuBar.Append(self.runningmenu,"Runnin&g")
+
         self.helpmenu = wx.Menu()
         self.helpmenu.Append(self.ID_ABOUT, "&About")
         self.helpmenu.Append(self.ID_HELP, "&Help")
@@ -2955,6 +2992,9 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.Bind(wx.EVT_MENU,  self.OnInsertFavorit, id = self.ID_INSERTFAVORIT)
         self.Bind(wx.EVT_MENU,  self.OnAddtoFavorit, id = self.ID_ADDTOFAVORIT)
         self.Bind(wx.EVT_MENU,  self.OnEditFavorits, id = self.ID_EDITFAVORITS)
+
+        self.Bind(wx.EVT_MENU,  self.OnStop, id = self.ID_STOP)
+        self.Bind(wx.EVT_MENU,  self.OnStatusbar, id = self.ID_STATUSBAR)
 
         self.Bind(wx.EVT_MENU,  self.OnView, id = self.ID_VIEW)
         self.Bind(wx.EVT_MENU,  self.OnCopyCurrentFilename, id = self.ID_COPYCURRENTFILENAME)
@@ -3025,6 +3065,15 @@ class drFindReplaceInFilesFrame(wx.Frame):
     def OnPreferences(self, event):
         OnPreferences (self.parent)
         self.prefmenu.Enable(self.ID_SAVESIZEPOS, self.parent.SEARCHINFILESPREFSsavesizeposition)
+
+    def OnStop(self, event):
+        #print "on stop"
+        if self.panel.in_searchthread:
+            #print "stopping"
+            self.panel.stop = True
+
+    def OnStatusbar(self, event):
+        self.parent.UpdateStatusbarEveryTime = not self.parent.UpdateStatusbarEveryTime
 
     def OnAbout(self, event):
         OnAbout (self.parent)
@@ -3116,6 +3165,7 @@ def Plugin(DrFrame):
     DrFrame.SEARCHINFILESPREFSappenddironbrowse = 0
     DrFrame.SEARCHINFILESPREFSusefindhistory = 0
     DrFrame.SEARCHINFILESPREFSputsearchtohistoryforfind = 1
+    DrFrame.UpdateStatusbarEveryTime = False
 
 
     if os.path.exists(DrFrame.pluginspreferencesdirectory+ "/SearchInFiles.preferences.dat"):
