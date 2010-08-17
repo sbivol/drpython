@@ -513,8 +513,9 @@ class FilesListCtrl (wx.ListCtrl):
 
     def OnChar (self, event, force = False):
         if self.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED) != -1:
-            if force or ((event.GetKeyCode() == wx.WXK_LEFT or event.GetKeyCode() == wx.WXK_RIGHT) and event.AltDown())\
-                or event.GetKeyCode() == ord ('v') or event.GetKeyCode() == ord ('e'):
+            if force or ((event.GetKeyCode() == wx.WXK_LEFT or event.GetKeyCode() == wx.WXK_RIGHT) and event.AltDown()) \
+                or event.GetKeyCode() == wx.WXK_F8 or (event.AltDown() and (event.GetKeyCode() == ord('3'))): #alt 3 is easy to reach
+                #or event.GetKeyCode() == ord ('v') or event.GetKeyCode() == ord ('e'):
                 self.parent.parent.OnView(None)
                 index = self.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
                 while self.parent.jump_again:
@@ -540,7 +541,34 @@ class FilesListCtrl (wx.ListCtrl):
                 if event.GetKeyCode() == wx.WXK_ESCAPE:
                     self.parent.OnbtnCancel(event)
                 else:
-                    event.Skip()
+                    key = event.GetKeyCode()
+                    #print key
+                    if event.GetKeyCode() > 255:
+                        event.Skip()
+                        return
+                    if not chr(key).isalnum():
+                        event.Skip()
+                        return
+                    firstindex = self.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
+                    found = False
+                    for i in range(firstindex + 1, self.GetItemCount()):
+                        #print i, self.GetItem(i, 2).GetText()
+                        if self.GetItem(i, 2).GetText()[0].lower() == chr(key).lower():
+                            found = True
+                            newindex = i
+                            break
+
+                    if not found:
+                        for i in range(0, firstindex):
+                            if self.GetItem(i, 2).GetText()[0].lower() == chr(key).lower():
+                                found = True
+                                newindex = i
+                                break
+
+                    if found:
+                        self.SetItemState(firstindex, 0, wx.LIST_STATE_SELECTED) #deselect
+                        self.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED) #select and focus
+                        self.EnsureVisible(newindex)
         else:
             event.Skip()
 
@@ -840,7 +868,7 @@ class ViewStc(wx.stc.StyledTextCtrl):
                 if event.GetKeyCode() == wx.WXK_RETURN:
                     self.OnActivate(None)
                 else:
-                    if event.GetKeyCode() in [ord ("e"), ord ("E")]:
+                    if event.GetKeyCode() in [ord ("e"), ord ("E"), ord("3"), wx.WXK_F8]:
 
                         if self.filtered:
                             self.filtered = False
@@ -1078,7 +1106,7 @@ class OnViewDlg(wx.Dialog):
 
     def OnToggle (self, event):
         evt = wx.KeyEvent()
-        evt.m_keyCode =  ord('E')
+        evt.m_keyCode = ord('E')
         self.stc.OnKeyDown(evt)
         self.stc.SetFocus()
         event.Skip()
@@ -2036,6 +2064,8 @@ class drFindReplaceInFilesPanel(wx.Panel):
             if i[0] == '-':
                 self.ignoredirectories.append (i[1:])
             else:
+                if i.find('.') > - 1:
+                    i = i.replace(".", os.path.dirname(self.grandparent.txtDocument.filename))
                 self.directories.append (i)
         for i in self.directories:
             if os.path.exists(i):
