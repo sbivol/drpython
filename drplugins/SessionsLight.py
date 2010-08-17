@@ -393,13 +393,14 @@ def Plugin(DrFrame):
             #print positionmarkers, len(positionmarkers), len(DrFrame.txtDocumentArray)
             for x in range(len(DrFrame.txtDocumentArray)):
                 #print x, positionmarkers[x], len(positionmarkers[x])
-                if positionmarkers[x]:
-                    for singlemarker in positionmarkers[x].split(";"):
-                        DrFrame.txtDocumentArray[x].MarkerDefine(DrFrame.PositionMarker_BOOKMARKNUMBER, wx.stc.STC_MARK_ARROW, 'blue', 'blue')
-                        lineNo = int(singlemarker)
-                        DrFrame.txtDocumentArray[x].MarkerAdd(lineNo, DrFrame.PositionMarker_BOOKMARKNUMBER)
-                        DrFrame.SetStatusText("Position marker added at line %s"% str(lineNo+1), 2)
-                        #print "sing", singlemarker, int(singlemarker)
+                if x < len(positionmarkers[x]):
+                    if positionmarkers[x]:
+                        for singlemarker in positionmarkers[x].split(";"):
+                            DrFrame.txtDocumentArray[x].MarkerDefine(DrFrame.PositionMarker_BOOKMARKNUMBER, wx.stc.STC_MARK_ARROW, 'blue', 'blue')
+                            lineNo = int(singlemarker)
+                            DrFrame.txtDocumentArray[x].MarkerAdd(lineNo, DrFrame.PositionMarker_BOOKMARKNUMBER)
+                            DrFrame.SetStatusText("Position marker added at line %s"% str(lineNo+1), 2)
+                            #print "sing", singlemarker, int(singlemarker)
 
 
 
