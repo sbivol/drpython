@@ -1719,6 +1719,11 @@ class drFindReplaceInFilesPanel(wx.Panel):
         #a column image must not cleared two times (unhandled exception)
 
         if not no_change_sort:
+            nOldItem = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
+            if nOldItem > -1:
+                oldselectedpath = self.listctrlresults.GetItem(nOldItem, 1).GetText()
+                oldselectedfilename = self.listctrlresults.GetItem(nOldItem, 2).GetText()
+
             if self.oldsortcolumn != -1:
                 if not self.clearedimage [self.oldsortcolumn]:
                     self.listctrlresults.ClearColumnImage(self.oldsortcolumn)
@@ -1754,9 +1759,22 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         self.listctrlresults.SortItems(self.columnSorter)
 
-        nItem = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
-        if nItem != -1:
-            self.listctrlresults.EnsureVisible(nItem)
+
+
+        if not no_change_sort:
+            if nOldItem > -1:
+                for i in range(self.listctrlresults.GetItemCount()):
+                    if self.listctrlresults.GetItem(i, 1).GetText() == oldselectedpath and \
+                       self.listctrlresults.GetItem(i, 2).GetText() == oldselectedfilename:
+                        self.listctrlresults.SetItemState(i, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                        break
+                else:
+                    self.listctrlresults.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+            nItem = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
+            if nItem != -1:
+                self.listctrlresults.EnsureVisible(nItem)
+            #self.listctrlresults.EnsureVisible(0)
+
 
 
     def getColumnText(self, index, col):
@@ -2236,16 +2254,17 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
     def SetSearchResultandHistory (self):
         self.statusBar.SetStatusText(str(len(self.filelist)) + " Files Found")
-        wx.BeginBusyCursor()
-        self.statusBar.SetStatusText("Preparing data...", 1)
-        self.filelist.sort()
-        #for i in self.filelist:
-        #    print i
-        self.PrepaireData (self.filelist)
-        self.Set()
-        self.SortHeader(True)
-        self.OnSize (None)
-        wx.EndBusyCursor()
+        if self.filelist:
+            wx.BeginBusyCursor()
+            self.statusBar.SetStatusText("Preparing data...", 1)
+            self.filelist.sort()
+            #for i in self.filelist:
+            #    print i
+            self.PrepaireData (self.filelist)
+            self.Set()
+            self.SortHeader(True)
+            self.OnSize (None)
+            wx.EndBusyCursor()
 
         if self.listctrlresults.GetItemCount() > 0:
             self.listctrlresults.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
