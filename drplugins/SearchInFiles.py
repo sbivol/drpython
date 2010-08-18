@@ -514,7 +514,7 @@ class FilesListCtrl (wx.ListCtrl):
     def OnChar (self, event, force = False):
         if self.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED) != -1:
             if force or ((event.GetKeyCode() == wx.WXK_LEFT or event.GetKeyCode() == wx.WXK_RIGHT) and event.AltDown()) \
-                or event.GetKeyCode() == wx.WXK_F8 or (event.AltDown() and (event.GetKeyCode() == ord('3'))): #alt 3 is easy to reach
+                or event.GetKeyCode() == wx.WXK_F8 or event.GetKeyCode() == ord('<'): #alt 3 is easy to reach
                 #or event.GetKeyCode() == ord ('v') or event.GetKeyCode() == ord ('e'):
                 self.parent.parent.OnView(None)
                 index = self.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
@@ -868,7 +868,7 @@ class ViewStc(wx.stc.StyledTextCtrl):
                 if event.GetKeyCode() == wx.WXK_RETURN:
                     self.OnActivate(None)
                 else:
-                    if event.GetKeyCode() in [ord ("e"), ord ("E"), ord("3"), wx.WXK_F8]:
+                    if event.GetKeyCode() in [ord("<"), wx.WXK_F8]:
 
                         if self.filtered:
                             self.filtered = False
@@ -2135,6 +2135,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
     def DoSearch (self):
 
         t = time.time()
+        busy = wx.BusyInfo("Searching for Files...")
         self.stop = False
 
         self.filelist = []
@@ -2187,6 +2188,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.statusBar.SetStatusText("", 1)
 
         t = time.time() - t
+        del busy
         #wx.MessageBox(str(t), "Title")
         self.SetSearchResultandHistory ()
 
