@@ -28,7 +28,7 @@ Version: 1.3.8:
   - f8 and '<' is now detailview
   - replace '.' with currentdirectory in directory box control
   - wx.busyinfo in search process
-
+  - try to read only "valid" files (cpmask = stat.S_IRGRP | stat.S_IFREG) regular file and readable for user
 Version: 1.3.7:
   - sort fixed bug in replaceinfiles without prompt (sometimes endless loop caused drpython hang)
   - date, time (as in old norton command, total commander, krusader, gnome-commander, ....f5 date/time, f6 size

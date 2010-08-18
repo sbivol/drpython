@@ -2497,11 +2497,16 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
                         else:
                             if findtext != "":
-                                f = file(filename, 'r')
-                                text = f.read()
-                                if not case:
-                                    text = text.lower()
-                                f.close()
+                                #if os.stat(filename).st_mode & stat.S_IRGRP:
+                                cpmask = stat.S_IRGRP | stat.S_IFREG
+                                if os.stat(filename).st_mode & cpmask == cpmask:
+                                    f = file(filename, 'r')
+                                    text = f.read()
+                                    if not case:
+                                        text = text.lower()
+                                    f.close()
+                                else:
+                                    text = ""
 
                             if self.grandparent.SEARCHINFILESPREFSoccurances:
                                 occ = 0
