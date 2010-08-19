@@ -514,7 +514,7 @@ class FilesListCtrl (wx.ListCtrl):
     def OnChar (self, event, force = False):
         if self.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED) != -1:
             if force or ((event.GetKeyCode() == wx.WXK_LEFT or event.GetKeyCode() == wx.WXK_RIGHT) and event.AltDown()) \
-                or event.GetKeyCode() == wx.WXK_F8 or event.GetKeyCode() == ord('<'): #alt 3 is easy to reach
+                or event.GetKeyCode() == ord('e'):
                 #or event.GetKeyCode() == ord ('v') or event.GetKeyCode() == ord ('e'):
                 self.parent.parent.OnView(None)
                 index = self.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
@@ -854,6 +854,7 @@ class ViewStc(wx.stc.StyledTextCtrl):
         self.parent.status.SetStatusText ("%d occurances found" % self.findcount, 3)
 
     def OnKeyDown(self, event):
+        #print event.GetKeyCode()
         if event.GetKeyCode() == wx.WXK_ESCAPE or event.GetKeyCode() == ord ('V')\
             or (event.GetKeyCode() == ord ('D') and event.AltDown()):
             self.parent.Destroy()
@@ -868,7 +869,7 @@ class ViewStc(wx.stc.StyledTextCtrl):
                 if event.GetKeyCode() == wx.WXK_RETURN:
                     self.OnActivate(None)
                 else:
-                    if event.GetKeyCode() in [ord("<"), wx.WXK_F8]:
+                    if event.GetKeyCode() == ord("E"):
 
                         if self.filtered:
                             self.filtered = False
@@ -909,7 +910,7 @@ class ViewStc(wx.stc.StyledTextCtrl):
                                 if self.panel.NewFindString != "":
                                     self.parent.Destroy()
                             else:
-                                if event.GetKeyCode() in [ord ('>'),ord('<')]:
+                                if event.GetKeyCode() == ord ('E'):
                                     if event.ControlDown():
                                         back = False
                                         if event.ShiftDown():
@@ -2389,7 +2390,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
     def OnCheckRegularExpression(self, event):
         usingRegularExpressions = self.chkRegularExpression.GetValue()
         self.btnCreateRE.Enable(usingRegularExpressions)
-        if not usingRegularExpressions and not self.IsReplace():
+        if not usingRegularExpressions and not self.IsReplace:
             self.chkFilenameSearch.Enable(1)
         else:
             self.chkFilenameSearch.Enable(0)
