@@ -1662,7 +1662,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.OnCopyCurrentFilename(1)
 
     def OnPopupCopyCurrentPath (self, event):
-        self.OnCopyCurrentPath(2)
+        self.OnCopyCurrentFilename(2)
 
 
     def OnDeleteCurrentFile(self):
@@ -2065,8 +2065,13 @@ class drFindReplaceInFilesPanel(wx.Panel):
             if i[0] == '-':
                 self.ignoredirectories.append (i[1:])
             else:
-                if i.find('.') > - 1:
-                    i = i.replace(".", os.path.dirname(self.grandparent.txtDocument.filename))
+                if i.find('.') == 0:
+                    currentbasedir = os.path.dirname(self.grandparent.txtDocument.filename)
+                    if len(i) == 1:
+                        i = i.replace(".", currentbasedir)
+                    else:
+                        if i[1] == '/':
+                            i = i.replace(".", currentbasedir, 1) #only first occurance
                 self.directories.append (i)
         for i in self.directories:
             if os.path.exists(i):
