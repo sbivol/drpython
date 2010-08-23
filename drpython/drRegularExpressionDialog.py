@@ -374,6 +374,8 @@ class drRegularExpressionDialog(wx.Frame):
                 drScrolledMessageDialog.ShowMessage(self, ("Error Setting Default Directory To: " + self.regdatdirectory), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
             refile = dlg.GetPath().replace("\\", "/")
+            if refile.lower()[-4:] != '.txt':
+                refile += '.dma'
             try:
                 f = file(refile, 'w')
                 f.write(self.txtRE.GetValue())
