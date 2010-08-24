@@ -2504,7 +2504,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                         else:
                             if findtext != "":
                                 #if os.stat(filename).st_mode & stat.S_IRGRP:
-                                cpmask = stat.S_IRGRP | stat.S_IFREG
+                                cpmask = stat.S_IRUSR | stat.S_IFREG
                                 if os.stat(filename).st_mode & cpmask == cpmask:
                                     f = file(filename, 'r')
                                     text = f.read()
