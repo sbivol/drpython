@@ -112,23 +112,23 @@ class DrFrame(wx.Frame):
         #self.ignoreevents = False
 
         self.disableeventhandling = False
-        self.preferencesdirectory = ""
-        #Preferences Directory:
-        self.invokeuserpreferencespath = False
-        if len(sys.argv) > 1:
-            x = 0
-            for a in sys.argv:
-                if a.find('--preferencesbasepath=') == 0:
-                    self.invokeuserpreferencespath = True
-                    self.preferencesdirectory  = os.path.expanduser(a[22:])
-                    if not os.path.exists(self.preferencesdirectory):
-                        wx.MessageBox("Preferences Directory: '%s' does not exist!" % self.preferencesdirectory,
-                                      "Creating Directory!", wx.ICON_INFORMATION)
-                        os.makedirs(self.preferencesdirectory)
-                    del sys.argv[x]
-                    break
-                x += 1
 
+        try:
+            self.preferencesdirectory = os.path.expanduser(
+                get_option_value('--preferencesbasepath')
+            )
+            self.invokeuserpreferencespath = True
+        except KeyError:
+            self.preferencesdirectory = ''
+            self.invokeuserpreferencespath = False
+        else:
+            if not os.path.exists(self.preferencesdirectory):
+                wx.MessageBox('Preferences Directory: %r does not exist!'
+                              % self.preferencesdirectory,
+                              'Creating Directory!',
+                              wx.ICON_INFORMATION)
+                os.makedirs(self.preferencesdirectory)
+        
         self.InitializeConstants()
 
         self.viewinpaneltarget = 0
@@ -167,7 +167,6 @@ class DrFrame(wx.Frame):
 
         self.stcshortcutlist = drShortcutsFile.GetSTCShortcutList()
 
-        #self.programdirectory = os.path.dirname(os.path.abspath(sys.argv[0])).replace("\\", "/")
         self.programdirectory = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
 
         #Preferences
@@ -4204,20 +4203,14 @@ class DrApp(wx.App):
         self.name = "SingleApp-%s" % (wx.GetUserId())
         self.instance = wx.SingleInstanceChecker(self.name)
 
-        singleinstancecheckeroption = "--s"
-        if singleinstancecheckeroption in sys.argv:
-            ind = sys.argv.index(singleinstancecheckeroption)
-            del sys.argv[ind]
-            if self.instance.IsAnotherRunning():
-                #at this time, there is no frame
-                openfiletmp = os.path.join(os.path.expanduser('~'), "openfile.tmp")
-                f = open(openfiletmp, 'w')
-                filename = f.write(sys.argv[-1])
-                f.close()
-                del self.instance
-                sys.exit(1)
-                #wx.MessageBox("Another instance is running", "ERROR")
-                return False
+        if get_option('--s') and self.instance.IsAnotherRunning():
+            #at this time, there is no frame
+            openfiletmp = os.path.join(os.path.expanduser('~'), "openfile.tmp")
+            f = open(openfiletmp, 'w')
+            filename = f.write(sys.argv[-1])
+            f.close()
+            del self.instance
+            sys.exit(1)
 
         frame = self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
 
@@ -4244,6 +4237,9 @@ class DrApp(wx.App):
             self.frame.OnDeActivate(event)
         event.Skip()
 
+
+#{ Command line handling
+
 def print_help():
     print "DrPython - " + DRPY_VER
     print "usage: drpython [arguments] [files... ]"
@@ -4253,22 +4249,49 @@ def print_help():
     print "--r: redirect to stdout"
     print "--preferencespath: choose an alternative preferencesdirectory"
 
-def main():
-    #print len (sys.argv)
-    #for i in sys.argv:
-    #    print i
-    useredirecttofile = 1
 
-    checkhelp = "--help"
-    if checkhelp in sys.argv:
+def get_option(name):
+    """Checks for option in command line arguments and removes it.
+    
+    :returns: `True` if the given option existed, otherwise `False`.
+    :rtype: bool
+    """
+    try:
+        del sys.argv[sys.argv.index(name)]
+        return True
+    except ValueError:
+        return False
+
+
+def get_option_value(name):
+    """Get and remove an option from the command line arguments.
+    
+    :returns: the value of given option.
+    :rtype: str
+    
+    :raises KeyError: if there was no option `name` given on the command
+        line.
+    
+    :todo: Also handle options without ``=`` between option and value.
+    """
+    name += '='
+    for index, argument in enumerate(sys.argv):
+        if argument.startswith(name):
+            del sys.argv[index]
+            return argument[len(name):]
+    raise KeyError('option %r not found' % name)
+#}
+
+
+def main():
+    useredirecttofile = True
+
+    if get_option('--help'):
         print_help()
         sys.exit(1)
 
-    checkredirect = "--r"
-    if checkredirect in sys.argv:
-        ind = sys.argv.index(checkredirect)
-        del sys.argv[ind]
-        useredirecttofile = 0
+    if get_option('--r'):
+        useredirecttofile = False
 
     if useredirecttofile:
         sys.stdout = SysOutListener()
@@ -4280,16 +4303,13 @@ def main():
     if useredirecttofile: #assign again, else after DrApp it
         sys.stdout = SysOutListener()
         sys.stderr = SysErrListener()
-    #print "test" #test for sysout
-    #6 / 0        #test for syserr
-    # load files from command line parameters
-    #print "hallo"#test print
 
     app.MainLoop()
     del app.instance
     debugmodus = app.debugmodus
     if debugmodus:
         ShowErrAndRemoveErrFile()
+
 
 if __name__ == '__main__':
     main()
