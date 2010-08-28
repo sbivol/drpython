@@ -69,18 +69,25 @@ def utf8Detect(text):
 #and the file has the proper special comment for encoding,
 #return the encoding used (or None if nothing is found):
 
-reencoding = re.compile(r'\#\s*-\*-.+-\*-')
+#: Regular expression to match a coding cookie, according to
+#: `PEP 263 <http://www.python.org/dev/peps/pep-0263/>`_.
+CODING_COOKIE_RE = re.compile(r'coding[:=]\s*([-\w.]+)')
+
 
 def CheckForEncodingComment(text):
-    encodingmatch = reencoding.search(text)
-    if encodingmatch is not None:
-        t = encodingmatch.group()
-        i = t.find(':') + 1
-        encoding = t[i:].rstrip('-*-').strip()
+    """Checks the first two lines of given `text` for a coding cookie as
+    defined by `PEP 263 <http://www.python.org/dev/peps/pep-0263/>`_.
+    
+    :returns: the encoding name found or `None` if there is no cookie.
+    :rtype: str or `NoneType`
+    """
+    first_two_lines = '\n'.join(re.split(r'\r\n|\r|\n', text, 2)[:-1])
+    match = CODING_COOKIE_RE.search(first_two_lines)
+    if match:
+        return match.group(1)
+    else:
+        return None
 
-        return encoding
-
-    return None
 
 #What if python is not built with unicode support, but wxPython is?
 #So, here is a safe way to test for ascii.
