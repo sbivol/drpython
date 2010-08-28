@@ -58,16 +58,16 @@ def convert(filename):
 	f.write(text)
 	f.close()
 	print 'ok'
-	
-	
+
+
 def save_key_codes(fname):
 	print 'saving ',fname
 	fragment = "WXK_"
 	f=open (fname,'w')
 	for elem in dir(wx):
 		if elem.isupper() and fragment in elem:
-			#print elem,eval('wx.'+elem)
-			f.write( '%s\t%s\n' %(elem,eval('wx.'+elem)))
+			#print elem,getattr(wx,elem)
+			f.write( '%s\t%s\n' %(elem,getattr(wx,elem)))
 	f.close()
 
 

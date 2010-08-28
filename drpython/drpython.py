@@ -73,6 +73,7 @@ from drMenu import drMenu
 import pydoc
 import tempfile
 import time
+import warnings
 
 DRPY_VER = "3.11.3"
 
@@ -89,21 +90,27 @@ err_file = logdir + 'drpython.err'
 out_file = logdir + 'drpython.out'
 firsterr_file = logdir + 'drpythonfirst.err'
 
-#*******************************************************************************************************
 
 class drObject(wx.Object):
+    """Acts basically as a thin layer over `wx.Object` with just a method to
+    check for the existance of a given attribute.
+
+    :deprecated: Because it has just one method which is itself deprecated.
+    """
     def __init__(self):
-        #wx.Object.__init__(self)
-        pass
+        warnings.warn('`drObject` is deprecated.', DeprecationWarning, 2)
 
     def VariableExists(self, varname):
-        try:
-            eval("self." + varname)
-        except:
-            return False
-        return True
+        """Checks if this object  has an attribute named `varname`.
 
-#*******************************************************************************************************
+        :deprecated: The test can be accomplished with the builtin function
+            `hasattr()`.  Smuggling this class into the inheritance chain is
+            way too complicated for such a simple task.
+        """
+        warnings.warn('`VariableExists()` is deprecated.'
+                      ' Use `hasattr()` instead.', DeprecationWarning, 2)
+        return hasattr(self, varname)
+
 
 class DrFrame(wx.Frame):
     def __init__(self, parent, id, title):
@@ -128,15 +135,15 @@ class DrFrame(wx.Frame):
                               'Creating Directory!',
                               wx.ICON_INFORMATION)
                 os.makedirs(self.preferencesdirectory)
-        
+
         self.InitializeConstants()
 
         self.viewinpaneltarget = 0
 
         self.lastprogargs = ""
 
-        self.DrScript = drObject()
-        #self.DrPlugins = drObject()
+        #: Simple object for attaching attributes in scripts to.
+        self.DrScript = type('Object', (object,), dict())()
 
         self.Printer = DrPrinter(self)
 
@@ -4252,7 +4259,7 @@ def print_help():
 
 def get_option(name):
     """Checks for option in command line arguments and removes it.
-    
+
     :returns: `True` if the given option existed, otherwise `False`.
     :rtype: bool
     """
@@ -4265,13 +4272,13 @@ def get_option(name):
 
 def get_option_value(name):
     """Get and remove an option from the command line arguments.
-    
+
     :returns: the value of given option.
     :rtype: str
-    
+
     :raises KeyError: if there was no option `name` given on the command
         line.
-    
+
     :todo: Also handle options without ``=`` between option and value.
     """
     name += '='

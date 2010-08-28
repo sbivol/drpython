@@ -1,5 +1,5 @@
 #drscript
-#This currently only works on linux (if you have rxvt installed).
+#This currently only works on linux (if you have xterm installed).
 #You will need to modify it otherwise.
 
 #By Daniel Pozmanter
@@ -7,14 +7,11 @@
 
 import os, sys
 
-if sys.platform.find("linux") > -1:
-    pathtoterminal = "/usr/bin/X11/rxvt"
+if 'linux' in sys.platform:
+    pathtoterminal = "/usr/bin/xterm"
     termarg = "-e"
-    withargs = ""
-    if DrScript.VariableExists("RunInTerminalArgs"):
-        withargs = " " + DrScript.RunInTerminalArgs
-        
-    pyexec = "/usr/bin/python " + DrFrame.GetFileName() + withargs
-    os.spawnl(os.P_NOWAIT, pathtoterminal, pathtoterminal, termarg, pyexec)
+    arguments = getattr(DrScript, 'RunInTerminalArgs', '')
+    command = sys.executable + ' ' + DrFrame.GetFileName() + ' ' + arguments
+    os.spawnl(os.P_NOWAIT, pathtoterminal, pathtoterminal, termarg, command)
 else:
     wx.MessageBox("Only supported under Linux", "RunInTerminal", wx.OK, DrFrame)
