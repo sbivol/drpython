@@ -1,6 +1,6 @@
 #   Programmer: user marrin
 #
-#   Copyright 2010-2007 user marrin
+#   Copyright 2010 user marrin
 #
 #   Distributed under the terms of the GPL (GNU Public License)
 #

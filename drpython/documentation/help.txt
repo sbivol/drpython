@@ -12,7 +12,7 @@
 :Author: Daniel Pozmanter
 :Contact: drpython@bluebottle.com
 :Web site: http://drpython.sourceforge.net/
-:Copyright: 2003-2007 Daniel Pozmanter
+:Copyright: 2003-2010 Daniel Pozmanter
 :License: GPL_
 
 .. _Top:
