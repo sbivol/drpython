@@ -2173,7 +2173,7 @@ Bug reports/suggestions are welcome at the DrPython forums.'''
 #    answer = DrFrame.Ask('Would you like CodeCompletion Enabled by Default?', 'CodeCompletion')
 #
 #    pfile = DrFrame.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat"
-#    f = file(pfile, 'wb')
+#    f = open(pfile, 'wb')
 #    f.write(str(int(answer)))
 #    f.close()
 
@@ -2240,7 +2240,7 @@ class CodeCompletionPrefsDialog(wx.Dialog):
     def OnbtnSave (self, event):
         self.parent.CodeCompletion= int(self.chkCodeCompletion.GetValue())
         self.parent.CodeCompletion_UseAutoCompmanager = int(self.chkCodeCompletion_UseAutoCompmanager.GetValue())
-        f = file(self.parent.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat", 'w')
+        f = open(self.parent.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat", 'w')
         f.write("<codecompletion.codecompletion>" + str(self.parent.CodeCompletion) + "</codecompletion.codecompletion>\n")
         f.write("<codecompletion.useautocompmanager>" + str(self.parent.CodeCompletion_UseAutoCompmanager) + "</codecompletion.useautocompmanager>\n")
         f.close()
@@ -2336,7 +2336,7 @@ def Plugin(DrFrame):
     #Prefs:
 #    pfile = DrFrame.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat"
 #    if os.path.exists(pfile):
-#        f = file(pfile, 'rb')
+#        f = open(pfile, 'rb')
 #        t = f.read().strip()
 #        f.close()
 #        try:
@@ -2347,7 +2347,7 @@ def Plugin(DrFrame):
 #            pass
 #
     if os.path.exists(DrFrame.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat"):
-        f = file(DrFrame.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat", 'r')
+        f = open(DrFrame.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat", 'r')
         text = f.read()
         f.close()
         DrFrame.CodeCompletion = drPrefsFile.GetPrefFromText(DrFrame.CodeCompletion, text, "codecompletion.codecompletion", True)

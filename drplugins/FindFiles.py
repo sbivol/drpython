@@ -122,7 +122,7 @@ class FindFilesPrefsDialog(wx.Dialog):
 
     def OnbtnSave (self, event):
         self.parent.FindFiles_savesizeposition = int(self.chkSaveSizePosition.GetSelection())
-        f = file(self.parent.pluginspreferencesdirectory + "/FindFiles.preferences.dat", 'w')
+        f = open(self.parent.pluginspreferencesdirectory + "/FindFiles.preferences.dat", 'w')
         f.write("<findfiles.savesizeposition>" + str(self.parent.FindFiles_savesizeposition) + "</findfiles.savesizeposition>\n")
         f.close()
 
@@ -692,7 +692,7 @@ def Plugin(DrFrame):
                 self.parent.SaveDialogSizeAndPosition(self, 'FindFiles.sizepos.dat', self.parent.pluginsdatdirectory)
 
         def SaveDialogSizePosColumn(self, dialog, dialogfile):
-            f = file(self.parent.pluginsdatdirectory + '/' + dialogfile, 'w')
+            f = open(self.parent.pluginsdatdirectory + '/' + dialogfile, 'w')
             x, y = dialog.GetSizeTuple()
             px, py = dialog.GetPositionTuple()
 
@@ -923,7 +923,7 @@ def Plugin(DrFrame):
 
         def LoadSavedFiles(self):
             if os.path.exists(self.savefile):
-                f = file(self.savefile, 'r')
+                f = open(self.savefile, 'r')
                 next_Path = False
                 index = 0
                 while True:
@@ -948,7 +948,7 @@ def Plugin(DrFrame):
                             #next file
                 f.close ()
             if os.path.exists(self.historyfile):
-                f = file(self.historyfile, 'r')
+                f = open(self.historyfile, 'r')
                 text = f.read()
                 f.close()
 
@@ -981,7 +981,7 @@ def Plugin(DrFrame):
 
 
         def WriteHistoryFile(self):
-            f = file(self.historyfile, 'w')
+            f = open(self.historyfile, 'w')
             f.write("<findfiles.settings>\n")
             f.write(DrFrame.FindFiles_filterfilemask + "\n")
             f.write(str (DrFrame.FindFiles_filter) + "\n")
@@ -995,7 +995,7 @@ def Plugin(DrFrame):
 
 
         def WriteSavedFiles(self):
-            f = file(self.savefile, 'w')
+            f = open(self.savefile, 'w')
 
             #write cache or "history" file
             for i in range (len(DrFrame.FindFiles_AllFiles)):
@@ -1225,7 +1225,7 @@ def Plugin(DrFrame):
 
 
     if os.path.exists(DrFrame.pluginspreferencesdirectory + "/FindFiles.preferences.dat"):
-        f = file(DrFrame.pluginspreferencesdirectory + "/FindFiles.preferences.dat", 'r')
+        f = open(DrFrame.pluginspreferencesdirectory + "/FindFiles.preferences.dat", 'r')
         text = f.read()
         f.close()
         DrFrame.FindFiles_savesizeposition= drPrefsFile.GetPrefFromText(DrFrame.FindFiles_savesizeposition, text, "findfiles.savesizeposition", True)

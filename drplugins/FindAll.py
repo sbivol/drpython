@@ -216,7 +216,7 @@ def OnPreferences(DrFrame):
   d.SetSize((250, 250))
   if d.ShowModal() == wx.ID_OK:
     DrFrame.CodemarksPanelPositon = d.GetSelection()
-    f = file(DrFrame.pluginspreferencesdirectory + "/FindAll.preferences.dat", 'w')
+    f = open(DrFrame.pluginspreferencesdirectory + "/FindAll.preferences.dat", 'w')
     f.write("<findall.position>" + str(DrFrame.FindAllPanelPositon) + "</findall.position>")
     f.close()
   d.Destroy()
@@ -231,7 +231,7 @@ def Plugin(DrFrame):
   DrFrame.FindAllPanelPositon = 0
 
   if os.path.exists(DrFrame.pluginspreferencesdirectory + "/FindAll.preferences.dat"):
-    f = file(DrFrame.pluginspreferencesdirectory + "/FindAll.preferences.dat", 'r')
+    f = open(DrFrame.pluginspreferencesdirectory + "/FindAll.preferences.dat", 'r')
     text = f.read()
     f.close()
     DrFrame.FindAllPanelPositon = drPrefsFile.GetPrefFromText(DrFrame.FindAllPanelPositon, text, "findall.position", True)

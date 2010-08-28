@@ -168,7 +168,7 @@ class FindAutoCompletePrefsDialog(wx.Dialog):
         self.parent.FindAutoComplete_usemyreplacedialog = int(self.chkusemyreplacedialog.GetValue())
         self.parent.FindAutoComplete_useintellireplacedefault = int(self.chkintellireplace.GetValue())
 
-        f = file(self.parent.pluginspreferencesdirectory + "/FindAutoComplete.preferences.dat", 'w')
+        f = open(self.parent.pluginspreferencesdirectory + "/FindAutoComplete.preferences.dat", 'w')
         f.write("<findautocomplete.strongautocomplete>" + str(self.parent.FindAutoComplete_strongautocomplete) + "</findautocomplete.strongautocomplete>\n")
         #f.write("<findautocomplete.myfromcursor>" + str(self.parent.FindAutoComplete_myfromcursor) + "</findautocomplete.myfromcursor>\n")
         f.write("<findautocomplete.quickfindtext>" + str(self.parent.FindAutoComplete_quickfindtext) + "</findautocomplete.quickfindtext>\n")
@@ -858,7 +858,7 @@ def Plugin(DrFrame):
 
     prefsfile = DrFrame.pluginspreferencesdirectory + "/FindAutoComplete.preferences.dat"
     if os.path.exists(prefsfile):
-        f = file(prefsfile, 'r')
+        f = open(prefsfile, 'r')
         text = f.read()
         f.close()
         DrFrame.FindAutoComplete_strongautocomplete = drPrefsFile.GetPrefFromText(DrFrame.FindAutoComplete_strongautocomplete, text, "findautocomplete.strongautocomplete", True)

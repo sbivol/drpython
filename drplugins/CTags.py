@@ -103,7 +103,7 @@ class CTagsPrefsDialog(wx.Dialog):
         self.parent.CTags_CTagsSecondDir = self.txtCtagsSecondDir.GetValue()
 
         preffile = self.parent.pluginspreferencesdirectory + "/CTags.preferences.dat"
-        f = file(preffile, 'w')
+        f = open(preffile, 'w')
 
         f.write("<ctags.CTagsExeLocation>" + self.parent.CTags_CTagsExeLocation + "</ctags.CTagsExeLocation>\n")
         f.write("<ctags.CTagsLocation>" + self.parent.CTags_CTagsLocation + "</ctags.CTagsLocation>\n")
@@ -153,7 +153,7 @@ def Plugin(DrFrame):
             if os.path.exists (DrFrame.CTags_CTagsLocation):
                 DrFrame.SetStatusText ("Please Wait: Reading CTags File", 2)
                 DrFrame.CTags_Readed = True
-                f = file(DrFrame.CTags_CTagsLocation, 'r')
+                f = open(DrFrame.CTags_CTagsLocation, 'r')
                 DrFrame.CTags_tagtext = f.read()
                 DrFrame.CTags_CurrentPointer = 0
                 f.close()
@@ -302,7 +302,7 @@ def Plugin(DrFrame):
 
 
 
-    def OnRefreshTagFile (self):
+    def OnRefreshTagFile(self):
 
         answer = wx.MessageBox("Refresh CTags File takes longer time!\n\nYou can scan manually for example:\n \
 /usr/bin/ctags -R -N --sort=yes /usr/local/include <ctags location dir>", "Refresh CTags File?", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
@@ -325,7 +325,7 @@ def Plugin(DrFrame):
 
             os.chdir(old_dir)
 
-            f = file(DrFrame.CTags_CTagsLocation, 'r')
+            f = open(DrFrame.CTags_CTagsLocation, 'r')
 
             DrFrame.CTags_tagtext = f.read()
             f.close()
@@ -342,7 +342,7 @@ def Plugin(DrFrame):
         DrFrame.CTags_LastPos.append ([])
 
     if os.path.exists(DrFrame.pluginspreferencesdirectory + "/CTags.preferences.dat"):
-        f = file(DrFrame.pluginspreferencesdirectory + "/CTags.preferences.dat", 'r')
+        f = open(DrFrame.pluginspreferencesdirectory + "/CTags.preferences.dat", 'r')
         text = f.read()
         f.close()
 

@@ -104,7 +104,7 @@ def OnPreferences(DrFrame):
     wx.Button(d, wx.ID_OK, "Ok", wx.Point(150, 240))
 
     if d.ShowModal() == wx.ID_OK:
-        f = file(DrFrame.pluginspreferencesdirectory + "/CopyCutPasteExtend.preferences.dat", 'w')
+        f = open(DrFrame.pluginspreferencesdirectory + "/CopyCutPasteExtend.preferences.dat", 'w')
         DrFrame.CopyCutPasteExtend_PutCursorToFirstRow = GetIntFromBool (chkPutCursorToFirstRow.GetValue())
         f.write("<copycutpasteextend.putcursortofirstrow>" + str(DrFrame.CopyCutPasteExtend_PutCursorToFirstRow) + "</copycutpasteextend.putcursortofirstrow>\n")
         DrFrame.CopyCutPasteExtend_CopyCutAppendWholeLine = GetIntFromBool (chkCopyCutAppendWholeLine.GetValue())
@@ -157,7 +157,7 @@ def Plugin(DrFrame):
 
 
     if os.path.exists(DrFrame.pluginspreferencesdirectory + "/CopyCutPasteExtend.preferences.dat"):
-        f = file(DrFrame.pluginspreferencesdirectory + "/CopyCutPasteExtend.preferences.dat", 'r')
+        f = open(DrFrame.pluginspreferencesdirectory + "/CopyCutPasteExtend.preferences.dat", 'r')
         text = f.read()
         f.close()
         DrFrame.CopyCutPasteExtend_PutCursorToFirstRow = drPrefsFile.GetPrefFromText(DrFrame.CopyCutPasteExtend_PutCursorToFirstRow, text, "copycutpasteextend.putcursortofirstrow", True)
@@ -170,7 +170,7 @@ def Plugin(DrFrame):
     if DrFrame.CopyCutPasteExtend_UseMultipleClipBoards:
         if DrFrame.CopyCutPasteExtend_SaveMultipleClipBoards:
             if os.path.exists (DrFrame.pluginsdatdirectory + "/MultiClip.log"):
-                f = file (DrFrame.pluginsdatdirectory+ "/MultiClip.log", "r")
+                f = open(DrFrame.pluginsdatdirectory+ "/MultiClip.log", "r")
                 DrFrame.CopyCutPasteExtend_multiclipbuffer = f.read().strip().split('\n\n\r\r\r\n')
 
     def GetEolLen ():
@@ -192,7 +192,7 @@ def Plugin(DrFrame):
                 DrFrame.CopyCutPasteExtend_multiclipbuffer = DrFrame.CopyCutPasteExtend_multiclipbuffer[0:20]
             wx.TheClipboard.Close()
             if DrFrame.CopyCutPasteExtend_SaveMultipleClipBoards:
-                f = file(DrFrame.pluginsdatdirectory + "/MultiClip.log", 'w')
+                f = open(DrFrame.pluginsdatdirectory + "/MultiClip.log", 'w')
                 #code from Sessions plugin (enable to write entries with lineendings
                 for x in DrFrame.CopyCutPasteExtend_multiclipbuffer:
                     try:

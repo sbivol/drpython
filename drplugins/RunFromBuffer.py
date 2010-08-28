@@ -87,7 +87,7 @@ def Plugin(DrFrame):
             fname = os.path.dirname(DrFrame.txtDocument.filename) + "/" + os.path.split(tempfile.mktemp(".py"))[1]
         else:
             fname = tempfile.mktemp(".py")
-        f = file(fname, 'wb')
+        f = open(fname, 'wb')
         f.write(text)
         f.close()
         largs = ""

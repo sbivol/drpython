@@ -310,7 +310,7 @@ def Plugin(DrFrame):
             dlg = wx.FileDialog(DrFrame, "Export Csv to:", DrFrame.ddirectory, "shortcuts.csv", ".csv", wx.SAVE)
             if dlg.ShowModal() == wx.ID_OK:
                 sfile = dlg.GetPath().replace("\\", '/')
-                f = file(sfile, 'w')
+                f = open(sfile, 'w')
                 f.write ("Function;Ass.;Shift;Ctrl;Alt;Meta;key;kcode;Source\n")
                 for i in self.data:
                     for j in i:

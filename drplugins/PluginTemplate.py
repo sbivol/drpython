@@ -52,7 +52,7 @@ def OnPreferences(DrFrame):
     d = wx.Dialog(DrFrame, -1, "PluginTemplate Preferences", wx.DefaultPosition, (192, 120), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
 
     if d.ShowModal() == wx.ID_OK:
-        f = file(DrFrame.pluginspreferencesdirectory + "/PluginTemplate.preferences.dat", 'w')
+        f = open(DrFrame.pluginspreferencesdirectory + "/PluginTemplate.preferences.dat", 'w')
         DrFrame.PluginTemplate_xxx = chkxxx.GetValue()
         f.write("<PluginTemplate.xxx>" + str(GetIntFromBool (DrFrame.PluginTemplate_xxx)) + "</PluginTemplate.xxx>\n")
         f.close()
@@ -76,7 +76,7 @@ def Plugin(DrFrame):
     DrFrame.PluginTemplate_xxx = True
     prefsfile = DrFrame.pluginspreferencesdirectory + "/PluginTemplate.preferences.dat"
     if os.path.exists(prefsfile):
-        f = file(prefsfile, 'r')
+        f = open(prefsfile, 'r')
         text = f.read()
         f.close()
         DrFrame.PluginTemplate_xxx = drPrefsFile.GetPrefFromText(DrFrame.PluginTemplate_xxx, text, "PluginTemplate.scitecompatible", True)

@@ -103,7 +103,7 @@ def OnPreferences(DrFrame):
     chkSciteCompatible.SetValue(DrFrame.Abbreviation_SciteCompatible)
 
     if d.ShowModal() == wx.ID_OK:
-        f = file(DrFrame.pluginspreferencesdirectory + "/abbreviations.preferences.dat", 'w')
+        f = open(DrFrame.pluginspreferencesdirectory + "/abbreviations.preferences.dat", 'w')
         DrFrame.Abbreviation_SciteCompatible = chkSciteCompatible.GetValue()
         f.write("<abbreviations.scitecompatible>" + str(GetIntFromBool (DrFrame.Abbreviation_SciteCompatible)) + "</abbreviations.scitecompatible>\n")
         f.close()
@@ -306,7 +306,7 @@ def Plugin(DrFrame):
             if DrFrame.Abbreviations_mtime != -1:
                 wx.MessageBox("Reload Abbreviations file!", "Abbreviations", wx.ICON_INFORMATION)
             DrFrame.Abbreviations_mtime = int(os.stat(DrFrame.Abbreviations_AbbreviationsFile).st_mtime)
-            f = file (DrFrame.Abbreviations_AbbreviationsFile, "r")
+            f = open(DrFrame.Abbreviations_AbbreviationsFile, "r")
             text = f.read()
             f.close()
             #edited windows eol?
@@ -374,7 +374,7 @@ def Plugin(DrFrame):
     DrFrame.Abbreviation_SciteCompatible = True
     prefsfile = DrFrame.pluginspreferencesdirectory + "/abbreviations.preferences.dat"
     if os.path.exists(prefsfile):
-        f = file(prefsfile, 'r')
+        f = open(prefsfile, 'r')
         text = f.read()
         f.close()
         DrFrame.Abbreviation_SciteCompatible = drPrefsFile.GetPrefFromText(DrFrame.Abbreviation_SciteCompatible, text, "abbreviations.scitecompatible", True)
@@ -390,7 +390,7 @@ def Plugin(DrFrame):
 
     #create file?
     if not os.path.exists(DrFrame.Abbreviations_AbbreviationsFile):
-        file(DrFrame.Abbreviations_AbbreviationsFile, "w").close()
+        open(DrFrame.Abbreviations_AbbreviationsFile, "w").close()
         DrFrame.Abbreviations_mtime = int(os.stat(DrFrame.Abbreviations_AbbreviationsFile).st_mtime)
     else:
         ReloadAbbreviationsFile()

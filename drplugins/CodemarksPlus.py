@@ -89,7 +89,7 @@ class CodeMarks:
 
     def readprefs(self):
         try:
-            text = file(self.prefsfile, 'r').read()
+            text = open(self.prefsfile, 'r').read()
             for pref, value in self.prefs.items():
                 if type(value)==tuple:
                     s=drPrefsFile.GetPrefFromText(value, text, pref, False)
@@ -101,7 +101,7 @@ class CodeMarks:
 
     def writeprefs(self):
         try:
-            f = file(self.prefsfile, 'w')
+            f = open(self.prefsfile, 'w')
             for pref, value in self.prefs.items():
                 f.write("<%s>%s</%s>\n" % (pref, str(value), pref))
             f.close()
@@ -244,11 +244,11 @@ class CodeMarksPanel(wx.Panel):
                 s=self.grandparent.txtDocumentArray[0].filename
                 fname =  s.split('.')[0]+'.marks'
             else: #use project's name
-                s =  file(self.grandparent.pluginsdatdirectory + "/myproject.log", 'r').readline()
+                s =  open(self.grandparent.pluginsdatdirectory + "/myproject.log", 'r').readline()
                 fname =  s.split('.')[0]+'.marks'
             print '----->',fname
             text=self.listCodeMarks .GetStrings()
-            f = file(fname, 'w')
+            f = open(fname, 'w')
             for line in text:
                 f.write(line + "\n")
             f.close()
@@ -263,12 +263,12 @@ class CodeMarksPanel(wx.Panel):
                 s=self.grandparent.txtDocumentArray[0].filename
                 fname =  s.split('.')[0]+'.marks'
             else: #use project's name
-                s =  file(self.grandparent.pluginsdatdirectory + "/myproject.log", 'r').readline()
+                s =  open(self.grandparent.pluginsdatdirectory + "/myproject.log", 'r').readline()
                 fname =  s.split('.')[0]+'.marks'
             if not os.path.exists(fname):
                 return
             text=self.listCodeMarks .GetStrings()
-            text = file(fname, 'r').readlines()
+            text = open(fname, 'r').readlines()
             self.listCodeMarks.Clear()
             for line in text:
                 self.listCodeMarks.Append(line.strip())

@@ -350,7 +350,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         #Occurrances need restart
 
         preffile = self.parent.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat"
-        f = file(preffile, 'w')
+        f = open(preffile, 'w')
 
         f.write("<search.in.files.regularexpression>" + str(self.parent.SEARCHINFILESPREFSregularexpression) + "</search.in.files.regularexpression>\n")
         f.write("<search.in.files.match.case>" + str(self.parent.SEARCHINFILESPREFSmatchcase) + "</search.in.files.match.case>\n")
@@ -703,7 +703,7 @@ class ViewStc(wx.stc.StyledTextCtrl):
         self.Bind(wx.EVT_LEFT_DCLICK, self.OnActivate)
 
     def GetLines (self):
-        f = file(self.filename, 'r')
+        f = open(self.filename, 'r')
         text = ""
         self.linecount = 0
         index = 0
@@ -1253,7 +1253,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.stop = False
 
         if os.path.exists(self.grandparent.SearchInFiles_searchhistfile):
-            f = file(self.grandparent.SearchInFiles_searchhistfile, 'r')
+            f = open(self.grandparent.SearchInFiles_searchhistfile, 'r')
             text = f.read()
             f.close()
             self.grandparent.SearchInFiles_historypathnames = drPrefsFile.ExtractPreferenceFromText(text, "Path").rstrip().split('\n')
@@ -1510,7 +1510,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
     def LoadDialogSizeAndPosition(self, dialog, dialogfile):
         dlgsizefile = os.path.join(self.grandparent.pluginsdatdirectory, dialogfile)
         if os.path.exists(dlgsizefile):
-            f = file(dlgsizefile, 'r')
+            f = open(dlgsizefile, 'r')
             text = f.read()
             f.close()
             t = ''
@@ -1530,7 +1530,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
     def LoadDialogColumnwidths(self, dialog, dialogfile):
         columnwithsfile = os.path.join(self.grandparent.pluginsdatdirectory, dialogfile)
         if os.path.exists(columnwithsfile):
-            f = file(columnwithsfile, 'r')
+            f = open(columnwithsfile, 'r')
             text = f.read()
             f.close()
             t = ''
@@ -1554,7 +1554,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
     def SaveDialogSizePosColumn(self, dialog, dialogfile):
         try:
-            f = file(os.path.join (self.grandparent.pluginsdatdirectory, dialogfile), 'w')
+            f = open(os.path.join (self.grandparent.pluginsdatdirectory, dialogfile), 'w')
             x, y = dialog.GetSizeTuple()
             px, py = dialog.GetPositionTuple()
 
@@ -2377,12 +2377,12 @@ class drFindReplaceInFilesPanel(wx.Panel):
                     x = 0
                     l = len(self.filetrail)
                     while x < l:
-                        f = file(self.filetrail[x], 'r')
+                        f = open(self.filetrail[x], 'r')
                         text = f.read()
                         f.close()
                         for item in self.replacetrail[x]:
                             text = text[:item.start()] + item.group() + text[item.start()+lenreplace:]
-                        f = file(self.filetrail[x], 'wb')
+                        f = open(self.filetrail[x], 'wb')
                         f.write(text)
                         f.close()
                         x = x + 1
@@ -2506,7 +2506,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                 #if os.stat(filename).st_mode & stat.S_IRGRP:
                                 cpmask = stat.S_IRUSR | stat.S_IFREG
                                 if os.stat(filename).st_mode & cpmask == cpmask:
-                                    f = file(filename, 'r')
+                                    f = open(filename, 'r')
                                     text = f.read()
                                     if not case:
                                         text = text.lower()
@@ -2581,7 +2581,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
                     self.SearchInFiles_matchdirpattern_count += 1
                     try:
-                        f = file(filename, 'r')
+                        f = open(filename, 'r')
                         text = f.read()
                         f.close()
 
@@ -2672,7 +2672,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
             if v is not None:
                 if v.group():
                     try:
-                        f = file(filename, 'rb')
+                        f = open(filename, 'rb')
                         text = f.read()
                         f.close()
                         y = finder.search(text)
@@ -2746,7 +2746,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
                                     if backupfiles:
                                         shutil.copyfile(filename, filename+".bak")
-                                    f = file(filename, 'wb')
+                                    f = open(filename, 'wb')
                                     f.write(text)
                                     f.close()
                                     targets.append(results)
@@ -2786,7 +2786,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
 
     def SaveHistory (self):
-        f = file(self.grandparent.SearchInFiles_searchhistfile, 'w')
+        f = open(self.grandparent.SearchInFiles_searchhistfile, 'w')
         f.write("<Path>\n")
         #later from preferences
         length = 20
@@ -3172,7 +3172,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
         try:
             dlgsizepostfile = os.path.join(self.parent.pluginsdatdirectory, dialogfile)
             if os.path.exists(dlgsizepostfile):
-                f = file(dlgsizepostfile, 'r')
+                f = open(dlgsizepostfile, 'r')
                 text = f.read()
                 x, y, px, py = map(int, text.split('\n'))
                 f.close()
@@ -3231,7 +3231,7 @@ def Plugin(DrFrame):
 
 
     if os.path.exists(DrFrame.pluginspreferencesdirectory+ "/SearchInFiles.preferences.dat"):
-        f = file(DrFrame.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat", 'r')
+        f = open(DrFrame.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat", 'r')
         text = f.read()
         f.close()
         DrFrame.SEARCHINFILESPREFSregularexpression = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSregularexpression, text, "search.in.files.regularexpression", True)
@@ -3255,7 +3255,7 @@ def Plugin(DrFrame):
 
     def ReloadOccurances():
         if os.path.exists(DrFrame.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat"):
-            f = file(DrFrame.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat", 'r')
+            f = open(DrFrame.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat", 'r')
             text = f.read()
             f.close()
             DrFrame.SEARCHINFILESPREFSoccurances = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSoccurances , text, "search.in.files.occurances", True)

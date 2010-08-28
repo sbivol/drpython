@@ -304,7 +304,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
         self.parent.DEBUGGERPANELPOSITION = int(self.radposition.GetSelection())
 
         preffile = self.parent.homedirectory + "/plugins/SimpleDebugger.preferences.dat"
-        f = file(preffile, 'w')
+        f = open(preffile, 'w')
 
         f.write("<simple.debugger.pdb.documentation.location>" + self.parent.DEBUGGERDOCLOCATION + "</simple.debugger.pdb.documentation.location>\n")
         f.write("<simple.debugger.panel.position>" + str(self.parent.DEBUGGERPANELPOSITION) + "</simple.debugger.panel.position>\n")
@@ -636,7 +636,7 @@ def Plugin(DrFrame):
     DrFrame.DEBUGGERPANELPOSITION = 0
 
     if os.path.exists(DrFrame.homedirectory + "/plugins/SimpleDebugger.preferences.dat"):
-        f = file(DrFrame.homedirectory + "/plugins/SimpleDebugger.preferences.dat", 'r')
+        f = open(DrFrame.homedirectory + "/plugins/SimpleDebugger.preferences.dat", 'r')
         text = f.read()
         f.close()
 

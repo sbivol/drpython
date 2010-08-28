@@ -128,7 +128,7 @@ class SessionPrefsDialog(wx.Dialog):
             self.parent.Bind(wx.EVT_CLOSE, self.parent.OnCloseAutoSave)
 
         preffile = self.parent.pluginspreferencesdirectory + "/Sessions.preferences.dat"
-        f = file(preffile, 'w')
+        f = open(preffile, 'w')
 
         f.write("<sessions.max.recent.sessions>" + str(self.parent.SessionsLight_Pref_Recentsessions) +
                 "</sessions.max.recent.sessions>\n")
@@ -241,7 +241,7 @@ def Plugin(DrFrame):
                 else:
                     wx.MessageBox("Session File: %s not found.\nLoaded Default Session."\
                                   % os.path.split(origsessionfile)[1], "Sessions", wx.ICON_EXCLAMATION)
-            f = file(sessionfile, 'r')
+            f = open(sessionfile, 'r')
             text = f.read()
             f.close()
             DrFrame.SessionsLight_CurrentSession = sessionfile
@@ -441,7 +441,7 @@ def Plugin(DrFrame):
         #if not exist, create
         if not os.path.exists(DrFrame.SessionsLight_PrefsDir):
             os.mkdir(DrFrame.SessionsLight_PrefsDir)
-        f = file(DrFrame.SessionsLight_PrefsDir + "/LastSession.ses", 'w')
+        f = open(DrFrame.SessionsLight_PrefsDir + "/LastSession.ses", 'w')
         f.write(DrFrame.SessionsLight_CurrentSession)
         f.close()
         event.Skip()
@@ -514,7 +514,7 @@ def Plugin(DrFrame):
             if not os.path.exists(path):
                 os.mkdir(path)
 
-            f = file(sessionfilename, 'w')
+            f = open(sessionfilename, 'w')
 
             if ignoreAuto or DrFrame.SessionsLight_Pref_AutoSaveFind:
                 f.write("<Find History>\n<Find>")
@@ -607,7 +607,7 @@ def Plugin(DrFrame):
 
     preffile = DrFrame.pluginspreferencesdirectory + "/Sessions.preferences.dat"
     if os.path.exists(preffile):
-        f = file(preffile, 'r')
+        f = open(preffile, 'r')
         text = f.read()
         f.close()
         DrFrame.SessionsLight_Pref_Recentsessions = drPrefsFile.GetPrefFromText(DrFrame.SessionsLight_Pref_Recentsessions,
@@ -624,7 +624,7 @@ def Plugin(DrFrame):
     if DrFrame.SessionsLight_Pref_AutoSaveFind or DrFrame.SessionsLight_Pref_AutoSaveFilesRecentsessions:
         prefslast = DrFrame.SessionsLight_PrefsDir + "/LastSession.ses"
         if os.path.exists(prefslast):
-            f = file(prefslast, 'r')
+            f = open(prefslast, 'r')
             text = f.read()
             f.close()
             LoadSession(text, False)

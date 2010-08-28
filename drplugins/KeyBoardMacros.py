@@ -87,7 +87,7 @@ def OnPreferences(DrFrame):
     chkExtendedFunctions.SetValue(DrFrame.KeyBoardMacros_ExtendedFunctions)
 
     if d.ShowModal() == wx.ID_OK:
-        f = file(DrFrame.pluginspreferencesdirectory + "/keyboardmacros.preferences.dat", 'w')
+        f = open(DrFrame.pluginspreferencesdirectory + "/keyboardmacros.preferences.dat", 'w')
         DrFrame.KeyBoardMacros_ExtendedFunctions = chkExtendedFunctions.GetValue()
         f.write("<keyboardmacros.extendedfunctions>" + str(GetIntFromBool (DrFrame.KeyBoardMacros_ExtendedFunctions)) + "</keyboardmacros.extendedfunctions>\n")
         f.close()
@@ -417,7 +417,7 @@ def Plugin(DrFrame):
     DrFrame.KeyBoardMacros_macrofilename = ""
 
     if os.path.exists(DrFrame.pluginspreferencesdirectory + "/keyboardmacros.preferences.dat"):
-        f = file(DrFrame.pluginspreferencesdirectory + "/keyboardmacros.preferences.dat", 'r')
+        f = open(DrFrame.pluginspreferencesdirectory + "/keyboardmacros.preferences.dat", 'r')
         text = f.read()
         f.close()
         DrFrame.KeyBoardMacros_ExtendedFunctions = drPrefsFile.GetPrefFromText(DrFrame.KeyBoardMacros_ExtendedFunctions, text, "keyboardmacros.extendedfunctions", True)

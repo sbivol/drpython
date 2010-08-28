@@ -51,7 +51,7 @@ def OnPreferences(DrFrame):
     dlg = wx.FileDialog(DrFrame, "Select Pychecker", "", "", "Python Source (*.py *.pyw)|*.py;*.pyw", wx.OPEN)
     if dlg.ShowModal() == wx.ID_OK:
         PycheckLocation = dlg.GetPath()
-        f = file(DrFrame.pluginspreferencesdirectory + "/Pycheck.preferences.dat", 'w')
+        f = open(DrFrame.pluginspreferencesdirectory + "/Pycheck.preferences.dat", 'w')
         f.write("<Pycheck.Location>" + PycheckLocation + "</Pycheck.Location>")
         f.close()
     dlg.Destroy()
@@ -76,7 +76,7 @@ def Plugin(DrFrame):
                 DrFrame.OnSave(event)
         if os.path.exists(DrFrame.pluginspreferencesdirectory + "/Pycheck.preferences.dat"):
             HomeDir = DrFrame.pluginspreferencesdirectory + "/Pycheck.preferences.dat"
-            f = file(HomeDir, 'r')
+            f = open(HomeDir, 'r')
             text = f.read()
             f.close()
             Location = drPrefsFile.ExtractPreferenceFromText(text, "Pycheck.Location")

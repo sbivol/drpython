@@ -88,7 +88,7 @@ def Plugin(DrFrame):
             if not os.path.exists(projectfilename):
                 return
             DrFrame.OnCloseAllDocuments(None)
-            f = file(projectfilename, 'r')
+            f = open(projectfilename, 'r')
             text = f.read()
             f.close()
             filenames = drPrefsFile.ExtractPreferenceFromText(text, "Files").rstrip().split('\n')
@@ -141,7 +141,7 @@ def Plugin(DrFrame):
             dlg.Destroy()
 
     def auxSaveProject(projectfilename):
-        f = file(projectfilename, 'w')
+        f = open(projectfilename, 'w')
         f.write("<Files>")
         x = 0
         for document in DrFrame.txtDocumentArray:

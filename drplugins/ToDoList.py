@@ -317,7 +317,7 @@ class ToDoList:
 
     def readprefs(self):
         try:
-            text = file(self.prefsfile, 'r').read()
+            text = open(self.prefsfile, 'r').read()
             for pref, value in self.prefs.items():
                 self.prefs[pref] = drPrefsFile.GetPrefFromText(
                         value, text, pref, type(value)==type(1))
@@ -326,7 +326,7 @@ class ToDoList:
 
     def writeprefs(self):
         try:
-            f = file(self.prefsfile, 'w')
+            f = open(self.prefsfile, 'w')
             for pref, value in self.prefs.items():
                 f.write("<%s>%s</%s>\n" % (pref, str(value), pref))
             f.close()

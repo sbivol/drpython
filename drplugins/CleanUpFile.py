@@ -112,7 +112,7 @@ class CleanUpPrefsDialog(wx.Dialog):
         self.parent.CleanUpFile_CheckEol = int(self.chkeol.GetValue())
         self.parent.CleanUpFile_CheckIndentation = int(self.chkindentation.GetValue())
         self.parent.CleanUpFile_CheckTrailingSpaces= int(self.chktrailingspaces.GetValue())
-        f = file(self.parent.pluginspreferencesdirectory + "/CleanUpFile.preferences.dat", 'w')
+        f = open(self.parent.pluginspreferencesdirectory + "/CleanUpFile.preferences.dat", 'w')
         f.write("<cleanupfile.checkeol>" + str(self.parent.CleanUpFile_CheckEol) + "</cleanupfile.checkeol>\n")
         f.write("<cleanupfile.checkindentation>" + str(self.parent.CleanUpFile_CheckIndentation) + "</cleanupfile.checkindentation>\n")
         f.write("<cleanupfile.checktrailingspaces>" + str(self.parent.CleanUpFile_CheckTrailingSpaces) + "</cleanupfile.checktrailingspaces>\n")
@@ -171,7 +171,7 @@ def Plugin(DrFrame):
 
 
 
-    def OnCheckAndCleanUpFile (event):
+    def OnCheckAndCleanUpFile(event):
         self = DrFrame
         userinvoked = False
 
@@ -316,7 +316,7 @@ def Plugin(DrFrame):
     DrFrame.CleanUpFile_CheckTrailingSpaces = False
 
     if os.path.exists(DrFrame.pluginspreferencesdirectory + "/CleanUpFile.preferences.dat"):
-        f = file(DrFrame.pluginspreferencesdirectory + "/CleanUpFile.preferences.dat", 'r')
+        f = open(DrFrame.pluginspreferencesdirectory + "/CleanUpFile.preferences.dat", 'r')
         text = f.read()
         f.close()
         DrFrame.CleanUpFile_CheckEol = drPrefsFile.GetPrefFromText(DrFrame.CleanUpFile_CheckEol, text, "cleanupfile.checkeol", True)

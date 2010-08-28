@@ -37,7 +37,7 @@ def _getPreferences(DrFrame):
     options=""
     if os.path.exists(DrFrame.pluginspreferencesdirectory + "/Epydoc.preferences.dat"):
         HomeDir = DrFrame.pluginspreferencesdirectory + "/Epydoc.preferences.dat"
-        f = file(HomeDir, 'r')
+        f = open(HomeDir, 'r')
         text = f.read()
         f.close()
         htmlpath = drPrefsFile.ExtractPreferenceFromText(text, "Html.Path")
@@ -49,7 +49,7 @@ def _getPreferences(DrFrame):
 
 def _setPreferences(DrFrame,EpydocLocation,HtmlPath,Options):
     HomeDir = DrFrame.pluginspreferencesdirectory + "/Epydoc.preferences.dat"
-    f = file(HomeDir, 'w')
+    f = open(HomeDir, 'w')
     f.write("<Epydoc.Location>" + EpydocLocation + "</Epydoc.Location>\n")
     f.write("<Html.Path>" + HtmlPath + "</Html.Path>\n")
     f.write("<Epydoc.Options>" + Options + "</Epydoc.Options>\n")

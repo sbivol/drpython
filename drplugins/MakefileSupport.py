@@ -74,7 +74,7 @@ def OnPreferences(DrFrame):
     dlg = wx.DirDialog(DrFrame, "Select Makefile Path")
     if dlg.ShowModal() == wx.ID_OK:
         DrFrame.makefilelocation = dlg.GetPath()
-        f = file(DrFrame.pluginspreferencesdirectory + "/Makefile.preferences.dat", 'w')
+        f = open(DrFrame.pluginspreferencesdirectory + "/Makefile.preferences.dat", 'w')
         f.write("<Makefile.Location>" + DrFrame.makefilelocation + "</Makefile.Location>")
         f.close()
     dlg.Destroy()
@@ -105,7 +105,7 @@ def Plugin(DrFrame):
             DrFrame.txtPrompt.gotofilename = os.path.join(os.getcwd(), fn)
 
             targets = []
-            f = file(os.path.join(DrFrame.makefilelocation, 'Makefile'))
+            f = open(os.path.join(DrFrame.makefilelocation, 'Makefile'))
             mlines = f.readlines()
             f.close()
             for l in mlines:
@@ -129,7 +129,7 @@ def Plugin(DrFrame):
     def OnGetMakfileDir():
         if os.path.exists(DrFrame.pluginspreferencesdirectory + "/Makefile.preferences.dat"):
             plugfile = DrFrame.pluginspreferencesdirectory + "/Makefile.preferences.dat"
-            f = file(plugfile, 'r')
+            f = open(plugfile, 'r')
             text = f.read()
             f.close()
             DrFrame.makefilelocation = drPrefsFile.ExtractPreferenceFromText(text, "Makefile.Location")
