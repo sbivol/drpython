@@ -41,6 +41,7 @@
 #
 
 #franz: stat is not used
+from __future__ import with_statement
 import sys, os, shutil, re, string, traceback
 #import wxversion
 #wxversion.select('2.8')
@@ -70,6 +71,7 @@ import drEncoding
 from drStyleDialog import drSeparatorDialog
 from drSingleChoiceDialog import drSingleChoiceDialog
 from drMenu import drMenu
+from drFileHistory import *
 import pydoc
 import tempfile
 import time
@@ -347,8 +349,10 @@ class DrFrame(wx.Frame):
         #if someone want to do some actions based on this event, it is annoying
         self.ignore_activate_app_event = False
 
-        self.recentfiles = []
-
+        # TODO: Replace `self.GetNewId()` by `wx.GetNewId()` when all literal
+        #   IDs are removed from the source code.
+        self.recentfiles = DrFileHistory(self.prefs.recentfileslimit,
+                                         self.GetNewId())
         self.LoadRecentFiles()
 
         self.retrailingwhitespace = re.compile('(?<=\S)[ \t]+$', re.MULTILINE)
@@ -716,25 +720,19 @@ class DrFrame(wx.Frame):
         return True
 
     def CreateRecentFileMenu(self):
-        x = 0
-        numfiles = len(self.recentfiles)
-        while x < numfiles:
-            self.recentmenu.Append(self.ID_RECENT_FILES_BASE+x, self.recentfiles[x])
-            self.Bind(wx.EVT_MENU,  self.OnOpenRecentFile, id=self.ID_RECENT_FILES_BASE+x)
-            x = x + 1
+        result = wx.Menu()
+        self.recentfiles.UseMenu(result)
+        self.recentfiles.AddFilesToMenu()
+        id_base = self.recentfiles.IdBase
+        self.Bind(wx.EVT_MENU_RANGE,
+                  self.OnOpenRecentFile,
+                  id=id_base,
+                  id2=id_base + self.recentfiles.MaxFiles)
+        return result
 
     def DestroyDocument(self):
         self.txtDocumentArray.pop(self.docPosition)
         self.lastprogargsArray.pop(self.docPosition)
-
-    def DestroyRecentFileMenu(self):
-        #You need to call this function BEFORE you update the list of recent files.
-        x = 0
-        mnuitems = self.recentmenu.GetMenuItems()
-        num = len(mnuitems)
-        while x < num:
-            self.recentmenu.Remove(self.ID_RECENT_FILES_BASE+x)
-            x = x + 1
 
     def DestroyToolBar(self):
         if self.toolbar is not None:
@@ -1087,8 +1085,6 @@ class DrFrame(wx.Frame):
 
         self.ID_OTHER = 9000
 
-        self.ID_RECENT_FILES_BASE = 9930
-
         self.ID_RECENT_SESSIONS_BASE = 8330
 
         self.ID_SCRIPT_BASE = 7500
@@ -1315,29 +1311,23 @@ class DrFrame(wx.Frame):
             wx.SetDefaultPyEncoding(self.prefs.defaultencoding)
 
     def LoadRecentFiles(self):
-        f = self.datdirectory + "/recent_files.log"
-        if not os.path.exists(f):
+        filename = self.datdirectory + "/recent_files.log"
+        if not os.path.exists(filename):
             try:
-                t = open(f, 'w')
-                t.close()
+                open(filename, 'w').close()
             except IOError:
                 if self.prefs.debugmodus:
-                    self.ShowMessage("Error Creating: " + f + "\nMaybe you don't have right access or harddisk is full" , "Recent Files Error")
+                    self.ShowMessage(
+                        "Error Creating: %r\n"
+                        "Maybe you don't have right access or harddisk is full" % filename,
+                        "Recent Files Error"
+                    )
                     self.AskExitingDrPython()
 
         try:
-            fin = open(f, 'r')
-            s = fin.readline()
-            x = 0
-            while (len(s) > 0) and (x < self.prefs.recentfileslimit):
-                s = s.rstrip()
-                if s:
-                    self.recentfiles.append(s)
-                x = x + 1
-                s = fin.readline()
-            fin.close()
+            self.recentfiles.LoadFromFile(filename)
         except IOError:
-            self.ShowMessage(("Error Reading: " + f), "Recent Files Error")
+            self.ShowMessage("Error Reading: " + filename, "Recent Files Error")
             self.AskExitingDrPython()
 
     def LoadShortcuts(self, UseDefault = False):
@@ -1472,8 +1462,7 @@ class DrFrame(wx.Frame):
 
     def OnClearRecent(self, event):
         if self.Ask("This will clear all recent files.\nAre you sure you want to do this?", "DrPython"):
-            self.recentfiles = []
-            self.DestroyRecentFileMenu()
+            self.recentfiles.Clear()
             self.WriteRecentFiles()
 
     def OnClose(self, event):
@@ -2413,8 +2402,8 @@ class DrFrame(wx.Frame):
             self.OpenOrSwitchToFile(modulefile)
 
     def OnOpenRecentFile(self, event):
-        recentmenuindex = event.GetId() - self.ID_RECENT_FILES_BASE
-        self.OpenOrSwitchToFile(self.recentfiles[recentmenuindex])
+        index = event.GetId() - self.recentfiles.IdBase
+        self.OpenOrSwitchToFile(self.recentfiles[index])
 
     def OnPrefs(self, event):
         from drPrefsDialog import drPrefsDialog
@@ -2605,10 +2594,8 @@ class DrFrame(wx.Frame):
                 self.txtDocument.untitlednumber = -1
             self.txtDocument.filename = dlg.GetPath().replace("\\", "/")
             self.ddirectory = os.path.dirname(self.txtDocument.filename)
-            self.DestroyRecentFileMenu()
             if not self.SaveFile(self.docPosition, not (old == self.txtDocument.filename)):
                 self.txtDocument.filename = old
-                self.CreateRecentFileMenu()
                 return
             self.UpdateMenuAndToolbar()
 
@@ -2635,14 +2622,9 @@ class DrFrame(wx.Frame):
                     pass
                 self.txtDocument.SetupPrefsDocument()
 
-            #Update Recent Files
-            if self.recentfiles.count(self.txtDocument.filename) != 0:
-                self.recentfiles.remove(self.txtDocument.filename)
-            if len(self.recentfiles) == self.prefs.recentfileslimit:
-                self.recentfiles.pop()
-            self.recentfiles.insert(0, self.txtDocument.filename)
+            self.recentfiles.AddFileToHistory(self.txtDocument.filename)
             self.WriteRecentFiles()
-            self.CreateRecentFileMenu()
+
             dlg.Destroy()
             self.reloaddocumentsmenu()
             #Refreshes the tab.
@@ -2912,12 +2894,7 @@ class DrFrame(wx.Frame):
         if (self.txtDocument.untitlednumber > 0) and not OpenInNewTab:
             self.txtDocument.untitlednumber = -1
         if editrecentfiles:
-            self.DestroyRecentFileMenu()
-            if self.recentfiles.count(filename) != 0:
-                self.recentfiles.remove(filename)
-            if len(self.recentfiles) == self.prefs.recentfileslimit:
-                self.recentfiles.pop()
-            self.recentfiles.insert(0, filename)
+            self.recentfiles.AddFileToHistory(filename)
             self.WriteRecentFiles()
 
         if (((not (self.txtDocument.filename == filename))) and (self.txtDocument.GetModify())) or OpenInNewTab:
@@ -3136,9 +3113,6 @@ class DrFrame(wx.Frame):
         #End of the chunk.
 
         self.reloaddocumentsmenu()
-
-        if editrecentfiles:
-            self.CreateRecentFileMenu()
 
         self.PPost(self.EVT_DRPY_FILE_OPENED)
 
@@ -3728,13 +3702,6 @@ class DrFrame(wx.Frame):
                 self.SetToolBar(None)
                 self.hasToolBar = 0
 
-        if not (oldprefs.recentfileslimit == self.prefs.recentfileslimit):
-            self.DestroyRecentFileMenu()
-            self.recentfiles = []
-
-            self.LoadRecentFiles()
-            self.CreateRecentFileMenu()
-
         #Styling:
         self.txtDocument.StyleResetDefault()
         self.txtDocument.StyleClearAll()
@@ -3832,17 +3799,11 @@ class DrFrame(wx.Frame):
         wx.Execute((self.prefs.documentationbrowser + ' "' + url + '"'), wx.EXEC_ASYNC)
 
     def WriteRecentFiles(self):
-        recentfiles = self.datdirectory + "/recent_files.log"
+        filename = self.datdirectory + "/recent_files.log"
         try:
-            fin = open(recentfiles, 'w')
-            x = 0
-            length = len(self.recentfiles)
-            while (x < self.prefs.recentfileslimit) and (x < length):
-                fin.write(self.recentfiles[x] + '\n')
-                x = x + 1
-            fin.close()
+            self.recentfiles.SaveToFile(filename)
         except IOError:
-            self.ShowMessage("Error Writing: " + recentfiles, "Recent Files Error")
+            self.ShowMessage("Error Writing: " + filename, "Recent Files Error")
 
     #Initialize menus for Advanced mode (more items)
     def CreateMenus(self):
@@ -3850,8 +3811,7 @@ class DrFrame(wx.Frame):
         self.filemenu.Append(self.ID_NEW, 'New', False, 0)
         self.filemenu.Append(self.ID_OPEN, 'Open', True, 0)
         self.filemenu.Append(self.ID_OPEN_IMPORTED_MODULE, 'Open Imported Module', True)
-        self.recentmenu = wx.Menu()
-        self.CreateRecentFileMenu()
+        self.recentmenu = self.CreateRecentFileMenu()
         self.filemenu.AppendMenu(self.ID_OPEN_RECENT, "Op&en Recent", self.recentmenu)
         self.filemenu.Append(self.ID_RELOAD, 'Reload File', False, 0)
         self.filemenu.Append(self.ID_RESTORE_FROM_BACKUP, 'Restore From Backup')
@@ -4108,8 +4068,6 @@ class DrFrame(wx.Frame):
             dir = d.GetPath()
         d.Destroy()
         return dir
-
-#*******************************************************************************************************
 
 class SysOutListener:
     def __init__(self):

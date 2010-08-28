@@ -93,6 +93,7 @@
   - applied patch from user marrin: "Open files with `open()` - ID: 3044984", thanks
   - applied patch from user marrin: "No self defined IDs anymore` - ID: 3053304", thanks
   - applied patch from user marrin: "Coding cookie recognition` - ID: 3053456", thanks
+  - applied patch from user marrin: "Use `wx.FileHistory` - ID: 3053904", thanks
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
