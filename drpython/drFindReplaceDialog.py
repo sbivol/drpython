@@ -953,20 +953,18 @@ class drFindTextCtrl(wx.ComboBox):
             self.SetMark(0, len(history[l-1]))
 
 class drFindReplaceDialog(wx.Dialog):
+    
+    ID_BTNSF = None
+    ID_BTNRW = None
+    
     def __init__(self, parent, id, title, stc, IsReplace = 0):
         wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
-        self.ID_FIND = 1001
-        self.ID_CANCEL = 1002
-
-        self.ID_CHK_REGEX = 1010
-        self.ID_CREATERE = 1011
-
-        self.ID_SEARCH_TXT = 1012
-        self.ID_CHK_IN_SELECTION = 1013
-
-        self.ID_BTNSF = 98
-        self.ID_BTNRW = 99
+        # TODO: This hack can be removed when all literal IDs are eliminated.
+        get_new_id = wx.GetApp().GetTopWindow().GetNewId
+        if drFindReplaceDialog.ID_BTNSF is None:
+            drFindReplaceDialog.ID_BTNSF = get_new_id()
+            drFindReplaceDialog.ID_BTNRW = get_new_id()
 
         self.parent = parent
 
@@ -985,7 +983,7 @@ class drFindReplaceDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "Search For: "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
 
-        self.txtSearchFor = drFindTextCtrl(self, self.ID_SEARCH_TXT, "", wx.DefaultPosition, (250, -1))
+        self.txtSearchFor = drFindTextCtrl(self, wx.ID_ANY, "", wx.DefaultPosition, (250, -1))
         self.btnPopUpSearchFor = wx.Button(self, self.ID_BTNSF, " Menu ")
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
         self.theSizer.Add(self.txtSearchFor, 1, wx.SHAPED)
@@ -999,12 +997,12 @@ class drFindReplaceDialog(wx.Dialog):
             self.btnPopUpReplaceWith = wx.Button(self, self.ID_BTNRW, " Menu ")
             self.txtReplaceWith.SetHistory(parent.ReplaceHistory)
 
-        self.chkRegularExpression = wx.CheckBox(self, self.ID_CHK_REGEX, "RegularExpression")
-        self.btnCreateRE = wx.Button(self, self.ID_CREATERE, " &Create ")
+        self.chkRegularExpression = wx.CheckBox(self, wx.ID_ANY, "RegularExpression")
+        self.btnCreateRE = wx.Button(self, wx.ID_ANY, "&Create")
         self.chkMatchCase = wx.CheckBox(self, -1, "Match Case")
         self.chkFindBackwards = wx.CheckBox(self, -1, "Find Backwards")
         self.chkWholeWord = wx.CheckBox(self, -1, "Whole Word")
-        self.chkInSelection = wx.CheckBox(self, self.ID_CHK_IN_SELECTION, "In Selection")
+        self.chkInSelection = wx.CheckBox(self, wx.ID_ANY, "In Selection")
         self.chkFromCursor = wx.CheckBox(self, -1, "From Cursor")
 
         #Prefs
@@ -1064,8 +1062,8 @@ class drFindReplaceDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
 
-        self.btnCancel = wx.Button(self, self.ID_CANCEL, "&Cancel")
-        self.btnFind = wx.Button(self, self.ID_FIND, "&Ok")
+        self.btnCancel = wx.Button(self, wx.ID_CANCEL)
+        self.btnFind = wx.Button(self, wx.ID_FIND)
         self.btnFind.Enable(False)
 
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
@@ -1078,15 +1076,14 @@ class drFindReplaceDialog(wx.Dialog):
         self.btnFind.SetDefault()
         self.txtSearchFor.SetFocus()
 
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnCancel, id=self.ID_CANCEL)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnFind, id=self.ID_FIND)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnCreateRE, id=self.ID_CREATERE)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnPopUp, id=self.ID_BTNSF)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnFind, self.btnFind)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnCreateRE, self.btnCreateRE)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnPopUp, id=self.ID_BTNSF)
 
-        self.Bind(wx.EVT_CHECKBOX,  self.OnCheckRegularExpression, id=self.ID_CHK_REGEX)
-        self.Bind(wx.EVT_CHECKBOX,  self.OnCheckInSelection, id=self.ID_CHK_IN_SELECTION)
+        self.Bind(wx.EVT_CHECKBOX,  self.OnCheckRegularExpression, self.chkRegularExpression)
+        self.Bind(wx.EVT_CHECKBOX,  self.OnCheckInSelection, self.chkInSelection)
 
-        self.Bind(wx.EVT_TEXT, self.OnTextChanged, id=self.ID_SEARCH_TXT)
+        self.Bind(wx.EVT_TEXT, self.OnTextChanged, self.txtSearchFor)
 
         self.parent.LoadDialogSizeAndPosition(self, 'findreplacedialog.sizeandposition.dat')
 
@@ -1104,9 +1101,6 @@ class drFindReplaceDialog(wx.Dialog):
             rarray.append(self.chkPromptOnReplace.GetValue())
 
         return rarray
-
-    def OnbtnCancel(self, event):
-        self.Close(1)
 
     def OnbtnCreateRE(self, event):
         from drRegularExpressionDialog import drRegularExpressionDialog

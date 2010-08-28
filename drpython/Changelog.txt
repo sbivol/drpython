@@ -91,6 +91,7 @@
   - applied patch from user marrin: "Do no eval... - ID: 3042074", thanks
   - applied patch from user marrin: "No explicit comparisons against `True` and `False` - ID: 3044882", thanks
   - applied patch from user marrin: "Open files with `open()` - ID: 3044984", thanks
+  - applied patch from user marrin: "No self defined IDs anymore` - ID: 3053304", thanks
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)

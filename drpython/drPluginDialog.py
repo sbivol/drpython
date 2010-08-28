@@ -123,14 +123,6 @@ class drSelectPluginsDialog(wx.Dialog):
     def __init__(self, parent):
         wx.Dialog.__init__(self, parent, -1, "Select DrPython Plugin", wx.DefaultPosition, (600, 400), wx.DEFAULT_DIALOG_STYLE)
 
-        ID_CANCEL = 1
-        ID_OK = 2
-
-        ID_PLUGINS = 3
-
-        ID_SEARCH = 4
-        ID_CLEAR = 5
-
         self.Plugins = []
 
         self.parent = parent
@@ -143,16 +135,16 @@ class drSelectPluginsDialog(wx.Dialog):
         self.txtSearch = wx.TextCtrl(self, -1, '', size=(150, -1), style=wx.TE_PROCESS_ENTER)
         self.choType = wx.Choice(self, -1, choices=['Keyword', 'Title', 'Author', 'Description'])
         self.chkCaseSensitive = wx.CheckBox(self, -1, 'Case Sensitive')
-        self.btnSearch = wx.Button(self, ID_SEARCH, 'Search')
-        self.btnClear = wx.Button(self, ID_CLEAR, 'Clear')
+        self.btnSearch = wx.Button(self, wx.ID_FIND, 'Search')
+        self.btnClear = wx.Button(self, wx.ID_CLEAR)
 
         self.choType.SetSelection(0)
 
-        self.lstPlugins = wx.CheckListBox(self, ID_PLUGINS, size=(300, 300))
+        self.lstPlugins = wx.CheckListBox(self, wx.ID_ANY, size=(300, 300))
         self.htmlData = wx.html.HtmlWindow(self, size=(300, 300))
 
-        self.btnCancel = wx.Button(self, ID_CANCEL, " &Cancel ")
-        self.btnOk = wx.Button(self, ID_OK, " &Ok ")
+        self.btnCancel = wx.Button(self, wx.ID_CANCEL)
+        self.btnOk = wx.Button(self, wx.ID_OK)
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
         self.mainSizer = wx.FlexGridSizer(0, 2, 10, 10)
@@ -177,11 +169,9 @@ class drSelectPluginsDialog(wx.Dialog):
 
         self.ReadPluginList()
 
-        self.Bind(wx.EVT_LISTBOX, self.OnSelectPlugin, id=ID_PLUGINS)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnCancel, id=ID_CANCEL)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnOk, id=ID_OK)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnSearch, id=ID_SEARCH)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnClear, id=ID_CLEAR)
+        self.Bind(wx.EVT_LISTBOX, self.OnSelectPlugin, self.lstPlugins)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnSearch, self.btnSearch)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnClear, self.btnClear)
         self.txtSearch.Bind(wx.EVT_CHAR, self.OnChar)
 
     def GetPluginFileText(self, text):
@@ -219,15 +209,9 @@ class drSelectPluginsDialog(wx.Dialog):
 
         return pluginfilenames
 
-    def OnbtnCancel(self, event):
-        self.EndModal(wx.ID_CANCEL)
-
     def OnbtnClear(self, event):
         self.txtSearch.SetValue('')
         self.OnbtnSearch(event)
-
-    def OnbtnOk(self, event):
-        self.EndModal(wx.ID_OK)
 
     def OnbtnSearch(self, event):
         stext = self.txtSearch.GetValue()
@@ -356,13 +340,10 @@ class drPluginInstallLocationPage(wx.wizard.WizardPageSimple):
 
         self.parent = parent
 
-        ID_LOCATION = 78
-        ID_MIRROR = 79
-
         title = wx.StaticText(self, -1, "Select Location:")
         title.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
-        self.radLocation = wx.RadioBox(self, ID_LOCATION, "", wx.DefaultPosition, wx.DefaultSize, ["Local", "SourceForge Mirror"], 1, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
+        self.radLocation = wx.RadioBox(self, wx.ID_ANY, "", wx.DefaultPosition, wx.DefaultSize, ["Local", "SourceForge Mirror"], 1, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
 
         mirrors = ['Bern, Switzerland (Europe)', 'Brussels, Belgium (Europe)', 'Chapel Hill, NC (North America)', 'Duesseldorf, Germany (Europe)', \
         'Dublin, Ireland (Europe)', 'Minneapolis, MN (North America)', 'New York, New York (North America)', 'Paris, France (Europe)', \
@@ -372,7 +353,7 @@ class drPluginInstallLocationPage(wx.wizard.WizardPageSimple):
         'http://heanet.dl.sourceforge.net/', 'http://umn.dl.sourceforge.net/', 'http://voxel.dl.sourceforge.net/', 'http://ovh.dl.sourceforge.net/', \
         'http://easynews.dl.sourceforge.net/sourceforge/', 'http://aleron.dl.sourceforge.net/', 'http://osdn.dl.sourceforge.net/', 'http://optusnet.dl.sourceforge.net/', 'http://switch.dl.sourceforge.net/']
 
-        self.lstMirrors = wx.ListBox(self, ID_MIRROR, size=(300, 300), choices=mirrors)
+        self.lstMirrors = wx.ListBox(self, wx.ID_ANY, size=(300, 300), choices=mirrors)
         self.lstMirrors.SetSelection(0)
         self.lstMirrors.Enable(False)
 
@@ -385,8 +366,8 @@ class drPluginInstallLocationPage(wx.wizard.WizardPageSimple):
         self.SetAutoLayout(True)
         self.SetSizer(self.theSizer)
 
-        self.Bind(wx.EVT_RADIOBOX, self.OnLocationChanged, id=ID_LOCATION)
-        self.Bind(wx.EVT_LISTBOX, self.OnMirrorChanged, id=ID_MIRROR)
+        self.Bind(wx.EVT_RADIOBOX, self.OnLocationChanged, self.radLocation)
+        self.Bind(wx.EVT_LISTBOX, self.OnMirrorChanged, self.lstMirrors)
 
     def OnLocationChanged(self, event):
         isSF = self.radLocation.GetSelection()
@@ -406,17 +387,13 @@ class drPluginInstallSelectPage(wx.wizard.WizardPageSimple):
         wx.wizard.WizardPageSimple.__init__(self, parent)
         self.parent = parent
 
-        ID_ADD = 77
-        ID_REMOVE = 78
-        ID_PLUGINS = 79
-
         title = wx.StaticText(self, -1, "Select Plugins to Install:")
         title.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
-        self.btnAdd = wx.Button(self, ID_ADD, "Add")
-        self.btnRemove = wx.Button(self, ID_REMOVE, "Remove")
+        self.btnAdd = wx.Button(self, wx.ID_ADD)
+        self.btnRemove = wx.Button(self, wx.ID_REMOVE)
 
-        self.lstPlugins = wx.ListBox(self, ID_PLUGINS, size=(300, 300))
+        self.lstPlugins = wx.ListBox(self, wx.ID_ANY, size=(300, 300))
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
@@ -434,8 +411,8 @@ class drPluginInstallSelectPage(wx.wizard.WizardPageSimple):
         self.SetAutoLayout(True)
         self.SetSizer(self.theSizer)
 
-        self.Bind(wx.EVT_BUTTON, self.OnAdd, id=ID_ADD)
-        self.Bind(wx.EVT_BUTTON, self.OnRemove, id=ID_REMOVE)
+        self.Bind(wx.EVT_BUTTON, self.OnAdd, self.btnAdd)
+        self.Bind(wx.EVT_BUTTON, self.OnRemove, self.btnRemove)
 
     def OnAdd(self, event):
         if self.parent.Location:
@@ -681,9 +658,9 @@ class drPluginInstallIndexPage(wx.wizard.WizardPageSimple):
         title = wx.StaticText(self, -1, "Set Loading Method:")
         title.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
-        self.chklLoadByDefault = wx.CheckListBox(self, 1, wx.DefaultPosition, (200, 100), self.parent.pluginlabels)
+        self.chklLoadByDefault = wx.CheckListBox(self, wx.ID_ANY, wx.DefaultPosition, (200, 100), self.parent.pluginlabels)
 
-        self.chklLoadFromIndex = wx.CheckListBox(self, 2, wx.DefaultPosition, (200, 100), self.parent.pluginlabels)
+        self.chklLoadFromIndex = wx.CheckListBox(self, wx.ID_ANY, wx.DefaultPosition, (200, 100), self.parent.pluginlabels)
 
         self.theSizer = wx.FlexGridSizer(0, 1, 5, 5)
 
@@ -697,8 +674,8 @@ class drPluginInstallIndexPage(wx.wizard.WizardPageSimple):
         self.SetAutoLayout(True)
         self.SetSizer(self.theSizer)
 
-        self.Bind(wx.EVT_CHECKLISTBOX, self.OnLoadByDefault, id=1)
-        self.Bind(wx.EVT_CHECKLISTBOX, self.OnLoadFromIndex, id=2)
+        self.Bind(wx.EVT_CHECKLISTBOX, self.OnLoadByDefault, self.chklLoadByDefault)
+        self.Bind(wx.EVT_CHECKLISTBOX, self.OnLoadFromIndex, self.chklLoadFromIndex)
 
     def GetDefSel(self, IndexSel):
         txt = self.chklLoadFromIndex.GetString(IndexSel)
@@ -964,7 +941,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
 
 class drPluginInstallWizard(wx.wizard.Wizard):
     def __init__(self, parent, title, bitmap):
-        wx.wizard.Wizard.__init__(self, parent, 303, title, bitmap)
+        wx.wizard.Wizard.__init__(self, parent, wx.ID_ANY, title, bitmap)
 
         self.ancestor = parent
 
@@ -1004,7 +981,7 @@ class drPluginInstallWizard(wx.wizard.Wizard):
         wx.wizard.WizardPageSimple_Chain(self.DownloadPage, self.IndexPage)
         wx.wizard.WizardPageSimple_Chain(self.IndexPage, self.InstallPage)
 
-        self.Bind(wx.wizard.EVT_WIZARD_PAGE_CHANGED, self.OnPageChanged, id=303)
+        self.Bind(wx.wizard.EVT_WIZARD_PAGE_CHANGED, self.OnPageChanged, self)
 
     def OnPageChanged(self, event):
         cp = self.GetCurrentPage()
@@ -1028,17 +1005,13 @@ class drPluginUnInstallSelectPage(wx.wizard.WizardPageSimple):
         wx.wizard.WizardPageSimple.__init__(self, parent)
         self.parent = parent
 
-        ID_ADD = 77
-        ID_REMOVE = 78
-        ID_PLUGINS = 79
-
         title = wx.StaticText(self, -1, "Select Plugins to UnInstall:")
         title.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
-        self.btnAdd = wx.Button(self, ID_ADD, "Add")
-        self.btnRemove = wx.Button(self, ID_REMOVE, "Remove")
+        self.btnAdd = wx.Button(self, wx.ID_ADD)
+        self.btnRemove = wx.Button(self, wx.ID_REMOVE)
 
-        self.lstPlugins = wx.ListBox(self, ID_PLUGINS, size=(300, 300))
+        self.lstPlugins = wx.ListBox(self, wx.ID_ANY, size=(300, 300))
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
@@ -1056,8 +1029,8 @@ class drPluginUnInstallSelectPage(wx.wizard.WizardPageSimple):
         self.SetAutoLayout(True)
         self.SetSizer(self.theSizer)
 
-        self.Bind(wx.EVT_BUTTON, self.OnAdd, id=ID_ADD)
-        self.Bind(wx.EVT_BUTTON, self.OnRemove, id=ID_REMOVE)
+        self.Bind(wx.EVT_BUTTON, self.OnAdd, self.btnAdd)
+        self.Bind(wx.EVT_BUTTON, self.OnRemove, self.btnRemove)
 
     def OnAdd(self, event):
         plist = os.listdir(self.parent.pluginsdirectory)
@@ -1097,7 +1070,7 @@ class drPluginUnInstallDataPage(wx.wizard.WizardPageSimple):
         title = wx.StaticText(self, -1, "Remove Preferences and Shortcuts?:")
         title.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
-        self.chklData = wx.CheckListBox(self, 1, wx.DefaultPosition, (200, 200), self.parent.pluginstoremove)
+        self.chklData = wx.CheckListBox(self, wx.ID_ANY, wx.DefaultPosition, (200, 200), self.parent.pluginstoremove)
 
         self.theSizer = wx.FlexGridSizer(0, 1, 5, 5)
 
@@ -1108,7 +1081,7 @@ class drPluginUnInstallDataPage(wx.wizard.WizardPageSimple):
         self.SetAutoLayout(True)
         self.SetSizer(self.theSizer)
 
-        self.Bind(wx.EVT_CHECKLISTBOX, self.OnData, id=1)
+        self.Bind(wx.EVT_CHECKLISTBOX, self.OnData, self.chklData)
 
     def OnData(self, event):
         sel = event.GetSelection()
@@ -1257,7 +1230,7 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
 
 class drPluginUnInstallWizard(wx.wizard.Wizard):
     def __init__(self, parent, title, bitmap):
-        wx.wizard.Wizard.__init__(self, parent, 303, title, bitmap)
+        wx.wizard.Wizard.__init__(self, parent, wx.ID_ANY, title, bitmap)
 
         self.ancestor = parent
 
@@ -1274,7 +1247,7 @@ class drPluginUnInstallWizard(wx.wizard.Wizard):
         self.Location = 0
         self.Mirror = ''
 
-        self.Bind(wx.wizard.EVT_WIZARD_PAGE_CHANGED, self.OnPageChanged, id=303)
+        self.Bind(wx.wizard.EVT_WIZARD_PAGE_CHANGED, self.OnPageChanged, self)
 
     def OnPageChanged(self, event):
         cp = self.GetCurrentPage()
@@ -1294,22 +1267,7 @@ class drEditIndexDialog(wx.Dialog):
     def __init__(self, parent):
         wx.Dialog.__init__(self, parent, -1, "Edit Indexes", wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
 
-        wx.Yield()
-
-        self.ID_SAVE = 102
-        self.ID_DELETE = 103
-        self.ID_SAVE_AS = 104
-        self.ID_NEW = 105
-
-        self.ID_ADD = 1003
-        self.ID_REMOVE = 1004
-        self.ID_INDEX = 1005
-
-        self.ID_PROGRAM = 1010
-        self.ID_POPUP = 1011
-
-        self.ID_UP = 1111
-        self.ID_DOWN = 2222
+        wx.Yield()  # TODO: Why!?
 
         plist = os.listdir(parent.pluginsdirectory)
 
@@ -1341,25 +1299,25 @@ class drEditIndexDialog(wx.Dialog):
         self.PluginList.sort()
         self.IndexList.sort()
 
-        self.boxNotInIndex = wx.ListBox(self, self.ID_PROGRAM, wx.DefaultPosition, (200, 200), self.PluginList)
+        self.boxNotInIndex = wx.ListBox(self, wx.ID_ANY, wx.DefaultPosition, (200, 200), self.PluginList)
 
-        self.boxInIndex = wx.ListBox(self, self.ID_POPUP, wx.DefaultPosition, (200, 200))
+        self.boxInIndex = wx.ListBox(self, wx.ID_ANY, wx.DefaultPosition, (200, 200))
 
-        self.btnAdd = wx.Button(self, self.ID_ADD, " ---> ")
-        self.btnRemove = wx.Button(self, self.ID_REMOVE, " Remove ")
+        self.btnAdd = wx.Button(self, wx.ID_ADD)
+        self.btnRemove = wx.Button(self, wx.ID_REMOVE)
 
-        self.btnUp = wx.Button(self, self.ID_UP, " Up ")
-        self.btnDown = wx.Button(self, self.ID_DOWN, " Down ")
+        self.btnUp = wx.Button(self, wx.ID_UP)
+        self.btnDown = wx.Button(self, wx.ID_DOWN)
 
-        self.cboIndex = wx.Choice(self, self.ID_INDEX, wx.DefaultPosition, (250, -1), self.IndexList)
+        self.cboIndex = wx.Choice(self, wx.ID_ANY, wx.DefaultPosition, (250, -1), self.IndexList)
 
         self.cboIndex.SetStringSelection('default.idx')
 
         self.btnClose = wx.Button(self, wx.ID_CANCEL, "&Close Dialog")
-        self.btnDelete = wx.Button(self, self.ID_DELETE, "&Delete Index")
-        self.btnNew = wx.Button(self, self.ID_NEW, "&New Index")
-        self.btnSave = wx.Button(self, self.ID_SAVE, "&Save Index")
-        self.btnSaveAs = wx.Button(self, self.ID_SAVE_AS, "&Save Index As")
+        self.btnDelete = wx.Button(self, wx.ID_DELETE)
+        self.btnNew = wx.Button(self, wx.ID_NEW)
+        self.btnSave = wx.Button(self, wx.ID_SAVE)
+        self.btnSaveAs = wx.Button(self, wx.ID_SAVEAS)
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
         self.indexSizer = wx.BoxSizer(wx.HORIZONTAL)
@@ -1413,17 +1371,17 @@ class drEditIndexDialog(wx.Dialog):
         self.SetAutoLayout(True)
         self.SetSizerAndFit(self.theSizer)
 
-        self.Bind(wx.EVT_BUTTON, self.OnbtnUp, id=self.ID_UP)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnDown, id=self.ID_DOWN)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnUp, self.btnUp)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnDown, self.btnDown)
 
-        self.Bind(wx.EVT_BUTTON, self.OnbtnAdd, id=self.ID_ADD)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnRemove, id=self.ID_REMOVE)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnSave, id=self.ID_SAVE)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnDelete, id=self.ID_DELETE)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnSaveAs, id=self.ID_SAVE_AS)
-        self.Bind(wx.EVT_BUTTON, self.OnbtnNew, id=self.ID_NEW)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnAdd, self.btnAdd)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnRemove, self.btnRemove)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnSave, self.btnSave)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnDelete, self.btnDelete)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnSaveAs, self.btnSaveAs)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnNew, self.btnNew)
 
-        self.Bind(wx.EVT_CHOICE, self.OnOpen, id=self.ID_INDEX)
+        self.Bind(wx.EVT_CHOICE, self.OnOpen, self.cboIndex)
 
         self.parent.LoadDialogSizeAndPosition(self, 'editindexdialog.sizeandposition.dat')
 

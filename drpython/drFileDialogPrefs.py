@@ -33,8 +33,8 @@ class drEditTwoStringsDialog(wx.Dialog):
         self.txt1 = wx.TextCtrl(self, -1, '', size=(300, -1))
         self.txt2 = wx.TextCtrl(self, -1, '', size=(300, -1))
 
-        self.btnCancel = wx.Button(self, 1, '&Cancel')
-        self.btnOk = wx.Button(self, 2, '&Ok')
+        self.btnCancel = wx.Button(self, wx.ID_CANCEL)
+        self.btnOk = wx.Button(self, wx.ID_OK)
 
         self.theSizer = wx.FlexGridSizer(0, 2, 5, 10)
 
@@ -48,17 +48,8 @@ class drEditTwoStringsDialog(wx.Dialog):
         self.SetAutoLayout(True)
         self.SetSizerAndFit(self.theSizer)
 
-        self.Bind(wx.EVT_BUTTON, self.OnCancel, id=1)
-        self.Bind(wx.EVT_BUTTON, self.OnOk, id=2)
-
     def GetValues(self):
         return self.txt1.GetValue(), self.txt2.GetValue()
-
-    def OnCancel(self, event):
-        self.EndModal(wx.ID_CANCEL)
-
-    def OnOk(self, event):
-        self.EndModal(wx.ID_OK)
 
     def SetValues(self, value1, value2):
         self.txt1.SetValue(value1)
@@ -69,66 +60,50 @@ class drEditTwoStringsDialog(wx.Dialog):
 class drFilePrefsDialogBase(wx.Dialog):
     def __init__(self, parent, title):
         wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
-        wx.Yield()
+        wx.Yield()  # TODO Why!?
 
         self.parent = parent
 
-        self.ID_ADD = 1003
-        self.ID_REMOVE = 1004
+        self.btnUp = wx.Button(self, wx.ID_UP)
+        btnAdd = wx.Button(self, wx.ID_ADD)
+        btnRemove = wx.Button(self, wx.ID_REMOVE)
+        self.btnDown = wx.Button(self, wx.ID_DOWN)
 
-        self.ID_CANCEL = 1005
-        self.ID_OK = 1006
+        btnCancel = wx.Button(self, wx.ID_CANCEL)
+        btnOk = wx.Button(self, wx.ID_OK)
 
-        self.ID_LIST = 1300
+        self.lstItems = wx.ListView(self, wx.ID_ANY, size=(500, 350), style=wx.LC_REPORT | wx.LC_SINGLE_SEL)
 
-        self.ID_UP = 1111
-        self.ID_DOWN = 2222
-
-        self.btnUp = wx.Button(self, self.ID_UP, " Up ")
-        self.btnAdd = wx.Button(self, self.ID_ADD, " Add ")
-        self.btnRemove = wx.Button(self, self.ID_REMOVE, " Remove ")
-        self.btnDown = wx.Button(self, self.ID_DOWN, " Down ")
-
-        self.btnCancel = wx.Button(self, self.ID_CANCEL, "&Cancel")
-        self.btnOk = wx.Button(self, self.ID_OK, "&Ok")
-
-        self.lstItems = wx.ListView(self, self.ID_LIST, size=(500, 350), style=wx.LC_REPORT | wx.LC_SINGLE_SEL)
-
-        self.items = []
+        self.items = []     # TODO: Used at all?
 
         self.theSizer = wx.FlexGridSizer(0, 2, 5, 10)
-        #self.theSizer = wx.BoxSizer(wx.VERTICAL)
-        #self.mainSizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.menubuttonSizer = wx.BoxSizer(wx.VERTICAL)
-        #self.okcancelSizer = wx.BoxSizer(wx.HORIZONTAL)
+        menubuttonSizer = wx.BoxSizer(wx.VERTICAL)
 
-        self.menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
-        self.menubuttonSizer.Add(self.btnAdd, 0, wx.SHAPED)
-        self.menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
-        self.menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
-        self.menubuttonSizer.Add(self.btnUp, 0, wx.SHAPED)
-        self.menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
-        self.menubuttonSizer.Add(self.btnDown, 0, wx.SHAPED)
-        self.menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
-        self.menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
-        self.menubuttonSizer.Add(self.btnRemove, 0, wx.SHAPED)
+        menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
+        menubuttonSizer.Add(btnAdd, 0, wx.SHAPED)
+        menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
+        menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
+        menubuttonSizer.Add(self.btnUp, 0, wx.SHAPED)
+        menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
+        menubuttonSizer.Add(self.btnDown, 0, wx.SHAPED)
+        menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
+        menubuttonSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_CENTER | wx.SHAPED)
+        menubuttonSizer.Add(btnRemove, 0, wx.SHAPED)
 
-        self.theSizer.Add(self.menubuttonSizer, 0, wx.SHAPED | wx.ALIGN_CENTER)
+        self.theSizer.Add(menubuttonSizer, 0, wx.SHAPED | wx.ALIGN_CENTER)
         self.theSizer.Add(self.lstItems, 0,  wx.SHAPED | wx.ALIGN_CENTER)
 
-        self.theSizer.Add(self.btnCancel, 0, wx.SHAPED | wx.ALIGN_LEFT)
-        self.theSizer.Add(self.btnOk, 0, wx.SHAPED | wx.ALIGN_RIGHT)
+        self.theSizer.Add(btnCancel, 0, wx.SHAPED | wx.ALIGN_LEFT)
+        self.theSizer.Add(btnOk, 0, wx.SHAPED | wx.ALIGN_RIGHT)
 
         self.SetAutoLayout(True)
         self.SetSizerAndFit(self.theSizer)
 
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnUp, id=self.ID_UP)
-        self.Bind(wx.EVT_BUTTON,  self.OnAdd, id=self.ID_ADD)
-        self.Bind(wx.EVT_BUTTON,  self.OnRemove, id=self.ID_REMOVE)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnDown, id=self.ID_DOWN)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnCancel, id=self.ID_CANCEL)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnOk, id=self.ID_OK)
-        self.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OnActivate, id=self.ID_LIST)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnUp, self.btnUp)
+        self.Bind(wx.EVT_BUTTON, self.OnAdd, btnAdd)
+        self.Bind(wx.EVT_BUTTON, self.OnRemove, btnRemove)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnDown, self.btnDown)
+        self.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OnActivate, self.lstItems)
 
     def OnActivate(self, event):
         sel = self.lstItems.GetFirstSelected()
@@ -156,9 +131,6 @@ class drFilePrefsDialogBase(wx.Dialog):
             self.lstItems.InsertStringItem(y, v[0])
             self.lstItems.SetStringItem(y, 1, v[1])
 
-    def OnbtnCancel(self, event):
-        self.EndModal(wx.ID_CANCEL)
-
     def OnbtnDown(self, event):
         sel = self.lstItems.GetFirstSelected()
         if sel < self.lstItems.GetItemCount()-1 and sel > -1:
@@ -169,9 +141,6 @@ class drFilePrefsDialogBase(wx.Dialog):
             self.lstItems.InsertStringItem(sel+1, txt)
             self.lstItems.SetStringItem(sel+1, 1, value)
             self.lstItems.Select(sel+1, True)
-
-    def OnbtnOk(self, event):
-        self.EndModal(wx.ID_OK)
 
     def OnbtnUp(self, event):
         sel = self.lstItems.GetFirstSelected()
