@@ -1,3 +1,5 @@
+<Release Number=3.11.4>
+</Release>
 <Release Number=3.11.3>
   - corrected search with '^' in regex search
   - fixed bug in setoptions in drfindreplacedialog

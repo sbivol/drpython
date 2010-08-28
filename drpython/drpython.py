@@ -77,7 +77,7 @@ import tempfile
 import time
 import warnings
 
-DRPY_VER = "3.11.3"
+DRPY_VER = "3.11.4"
 
 logdir = os.path.expanduser("~").replace("\\", "/")
 if sys.platform == "win32":
