@@ -332,7 +332,7 @@ class drPreferences:
         self.doccommentmode = 0
         self.docusestyles = 1
         self.docuseindentationguides = 1
-        self.doclonglinecol = 0
+        self.doclonglinecol = 80
         self.docscrollextrapage = 0
         self.docdefaultsyntaxhighlighting = 0
         self.doconlyusedefaultsyntaxhighlighting = 0

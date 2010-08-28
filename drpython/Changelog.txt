@@ -87,6 +87,7 @@
   - default '.txt' for saved regular expressions
   - applied patch from user marrin: "Command line parsing - ID: 3053226", thanks
   - copied the list in drSingleChoiceDialog to remain unchanged after sorting
+  - applied patch from user marrin: "80 character line - ID: 3042753", thanks
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
