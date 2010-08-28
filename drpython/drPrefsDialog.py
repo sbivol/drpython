@@ -840,7 +840,7 @@ class GeneralPanel(PrefsPanel):
         dlg = drFileDialog.FileDialog(self.drframe, "Export Preferences, Plugins, and DrScripts To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
         if dlg.ShowModal() == wx.ID_OK:
             filename = dlg.GetPath().replace("\\", "/")
-            if filename.endswith('.zip')==False: #AB: bug of drFileDialog
+            if not filename.endswith('.zip'): #AB: bug of drFileDialog
                 filename=filename.split('.')[0]+'.zip'
             zf = zipfile.ZipFile(filename, 'w')
             drZip.AddDirectoryToZipFile(self.drframe.preferencesdirectory,'',zf)

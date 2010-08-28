@@ -375,7 +375,7 @@ class drSourceBrowserPanel(wx.Panel):
         start=False
         #First try after selected item:
         for item in self.ItemsIndex:
-            if start==True:
+            if start:
                 z=self.classtree.GetItemText(item).lower()
                 if z.find(s)>0:
                     self.classtree.SelectItem(item,True)
@@ -387,7 +387,7 @@ class drSourceBrowserPanel(wx.Panel):
             if item==sel:
                 start=True
         #Second try from start
-        if found==False:
+        if not found:
             for item in self.ItemsIndex:
                 z=self.classtree.GetItemText(item).lower()
                 if z.find(s)>0:

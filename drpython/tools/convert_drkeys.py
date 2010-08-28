@@ -74,7 +74,7 @@ def save_key_codes(fname):
 
 #---------------------------------
 
-if os.path.exists(fname1)==False: #first run
+if not os.path.exists(fname1): #first run
 	wxversion.select("2.6")
 	import wx
 	save_key_codes(fname1)
