@@ -52,7 +52,7 @@ class drSingleChoiceDialog(wx.Dialog):
             self.txtHeader = wx.StaticText(self, self.ID_TXT_STATIC, header, (0, 0), (300, -1))
         self.txtChoice = wx.TextCtrl (self, self.ID_TXT_CHOICE, '', (0, 0), (250, -1), style=wx.TE_READONLY)
 
-        self.choices = choices
+        self.choices = choices[:]
 
         self.listChoices.InsertColumn(0, 'Choices')
 
