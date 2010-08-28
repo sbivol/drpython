@@ -202,8 +202,9 @@ class BombsCanvas (wx.Panel):
 
         dc.SetPen (blackPen)
 
-        xMax = self.GetGridSizeInPixels().GetWidth()
-        yMax = self.GetGridSizeInPixels().GetHeight()
+        xMax, yMax = self.GetGridSizeInPixels()
+        #xMax = self.GetGridSizeInPixels().GetWidth()
+        #yMax = self.GetGridSizeInPixels().GetHeight()
         for x in range (xc1, xc2 + 1):
             dc.DrawLine(x * self.m_cellWidth * X_UNIT, 0, x * self.m_cellWidth * X_UNIT, yMax)
         for y in range (yc1, yc2 + 1):
