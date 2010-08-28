@@ -201,8 +201,8 @@ class MyApp(wx.App):
 
     # --------------------------------------------------
     def OnKeyPress(self, event): #DEBUG
-        if event.AltDown()==False:
-        #if (event.ControlDown() and event.KeyCode == ord('T'))==False:
+        if not event.AltDown():
+        #if not (event.ControlDown() and event.KeyCode == ord('T')):
             event.Skip()
             return
         import inspect

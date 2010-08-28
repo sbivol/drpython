@@ -140,7 +140,7 @@ def Plugin(DrFrame):
         if event.GetEventType() == wx.wxEVT_CHAR:
             #keep only events, which are really needed, to get more overview and the macro files are shorter; measured out
             #hopefully this fiddling around makes no bugs
-            if  (event.m_shiftDown == True or event.m_controlDown == True or event.m_altDown == True):
+            if  event.m_shiftDown or event.m_controlDown or event.m_altDown:
                 DrFrame.KeyBoardMacros_macro_events_collected.pop(-1) #last
                 DrFrame.KeyBoardMacros_macro_events_collected.pop(-2) # and then the last before last (third last at the beginning)
             else:
@@ -151,7 +151,7 @@ def Plugin(DrFrame):
                             DrFrame.KeyBoardMacros_macro_events_collected.pop(-2) #last before last
 
         if event.GetEventType() == wx.wxEVT_KEY_DOWN:
-            if  (event.m_shiftDown == True or event.m_controlDown == True or event.m_altDown == True):
+            if event.m_shiftDown or event.m_controlDown or event.m_altDown:
                 if event.m_keyCode > 255:
                     DrFrame.KeyBoardMacros_macro_events_collected.pop(-2) #last before last
 

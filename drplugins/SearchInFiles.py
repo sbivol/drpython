@@ -1298,7 +1298,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 try:
                     sortdata = drPrefsFile.ExtractPreferenceFromText(text, "Sorting").rstrip().split('\n')
                     self.nCol = int (sortdata [1])
-                    self.sort_asc = eval (sortdata [2])
+                    self.sort_asc = eval(sortdata [2])
                     self.SortHeader (True)
                 except:
                     pass

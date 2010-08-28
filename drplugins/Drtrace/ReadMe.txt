@@ -1,9 +1,9 @@
 # ---------------------------------------------------------------
 # Displays object and methods of his class.
-# 
+#
 # Comunicates with DrPython-Plugin using sockects.
 #
-# Move mousepointer to object to be inspected and press Alt-Key 
+# Move mousepointer to object to be inspected and press Alt-Key
 # and then choose on the pop-up, one of methods.
 #
 # DrPython displays first code line of selected method
@@ -19,8 +19,8 @@
 
 	# --------------------------------------------------
 	def OnKeyPress(self, event): #DEBUG
-		if event.AltDown()==False:	
-		#if (event.ControlDown() and event.KeyCode == ord('T'))==False:	
+		if not event.AltDown():
+		#if not (event.ControlDown() and event.KeyCode == ord('T')):
 			event.Skip()
 			return
 		import inspect
@@ -58,7 +58,7 @@
 		if self.r>0:
 			choice= A[self.r-1]
 		else:
-			choice= ''        
+			choice= ''
 		myattr=choice.split()
 		if len(myattr)<2:
 			event.Skip()

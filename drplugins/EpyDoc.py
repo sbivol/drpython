@@ -155,7 +155,7 @@ def Plugin(DrFrame):
         """Adds line+\n to end and shows it"""
         ro = DrFrame.txtPrompt.GetReadOnly()
         DrFrame.txtPrompt.SetReadOnly(0)
-        if text.endswith('\n')==False:
+        if not text.endswith('\n'):
             DrFrame.txtPrompt.AddEncodedText(text+'\n')
         else:
             DrFrame.txtPrompt.AddEncodedText(text)

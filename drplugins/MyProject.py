@@ -85,7 +85,7 @@ def Plugin(DrFrame):
                 if dlg.ShowModal() == wx.ID_OK:
                     projectfilename = dlg.GetPath().replace("\\", '/')
                 dlg.Destroy()
-            if os.path.exists(projectfilename)==False:
+            if not os.path.exists(projectfilename):
                 return
             DrFrame.OnCloseAllDocuments(None)
             f = file(projectfilename, 'r')
@@ -135,7 +135,7 @@ def Plugin(DrFrame):
         dlg = wx.FileDialog(DrFrame, "Save Project As", "", "", cfg.projectwildcard, wx.SAVE|wx.OVERWRITE_PROMPT)
         if dlg.ShowModal() == wx.ID_OK:
             projectfilename = dlg.GetPath().replace("\\", "/")
-            if projectfilename.endswith('.prj')==False: #AB: bug of drFileDialog
+            if not projectfilename.endswith('.prj'): #AB: bug of drFileDialog
                 projectfilename=projectfilename.split('.')[0]+'.prj'
                 auxSaveProject(projectfilename)
             dlg.Destroy()

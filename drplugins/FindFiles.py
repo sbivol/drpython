@@ -145,7 +145,7 @@ def Plugin(DrFrame):
         #workaround for wxPython-bug (at least on wxMSW)
         def OnIdle(self, event):
             if self.focuschanged:
-                if self.focusstate == True:
+                if self.focusstate:
                     pass
                 else:
                     if self.refresh:
@@ -958,8 +958,8 @@ def Plugin(DrFrame):
                 settings.pop (0)
                 try:
                     DrFrame.FindFiles_filterfilemask = settings [0]
-                    DrFrame.FindFiles_filter = eval (settings[1])
-                    DrFrame.FindFiles_subdir = eval (settings[2])
+                    DrFrame.FindFiles_filter = eval(settings[1])
+                    DrFrame.FindFiles_subdir = eval(settings[2])
                 except:
                     pass
                 historyentries = ''

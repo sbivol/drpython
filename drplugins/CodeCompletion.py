@@ -2261,7 +2261,7 @@ def Plugin(DrFrame):
     def CallTip(Manually=False):
 
         stc = DrFrame.GetActiveSTC()
-        if Manually == False:
+        if not Manually:
             stc.AddText("(")
             wx.Yield()
 
@@ -2300,7 +2300,7 @@ def Plugin(DrFrame):
 
     def AutoComplete(Manually=False):
         stc = DrFrame.GetActiveSTC()
-        if Manually==False:
+        if not Manually:
             stc.AddText(".")
             wx.Yield()
 
