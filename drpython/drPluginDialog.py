@@ -90,7 +90,7 @@ class drUpdatePluginListDialog(wx.Dialog):
             return
 
         try:
-            f = file(targetfile, 'wb')
+            f = open(targetfile, 'wb')
             f.write(data)
             f.close()
         except:
@@ -274,7 +274,7 @@ class drSelectPluginsDialog(wx.Dialog):
 
     def ReadPluginList(self):
         try:
-            f = file(self.pluginlistfile, 'r')
+            f = open(self.pluginlistfile, 'r')
             text = self.GetPluginFileText(f.read())
             f.close()
 
@@ -283,7 +283,7 @@ class drSelectPluginsDialog(wx.Dialog):
             if not self.Plugins:
                 drScrolledMessageDialog.ShowMessage(self, 'Corrupt Plugin List, Trying Default', 'Error')
                 self.pluginlistfile = self.parent.programdirectory + "/drpython.plugin.list.dat"
-                f = file(self.pluginlistfile, 'r')
+                f = open(self.pluginlistfile, 'r')
                 text = f.read()
                 f.close()
 
@@ -574,7 +574,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
 
             u.close()
 
-            f = file(targetfile, 'wb')
+            f = open(targetfile, 'wb')
             f.write(data)
             f.close()
 
@@ -638,7 +638,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
             else:
                 self.CreateDirectories(dir, zippedfile)
                 data = zf.read(zippedfile)
-                f = file(dir + '/' + zippedfile, 'wb')
+                f = open(dir + '/' + zippedfile, 'wb')
                 f.write(data)
                 f.close()
 
@@ -817,15 +817,15 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
             #print self.parent.pluginsbasepreferencesdir
             indexfile = self.parent.GetParent().preferencesdirectory + "/default.idx"
             if not os.path.exists(indexfile):
-                f = file(indexfile, 'wb')
+                f = open(indexfile, 'wb')
                 #f.write('\n')
                 f.close()
             try:
-                f = file(indexfile, 'rU')
+                f = open(indexfile, 'rU')
                 plugins = [x.strip() for x in f]
                 f.close()
 
-                f = file(indexfile, 'w')
+                f = open(indexfile, 'w')
                 for p in plugins:
                     if p != pluginname:
                         f.write(p + '\n')
@@ -1177,7 +1177,7 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
     def RemoveFromIndex(self, idx):
         idxfile = os.path.join(self.parent.pluginsdirectory , idx)
 
-        f = file(idxfile, 'r')
+        f = open(idxfile, 'r')
         plugins = f.read().strip().split('\n')
         f.close()
 
@@ -1187,7 +1187,7 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
                 pluginstowrite.append(plugin)
 
         if not pluginstowrite:
-            f = file(idxfile, 'w')
+            f = open(idxfile, 'w')
             for plugin in pluginstowrite:
                 f.write(plugin + '\n')
             f.close()
@@ -1498,7 +1498,7 @@ class drEditIndexDialog(wx.Dialog):
             self.cboIndex.Append(indexname)
             self.cboIndex.SetStringSelection(indexname)
             try:
-                f = file(indexfile, 'wb')
+                f = open(indexfile, 'wb')
                 f.write('\n')
                 f.close()
             except:
@@ -1519,7 +1519,7 @@ class drEditIndexDialog(wx.Dialog):
         self.SetNotInIndex()
 
     def OnbtnSave(self, event):
-        f = file(self.indexname, 'w')
+        f = open(self.indexname, 'w')
         for plugin in self.indexplugins:
             f.write(plugin + "\n")
         f.close()
@@ -1539,7 +1539,7 @@ class drEditIndexDialog(wx.Dialog):
             self.cboIndex.Append(indexname)
             self.cboIndex.SetStringSelection(indexname)
             try:
-                f = file(indexfile, 'wb')
+                f = open(indexfile, 'wb')
                 for plugin in self.indexplugins:
                     f.write(plugin + "\n")
                 f.close()
@@ -1565,7 +1565,7 @@ class drEditIndexDialog(wx.Dialog):
         if not os.path.exists(self.indexname):
             return
         try:
-            f = file(self.indexname, 'r')
+            f = open(self.indexname, 'r')
             self.indexplugins = f.read().rstrip().split('\n')
             f.close()
 

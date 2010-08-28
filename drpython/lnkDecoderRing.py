@@ -74,7 +74,7 @@ def GetPrintableStrings(text):
     return strings
 
 def ReadLink(filename):
-    f = file(filename, 'rb')
+    f = open(filename, 'rb')
     text = f.read()
     f.close()
 

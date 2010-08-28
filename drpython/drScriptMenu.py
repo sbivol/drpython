@@ -351,7 +351,7 @@ class drScriptMenu(drMenu):
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Bad script title.\nDrPython will politely ignore your request to add this script."), "Error")
                 return
 
-            cfile = file(filename, 'wb')
+            cfile = open(filename, 'wb')
             cfile.write("#drscript\n\n")
             cfile.close()
 
@@ -419,7 +419,7 @@ class drScriptMenu(drMenu):
             if dir.find("<Current Directory>") > -1:
                 dir = dir.replace("<Current Directory>", os.path.split(self.parent.txtDocument.filename)[0])
 
-            cfile = file(filen, 'wb')
+            cfile = open(filen, 'wb')
             scripttext = "#drscript shell command\n\n"
             if dir:
                 scripttext = scripttext + 'import os\n\nos.chdir("' + dir + '")\n\n'

@@ -225,7 +225,7 @@ class drMainPanel(wx.Panel):
     def MemorizePanelSizes(self):
         if self.parent.prefs.rememberpanelsizes:
             try:
-                f = file(self.panelsizesfile, 'wb')
+                f = open(self.panelsizesfile, 'wb')
                 f.write(str(self.promptsize) + '\n' + str(self.leftsize) + '\n' + str(self.rightsize) + '\n' + str(self.topsize))
                 f.close()
             except:
@@ -370,7 +370,7 @@ class drMainPanel(wx.Panel):
             if not os.path.exists(self.panelsizesfile):
                 return
             try:
-                f = file(self.panelsizesfile, 'rb')
+                f = open(self.panelsizesfile, 'rb')
                 text = f.read()
                 f.close()
                 p, l, r, t = map(int, text.split('\n'))

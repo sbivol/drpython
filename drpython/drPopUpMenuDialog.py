@@ -29,7 +29,7 @@ import drShortcutsFile
 
 def GetPopUpMenuLabels(filename, frame):
     try:
-        f = file(filename, 'r')
+        f = open(filename, 'r')
         text = f.read()
         f.close()
     except:
@@ -322,7 +322,7 @@ class drPopUpMenuDialog(wx.Dialog):
 
         popupfile = self.datdirectory + "/popupmenu.dat"
         try:
-            f = file(popupfile, 'w')
+            f = open(popupfile, 'w')
             f.write(popupmenustring)
             f.close()
         except IOError:

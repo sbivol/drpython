@@ -49,7 +49,7 @@ def ShortcutIsAlreadyTaken(TargetShortcut, ShortcutArrays, CurrentShortcut = Non
 #todo: comment out? the function don't seem to be used anywhere
 def GetShortcuts(filename, frame):
     try:
-        f = file(filename, 'r')
+        f = open(filename, 'r')
         text = f.read()
         f.close()
     except:
@@ -375,7 +375,7 @@ class drShortcutsDialog(wx.Dialog):
                     if needtomakefile:
                         try:
                             if list:
-                                f = file(shortcutfile, 'w')
+                                f = open(shortcutfile, 'w')
                                 if needtomakefile == 2:
                                     for s in list:
                                         if s in names:

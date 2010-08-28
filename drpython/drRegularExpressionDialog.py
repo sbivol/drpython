@@ -351,7 +351,7 @@ class drRegularExpressionDialog(wx.Frame):
         if dlg.ShowModal() == wx.ID_OK:
             refile = dlg.GetPath().replace("\\", "/")
             try:
-                f = file(refile, 'r')
+                f = open(refile, 'r')
                 text = f.read()
                 f.close()
             except:
@@ -377,7 +377,7 @@ class drRegularExpressionDialog(wx.Frame):
             if refile.lower()[-4:] != '.txt':
                 refile += '.dma'
             try:
-                f = file(refile, 'w')
+                f = open(refile, 'w')
                 f.write(self.txtRE.GetValue())
                 f.close()
             except:

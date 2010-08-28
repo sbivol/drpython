@@ -18,7 +18,7 @@ def DoDoc(title):
     if title == 'gpl':
         os.system('pyrst2html.py --output-encoding=ascii %s.txt %s.html' % (title, title))
         
-        f = file(fname, 'rb')
+        f = open(fname, 'rb')
         text = f.read()
         f.close()
         
@@ -26,7 +26,7 @@ def DoDoc(title):
         text = text.replace('<h1', '<b><h3').replace('</h1>', '</h3></b>').replace('<h2', '<h3').replace('</h2>', '</h3>')
         text = text.replace('<div', '<br><div')
         
-        f = file(fname, 'wb')
+        f = open(fname, 'wb')
         f.write(text)
         f.close()
     else:

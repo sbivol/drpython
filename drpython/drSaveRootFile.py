@@ -50,12 +50,12 @@ if makebackupfile == "1":
 
 
 #open the tmpfilename
-tmpfile = file(tmpfilename, 'rb')
+tmpfile = open(tmpfilename, 'rb')
 text = tmpfile.read()
 tmpfile.close()
 
 #save to filename
-savefile = file(savefilename, 'wb')
+savefile = open(savefilename, 'wb')
 savefile.write(text)
 savefile.close()
 

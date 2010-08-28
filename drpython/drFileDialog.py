@@ -695,7 +695,7 @@ class drFileDialog(wx.Dialog):
         return None
 
     def HandleDesktop(self, filename):
-        f = file(filename, 'rb')
+        f = open(filename, 'rb')
         lines = f.read().split()
         f.close()
 
@@ -709,7 +709,7 @@ class drFileDialog(wx.Dialog):
         try:
             bookfile = self.parent.datdirectory + "/bookmarks.dat"
 
-            f = file(bookfile, 'rb')
+            f = open(bookfile, 'rb')
             text = f.read()
             f.close()
 
@@ -719,7 +719,7 @@ class drFileDialog(wx.Dialog):
 
             text = text + '\n\t' + cdir + '\n'
 
-            f = file(bookfile, 'wb')
+            f = open(bookfile, 'wb')
             f.write(text)
             f.close()
 
@@ -805,7 +805,7 @@ class drFileDialog(wx.Dialog):
                 drScrolledMessageDialog.ShowMessage(self, ("Your bookmarks file is a tad messed up.\n"), "Error")
                 return
         else:
-            f = file(bookfile, 'wb')
+            f = open(bookfile, 'wb')
             f.write('>Bookmarks\n')
             f.close()
 
@@ -889,7 +889,7 @@ class drFileDialog(wx.Dialog):
             if not os.path.exists(filename):
                 if wx.MessageBox('"' + filename + '" does not exist.\Do you want to create it?',
                     "Warning", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION) == wx.YES:
-                    f = file (filename, "w")
+                    f = open(filename, "w")
                     f.close()
                 else:
                     return
@@ -950,7 +950,7 @@ class drFileDialog(wx.Dialog):
         try:
             bookfile = self.parent.datdirectory + "/bookmarks.dat"
 
-            f = file(bookfile, 'rb')
+            f = open(bookfile, 'rb')
             text = f.read()
             f.close()
 
@@ -978,7 +978,7 @@ class drFileDialog(wx.Dialog):
             if answer == wx.ID_OK:
                 target = linenumbers[result]
 
-                f = file(bookfile, 'wb')
+                f = open(bookfile, 'wb')
 
                 x = 0
                 for line in lines:

@@ -107,7 +107,7 @@ class drPluginConfigureMenu(drMenu):
             plugin = plugin[:i]
             pluginsfile = self.parent.preferencesdirectory + "/default.idx"
             if not os.path.exists(pluginsfile):
-                f = file(pluginsfile, 'wb')
+                f = open(pluginsfile, 'wb')
                 f.write('\n')
                 f.close()
             try:
@@ -130,7 +130,7 @@ class drPluginConfigureMenu(drMenu):
                 try:
                     pluginstoload.index(plugin)
                 except:
-                    f = file(pluginsfile, 'w')
+                    f = open(pluginsfile, 'w')
                     for p in pluginstoload:
                         f.write(p + "\n")
                     f.write(plugin)
@@ -164,7 +164,7 @@ class drPluginIndexMenu(wx.Menu):
         i = idnum - self.ID_LOAD_PLUGIN_BASE
         index = self.indexes[i]
         try:
-            f = file(index, 'r')
+            f = open(index, 'r')
             pluginstoload = f.read().rstrip().split('\n')
             f.close()
             for plugin in pluginstoload:
@@ -189,7 +189,7 @@ class drPluginIndexMenu(wx.Menu):
             return
         pluginstoload = []
         try:
-            f = file(pluginsfile, 'rU')
+            f = open(pluginsfile, 'rU')
             pluginstoload = [x.strip() for x in f]
             f.close()
         except:

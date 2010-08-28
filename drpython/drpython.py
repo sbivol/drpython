@@ -196,7 +196,7 @@ class DrFrame(wx.Frame):
         if self.prefs.rememberwindowsizeandposition:
             if os.path.exists(self.datdirectory + "/drpython.sizeandposition.dat"):
                 try:
-                    f = file(self.datdirectory + "/drpython.sizeandposition.dat", 'r')
+                    f = open(self.datdirectory + "/drpython.sizeandposition.dat", 'r')
                     text = f.read()
                     if text:
                         values = map(int, text.split('\n'))
@@ -555,7 +555,7 @@ class DrFrame(wx.Frame):
             if not os.path.exists(f):
                 if self.Ask('"' + f + '" Does not exist.  Create?', 'File Does Not Exist'):
                     try:
-                        fh = file(f, 'wb')
+                        fh = open(f, 'wb')
                         fh.close()
                     except:
                         self.ShowMessage('Error Creating "' + f + '"')
@@ -603,14 +603,14 @@ class DrFrame(wx.Frame):
     def AddPluginIcon(self, name, location16, location24):
         ctbfile = self.datdirectory + "/toolbar.custom.icons.dat"
         if not os.path.exists(ctbfile):
-            f = file(ctbfile, 'w')
+            f = open(ctbfile, 'w')
             f.write('\n')
             f.close()
-        f = file(ctbfile, 'r')
+        f = open(ctbfile, 'r')
         lines = f.read().split('\n')
         f.close()
         name = "<Plugin>:" + name
-        f = file(self.datdirectory + "/toolbar.custom.icons.dat", 'w')
+        f = open(self.datdirectory + "/toolbar.custom.icons.dat", 'w')
         for line in lines:
             if line:
                 currentname = drPrefsFile.ExtractPreferenceFromText(line, "Name")
@@ -871,7 +871,7 @@ class DrFrame(wx.Frame):
 
     def GetPluginLabels(self, filename, doNotAppend = False):
         try:
-            f = file(filename, 'r')
+            f = open(filename, 'r')
             text = f.read()
             f.close()
         except:
@@ -1183,7 +1183,7 @@ class DrFrame(wx.Frame):
             pluginsfile = self.preferencesdirectory  + "/default.idx"
         if os.path.exists(pluginsfile):
             try:
-                f = file(pluginsfile, 'rU')
+                f = open(pluginsfile, 'rU')
                 pluginstoload = [x.strip() for x in f]
                 f.close()
 
@@ -1194,7 +1194,7 @@ class DrFrame(wx.Frame):
                 self.ShowMessage(("Error with: " + pluginsfile + "\nDrPython will not load plugins."), "Plugins Error")
         else:
             try:
-                f = file(pluginsfile, 'wb')
+                f = open(pluginsfile, 'wb')
                 #f.write('\n')
                 f.close()
             except:
@@ -1232,7 +1232,7 @@ class DrFrame(wx.Frame):
 
         if os.path.exists(popupfile):
             try:
-                f = file(popupfile, 'r')
+                f = open(popupfile, 'r')
                 line = f.readline()
                 while len(line) > 0:
                     self.popupmenulist.append(line.rstrip())
@@ -1776,7 +1776,7 @@ class DrFrame(wx.Frame):
 
             #if not self.IsMaximized(): #else some problems appears (?)
             try:
-                f = file(self.datdirectory + "/drpython.sizeandposition.dat", 'w')
+                f = open(self.datdirectory + "/drpython.sizeandposition.dat", 'w')
                 x, y = self.GetSizeTuple()
                 px, py = self.GetPositionTuple()
                 f.write(str(x) + '\n' + str(y) + '\n' + str(px) + '\n' + str(py) + '\n' + str(wasMaximized))
@@ -2350,7 +2350,7 @@ class DrFrame(wx.Frame):
                 if not os.path.exists(fname):
                     if wx.MessageBox('"' + fname + '" does not exist.\Do you want to create it?',
                         "Warning", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION) == wx.YES:
-                        f = file (fname, "w")
+                        f = open(fname, "w")
                         f.close()
                     else:
                         continue
@@ -2687,7 +2687,7 @@ class DrFrame(wx.Frame):
             try:
                 ctext = drEncoding.DecodeText(self, self.txtPrompt.GetText())
 
-                cfile = file(pfilename, 'wb')
+                cfile = open(pfilename, 'wb')
                 cfile.write(ctext)
                 cfile.close()
             except:
@@ -2904,7 +2904,7 @@ class DrFrame(wx.Frame):
             wx.EndBusyCursor()
             return
         try:
-            cfile = file(filename, 'rb')
+            cfile = open(filename, 'rb')
         except:
             self.ShowMessage("Error Opening: " + filename, "DrPython Error")
             wx.EndBusyCursor()
@@ -3155,7 +3155,7 @@ class DrFrame(wx.Frame):
                 if not force:
                     self.ShowMessage('"' + filename + '" Does Not Exist.', "File not found")
                 else:
-                    f = file(filename, 'w')
+                    f = open(filename, 'w')
                     f.write("")
                     f.close()
                     self.OpenFile(filename, True, editRecentFiles, encoding)
@@ -3208,11 +3208,11 @@ class DrFrame(wx.Frame):
 
     def RemovePluginIcon(self, name):
         toolbarfile = self.datdirectory + "/toolbar.custom.icons.dat"
-        f = file(toolbarfile, 'r')
+        f = open(toolbarfile, 'r')
         lines = f.read().split('\n')
         f.close()
         name = "<Plugin>:" + name
-        f = file(toolbarfile, 'w')
+        f = open(toolbarfile, 'w')
         for line in lines:
             if line:
                 currentname = drPrefsFile.ExtractPreferenceFromText(line, "Name")
@@ -3324,7 +3324,7 @@ class DrFrame(wx.Frame):
             sizeposfile = defaultdir + '/' + dialogfile
             try:
                 if os.path.exists(sizeposfile):
-                    f = file(sizeposfile, 'rb')
+                    f = open(sizeposfile, 'rb')
                     text = f.read()
                     f.close()
                     x, y, px, py = map(int, text.split('\n'))
@@ -3341,7 +3341,7 @@ class DrFrame(wx.Frame):
             try:
                 if not defaultdir:
                     defaultdir = self.datdirectory
-                f = file(defaultdir + '/' + dialogfile, 'wb')
+                f = open(defaultdir + '/' + dialogfile, 'wb')
                 x, y = dialog.GetSizeTuple()
                 px, py = dialog.GetPositionTuple()
                 f.write(str(x) + '\n' + str(y) + '\n' + str(px) + '\n' + str(py))
@@ -3383,7 +3383,7 @@ class DrFrame(wx.Frame):
                   #self.ShowMessage("Error Writing: " + self.txtDocumentArray[docPos].filename, "DrPython Error")
                   if answer == wx.YES:
                       savetmpfile = os.path.join(os.path.expanduser('~'), "savetmpfile.tmp")
-                      tmpfile = file(savetmpfile, 'wb')
+                      tmpfile = open(savetmpfile, 'wb')
                       tmpfile.write(ctext)
                       tmpfile.close()
 
@@ -3406,7 +3406,7 @@ class DrFrame(wx.Frame):
                       return
 
             if not alreadysaved:
-                cfile = file(self.txtDocumentArray[docPos].filename, 'wb')
+                cfile = open(self.txtDocumentArray[docPos].filename, 'wb')
                 cfile.write(ctext)
                 cfile.close()
 
@@ -4149,7 +4149,7 @@ class SysErrListener:
         #evt = wxStdOut(text=string)
         #wx.PostEvent(wx.GetApp().frame.output_window, evt)
 
-def ShowErrAndRemoveErrFile (end=True):
+def ShowErrAndRemoveErrFile(end=True):
     import wx
     if os.path.exists(err_file):
         #app = wx.App(0)

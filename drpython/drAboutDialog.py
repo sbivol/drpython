@@ -138,7 +138,7 @@ class drLicensePanel(wx.Panel):
         wx.Panel.__init__(self, parent, id)
 
         try:
-            f = file(drframe.programdirectory + "/documentation/gpl.html", 'rb')
+            f = open(drframe.programdirectory + "/documentation/gpl.html", 'rb')
             text = f.read()
             f.close()
         except:

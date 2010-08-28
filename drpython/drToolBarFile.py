@@ -37,7 +37,7 @@ def getToolBarList(datdirectory):
         "<Separator>", "<Separator>", "<Separator>", "Check Syntax", "Run", "Set Arguments", "Python", \
         "End", "Import All"]
     ToolBarList = []
-    f = file(toolbarfile, 'r')
+    f = open(toolbarfile, 'r')
     line = f.readline().rstrip()
     while line:
         ToolBarList.append(line)
@@ -54,7 +54,7 @@ def getCustomBitmaps(datdirectory):
     fileArray16 = []
     fileArray24 = []
 
-    f = file(filename, 'r')
+    f = open(filename, 'r')
     line = f.readline()
     while line:
         nameArray.append(drPrefsFile.ExtractPreferenceFromText(line, "Name"))

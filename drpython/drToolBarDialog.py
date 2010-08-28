@@ -32,7 +32,7 @@ import drFileDialog
 
 def GetToolBarLabels(filename, frame):
     try:
-        f = file(filename, 'r')
+        f = open(filename, 'r')
         text = f.read()
         f.close()
     except:
@@ -431,7 +431,7 @@ class drToolBarDialog(wx.Dialog):
         #Custom Bitmaps.
         if self.customNames:
             toolbarcustomfile = self.parent.datdirectory + "/toolbar.custom.icons.dat"
-            f = file(toolbarcustomfile, 'w')
+            f = open(toolbarcustomfile, 'w')
             x = 0
             l = len(self.customNames)
             while x < l:
@@ -483,7 +483,7 @@ class drToolBarDialog(wx.Dialog):
                     self.parent.toolbar.EnableTool(self.parent.ID_SET_ARGS, False)
 
         try:
-            f = file(toolbarfile, 'w')
+            f = open(toolbarfile, 'w')
             f.write(toolbaritemsstring)
             f.close()
         except IOError:

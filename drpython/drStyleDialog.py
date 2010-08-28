@@ -252,7 +252,7 @@ class drSeparatorDialog(wx.Dialog):
     def LoadFavorites(self):
         if os.path.exists(self.favoritefile):
             try:
-                f = file(self.favoritefile, 'rb')
+                f = open(self.favoritefile, 'rb')
                 text = f.read()
                 f.close()
 
@@ -279,7 +279,7 @@ class drSeparatorDialog(wx.Dialog):
         if answer == wx.ID_OK:
             try:
                 self.favorites[i] = (self.fgPanel.GetValue(), self.bgPanel.GetValue())
-                f = file(self.favoritefile, 'wb')
+                f = open(self.favoritefile, 'wb')
                 x = 0
                 l = len(self.favorites)
                 while x < l:

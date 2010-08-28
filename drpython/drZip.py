@@ -103,7 +103,7 @@ def AddDrScriptsToZipFile(prefdir, zip):
 
         tdrscript = tempfile.mktemp()
 
-        f = file(tdrscript, 'wb')
+        f = open(tdrscript, 'wb')
         f.write(newtext)
         f.close()
 
@@ -236,7 +236,7 @@ def UnPack(targetdirectory, filename, label=''):
         else:
             CreateDirectories(dir, zippedfile)
             data = zf.read(zippedfile)
-            f = file(dir + '/' + zippedfile, 'wb')
+            f = open(dir + '/' + zippedfile, 'wb')
             f.write(data)
             f.close()
 
@@ -260,7 +260,7 @@ def UnPackIf(targetdirectory, filename, prefix, label=''):
             else:
                 CreateDirectories(dir, zippedfile)
                 data = zf.read(zippedfile)
-                f = file(dir + '/' + zippedfile, 'wb')
+                f = open(dir + '/' + zippedfile, 'wb')
                 f.write(data)
                 f.close()
 
@@ -291,7 +291,7 @@ def UnPackJustPreferences(targetdirectory, filename, label=''):
         else:
             CreateDirectories(dir, zippedfile)
             data = zf.read(zippedfile)
-            f = file(dir + '/' + zippedfile, 'wb')
+            f = open(dir + '/' + zippedfile, 'wb')
             f.write(data)
             f.close()
 
