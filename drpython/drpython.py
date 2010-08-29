@@ -576,7 +576,7 @@ class DrFrame(wx.Frame):
     def Append_Menu(self, menu, id, s, LaunchesDialog = False, AmpersandAt = -1, absolutelabel=''):
         label = s
         item = wx.MenuItem(menu, id, label, label)
-        menuiconfile = self.bitmapdirectory + "/16/" + s + ".png"
+        menuiconfile = os.path.join(self.bitmapdirectory, "16", s + ".png")
         if os.path.exists(menuiconfile):
             #try:
             img = wx.Image(menuiconfile, wx.BITMAP_TYPE_PNG)
@@ -1241,7 +1241,7 @@ class DrFrame(wx.Frame):
     def SetDrPythonDirectories(self):
 
         #bitmaps code directory
-        self.bitmapdirectory = self.programdirectory + "/bitmaps"
+        self.bitmapdirectory = os.path.join(self.programdirectory, "bitmaps")
         if not os.path.exists(self.bitmapdirectory):
             self.ShowMessage("Bitmap Directory (" + self.bitmapdirectory + ") does Not Exist.", "DrPython Fatal Error")
             sys.exit(1)

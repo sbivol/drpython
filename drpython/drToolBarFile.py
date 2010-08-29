@@ -77,11 +77,11 @@ def getBitmapFileArray(bitmapNames, defaultbitmapdirectory, iconsize, customName
                 i = customNames.index(bitmapNames[x])
                 t = customFiles[i]
                 if not os.path.exists(t):
-                    t = defaultbitmapdirectory + "/" + iconsizestr + "/" + bitmapNames[x] + ".png"
+                    t = os.path.join(defaultbitmapdirectory, iconsizestr, bitmapNames[x] + ".png")
             else:
-                t = defaultbitmapdirectory + "/" + iconsizestr + "/" + bitmapNames[x] + ".png"
+                t = os.path.join(defaultbitmapdirectory, iconsizestr, bitmapNames[x] + ".png")
             if not os.path.exists(t):
-                t = defaultbitmapdirectory + "/" + iconsizestr + "/Default.png"
+                t = os.path.join(defaultbitmapdirectory, iconsizestr, "Default.png")
             fileArray.append(t)
         else:
             fileArray.append("<Separator>")
@@ -300,7 +300,7 @@ def SetupToolBar(frame):
                 ToolBarIdList.append(AddandReturn(frame, bitmapFileArray, frame.ID_IMPORT_ALL, x))
             #elif frame.ToolBarList[x] == "Inspect Tool":
             #    ToolBarIdList.append(AddandReturn(frame, bitmapFileArray, frame.ID_INSPECT_TOOL, x)) #todo
-                
+
             elif frame.ToolBarList[x].find("<DrScript>:") > -1:
                 try:
                     title = frame.ToolBarList[x][frame.ToolBarList[x].find("<DrScript>:")+11:]

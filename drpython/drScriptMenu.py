@@ -252,7 +252,7 @@ class drScriptMenu(drMenu):
                     else:
                         line_path = ExtractPreferenceFromText(line, "path")
                         if appendprogpath:
-                            line_path = self.programdirectory + "/" + line_path.replace('\\', '/')
+                            line_path = os.path.join(self.programdirectory, line_path.replace('\\', '/'))
                         else:
                             if not os.path.isabs(line_path):
                                 line_path = os.path.join(self.parent.drscriptsdirectory, line_path)
