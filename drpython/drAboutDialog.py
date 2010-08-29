@@ -27,7 +27,7 @@
 #  because wx.StaticText displayed some lines truncated when wxPython is run with wxGTK
 
 import wx, wx.html, wx.lib.stattext
-import os, sys, string
+import os, sys, string, platform
 
 class drStaticLink(wx.Panel):
 
@@ -164,13 +164,20 @@ class drSystemPanel(wx.Panel):
 
         wxplatform = string.join(wx.PlatformInfo[1:], ', ')
 
+        platforminfo = platform.dist()
+
         systeminfo = '''wxPython Version: %s
 
 wxPython Platform: %s
 
 Python Version: %s
 
-Python Platform: %s''' % (wx.VERSION_STRING, wxplatform, version, sys.platform)
+Python Platform: %s
+
+Operating System Info: %s %s %s
+
+Operating System Release: %s''' % (wx.VERSION_STRING, wxplatform, version, sys.platform, platforminfo[0], platforminfo[1], platforminfo[2], platform.release())
+
 
         self.txt = wx.TextCtrl(self, -1, systeminfo, style = wx.TE_READONLY | wx.TE_MULTILINE)
 
