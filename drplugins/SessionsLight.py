@@ -127,7 +127,7 @@ class SessionPrefsDialog(wx.Dialog):
         if self.parent.SessionsLight_Pref_AutoSaveFind or self.parent.SessionsLight_Pref_AutoSaveFilesRecentsessions:
             self.parent.Bind(wx.EVT_CLOSE, self.parent.OnCloseAutoSave)
 
-        preffile = self.parent.pluginspreferencesdirectory + "/Sessions.preferences.dat"
+        preffile = os.path.join(self.parent.pluginspreferencesdirectory, "Sessions.preferences.dat")
         f = open(preffile, 'w')
 
         f.write("<sessions.max.recent.sessions>" + str(self.parent.SessionsLight_Pref_Recentsessions) +
@@ -202,7 +202,7 @@ def Plugin(DrFrame):
 
     def LoadRecentSessions():
         """Loads recent sessions."""
-        f = DrFrame.SessionsLight_PrefsDir + "/recent_sessions.log"
+        f = os.path.join(DrFrame.SessionsLight_PrefsDir, "recent_sessions.log")
         if not os.path.exists(f):
             try:
                 t = open(f, 'w')
@@ -233,7 +233,7 @@ def Plugin(DrFrame):
             DrFrame.OnCloseAllDocuments(None)
             origsessionfile = sessionfile
             if not os.path.exists(sessionfile):
-                sessionfile = DrFrame.SessionsLight_PrefsDir + "/Default.dsf"
+                sessionfile = os.path.join(DrFrame.SessionsLight_PrefsDir, "Default.dsf")
                 if not os.path.exists(sessionfile):
                     DrFrame.SessionsLight_CurrentSession = sessionfile
                     wx.MessageBox("No Session file found.\nCreated Default Session File.", "Sessions", wx.ICON_EXCLAMATION)
@@ -272,7 +272,6 @@ def Plugin(DrFrame):
                     x = x + 1
 
             filenames = drPrefsFile.ExtractPreferenceFromText(text, "Files").rstrip().split('\n')
-#            if len(sys.argv) > 1:
 #                cmdlineactivedoc = None
 #                # Add Files from command line.  Let's not forget those!
 #                testfilenames = {}
@@ -436,12 +435,12 @@ def Plugin(DrFrame):
     def OnCloseAutoSave(event):
         """This is called on exiting DrPython."""
         if not DrFrame.SessionsLight_CurrentSession:
-            DrFrame.SessionsLight_CurrentSession = DrFrame.SessionsLight_PrefsDir + "/Default.dsf"
+            DrFrame.SessionsLight_CurrentSession = os.path.join(DrFrame.SessionsLight_PrefsDir, "Default.dsf")
         SaveSession(DrFrame.SessionsLight_CurrentSession, False)
         #if not exist, create
         if not os.path.exists(DrFrame.SessionsLight_PrefsDir):
             os.mkdir(DrFrame.SessionsLight_PrefsDir)
-        f = open(DrFrame.SessionsLight_PrefsDir + "/LastSession.ses", 'w')
+        f = open(os.path.join(DrFrame.SessionsLight_PrefsDir, "LastSession.ses"), 'w')
         f.write(DrFrame.SessionsLight_CurrentSession)
         f.close()
         event.Skip()
@@ -577,7 +576,7 @@ def Plugin(DrFrame):
     def WriteRecentSessions():
         """Stores Recent Sessios."""
         try:
-            fin = open(DrFrame.SessionsLight_PrefsDir + "/recent_sessions.log", 'w')
+            fin = open(os.path.join(DrFrame.SessionsLight_PrefsDir, "recent_sessions.log"), 'w')
             x = 0
             length = len(DrFrame.SessionsLight_recentsessions)
             while x < DrFrame.SessionsLight_Pref_Recentsessions and x < length:
@@ -601,11 +600,11 @@ def Plugin(DrFrame):
     DrFrame.SessionsLight_Pref_AutoSaveFind = 0
     DrFrame.SessionsLight_Pref_AutoSaveFilesRecentsessions = 0
     DrFrame.SessionsLight_CurrentSession = ''
-    DrFrame.SessionsLight_PrefsDir = DrFrame.pluginsdatdirectory + "/SessionsLight"
+    DrFrame.SessionsLight_PrefsDir = os.path.join(DrFrame.pluginsdatdirectory, "SessionsLight")
     if not os.path.exists(DrFrame.SessionsLight_PrefsDir):
         os.mkdir(DrFrame.SessionsLight_PrefsDir)
 
-    preffile = DrFrame.pluginspreferencesdirectory + "/Sessions.preferences.dat"
+    preffile = os.path.join(DrFrame.pluginspreferencesdirectory, "Sessions.preferences.dat")
     if os.path.exists(preffile):
         f = open(preffile, 'r')
         text = f.read()
@@ -622,7 +621,7 @@ def Plugin(DrFrame):
 
     #AutoLoad:
     if DrFrame.SessionsLight_Pref_AutoSaveFind or DrFrame.SessionsLight_Pref_AutoSaveFilesRecentsessions:
-        prefslast = DrFrame.SessionsLight_PrefsDir + "/LastSession.ses"
+        prefslast = os.path.join(DrFrame.SessionsLight_PrefsDir, "LastSession.ses")
         if os.path.exists(prefslast):
             f = open(prefslast, 'r')
             text = f.read()
@@ -632,7 +631,7 @@ def Plugin(DrFrame):
             #wx.FutureCall(500, LoadSession,text, False)
             #wx.CallAfter(LoadSession,text, False)
         else:
-            LoadSession(DrFrame.SessionsLight_PrefsDir + "/Default.dsf", False)
+            LoadSession(os.path.join(DrFrame.SessionsLight_PrefsDir, "Default.dsf"), False)
 
     DrFrame.SESSIONSLIGHT_ID_RECENT_SESSIONS_BASE = 8330
 

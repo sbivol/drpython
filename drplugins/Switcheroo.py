@@ -60,10 +60,10 @@ Will yield:
 
 def UnInstall(DrFrame):
     plugindir = DrFrame.pluginsdirectory
-    if os.path.exists(plugindir + "/bitmaps/16/Switcheroo.png"):
-        os.remove(plugindir + "/bitmaps/16/Switcheroo.png")
-    if os.path.exists(plugindir + "/bitmaps/24/Switcheroo.png"):
-        os.remove(plugindir + "/bitmaps/24/Switcheroo.png")
+    if os.path.exists(os.path.join(plugindir, "bitmaps/16/Switcheroo.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/16/Switcheroo.png"))
+    if os.path.exists(os.path.join(plugindir, "bitmaps/24/Switcheroo.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/24/Switcheroo.png"))
 
     DrFrame.RemovePluginIcon("Switcheroo")
 

@@ -96,7 +96,7 @@ def Plugin(DrFrame):
             Insert(os.path.split(fn)[0])
 
     def OnViewBookmarkMenu(event):
-        bookfile = DrFrame.datdirectory + "/bookmarks.dat"
+        bookfile = os.path.join(DrFrame.datdirectory, "bookmarks.dat")
         bookmarksmenu = wx.Menu()
         DrFrame.insertmenubookmarks = []
         if os.path.exists(bookfile):

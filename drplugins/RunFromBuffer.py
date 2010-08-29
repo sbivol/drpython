@@ -68,10 +68,10 @@ def OnHelp(DrFrame):
 
 def UnInstall(DrFrame):
     plugindir = DrFrame.pluginsdirectory
-    if os.path.exists(plugindir + "/bitmaps/16/Run From Buffer.png"):
-        os.remove(plugindir + "/bitmaps/16/Run From Buffer.png")
-    if os.path.exists(plugindir + "/bitmaps/24/Run From Buffer.png"):
-        os.remove(plugindir + "/bitmaps/24/Run From Buffer.png")
+    if os.path.exists(os.path.join(plugindir, "bitmaps/16/Run From Buffer.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/16/Run From Buffer.png"))
+    if os.path.exists(os.path.join(plugindir, "bitmaps/24/Run From Buffer.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/24/Run From Buffer.png"))
     DrFrame.RemovePluginIcon("RunFromBuffer")
 
     return True

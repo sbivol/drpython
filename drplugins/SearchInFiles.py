@@ -149,26 +149,26 @@ def UnInstall(DrFrame):
     prefsdir = DrFrame.pluginspreferencesdirectory
     userdir = DrFrame.pluginsdatdirectory
     shortcutsdir = DrFrame.pluginsshortcutsdirectory
-    if os.path.exists(plugindir + "/bitmaps/16/Find In Files.png"):
-        os.remove(plugindir + "/bitmaps/16/Find In Files.png")
-    if os.path.exists(plugindir + "/bitmaps/24/Find In Files.png"):
-        os.remove(plugindir + "/bitmaps/24/Find In Files.png")
-    if os.path.exists(plugindir + "/bitmaps/16/Replace In Files.png"):
-        os.remove(plugindir + "/bitmaps/16/Replace In Files.png")
-    if os.path.exists(plugindir + "/bitmaps/24/Replace In Files.png"):
-        os.remove(plugindir + "/bitmaps/24/Replace In Files.png")
-    if os.path.exists(plugindir + "/bitmaps/drpython_searchinfiles.png"):
-        os.remove(plugindir + "/bitmaps/drpython_searchinfiles.png")
-    if os.path.exists(userdir + "/SearchInFilesHistory.log"):
-        os.remove(userdir + "/SearchInFilesHistory.log")
-    if os.path.exists(userdir + "/searchinfiles.sizeposcolumn.dat"):
-        os.remove(userdir + "/searchinfiles.sizeposcolumn.dat")
-    if os.path.exists(prefsdir + "/SearchInFiles.preferences.dat"):
-        os.remove(prefsdir + "/SearchInFiles.preferences.dat")
-    if os.path.exists(shortcutsdir + "/SearchInFiles.shortcuts.dat"):
-        os.remove(shortcutsdir + "/SearchInFiles.shortcuts.dat")
-    if os.path.exists(userdir + "/searchinfiles.viewstcsizepos.dat"):
-        os.remove(userdir + "/searchinfiles.viewstcsizepos.dat")
+    if os.path.exists(os.path.join(plugindir, "bitmaps/16/Find In Files.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/16/Find In Files.png"))
+    if os.path.exists(os.path.join(plugindir, "bitmaps/24/Find In Files.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/24/Find In Files.png"))
+    if os.path.exists(os.path.join(plugindir, "bitmaps/16/Replace In Files.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/16/Replace In Files.png"))
+    if os.path.exists(os.path.join(plugindir, "bitmaps/24/Replace In Files.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/24/Replace In Files.png"))
+    if os.path.exists(os.path.join(plugindir, "bitmaps/drpython_searchinfiles.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/drpython_searchinfiles.png"))
+    if os.path.exists(os.path.join(userdir, "SearchInFilesHistory.log")):
+        os.remove(os.path.join(userdir, "SearchInFilesHistory.log"))
+    if os.path.exists(os.path.join(userdir, "searchinfiles.sizeposcolumn.dat")):
+        os.remove(os.path.join(userdir, "searchinfiles.sizeposcolumn.dat"))
+    if os.path.exists(os.path.join(prefsdir, "SearchInFiles.preferences.dat")):
+        os.remove(os.path.join(prefsdir, "SearchInFiles.preferences.dat"))
+    if os.path.exists(os.path.join(shortcutsdir, "SearchInFiles.shortcuts.dat")):
+        os.remove(os.path.join(shortcutsdir, "SearchInFiles.shortcuts.dat"))
+    if os.path.exists(os.path.join(userdir, "searchinfiles.viewstcsizepos.dat")):
+        os.remove(os.path.join(userdir, "searchinfiles.viewstcsizepos.dat"))
     DrFrame.RemovePluginIcon("Find In Files")
     DrFrame.RemovePluginIcon("Replace In Files")
 
@@ -349,7 +349,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         self.parent.SEARCHINFILESPREFSsavesorting = int(self.chkSaveSorting.GetValue())
         #Occurrances need restart
 
-        preffile = self.parent.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat"
+        preffile = os.path.join(self.parent.pluginspreferencesdirectory, "SearchInFiles.preferences.dat")
         f = open(preffile, 'w')
 
         f.write("<search.in.files.regularexpression>" + str(self.parent.SEARCHINFILESPREFSregularexpression) + "</search.in.files.regularexpression>\n")
@@ -2971,9 +2971,9 @@ class drFindReplaceInFilesFrame(wx.Frame):
         wx.Frame.__init__(self, parent, id, title, wx.Point(50, 50), (740, height), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER | wx.MINIMIZE_BOX, name)
         #(as option) call with parameter wx.FRAME_FLOAT_ON_PARENT (non modal frame)
         try:
-            if os.path.exists (parent.pluginsdirectory + "/bitmaps/drpython_searchinfiles.png"):
+            if os.path.exists (os.path.join(parent.pluginsdirectory, "bitmaps/drpython_searchinfiles.png")):
                 icon = wx.EmptyIcon()
-                icon.CopyFromBitmap(wx.BitmapFromImage(wx.Image(parent.pluginsdirectory + "/bitmaps/drpython_searchinfiles.png", wx.BITMAP_TYPE_PNG)))
+                icon.CopyFromBitmap(wx.BitmapFromImage(wx.Image(os.path.join(parent.pluginsdirectory, "bitmaps/drpython_searchinfiles.png"), wx.BITMAP_TYPE_PNG)))
                 self.SetIcon(icon)
         except:
             pass
@@ -3228,8 +3228,8 @@ def Plugin(DrFrame):
     DrFrame.UpdateStatusbarEveryTime = False
 
 
-    if os.path.exists(DrFrame.pluginspreferencesdirectory+ "/SearchInFiles.preferences.dat"):
-        f = open(DrFrame.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat", 'r')
+    if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "SearchInFiles.preferences.dat")):
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "SearchInFiles.preferences.dat"), 'r')
         text = f.read()
         f.close()
         DrFrame.SEARCHINFILESPREFSregularexpression = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSregularexpression, text, "search.in.files.regularexpression", True)
@@ -3252,8 +3252,8 @@ def Plugin(DrFrame):
     #End Preferences
 
     def ReloadOccurances():
-        if os.path.exists(DrFrame.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat"):
-            f = open(DrFrame.pluginspreferencesdirectory + "/SearchInFiles.preferences.dat", 'r')
+        if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "SearchInFiles.preferences.dat")):
+            f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "SearchInFiles.preferences.dat"), 'r')
             text = f.read()
             f.close()
             DrFrame.SEARCHINFILESPREFSoccurances = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSoccurances , text, "search.in.files.occurances", True)
@@ -3298,7 +3298,7 @@ def Plugin(DrFrame):
 
     DrFrame.AddPluginFunction("SearchInFiles", "Find In Files", OnFindInFiles)
     DrFrame.AddPluginFunction("SearchInFiles", "Replace In Files", OnReplaceInFiles)
-    DrFrame.SearchInFiles_searchhistfile = DrFrame.pluginsdatdirectory + "/SearchInFilesHistory.log"
+    DrFrame.SearchInFiles_searchhistfile = os.path.join(DrFrame.pluginsdatdirectory, "SearchInFilesHistory.log")
 
     DrFrame.LoadPluginShortcuts('SearchInFiles')
     DrFrame.searchmenu.AppendSeparator()

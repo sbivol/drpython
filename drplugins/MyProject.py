@@ -165,7 +165,7 @@ def Plugin(DrFrame):
         f.close()
 
     #------------------------------------------------------------------------------------
-    cfg.myprefsfile = DrFrame.pluginsdatdirectory + "/myproject.log"
+    cfg.myprefsfile = os.path.join(DrFrame.pluginsdatdirectory, "myproject.log")
     if os.path.exists(cfg.myprefsfile):
         f = open(cfg.myprefsfile, 'r')
         for s in f:

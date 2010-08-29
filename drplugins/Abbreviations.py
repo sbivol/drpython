@@ -103,7 +103,7 @@ def OnPreferences(DrFrame):
     chkSciteCompatible.SetValue(DrFrame.Abbreviation_SciteCompatible)
 
     if d.ShowModal() == wx.ID_OK:
-        f = open(DrFrame.pluginspreferencesdirectory + "/abbreviations.preferences.dat", 'w')
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "abbreviations.preferences.dat"), 'w')
         DrFrame.Abbreviation_SciteCompatible = chkSciteCompatible.GetValue()
         f.write("<abbreviations.scitecompatible>" + str(GetIntFromBool (DrFrame.Abbreviation_SciteCompatible)) + "</abbreviations.scitecompatible>\n")
         f.close()
@@ -368,11 +368,11 @@ def Plugin(DrFrame):
             #lowercase sort
             #DrFrame.Abbreviations_Abbreviations.sort(CompareLowerCase)
 
-    DrFrame.Abbreviations_AbbreviationsDir = DrFrame.pluginsdatdirectory + "/abbreviations"
-    DrFrame.Abbreviations_AbbreviationsFile = DrFrame.Abbreviations_AbbreviationsDir + "/abbreviations.txt"
+    DrFrame.Abbreviations_AbbreviationsDir = os.path.join(DrFrame.pluginsdatdirectory, "abbreviations")
+    DrFrame.Abbreviations_AbbreviationsFile = os.path.join(DrFrame.Abbreviations_AbbreviationsDir, "abbreviations.txt")
     DrFrame.Abbreviations_Abbreviations = []
     DrFrame.Abbreviation_SciteCompatible = True
-    prefsfile = DrFrame.pluginspreferencesdirectory + "/abbreviations.preferences.dat"
+    prefsfile = os.path.join(DrFrame.pluginspreferencesdirectory, "abbreviations.preferences.dat")
     if os.path.exists(prefsfile):
         f = open(prefsfile, 'r')
         text = f.read()

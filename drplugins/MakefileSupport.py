@@ -68,13 +68,13 @@ def OnHelp(DrFrame):
     d = wx.lib.dialogs.ScrolledMessageDialog(DrFrame, HelpString, "Help")
     d.ShowModal()
     d.Destroy()
-    
+
 def OnPreferences(DrFrame):
     DrFrame.ShowMessage('Current Makefile is: %s' % DrFrame.makefilelocation)
     dlg = wx.DirDialog(DrFrame, "Select Makefile Path")
     if dlg.ShowModal() == wx.ID_OK:
         DrFrame.makefilelocation = dlg.GetPath()
-        f = open(DrFrame.pluginspreferencesdirectory + "/Makefile.preferences.dat", 'w')
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "Makefile.preferences.dat"), 'w')
         f.write("<Makefile.Location>" + DrFrame.makefilelocation + "</Makefile.Location>")
         f.close()
     dlg.Destroy()
@@ -83,13 +83,13 @@ def Plugin(DrFrame):
 
     def OnMakeFileGotoSelectedLine():
         line = DrFrame.txtPrompt.GetLine(DrFrame.txtPrompt.GetCurrentLine())
-        
+
         #info on statustext (errors, warnings)
         text = DrFrame.txtPrompt.GetText()
         errors = text.count(": error: ")
         warnings = text.count(": warning: ")
         DrFrame.SetStatusText ("Errors: %d Warnings: %d; Current Makefile is in '%s'." % (errors, warnings, DrFrame.makefilelocation), 2)
-        
+
         pos = line.find (': error: ')
         if pos == -1:
             pos = line.find (': warning: ')
@@ -101,7 +101,7 @@ def Plugin(DrFrame):
                 DrFrame.txtPrompt.gotolinenumber = int(ln) - 1
             except:
                 DrFrame.txtPrompt.gotolinenumber = 0
-          
+
             DrFrame.txtPrompt.gotofilename = os.path.join(os.getcwd(), fn)
 
             targets = []
@@ -112,10 +112,10 @@ def Plugin(DrFrame):
                 trgpos = l.find ('TARGETS = ')
                 if trgpos > -1:
                   targets = l[trgpos+len('TARGETS = '):]
-                  
+
                   targets = targets.rstrip().split()
                   break
-            
+
             if targets:
                 #print targets
                 foundfile = False
@@ -125,19 +125,19 @@ def Plugin(DrFrame):
                         DrFrame.txtPrompt.gotofilename = testfile
                         break
             #print DrFrame.txtPrompt.gotofilename
-            
+
     def OnGetMakfileDir():
-        if os.path.exists(DrFrame.pluginspreferencesdirectory + "/Makefile.preferences.dat"):
-            plugfile = DrFrame.pluginspreferencesdirectory + "/Makefile.preferences.dat"
+        if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "Makefile.preferences.dat")):
+            plugfile = os.path.join(DrFrame.pluginspreferencesdirectory, "Makefile.preferences.dat")
             f = open(plugfile, 'r')
             text = f.read()
             f.close()
             DrFrame.makefilelocation = drPrefsFile.ExtractPreferenceFromText(text, "Makefile.Location")
             return True
         return False
-    
+
     def OnMakefileSupport(event):
-      
+
         if OnGetMakfileDir():
             if not os.path.exists(DrFrame.makefilelocation):
                 wx.MessageBox("Location of Makefile does not exist.\nPlease set it up first.", "DrPython", wx.OK | wx.ICON_EXCLAMATION)
@@ -151,13 +151,13 @@ def Plugin(DrFrame):
                 DrFrame.SetStatusText(DrFrame.makefilelocation, 2)
         else:
             wx.MessageBox("Location of Makefile has not been set up.\nPlease set it up first.", "DrPython", wx.OK | wx.ICON_EXCLAMATION)
-      
+
     ID_MAKEFILE_SUPPORT = DrFrame.GetNewId()
 
     DrFrame.Bind(wx.EVT_MENU, OnMakefileSupport, id=ID_MAKEFILE_SUPPORT)
 
     DrFrame.AddPluginFunction("MakefileSupport", "MakefileSupport", OnMakefileSupport)
-    
+
     DrFrame.LoadPluginShortcuts('MakefileSupport')
     DrFrame.programmenu.AppendSeparator()
     DrFrame.programmenu.Append(ID_MAKEFILE_SUPPORT, DrFrame.GetPluginMenuLabel('MakefileSupport', 'MakefileSupport', 'MakefileSupport'))

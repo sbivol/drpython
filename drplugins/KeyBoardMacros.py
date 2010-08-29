@@ -87,7 +87,7 @@ def OnPreferences(DrFrame):
     chkExtendedFunctions.SetValue(DrFrame.KeyBoardMacros_ExtendedFunctions)
 
     if d.ShowModal() == wx.ID_OK:
-        f = open(DrFrame.pluginspreferencesdirectory + "/keyboardmacros.preferences.dat", 'w')
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "keyboardmacros.preferences.dat"), 'w')
         DrFrame.KeyBoardMacros_ExtendedFunctions = chkExtendedFunctions.GetValue()
         f.write("<keyboardmacros.extendedfunctions>" + str(GetIntFromBool (DrFrame.KeyBoardMacros_ExtendedFunctions)) + "</keyboardmacros.extendedfunctions>\n")
         f.close()
@@ -407,7 +407,7 @@ def Plugin(DrFrame):
     DrFrame.KeyBoardMacros_toggle_status_bar = False
     DrFrame.KeyBoardMacros_macro_recorded = False
     DrFrame.KeyBoardMacros_macro_events_collected = []
-    DrFrame.KeyBoardMacros_MacroDir = DrFrame.pluginsdatdirectory + "/macros"
+    DrFrame.KeyBoardMacros_MacroDir = os.path.join(DrFrame.pluginsdatdirectory, "macros")
     DrFrame.KeyBoardMacros_Recording = False
     DrFrame.KeyBoardMacros_FileSignature = "# Keyboard Macro File"
     DrFrame.KeyboardMacrosLoadLastPointer = 0
@@ -416,8 +416,8 @@ def Plugin(DrFrame):
     DrFrame.KeyBoardMacros_CurrentMacroName = ""
     DrFrame.KeyBoardMacros_macrofilename = ""
 
-    if os.path.exists(DrFrame.pluginspreferencesdirectory + "/keyboardmacros.preferences.dat"):
-        f = open(DrFrame.pluginspreferencesdirectory + "/keyboardmacros.preferences.dat", 'r')
+    if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "keyboardmacros.preferences.dat")):
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "keyboardmacros.preferences.dat"), 'r')
         text = f.read()
         f.close()
         DrFrame.KeyBoardMacros_ExtendedFunctions = drPrefsFile.GetPrefFromText(DrFrame.KeyBoardMacros_ExtendedFunctions, text, "keyboardmacros.extendedfunctions", True)

@@ -244,7 +244,7 @@ class CodeMarksPanel(wx.Panel):
                 s=self.grandparent.txtDocumentArray[0].filename
                 fname =  s.split('.')[0]+'.marks'
             else: #use project's name
-                s =  open(self.grandparent.pluginsdatdirectory + "/myproject.log", 'r').readline()
+                s =  open(os.path.join(self.grandparent.pluginsdatdirectory, "myproject.log"), 'r').readline()
                 fname =  s.split('.')[0]+'.marks'
             print '----->',fname
             text=self.listCodeMarks .GetStrings()
@@ -263,7 +263,7 @@ class CodeMarksPanel(wx.Panel):
                 s=self.grandparent.txtDocumentArray[0].filename
                 fname =  s.split('.')[0]+'.marks'
             else: #use project's name
-                s =  open(self.grandparent.pluginsdatdirectory + "/myproject.log", 'r').readline()
+                s =  open(os.path.join(self.grandparent.pluginsdatdirectory, "myproject.log"), 'r').readline()
                 fname =  s.split('.')[0]+'.marks'
             if not os.path.exists(fname):
                 return
@@ -362,7 +362,7 @@ def ToggleCodeMarks(self):
 #--------------------------------------------------------------------------------------------------
 
 def Plugin(DrFrame):
-    prefsfile = DrFrame.pluginspreferencesdirectory + "/CodeMarksPlus.preferences.dat"
+    prefsfile = os.path.join(DrFrame.pluginspreferencesdirectory, "CodeMarksPlus.preferences.dat")
     DrFrame.CodeMarks = CodeMarks(prefsfile)
     def onToggleCodeMarks(event):
         ToggleCodeMarks(DrFrame)

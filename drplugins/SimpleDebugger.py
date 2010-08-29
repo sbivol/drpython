@@ -305,7 +305,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
         self.parent.DEBUGGERDOCLOCATION = self.txtpdb.GetValue()
         self.parent.DEBUGGERPANELPOSITION = int(self.radposition.GetSelection())
 
-        preffile = self.parent.homedirectory + "/plugins/SimpleDebugger.preferences.dat"
+        preffile = os.path.join(self.parent.homedirectory, "plugins/SimpleDebugger.preferences.dat")
         f = open(preffile, 'w')
 
         f.write("<simple.debugger.pdb.documentation.location>" + self.parent.DEBUGGERDOCLOCATION + "</simple.debugger.pdb.documentation.location>\n")
@@ -519,7 +519,7 @@ def Plugin(DrFrame):
         DrFrame.txtPrompt.DebuggerSocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         DrFrame.txtPrompt.DebuggerSocket.bind((HOST, PORT))
 
-        pdbstring = DrFrame.GetPluginDirectory() + "/SimpleDebugger/drPythonDebugger.py" + '" "' + str(PORT)
+        pdbstring = os.path.join(DrFrame.GetPluginDirectory(), "SimpleDebugger/drPythonDebugger.py" + '" "' + str(PORT))
 
         DrFrame.txtPrompt.DebuggerSocket.listen(1)
 
@@ -637,8 +637,8 @@ def Plugin(DrFrame):
     DrFrame.DEBUGGERDOCLOCATION = "http://www.python.org/doc/current/lib/module-pdb.html"
     DrFrame.DEBUGGERPANELPOSITION = 0
 
-    if os.path.exists(DrFrame.homedirectory + "/plugins/SimpleDebugger.preferences.dat"):
-        f = open(DrFrame.homedirectory + "/plugins/SimpleDebugger.preferences.dat", 'r')
+    if os.path.exists(os.path.join(DrFrame.homedirectory, "plugins/SimpleDebugger.preferences.dat")):
+        f = open(os.path.join(DrFrame.homedirectory, "/plugins/SimpleDebugger.preferences.dat"), 'r')
         text = f.read()
         f.close()
 

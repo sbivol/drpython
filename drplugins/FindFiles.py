@@ -111,10 +111,11 @@ class FindFilesPrefsDialog(wx.Dialog):
 
     def OnSizePos (self, event):
         if event.GetSelection() == 0:
-            if os.path.exists (self.parent.pluginsdatdirectory + '/FindFiles.sizepos.dat'):
+            sizeposdatfile = os.path.join(self.parent.pluginsdatdirectory, 'FindFiles.sizepos.dat')
+            if os.path.exists (sizeposdatfile):
                 answer = wx.MessageBox("Delete sizeandposition entries?", "Warning", wx.YES_NO | wx.ICON_QUESTION)
                 if answer == wx.YES:
-                    os.remove(self.parent.pluginsdatdirectory + '/FindFiles.sizepos.dat')
+                    os.remove(sizeposdatfile)
 
 
     def OnbtnClose(self, event):
@@ -122,7 +123,7 @@ class FindFilesPrefsDialog(wx.Dialog):
 
     def OnbtnSave (self, event):
         self.parent.FindFiles_savesizeposition = int(self.chkSaveSizePosition.GetSelection())
-        f = open(self.parent.pluginspreferencesdirectory + "/FindFiles.preferences.dat", 'w')
+        f = open(os.path.join(self.parent.pluginspreferencesdirectory, "FindFiles.preferences.dat"), 'w')
         f.write("<findfiles.savesizeposition>" + str(self.parent.FindFiles_savesizeposition) + "</findfiles.savesizeposition>\n")
         f.close()
 
@@ -407,8 +408,8 @@ def Plugin(DrFrame):
             self.btnAbout = wx.Button(self, self.ID_ABOUT, "&About", size = (90, -1))
             self.btnHelp = wx.Button(self, self.ID_HELP, "&Help", size = (90, -1))
             self.btnClose = wx.Button(self, wx.ID_CANCEL, "&Close", size = (90, -1))
-            self.savefile = DrFrame.pluginsdatdirectory + "/FindFilesSavedFiles.log"
-            self.historyfile = DrFrame.pluginsdatdirectory + "/FindFilesHistory.log"
+            self.savefile = os.path.join(DrFrame.pluginsdatdirectory, "FindFilesSavedFiles.log")
+            self.historyfile = os.path.join(DrFrame.pluginsdatdirectory, "FindFilesHistory.log")
 
             self.il = wx.ImageList(16, 16)
             try:
@@ -1224,8 +1225,8 @@ def Plugin(DrFrame):
     DrFrame.FindFiles_lastentered = ''
 
 
-    if os.path.exists(DrFrame.pluginspreferencesdirectory + "/FindFiles.preferences.dat"):
-        f = open(DrFrame.pluginspreferencesdirectory + "/FindFiles.preferences.dat", 'r')
+    if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "FindFiles.preferences.dat")):
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "FindFiles.preferences.dat"), 'r')
         text = f.read()
         f.close()
         DrFrame.FindFiles_savesizeposition= drPrefsFile.GetPrefFromText(DrFrame.FindFiles_savesizeposition, text, "findfiles.savesizeposition", True)

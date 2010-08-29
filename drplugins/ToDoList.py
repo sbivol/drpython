@@ -335,7 +335,7 @@ class ToDoList:
 
 def Plugin(DrFrame):
 
-    prefsfile = DrFrame.pluginspreferencesdirectory + "/ToDoList.preferences.dat"
+    prefsfile = os.path.join(DrFrame.pluginspreferencesdirectory, "ToDoList.preferences.dat")
     DrFrame.ToDoList = ToDoList(prefsfile)
 
     def OnToggleToDo(event):

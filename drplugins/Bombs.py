@@ -418,7 +418,7 @@ class BombsFrame (wx.Frame):
         self.m_game = game
         if parent:
             try:
-                self.SetIcon(wx.Icon(parent.pluginsdirectory + "/bitmaps/bombs.ico", wx.BITMAP_TYPE_ICO))
+                self.SetIcon(wx.Icon(os.path.join(parent.pluginsdirectory, "bitmaps/bombs.ico"), wx.BITMAP_TYPE_ICO))
             except:
                 pass
         else:

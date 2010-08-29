@@ -144,7 +144,7 @@ class DocListPrefsDialog(wx.Dialog):
 
     def OnbtnSave (self, event):
         self.parent.DocList_savesizeposition = int(self.chkSaveSizePosition.GetSelection())
-        f = open(self.parent.pluginspreferencesdirectory + "/DocList.preferences.dat", 'w')
+        f = open(os.path.join(self.parent.pluginspreferencesdirectory, "DocList.preferences.dat"), 'w')
         f.write("<doclist.savesizeposition>" + str(self.parent.DocList_savesizeposition) + "</doclist.savesizeposition>\n")
         f.close()
 
@@ -827,8 +827,8 @@ def Plugin(DrFrame):
     ID_TOGGLEDOCUMENTS = DrFrame.GetNewId()
     DrFrame.DocList_savesizeposition = 0
 
-    if os.path.exists(DrFrame.pluginspreferencesdirectory + "/DocList.preferences.dat"):
-        f = open(DrFrame.pluginspreferencesdirectory + "/DocList.preferences.dat", 'r')
+    if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "DocList.preferences.dat")):
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "DocList.preferences.dat"), 'r')
         text = f.read()
         f.close()
         DrFrame.DocList_savesizeposition = drPrefsFile.GetPrefFromText(DrFrame.DocList_savesizeposition, text, "doclist.savesizeposition", True)

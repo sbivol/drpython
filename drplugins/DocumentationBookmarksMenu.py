@@ -69,7 +69,7 @@ class drDocsBookmarksMenu(wx.Menu):
 
 
     def loadBookmarks(self):
-        bookfile = self.pluginsdatdirectory + "/documentation.bookmarks.dat"
+        bookfile = os.path.join(self.pluginsdatdirectory, "documentation.bookmarks.dat")
         if os.path.exists(bookfile):
             try:
                 #Read from the file
@@ -123,7 +123,7 @@ class drDocsBookmarksMenu(wx.Menu):
 
     def OnEditBookmarks(self, event):
         from drBookmarksDialog import drBookmarksDialog
-        d = drBookmarksDialog(self.parent, self.pluginsdatdirectory + "/documentation.bookmarks.dat")
+        d = drBookmarksDialog(self.parent, os.path.join(self.pluginsdatdirectory, "documentation.bookmarks.dat"))
         d.ShowModal()
         d.Destroy()
         self.reloadBookmarks()

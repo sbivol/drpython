@@ -2169,15 +2169,6 @@ Bug reports/suggestions are welcome at the DrPython forums.'''
 
     DrFrame.ShowMessage(helpText, "CodeCompletion Help")
 
-#def OnPreferences(DrFrame):
-#    answer = DrFrame.Ask('Would you like CodeCompletion Enabled by Default?', 'CodeCompletion')
-#
-#    pfile = DrFrame.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat"
-#    f = open(pfile, 'wb')
-#    f.write(str(int(answer)))
-#    f.close()
-
-
 class CodeCompletionPrefsDialog(wx.Dialog):
 
     def __init__(self, parent, id):
@@ -2240,7 +2231,7 @@ class CodeCompletionPrefsDialog(wx.Dialog):
     def OnbtnSave (self, event):
         self.parent.CodeCompletion= int(self.chkCodeCompletion.GetValue())
         self.parent.CodeCompletion_UseAutoCompmanager = int(self.chkCodeCompletion_UseAutoCompmanager.GetValue())
-        f = open(self.parent.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat", 'w')
+        f = open(os.path.join(self.parent.pluginspreferencesdirectory, "CodeCompletion.preferences.dat"), 'w')
         f.write("<codecompletion.codecompletion>" + str(self.parent.CodeCompletion) + "</codecompletion.codecompletion>\n")
         f.write("<codecompletion.useautocompmanager>" + str(self.parent.CodeCompletion_UseAutoCompmanager) + "</codecompletion.useautocompmanager>\n")
         f.close()
@@ -2332,22 +2323,9 @@ def Plugin(DrFrame):
 
     DrFrame.CodeCompletion = True
     DrFrame.CodeCompletion_UseAutoCompmanager = False
-    #menutext = 'Disable CodeCompletion'
-    #Prefs:
-#    pfile = DrFrame.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat"
-#    if os.path.exists(pfile):
-#        f = open(pfile, 'rb')
-#        t = f.read().strip()
-#        f.close()
-#        try:
-#            DrFrame.CodeCompletion = int(t)
-##            if not DrFrame.CodeCompletion:
-##                menutext = 'Enable CodeCompletion'
-#        except:
-#            pass
-#
-    if os.path.exists(DrFrame.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat"):
-        f = open(DrFrame.pluginspreferencesdirectory + "/CodeCompletion.preferences.dat", 'r')
+
+    if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "CodeCompletion.preferences.dat")):
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "CodeCompletion.preferences.dat"), 'r')
         text = f.read()
         f.close()
         DrFrame.CodeCompletion = drPrefsFile.GetPrefFromText(DrFrame.CodeCompletion, text, "codecompletion.codecompletion", True)

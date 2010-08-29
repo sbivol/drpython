@@ -102,7 +102,7 @@ class CTagsPrefsDialog(wx.Dialog):
         self.parent.CTags_CTagsLocation = self.txtCtagsLocation.GetValue()
         self.parent.CTags_CTagsSecondDir = self.txtCtagsSecondDir.GetValue()
 
-        preffile = self.parent.pluginspreferencesdirectory + "/CTags.preferences.dat"
+        preffile = os.path.join(self.parent.pluginspreferencesdirectory, "CTags.preferences.dat")
         f = open(preffile, 'w')
 
         f.write("<ctags.CTagsExeLocation>" + self.parent.CTags_CTagsExeLocation + "</ctags.CTagsExeLocation>\n")
@@ -341,8 +341,8 @@ def Plugin(DrFrame):
     for i in range (MAX_HIST - 1):
         DrFrame.CTags_LastPos.append ([])
 
-    if os.path.exists(DrFrame.pluginspreferencesdirectory + "/CTags.preferences.dat"):
-        f = open(DrFrame.pluginspreferencesdirectory + "/CTags.preferences.dat", 'r')
+    if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "CTags.preferences.dat")):
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "CTags.preferences.dat"), 'r')
         text = f.read()
         f.close()
 

@@ -46,22 +46,22 @@ def OnHelp(DrFrame):
     d = wx.lib.dialogs.ScrolledMessageDialog(DrFrame, HelpString, "Help")
     d.ShowModal()
     d.Destroy()
-    
+
 def OnPreferences(DrFrame):
     dlg = wx.FileDialog(DrFrame, "Select Pychecker", "", "", "Python Source (*.py *.pyw)|*.py;*.pyw", wx.OPEN)
     if dlg.ShowModal() == wx.ID_OK:
         PycheckLocation = dlg.GetPath()
-        f = open(DrFrame.pluginspreferencesdirectory + "/Pycheck.preferences.dat", 'w')
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "Pycheck.preferences.dat"), 'w')
         f.write("<Pycheck.Location>" + PycheckLocation + "</Pycheck.Location>")
         f.close()
     dlg.Destroy()
 
 def UnInstall(DrFrame):
     plugindir = DrFrame.pluginsdirectory
-    if os.path.exists(plugindir + "/bitmaps/16/PyCheckerSupport.png"):
-        os.remove(plugindir + "/bitmaps/16/PyCheckerSupport.png")
-    if os.path.exists(plugindir + "/bitmaps/24/PyCheckerSupportpng"):
-        os.remove(plugindir + "/bitmaps/24/PyCheckerSupport.png")
+    if os.path.exists(os.path.join(plugindir, "bitmaps/16/PyCheckerSupport.png")):
+        os.remove(os.path.join(plugindir, "bitmaps/16/PyCheckerSupport.png"))
+    if os.path.exists(os.path.join(plugindir, "bitmaps/24/PyCheckerSupportpng")):
+        os.remove(os.path.join(plugindir, "bitmaps/24/PyCheckerSupport.png"))
     DrFrame.RemovePluginIcon("PyCheckerSupport")
 
     return True
@@ -74,8 +74,8 @@ def Plugin(DrFrame):
             answer = wx.MessageBox("The file has been modified.\nIt would be wise to save before running.\nWould you like to save the file?", "DrPython", wx.YES_NO | wx.ICON_QUESTION)
             if answer == wx.YES:
                 DrFrame.OnSave(event)
-        if os.path.exists(DrFrame.pluginspreferencesdirectory + "/Pycheck.preferences.dat"):
-            HomeDir = DrFrame.pluginspreferencesdirectory + "/Pycheck.preferences.dat"
+        if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "Pycheck.preferences.dat")):
+            HomeDir = os.path.join(DrFrame.pluginspreferencesdirectory, "Pycheck.preferences.dat")
             f = open(HomeDir, 'r')
             text = f.read()
             f.close()
@@ -96,7 +96,7 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnRunPythonChecker, id=ID_PYTHON_CHECKER)
 
     DrFrame.AddPluginFunction("PyCheckerSupport", "Run Python Checker", OnRunPythonChecker)
-    
+
     DrFrame.LoadPluginShortcuts('PyCheckerSupport')
     DrFrame.programmenu.AppendSeparator()
     DrFrame.programmenu.Append(ID_PYTHON_CHECKER, "Check program with python checker", " Check the current program with python checker")

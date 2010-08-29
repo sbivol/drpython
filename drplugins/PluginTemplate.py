@@ -52,7 +52,7 @@ def OnPreferences(DrFrame):
     d = wx.Dialog(DrFrame, -1, "PluginTemplate Preferences", wx.DefaultPosition, (192, 120), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
 
     if d.ShowModal() == wx.ID_OK:
-        f = open(DrFrame.pluginspreferencesdirectory + "/PluginTemplate.preferences.dat", 'w')
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "PluginTemplate.preferences.dat"), 'w')
         DrFrame.PluginTemplate_xxx = chkxxx.GetValue()
         f.write("<PluginTemplate.xxx>" + str(GetIntFromBool (DrFrame.PluginTemplate_xxx)) + "</PluginTemplate.xxx>\n")
         f.close()
@@ -70,11 +70,11 @@ def Plugin(DrFrame):
     def OnEditPluginTemplate (event):
         pass
 
-    DrFrame.PluginTemplate_PluginTemplateDir = DrFrame.pluginsdatdirectory + "/PluginTemplate"
-    DrFrame.PluginTemplate_PluginTemplateFile = DrFrame.PluginTemplate_PluginTemplateDir + "/PluginTemplate.txt"
+    DrFrame.PluginTemplate_PluginTemplateDir = os.path.join(DrFrame.pluginsdatdirectory, "PluginTemplate")
+    DrFrame.PluginTemplate_PluginTemplateFile = os.path.join(DrFrame.PluginTemplate_PluginTemplateDir, "PluginTemplate.txt")
     DrFrame.PluginTemplate_PluginTemplate = []
     DrFrame.PluginTemplate_xxx = True
-    prefsfile = DrFrame.pluginspreferencesdirectory + "/PluginTemplate.preferences.dat"
+    prefsfile = os.path.join(DrFrame.pluginspreferencesdirectory, "PluginTemplate.preferences.dat")
     if os.path.exists(prefsfile):
         f = open(prefsfile, 'r')
         text = f.read()

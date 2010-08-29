@@ -83,7 +83,7 @@ def OnPreferences(DrFrame):
     d.Destroy()
 
 def UnInstall(DrFrame):
-    prefsfile = DrFrame.pluginspreferencesdirectory + "/FindAutoComplete.preferences.dat"
+    prefsfile = os.path.join(DrFrame.pluginspreferencesdirectory, "FindAutoComplete.preferences.dat")
     if os.path.exists(prefsfile):
         os.remove(prefsfile)
 
@@ -168,7 +168,7 @@ class FindAutoCompletePrefsDialog(wx.Dialog):
         self.parent.FindAutoComplete_usemyreplacedialog = int(self.chkusemyreplacedialog.GetValue())
         self.parent.FindAutoComplete_useintellireplacedefault = int(self.chkintellireplace.GetValue())
 
-        f = open(self.parent.pluginspreferencesdirectory + "/FindAutoComplete.preferences.dat", 'w')
+        f = open(os.path.join(self.parent.pluginspreferencesdirectory, "FindAutoComplete.preferences.dat"), 'w')
         f.write("<findautocomplete.strongautocomplete>" + str(self.parent.FindAutoComplete_strongautocomplete) + "</findautocomplete.strongautocomplete>\n")
         #f.write("<findautocomplete.myfromcursor>" + str(self.parent.FindAutoComplete_myfromcursor) + "</findautocomplete.myfromcursor>\n")
         f.write("<findautocomplete.quickfindtext>" + str(self.parent.FindAutoComplete_quickfindtext) + "</findautocomplete.quickfindtext>\n")
@@ -856,7 +856,7 @@ def Plugin(DrFrame):
     ID_NEXT_FINDTEXT= DrFrame.GetNewId()
     ID_PREVIOUS_FINDTEXT= DrFrame.GetNewId()
 
-    prefsfile = DrFrame.pluginspreferencesdirectory + "/FindAutoComplete.preferences.dat"
+    prefsfile = os.path.join(DrFrame.pluginspreferencesdirectory, "FindAutoComplete.preferences.dat")
     if os.path.exists(prefsfile):
         f = open(prefsfile, 'r')
         text = f.read()

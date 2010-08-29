@@ -69,7 +69,7 @@ class AutoSavePrefsDialog(wx.Dialog):
 
     def OnbtnSave (self, event):
         self.parent.AutoSave_AllowAutoSave = int(self.chkautosaveactive.GetValue())
-        f = open(self.parent.pluginspreferencesdirectory + "/CleanUpFile.preferences.dat", 'w')
+        f = open(os.path.join(self.parent.pluginspreferencesdirectory, "AutoSave.preferences.dat"), 'w')
         f.write("<autosave.autosaveactive>" + str(self.parent.AutoSave_AllowAutoSave) + "</autosave.autosaveactive>\n")
         f.close()
 
@@ -185,8 +185,8 @@ def Plugin(DrFrame):
         #print "not allow autosave"
         event.Skip()
 
-    if os.path.exists(DrFrame.pluginspreferencesdirectory + "/AutoSave.preferences.dat"):
-        f = open(DrFrame.pluginspreferencesdirectory + "/AutoSave.preferences.dat", 'r')
+    if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "AutoSave.preferences.dat")):
+        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "AutoSave.preferences.dat"), 'r')
         text = f.read()
         f.close()
         DrFrame.AutoSave_Active = drPrefsFile.GetPrefFromText(DrFrame.AutoSave_Active, text, "autosave.autosaveactive", True)
