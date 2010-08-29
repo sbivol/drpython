@@ -200,13 +200,13 @@ class drScriptMenu(drMenu):
         self.scriptcount = 0
         if self.parent.prefs.drscriptloadexamples:
             self.examplemenu = wx.Menu()
-            self.loadscriptsfromfile(self.programdirectory + "/examples/DrScript/drscript.dat", self.examplemenu, 1)
+            self.loadscriptsfromfile(os.path.join(self.programdirectory, "examples/DrScript/drscript.dat"), self.examplemenu, 1)
             self.AppendMenu(self.ID_EXAMPLE_SCRIPTS, "Examples", self.examplemenu)
             self.AppendSeparator()
 
         self.ExampleScriptCount = self.scriptcount
 
-        self.loadscriptsfromfile(self.preferencesdirectory + "/drscript.dat", self)
+        self.loadscriptsfromfile(os.path.join(self.preferencesdirectory, "drscript.dat"), self)
 
         #Either there is no shortcuts file, or it is out of sync.
         if SyncShortcuts:
@@ -277,7 +277,7 @@ class drScriptMenu(drMenu):
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Your drscript file is a tad messed up.\n"), "Error")
 
     def OnAddExistingScript(self, event):
-        scriptfile = self.preferencesdirectory + "/drscript.dat"
+        scriptfile = os.path.join(self.preferencesdirectory, "drscript.dat")
         dlg = drFileDialog.FileDialog(self.parent, "Select Script File", self.parent.prefs.wildcard)
         if self.parent.drscriptsdirectory:
             try:
@@ -321,7 +321,7 @@ class drScriptMenu(drMenu):
                 f.close()
 
                 #Update the shortcuts Too.
-                shortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
+                shortcutsfile = os.path.join(self.shortcutsdirectory, "drscript.shortcuts.dat")
                 drShortcutsFile.WriteShortcuts(shortcutsfile, self.parent.DrScriptShortcuts,
                     self.parent.DrScriptShortcutNames, "", False)
             except:
@@ -329,7 +329,7 @@ class drScriptMenu(drMenu):
         dlg.Destroy()
 
     def OnAddNewScript(self, event):
-        scriptfile = self.preferencesdirectory + "/drscript.dat"
+        scriptfile = os.path.join(self.preferencesdirectory, "drscript.dat")
         dlg = drFileDialog.FileDialog(self.parent, "Save New Script File As", self.parent.prefs.wildcard, IsASaveDialog=True)
         if self.parent.drscriptsdirectory:
             try:
@@ -378,7 +378,7 @@ class drScriptMenu(drMenu):
                 f.write("<path>" + fname + "</path><title>" + title + "</title>\n")
                 f.close()
 
-                shortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
+                shortcutsfile = os.path.join(self.shortcutsdirectory, "drscript.shortcuts.dat")
                 drShortcutsFile.WriteShortcuts(shortcutsfile, self.parent.DrScriptShortcuts, self.parent.DrScriptShortcutNames, "", False)
             except:
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Problem saving script.\n"), "Error")
@@ -388,7 +388,7 @@ class drScriptMenu(drMenu):
         dlg.Destroy()
 
     def OnAddShellCommand(self, event):
-        scriptfile = self.preferencesdirectory + "/drscript.dat"
+        scriptfile = os.path.join(self.preferencesdirectory, "drscript.dat")
         dlg = drFileDialog.FileDialog(self.parent, "Save New Shell Command As", self.parent.prefs.wildcard, IsASaveDialog=True)
         if self.parent.drscriptsdirectory:
             try:
@@ -445,7 +445,7 @@ class drScriptMenu(drMenu):
                 f.write("<path>" + filen + "</path><title>" + title + "</title>\n")
                 f.close()
 
-                shortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
+                shortcutsfile = os.path.join(self.shortcutsdirectory, "drscript.shortcuts.dat")
                 drShortcutsFile.WriteShortcuts(shortcutsfile, self.parent.DrScriptShortcuts, self.parent.DrScriptShortcutNames, "", False)
             except:
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Problem saving script.\n"), "Error")

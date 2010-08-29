@@ -180,7 +180,7 @@ class DrFrame(wx.Frame):
 
 
         self.prefs = drPreferences(self, self.PLATFORM_IS_WIN, self.programdirectory)
-        self.prefsfile = self.preferencesdirectory + "/preferences.dat"
+        self.prefsfile = os.path.join(self.preferencesdirectory, "preferences.dat")
 
         self.LoadPreferences()
 
@@ -194,9 +194,10 @@ class DrFrame(wx.Frame):
         WindowHeight = 480
         wasMaximized = 0
         if self.prefs.rememberwindowsizeandposition:
-            if os.path.exists(self.datdirectory + "/drpython.sizeandposition.dat"):
+            sizeandpositionfile = os.path.join(self.datdirectory, "drpython.sizeandposition.dat")
+            if os.path.exists(sizeandpositionfile):
                 try:
-                    f = open(self.datdirectory + "/drpython.sizeandposition.dat", 'r')
+                    f = open(sizeandpositionfile, 'r')
                     text = f.read()
                     if text:
                         values = map(int, text.split('\n'))
@@ -208,14 +209,13 @@ class DrFrame(wx.Frame):
                                 wx.CallAfter(self.Maximize)
                     f.close()
                 except:
-                    self.ShowMessage('Error Loading Window Size.  The file "%s" may be corrupt.' % self.preferencesdirectory +
-                                     "/drpython.sizeandposition.dat", 'Error')
+                    self.ShowMessage('Error Loading Window Size.  The file "%s" may be corrupt.' % sizeandpositionfile, 'Error')
 
         #Default position is for "General" preferences.
         self.prefdialogposition = 0
 
         icon = wx.EmptyIcon()
-        icon.CopyFromBitmap(wx.BitmapFromImage(wx.Image(self.bitmapdirectory + "/drpython.png", wx.BITMAP_TYPE_PNG)))
+        icon.CopyFromBitmap(wx.BitmapFromImage(wx.Image(os.path.join(self.bitmapdirectory, "drpython.png"), wx.BITMAP_TYPE_PNG)))
         self.SetIcon(icon)
 
         self.txtDocumentArray = []
@@ -603,7 +603,7 @@ class DrFrame(wx.Frame):
 
     #todo: comment out? the function don't seem to be used anywhere
     def AddPluginIcon(self, name, location16, location24):
-        ctbfile = self.datdirectory + "/toolbar.custom.icons.dat"
+        ctbfile = os.path.join(self.datdirectory, "toolbar.custom.icons.dat")
         if not os.path.exists(ctbfile):
             f = open(ctbfile, 'w')
             f.write('\n')
@@ -612,7 +612,7 @@ class DrFrame(wx.Frame):
         lines = f.read().split('\n')
         f.close()
         name = "<Plugin>:" + name
-        f = open(self.datdirectory + "/toolbar.custom.icons.dat", 'w')
+        f = open(os.path.join(self.datdirectory, "toolbar.custom.icons.dat"), 'w')
         for line in lines:
             if line:
                 currentname = drPrefsFile.ExtractPreferenceFromText(line, "Name")
@@ -1112,11 +1112,11 @@ class DrFrame(wx.Frame):
 
             self.preferencesdirectory = self.userhomedirectory
 
-            self.preferencesdirectoryprefix = "/.drpython"
+            self.preferencesdirectoryprefix = ".drpython"
             if self.PLATFORM_IS_WIN:
-                self.preferencesdirectoryprefix = "/drpython"
-            self.preferencesdirectory += self.preferencesdirectoryprefix
-            self.preferencesdirectoryfile = self.preferencesdirectory + "/userpreferencesdirectory.dat"
+                self.preferencesdirectoryprefix = "drpython"
+            self.preferencesdirectory = os.path.join(self.preferencesdirectory, self.preferencesdirectoryprefix)
+            self.preferencesdirectoryfile = os.path.join(self.preferencesdirectory, "userpreferencesdirectory.dat")
 
             if not os.path.exists(self.preferencesdirectory):
                 os.mkdir(self.preferencesdirectory)
@@ -1174,7 +1174,7 @@ class DrFrame(wx.Frame):
             pluginsfile = plugins_file
         else:
             #end todo remove this? is this used? franz 22.03.2007:
-            pluginsfile = self.preferencesdirectory  + "/default.idx"
+            pluginsfile = os.path.join(self.preferencesdirectory, "default.idx")
         if os.path.exists(pluginsfile):
             try:
                 f = open(pluginsfile, 'rU')
@@ -1222,7 +1222,7 @@ class DrFrame(wx.Frame):
 
     def LoadPopUpFile(self):
         #check for preferences file in user userpreferencesdirectory
-        popupfile = self.datdirectory + "/popupmenu.dat"
+        popupfile = os.path.join(self.datdirectory, "popupmenu.dat")
 
         if os.path.exists(popupfile):
             try:
@@ -1309,7 +1309,7 @@ class DrFrame(wx.Frame):
             wx.SetDefaultPyEncoding(self.prefs.defaultencoding)
 
     def LoadRecentFiles(self):
-        filename = self.datdirectory + "/recent_files.log"
+        filename = os.path.join(self.datdirectory, "recent_files.log")
         if not os.path.exists(filename):
             try:
                 open(filename, 'w').close()
@@ -1330,7 +1330,7 @@ class DrFrame(wx.Frame):
 
     def LoadShortcuts(self, UseDefault = False):
         #Load STC Shortcuts
-        stcshortcutsfile = self.shortcutsdirectory + "/stcshortcuts.dat"
+        stcshortcutsfile = os.path.join(self.shortcutsdirectory, "stcshortcuts.dat")
         if os.path.exists(stcshortcutsfile) and (not UseDefault):
             try:
                 self.STCShortcuts, self.STCShortcutNames, t = drShortcutsFile.ReadSTCShortcuts(stcshortcutsfile)
@@ -1340,7 +1340,7 @@ class DrFrame(wx.Frame):
                                   "STC Shortcuts Error")
 
         #check for shortcuts file in user userpreferencesdirectory
-        shortcutsfile = self.shortcutsdirectory + "/shortcuts.dat"
+        shortcutsfile = os.path.join(self.shortcutsdirectory, "shortcuts.dat")
         if os.path.exists(shortcutsfile) and (not UseDefault):
             try:
                 self.Shortcuts, self.ShortcutNames, self.ShortcutsIgnoreString = drShortcutsFile.ReadShortcuts(shortcutsfile)
@@ -1351,7 +1351,7 @@ class DrFrame(wx.Frame):
                 self.LoadShortcuts(True)
 
         #Load DrScript Shortcuts
-        drscriptsshortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
+        drscriptsshortcutsfile = os.path.join(self.shortcutsdirectory, "drscript.shortcuts.dat")
         if os.path.exists(drscriptsshortcutsfile) and (not UseDefault):
             try:
                 self.DrScriptShortcuts, self.DrScriptShortcutNames, t = drShortcutsFile.ReadShortcuts(drscriptsshortcutsfile, 0)
@@ -1763,7 +1763,7 @@ class DrFrame(wx.Frame):
 
             #if not self.IsMaximized(): #else some problems appears (?)
             try:
-                f = open(self.datdirectory + "/drpython.sizeandposition.dat", 'w')
+                f = open(os.path.join(self.datdirectory, "drpython.sizeandposition.dat"), 'w')
                 x, y = self.GetSizeTuple()
                 px, py = self.GetPositionTuple()
                 f.write(str(x) + '\n' + str(y) + '\n' + str(px) + '\n' + str(py) + '\n' + str(wasMaximized))
@@ -1922,7 +1922,7 @@ class DrFrame(wx.Frame):
 
     def OnEditBookmarks(self, event):
         from drBookmarksDialog import drBookmarksDialog
-        d = drBookmarksDialog(self, self.datdirectory + "/bookmarks.dat")
+        d = drBookmarksDialog(self, os.path.join(self.datdirectory, "bookmarks.dat"))
         d.ShowModal()
         d.Destroy()
         self.bookmarksmenu.reloadBookmarks()
@@ -2828,7 +2828,7 @@ class DrFrame(wx.Frame):
         drAboutDialog.Show(self, DRPY_VER)
 
     def OnViewHelp(self, event):
-        self.ViewURLInBrowser(self.programdirectory + "/documentation/help.html")
+        self.ViewURLInBrowser(os.path.join(self.programdirectory, "documentation/help.html"))
 
 
     def OnViewInLeftPanel(self, event):
@@ -3179,7 +3179,7 @@ class DrFrame(wx.Frame):
         self.setupdocumentsmenu()
 
     def RemovePluginIcon(self, name):
-        toolbarfile = self.datdirectory + "/toolbar.custom.icons.dat"
+        toolbarfile = os.path.join(self.datdirectory, "toolbar.custom.icons.dat")
         f = open(toolbarfile, 'r')
         lines = f.read().split('\n')
         f.close()
@@ -3797,7 +3797,7 @@ class DrFrame(wx.Frame):
         wx.Execute((self.prefs.documentationbrowser + ' "' + url + '"'), wx.EXEC_ASYNC)
 
     def WriteRecentFiles(self):
-        filename = self.datdirectory + "/recent_files.log"
+        filename = os.path.join(self.datdirectory, "recent_files.log")
         try:
             self.recentfiles.SaveToFile(filename)
         except IOError:

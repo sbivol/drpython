@@ -469,7 +469,7 @@ class drShortcutsDialog(wx.Dialog):
     def OnbtnSave(self, event):
         self.update()
         #STC
-        shortcutsfile = self.shortcutsdirectory + "/stcshortcuts.dat"
+        shortcutsfile = os.path.join(self.shortcutsdirectory, "stcshortcuts.dat")
         try:
             drShortcutsFile.WriteShortcuts(shortcutsfile, self.ShortcutsArray[1], self.parent.STCShortcutNames, "", False)
         except:
@@ -481,7 +481,7 @@ class drShortcutsDialog(wx.Dialog):
             self.parent.STCUseDefault = 0
 
         #Main
-        shortcutsfile = self.shortcutsdirectory + "/shortcuts.dat"
+        shortcutsfile = os.path.join(self.shortcutsdirectory, "shortcuts.dat")
         try:
             drShortcutsFile.WriteShortcuts(shortcutsfile, self.ShortcutsArray[0], self.parent.ShortcutNames, self.txtIgnore.GetValue())
         except:
@@ -489,7 +489,7 @@ class drShortcutsDialog(wx.Dialog):
             return
 
         #DrScripts
-        shortcutsfile = self.shortcutsdirectory + "/drscript.shortcuts.dat"
+        shortcutsfile = os.path.join(self.shortcutsdirectory, "drscript.shortcuts.dat")
         try:
             drShortcutsFile.WriteShortcuts(shortcutsfile, self.ShortcutsArray[2], self.parent.DrScriptShortcutNames, "", False)
         except:

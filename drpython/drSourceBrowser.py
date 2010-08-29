@@ -59,10 +59,10 @@ class drTree(wx.TreeCtrl):
             imagesize = (16,16)
 
             self.imagelist = wx.ImageList(imagesize[0], imagesize[1])
-            self.images = [wx.BitmapFromImage(wx.Image(self.grandparent.bitmapdirectory + "/16/class.png", wx.BITMAP_TYPE_PNG)),
-            wx.BitmapFromImage(wx.Image(self.grandparent.bitmapdirectory + "/16/def.png", wx.BITMAP_TYPE_PNG)),
-            wx.BitmapFromImage(wx.Image(self.grandparent.bitmapdirectory + "/16/import.png", wx.BITMAP_TYPE_PNG)),
-            wx.BitmapFromImage(wx.Image(self.grandparent.bitmapdirectory + "/16/transparent.png", wx.BITMAP_TYPE_PNG))]
+            self.images = [wx.BitmapFromImage(wx.Image(os.path.join(self.grandparent.bitmapdirectory, "16/class.png"), wx.BITMAP_TYPE_PNG)),
+            wx.BitmapFromImage(wx.Image(os.path.join(self.grandparent.bitmapdirectory, "16/def.png"), wx.BITMAP_TYPE_PNG)),
+            wx.BitmapFromImage(wx.Image(os.path.join(self.grandparent.bitmapdirectory, "16/import.png"), wx.BITMAP_TYPE_PNG)),
+            wx.BitmapFromImage(wx.Image(os.path.join(self.grandparent.bitmapdirectory, "16/transparent.png"), wx.BITMAP_TYPE_PNG))]
 
             map(self.imagelist.Add, self.images)
 

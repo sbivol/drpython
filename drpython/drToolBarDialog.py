@@ -424,13 +424,13 @@ class drToolBarDialog(wx.Dialog):
             drScrolledMessageDialog.ShowMessage(self, ("Succesfully updated the current instance of DrPython.\nClick Save to make it permanent."), "Updated ToolBar")
 
     def OnbtnSave(self, event):
-        toolbarfile = self.parent.datdirectory + "/toolbar.dat"
+        toolbarfile = os.path.join(self.parent.datdirectory, "toolbar.dat")
 
         msg = "Succesfully wrote to:\n"  + toolbarfile + "\nand updated the current instance of DrPython."
 
         #Custom Bitmaps.
         if self.customNames:
-            toolbarcustomfile = self.parent.datdirectory + "/toolbar.custom.icons.dat"
+            toolbarcustomfile = os.path.join(self.parent.datdirectory, "toolbar.custom.icons.dat")
             f = open(toolbarcustomfile, 'w')
             x = 0
             l = len(self.customNames)

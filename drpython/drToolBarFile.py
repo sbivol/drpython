@@ -28,7 +28,7 @@ import wx
 import drScrolledMessageDialog
 
 def getToolBarList(datdirectory):
-    toolbarfile = datdirectory + "/toolbar.dat"
+    toolbarfile = os.path.join(datdirectory, "toolbar.dat")
     if not os.path.exists(toolbarfile):
         return ["New", "Open", "Reload File", "Close", "Save", \
         "<Separator>", "Print File", "Print Prompt", \
@@ -46,7 +46,7 @@ def getToolBarList(datdirectory):
     return ToolBarList
 
 def getCustomBitmaps(datdirectory):
-    filename = datdirectory + "/toolbar.custom.icons.dat"
+    filename = os.path.join(datdirectory, "toolbar.custom.icons.dat")
     if not os.path.exists(filename):
         return [], [], []
 

@@ -110,7 +110,7 @@ class drScriptDialog(drTreeDialog):
                     x = x + 1
 
         return Shortcuts
-    
+
     def WriteBranch(self, tree, branch, filehandle, tablevel):
         t = tree.GetItemText(branch)
         if tablevel > -1:
@@ -191,7 +191,7 @@ class drScriptDialog(drTreeDialog):
 
         #Sync the Shortcuts File:
 
-        shortcutsfile = self.parent.shortcutsdirectory + "/drscript.shortcuts.dat"
+        shortcutsfile = os.path.join(self.parent.shortcutsdirectory, "drscript.shortcuts.dat")
         try:
             drShortcutsFile.WriteShortcuts(shortcutsfile, self.parent.DrScriptShortcuts, self.parent.drscriptmenu.titles, "", False)
         except IOError:

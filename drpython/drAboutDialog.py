@@ -27,7 +27,7 @@
 #  because wx.StaticText displayed some lines truncated when wxPython is run with wxGTK
 
 import wx, wx.html, wx.lib.stattext
-import sys, string
+import os, sys, string
 
 class drStaticLink(wx.Panel):
 
@@ -95,7 +95,7 @@ class drAboutContentPanel(wx.Panel):
 
         author.SetFont(standardfont)
 
-        credits = drStaticLink(self, 1, ' Credits ', drframe.programdirectory + "/documentation/credits.html", drframe)
+        credits = drStaticLink(self, 1, ' Credits ', os.path.join(drframe.programdirectory, "documentation/credits.html"), drframe)
 
         website = drStaticLink(self, 2, ' http://drpython.sourceforge.net/ ', 'http://drpython.sourceforge.net/', drframe)
 
@@ -138,7 +138,7 @@ class drLicensePanel(wx.Panel):
         wx.Panel.__init__(self, parent, id)
 
         try:
-            f = open(drframe.programdirectory + "/documentation/gpl.html", 'rb')
+            f = open(os.path.join(drframe.programdirectory, "documentation/gpl.html"), 'rb')
             text = f.read()
             f.close()
         except:
@@ -207,7 +207,9 @@ class drAboutDialog(wx.Dialog):
 
         self.topSizer.Add(wx.lib.stattext.GenStaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
 
-        self.topSizer.Add(wx.StaticBitmap(self, -1, wx.BitmapFromImage(wx.Image(parent.programdirectory + "/documentation/drpython.png", wx.BITMAP_TYPE_PNG))), 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
+        self.topSizer.Add(wx.StaticBitmap(self, -1,
+            wx.BitmapFromImage(wx.Image(os.path.join(parent.programdirectory, "documentation/drpython.png"), wx.BITMAP_TYPE_PNG))),
+            0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
 
         self.topSizer.Add(wx.lib.stattext.GenStaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
 

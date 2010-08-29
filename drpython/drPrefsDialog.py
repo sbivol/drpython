@@ -1323,7 +1323,7 @@ class drPrefsDialog(wx.Dialog):
         self.EndModal(0)
 
     def OnbtnHelp(self, event):
-        self.parent.ViewURLInBrowser(self.parent.programdirectory + "/documentation/preferences.html")
+        self.parent.ViewURLInBrowser(os.path.join(self.parent.programdirectory, "documentation/preferences.html"))
 
     def OnbtnReset(self, event):
         answer = wx.MessageBox("This will reset all preferences to the program default.\n(You still need to click update and/or save)\nAre you sure you want to do this?", "Reset Preferences", wx.YES_NO | wx.ICON_QUESTION)

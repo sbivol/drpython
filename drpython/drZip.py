@@ -58,7 +58,7 @@ def AddDirectoryToZipFile(directory, dirname, zip):
             zip.write(absitem, zipitem)
 
 def AddDrScriptsToZipFile(prefdir, zip):
-    scriptfile = prefdir + "/drscript.dat"
+    scriptfile = os.path.join(prefdir, "drscript.dat")
 
     if os.path.exists(scriptfile):
         newlines = []
@@ -113,7 +113,7 @@ def AddDrScriptsToZipFile(prefdir, zip):
         os.remove(tdrscript)
 
         #Add Shortcuts
-        zip.write(prefdir + "/drscript.shortcuts.dat", 'drscript.shortcuts.dat')
+        zip.write(os.path.join(prefdir, "drscript.shortcuts.dat"), 'drscript.shortcuts.dat')
 
 
 def CreateDirectories(targetdir, zippedfilename):
@@ -153,20 +153,20 @@ def ExportPreferencesTo(pluginsdirectory, prefdir, shortcutsdir, datdirectory, f
         AddDrScriptsToZipFile(prefdir, zf)
 
     #Add Preferences
-    zf.write(prefdir + "/preferences.dat", 'preferences.dat')
+    zf.write(os.path.join(prefdir, "preferences.dat"), 'preferences.dat')
 
     #Add Shortcuts
     if shortcuts:
-        zf.write(shortcutsdir + "/shortcuts.dat", 'shortcuts.dat')
-        zf.write(shortcutsdir + "/stcshortcuts.dat", 'stcshortcuts.dat')
+        zf.write(os.path.join(shortcutsdir, "shortcuts.dat"), 'shortcuts.dat')
+        zf.write(os.path.join(shortcutsdir, "stcshortcuts.dat"), 'stcshortcuts.dat')
 
     #Add Pop Up Menu
     if popupmenu:
-        zf.write(datdirectory +  "/popupmenu.dat", 'popupmenu.dat')
+        zf.write(os.path.join(datdirectory, "popupmenu.dat"), 'popupmenu.dat')
 
     #Add ToolBar
     if toolbar:
-        zf.write(datdirectory + "/toolbar.dat", 'toolbar.dat')
+        zf.write(os.path.join(datdirectory, "toolbar.dat"), 'toolbar.dat')
 
     zf.close()
 
@@ -188,7 +188,7 @@ def ImportJustPreferencesFrom(prefdir, filename):
     SetupImportedDrScripts(prefdir)
 
 def SetupImportedDrScripts(prefdir):
-    scriptfile = prefdir + "/drscript.dat"
+    scriptfile = os.path.join(prefdir, "drscript.dat")
 
     if os.path.exists(scriptfile):
 

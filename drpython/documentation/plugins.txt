@@ -327,7 +327,7 @@ Here is an example.
 .. code-block:: Python
 
   plugindir = DrFrame.GetPluginsDirectory()
-  DrFrame.AddPluginIcon("Find In Files", "", plugindir + "/bitmaps/24/Find In Files.png")
+  DrFrame.AddPluginIcon("Find In Files", "", os.path.join(plugindir, "bitmaps/24/Find In Files.png"))
 
 Assuming you have copied the icon file to the proper location
 (in this case, in the plugin directory
@@ -591,17 +591,17 @@ Here is an example.
       if (answer == wx.ID_YES):
           cwd = os.getcwd()
           plugindir = DrFrame.GetPluginsDirectory()
-          if not os.path.exists(plugindir + "/bitmaps"):
-              os.mkdir(plugindir + "/bitmaps")
-          if not os.path.exists(plugindir + "/bitmaps/16"):
-              os.mkdir(plugindir + "/bitmaps/16")
-          if not os.path.exists(plugindir + "/bitmaps/24"):
-              os.mkdir(plugindir + "/bitmaps/24")
+          if not os.path.exists(os.path.join(plugindir, "bitmaps")):
+              os.mkdir(os.path.join(plugindir, "bitmaps"))
+          if not os.path.exists(os.path.join(plugindir, "bitmaps/16")):
+              os.mkdir(os.path.join(plugindir, "bitmaps/16"))
+          if not os.path.exists(os.path.join(plugindir, "bitmaps/24")):
+              os.mkdir(os.path.join(plugindir, "bitmaps/24"))
 
-          shutil.copyfile(cwd + "/bitmaps/16/Example.png", plugindir + "/bitmaps/16/Example.png")
-          shutil.copyfile(cwd + "/bitmaps/24/Example.png", plugindir + "/bitmaps/24/Example.png")
+          shutil.copyfile(os.path.join(cwd, "bitmaps/16/Example.png"), os.path.join(plugindir, "bitmaps/16/Example.png"))
+          shutil.copyfile(os.path.join(cwd, "bitmaps/24/Example.png"), os.path.join(plugindir, "bitmaps/24/Example.png"))
 
-          DrFrame.AddPluginIcon("Example", plugindir + "/bitmaps/16/Example.png", plugindir + "/bitmaps/24/Example.png")
+          DrFrame.AddPluginIcon("Example", os.path.join(plugindir, "bitmaps/16/Example.png"), os.path.join(plugindir, "bitmaps/24/Example.png"))
 
       return True
 
@@ -631,10 +631,10 @@ in your plugin file called ``UnInstall``.
 
   def UnInstall(DrFrame):
       plugindir = DrFrame.GetPluginsDirectory()
-      if os.path.exists(plugindir + "/bitmaps/16/Example.png"):
-          os.remove(plugindir + "/bitmaps/16/Example.png")
-      if os.path.exists(plugindir + "/bitmaps/24/Example.png"):
-          os.remove(plugindir + "/bitmaps/24/Example.png")
+      if os.path.exists(os.path.join(plugindir, "bitmaps/16/Example.png")):
+          os.remove(os.path.join(plugindir, "bitmaps/16/Example.png"))
+      if os.path.exists(os.path.join(plugindir, "bitmaps/24/Example.png")):
+          os.remove(os.path.join(plugindir, "bitmaps/24/Example.png"))
 
       DrFrame.RemovePluginIcon("Example")
 

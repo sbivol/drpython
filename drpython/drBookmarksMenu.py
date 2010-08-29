@@ -43,7 +43,7 @@ class drBookmarksMenu(wx.Menu):
         self.loadBookmarks()
 
     def loadBookmarks(self):
-        bookfile = self.datdirectory + "/bookmarks.dat"
+        bookfile = os.path.join(self.datdirectory, "bookmarks.dat")
         if os.path.exists(bookfile):
             try:
                 #Read from the file
@@ -100,7 +100,7 @@ class drBookmarksMenu(wx.Menu):
         else:
             filename = self.bookmarks[bookmarkindex].replace("\\", "/")
             self.parent.OpenOrSwitchToFile(filename)
-        
+
     def reloadBookmarks(self):
         nritems = self.GetMenuItemCount()
         for x in range(nritems):

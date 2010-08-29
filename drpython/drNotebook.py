@@ -60,7 +60,7 @@ class drMainPanel(wx.Panel):
     def __init__(self, parent, id):
         wx.Panel.__init__(self, parent, id)
 
-        self.panelsizesfile = parent.datdirectory + "/drpython.panel.sizes.dat"
+        self.panelsizesfile = os.path.join(parent.datdirectory, "drpython.panel.sizes.dat")
 
         self.parent = parent
 
@@ -480,10 +480,10 @@ class drNotebook(wx.Notebook):
 class drDocNotebook(drNotebook):
     def __init__(self, parent, id):
         grandparent = parent.parent
-        images = [wx.BitmapFromImage(wx.Image(grandparent.bitmapdirectory + "/16/unmodified.png", wx.BITMAP_TYPE_PNG)),
-        wx.BitmapFromImage(wx.Image(grandparent.bitmapdirectory + "/16/modified.png", wx.BITMAP_TYPE_PNG)),
-        wx.BitmapFromImage(wx.Image(grandparent.bitmapdirectory + "/16/active unmodified.png", wx.BITMAP_TYPE_PNG)),
-        wx.BitmapFromImage(wx.Image(grandparent.bitmapdirectory + "/16/active modified.png", wx.BITMAP_TYPE_PNG))]
+        images = [wx.BitmapFromImage(wx.Image(os.path.join(grandparent.bitmapdirectory, "16/unmodified.png"), wx.BITMAP_TYPE_PNG)),
+        wx.BitmapFromImage(wx.Image(os.path.join(grandparent.bitmapdirectory, "16/modified.png"), wx.BITMAP_TYPE_PNG)),
+        wx.BitmapFromImage(wx.Image(os.path.join(grandparent.bitmapdirectory, "16/active unmodified.png"), wx.BITMAP_TYPE_PNG)),
+        wx.BitmapFromImage(wx.Image(os.path.join(grandparent.bitmapdirectory, "16/active modified.png"), wx.BITMAP_TYPE_PNG))]
 
         drNotebook.__init__(self, parent, id, images, grandparent.OnClose)
 
@@ -597,10 +597,10 @@ class drDocNotebook(drNotebook):
 class drPromptNotebook(drNotebook):
     def __init__(self, parent, id):
         grandparent = parent.parent
-        images = [wx.BitmapFromImage(wx.Image(grandparent.bitmapdirectory + "/16/not running.png", wx.BITMAP_TYPE_PNG)),
-        wx.BitmapFromImage(wx.Image(grandparent.bitmapdirectory + "/16/running.png", wx.BITMAP_TYPE_PNG)),
-        wx.BitmapFromImage(wx.Image(grandparent.bitmapdirectory + "/16/active not running.png", wx.BITMAP_TYPE_PNG)),
-        wx.BitmapFromImage(wx.Image(grandparent.bitmapdirectory + "/16/active running.png", wx.BITMAP_TYPE_PNG))]
+        images = [wx.BitmapFromImage(wx.Image(os.path.join(grandparent.bitmapdirectory, "16/not running.png"), wx.BITMAP_TYPE_PNG)),
+        wx.BitmapFromImage(wx.Image(os.path.join(grandparent.bitmapdirectory, "16/running.png"), wx.BITMAP_TYPE_PNG)),
+        wx.BitmapFromImage(wx.Image(os.path.join(grandparent.bitmapdirectory, "16/active not running.png"), wx.BITMAP_TYPE_PNG)),
+        wx.BitmapFromImage(wx.Image(os.path.join(grandparent.bitmapdirectory, "16/active running.png"), wx.BITMAP_TYPE_PNG))]
 
         drNotebook.__init__(self, parent, id, images, grandparent.OnClosePrompt)
 

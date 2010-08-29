@@ -707,7 +707,7 @@ class drFileDialog(wx.Dialog):
 
     def OnAddBookmark(self, event):
         try:
-            bookfile = self.parent.datdirectory + "/bookmarks.dat"
+            bookfile = os.path.join(self.parent.datdirectory, "bookmarks.dat")
 
             f = open(bookfile, 'rb')
             text = f.read()
@@ -744,7 +744,7 @@ class drFileDialog(wx.Dialog):
         self.lstFiles.GoBack(self.wildcards[self.currentextension])
 
     def OnbtnBookmarks(self, event):
-        bookfile = self.parent.datdirectory + "/bookmarks.dat"
+        bookfile = os.path.join(self.parent.datdirectory, "bookmarks.dat")
         bookmarksmenu = wx.Menu()
 
         bookmarksmenu.Append(self.ID_BOOKMARK_ADD, 'Bookmark Current Directory')
@@ -945,7 +945,7 @@ class drFileDialog(wx.Dialog):
 
     def OnFileBookmark(self, event):
         try:
-            bookfile = self.parent.datdirectory + "/bookmarks.dat"
+            bookfile = os.path.join(self.parent.datdirectory, "bookmarks.dat")
 
             f = open(bookfile, 'rb')
             text = f.read()

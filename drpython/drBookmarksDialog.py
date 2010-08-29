@@ -96,7 +96,7 @@ class drBookmarksDialog(drTreeDialog):
     def __init__(self, parent, bookmarksfile):
 
         drTreeDialog.__init__(self, parent, 'Edit Bookmarks', 'Bookmarks', bookmarksfile, parent.prefs.bookmarksstyle, \
-        'bookmarksdialog.sizeandposition.dat', parent.bitmapdirectory + "/16/bookmark.png", BuildTreeFromString, WriteBranch)
+        'bookmarksdialog.sizeandposition.dat', os.path.join(parent.bitmapdirectory, "16/bookmark.png"), BuildTreeFromString, WriteBranch)
 
         self.ID_ADD = 1001
 

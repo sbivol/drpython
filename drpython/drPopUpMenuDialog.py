@@ -320,7 +320,7 @@ class drPopUpMenuDialog(wx.Dialog):
 
         self.parent.popupmenulist = popupmenulist
 
-        popupfile = self.datdirectory + "/popupmenu.dat"
+        popupfile = os.path.join(self.datdirectory, "popupmenu.dat")
         try:
             f = open(popupfile, 'w')
             f.write(popupmenustring)

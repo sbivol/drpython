@@ -60,7 +60,7 @@ class drUpdatePluginListDialog(wx.Dialog):
     def RunInThread(self):
         self.error = False
         wx.PostEvent(self, UpdatePluginDialog(status = 'Plugin List: Connecting...'))
-        targetfile = self.parent.ancestor.pluginsdirectory + "/drpython.plugin.list.dat"
+        targetfile = os.path.join(self.parent.ancestor.pluginsdirectory, "drpython.plugin.list.dat")
         try:
             u = urllib.urlopen('http://drpython.sourceforge.net/cgi-bin/GetPluginList.py')
 
@@ -128,9 +128,9 @@ class drSelectPluginsDialog(wx.Dialog):
         self.parent = parent
 
         #Local For Test
-        self.pluginlistfile = parent.pluginsdirectory + "/drpython.plugin.list.dat"
+        self.pluginlistfile = os.path.join(parent.pluginsdirectory, "drpython.plugin.list.dat")
         if not os.path.exists(self.pluginlistfile):
-            self.pluginlistfile = parent.programdirectory + "/drpython.plugin.list.dat"
+            self.pluginlistfile = os.path.join(parent.programdirectory, "drpython.plugin.list.dat")
 
         self.txtSearch = wx.TextCtrl(self, -1, '', size=(150, -1), style=wx.TE_PROCESS_ENTER)
         self.choType = wx.Choice(self, -1, choices=['Keyword', 'Title', 'Author', 'Description'])
@@ -266,7 +266,7 @@ class drSelectPluginsDialog(wx.Dialog):
 
             if not self.Plugins:
                 drScrolledMessageDialog.ShowMessage(self, 'Corrupt Plugin List, Trying Default', 'Error')
-                self.pluginlistfile = self.parent.programdirectory + "/drpython.plugin.list.dat"
+                self.pluginlistfile = os.path.join(self.parent.programdirectory, "drpython.plugin.list.dat")
                 f = open(self.pluginlistfile, 'r')
                 text = f.read()
                 f.close()
@@ -788,11 +788,10 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
             pluginname = pluginname[:pluginname.find('.')]
 
         if installmethod == 0:
-            #indexfile = self.parent.preferencesdirectory + "/default.idx"
             #AB:
             #print self.parent.preferencesdirectory
             #print self.parent.pluginsbasepreferencesdir
-            indexfile = self.parent.GetParent().preferencesdirectory + "/default.idx"
+            indexfile = os.path.join(self.parent.GetParent().preferencesdirectory, "default.idx")
             if not os.path.exists(indexfile):
                 f = open(indexfile, 'wb')
                 #f.write('\n')

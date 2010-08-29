@@ -59,7 +59,7 @@ class drPluginConfigureMenu(drMenu):
 
     def OnInstall(self, event):
         from drPluginDialog import drPluginInstallWizard
-        img = wx.Image(self.parent.bitmapdirectory + "/install.wizard.png", wx.BITMAP_TYPE_PNG)
+        img = wx.Image(os.path.join(self.parent.bitmapdirectory, "install.wizard.png"), wx.BITMAP_TYPE_PNG)
         installWizard = drPluginInstallWizard(self.parent, "Install DrPython Plugin(s)", wx.BitmapFromImage(img))
         installWizard.Run()
 
@@ -105,7 +105,7 @@ class drPluginConfigureMenu(drMenu):
             if not continueinstallation:
                 return
             plugin = plugin[:i]
-            pluginsfile = self.parent.preferencesdirectory + "/default.idx"
+            pluginsfile = os.path.join(self.parent.preferencesdirectory, "default.idx")
             if not os.path.exists(pluginsfile):
                 f = open(pluginsfile, 'wb')
                 f.write('\n')
@@ -142,7 +142,7 @@ class drPluginConfigureMenu(drMenu):
 
     def OnUnInstall(self, event):
         from drPluginDialog import drPluginUnInstallWizard
-        img = wx.Image(self.parent.bitmapdirectory + "/uninstall.wizard.png", wx.BITMAP_TYPE_PNG)
+        img = wx.Image(os.path.join(self.parent.bitmapdirectory, "uninstall.wizard.png"), wx.BITMAP_TYPE_PNG)
         uninstallWizard = drPluginUnInstallWizard(self.parent, "UnInstall DrPython Plugin(s)", wx.BitmapFromImage(img))
         uninstallWizard.Run()
 
@@ -155,7 +155,7 @@ class drPluginIndexMenu(wx.Menu):
         self.parent = parent
 
         self.indexes = []
-        self.loadedindexes = [self.parent.preferencesdirectory + "/default.idx"]
+        self.loadedindexes = [os.path.join(self.parent.preferencesdirectory, "default.idx")]
 
         self.setupMenu()
 
@@ -184,7 +184,7 @@ class drPluginIndexMenu(wx.Menu):
         self.indexes = []
 
         #Added By Franz
-        pluginsfile = self.parent.preferencesdirectory + "/default.idx"
+        pluginsfile = os.path.join(self.parent.preferencesdirectory, "default.idx")
         if not os.path.exists(pluginsfile):
             return
         pluginstoload = []

@@ -32,7 +32,6 @@ import wx
 import shutil
 
 #print len(sys.argv), str(sys.argv)
-#4 ['/home/franz/bin/DrPython/drSaveRootFile.py', '/etc/uniconf.conf', '/home/franz/savetmpfile.tmp', '0']
 
 savefilename = sys.argv[1] #filename with root rights
 tmpfilename = sys.argv[2] #savetmpfile.tmp
