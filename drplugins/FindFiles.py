@@ -692,7 +692,7 @@ def Plugin(DrFrame):
                 self.parent.SaveDialogSizeAndPosition(self, 'FindFiles.sizepos.dat', self.parent.pluginsdatdirectory)
 
         def SaveDialogSizePosColumn(self, dialog, dialogfile):
-            f = open(self.parent.pluginsdatdirectory + '/' + dialogfile, 'w')
+            f = open(os.path.join(self.parent.pluginsdatdirectory, dialogfile), 'w')
             x, y = dialog.GetSizeTuple()
             px, py = dialog.GetPositionTuple()
 

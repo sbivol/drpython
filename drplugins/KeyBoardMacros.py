@@ -199,7 +199,7 @@ def Plugin(DrFrame):
         if answer in [wx.ID_OK, wx.ID_EDIT]:
             macroname = dlg.GetStringSelection()
             DrFrame.KeyboardMacrosLoadLastPointer= dlg.GetSelection()
-            DrFrame.KeyBoardMacros_macrofilename = DrFrame.KeyBoardMacros_MacroDir + '/'+ macroname + '.dma'
+            DrFrame.KeyBoardMacros_macrofilename = os.path.join(DrFrame.KeyBoardMacros_MacroDir, macroname + '.dma')
 
             if answer == wx.ID_OK:
                 OnMacroLoadFile()
