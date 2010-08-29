@@ -51,7 +51,7 @@ class drDropTarget(wx.DropTarget):
         self.SetDataObject(self.data)
 
     def DropFiles(self, filenames):
-        filenames = map(lambda x: x.replace("\\", "/"), filenames)
+        filenames = map(lambda x: x.replace('\\', '/'), filenames)
         
         for fname in filenames:
             self.window.OpenOrSwitchToFile(fname)

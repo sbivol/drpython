@@ -74,7 +74,7 @@ class drPluginConfigureMenu(drMenu):
         if dlg.ShowModal() == wx.ID_OK:
             if not os.path.exists(self.parent.pluginsdirectory):
                 os.mkdir(self.parent.pluginsdirectory)
-            pluginfile = dlg.GetPath().replace("\\", "/")
+            pluginfile = dlg.GetPath().replace('\\', '/')
             pluginrfile = os.path.join(self.parent.pluginsdirectory, os.path.split(pluginfile)[1])
             pluginpath, plugin = os.path.split(pluginfile)
             i = plugin.find(".py")

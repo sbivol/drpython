@@ -839,7 +839,7 @@ class GeneralPanel(PrefsPanel):
         import zipfile
         dlg = drFileDialog.FileDialog(self.drframe, "Export Preferences, Plugins, and DrScripts To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
         if dlg.ShowModal() == wx.ID_OK:
-            filename = dlg.GetPath().replace("\\", "/")
+            filename = dlg.GetPath().replace('\\', '/')
             if not filename.endswith('.zip'): #AB: bug of drFileDialog
                 filename=filename.split('.')[0]+'.zip'
             zf = zipfile.ZipFile(filename, 'w')
@@ -852,7 +852,7 @@ class GeneralPanel(PrefsPanel):
         if self.drframe.Ask('This will permanently overwrite all of your preferences, plugins, and drscript file.\n\nProceed?', 'Warning'):
             dlg = drFileDialog.FileDialog(self.drframe, "Import Preferences, Plugins, and DrScripts From", 'Zip File (*.zip)|*.zip')
             if dlg.ShowModal() == wx.ID_OK:
-                filename = dlg.GetPath().replace("\\", "/")
+                filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportPreferencesFrom(self.drframe.preferencesdirectory, filename)
                 self.drframe.ShowMessage('Successfully imported preferences, plugins, and drscripts.', 'Import Success')
 

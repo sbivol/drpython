@@ -512,10 +512,10 @@ class drPreferences:
         preferencesdirectory = self.frame.preferencesdirectory
 
         #Plugins Settings
-        self.pluginsdirectory = os.path.join(preferencesdirectory, 'drplugins').replace ('\\', "/")
+        self.pluginsdirectory = os.path.join(preferencesdirectory, 'drplugins').replace ('\\', '/')
 
         #DrScript Settings
-        self.drscriptsdirectory = os.path.join(preferencesdirectory, 'drscripts').replace ('\\', "/")
+        self.drscriptsdirectory = os.path.join(preferencesdirectory, 'drscripts').replace ('\\', '/')
 
         self.drscriptstyle = "fore:#000000,back:#FFFFFF,size:12,face:%s,bold" %defaultfont1
         self.drscriptloadexamples = 1

@@ -107,7 +107,7 @@ class drSetupPreferencesDialog(wx.Dialog):
         dlg = drFileDialog.FileDialog(self.drframe, "Export Preferences, Plugins, and DrScripts To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
 
         if dlg.ShowModal() == wx.ID_OK:
-            filename = dlg.GetPath().replace("\\", "/")
+            filename = dlg.GetPath().replace('\\', '/')
             drZip.ExportPreferencesTo(self.drframe.pluginsdirectory, self.drframe.preferencesdirectory,
                                       self.drframe.datdirectory, filename)
 
@@ -117,7 +117,7 @@ class drSetupPreferencesDialog(wx.Dialog):
         dlg = drFileDialog.FileDialog(self.drframe, "Export DrScripts To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
 
         if dlg.ShowModal() == wx.ID_OK:
-            filename = dlg.GetPath().replace("\\", "/")
+            filename = dlg.GetPath().replace('\\', '/')
             drZip.ExportDrScriptsTo(self.drframe.preferencesdirectory, filename)
 
         dlg.Destroy()
@@ -126,7 +126,7 @@ class drSetupPreferencesDialog(wx.Dialog):
         dlg = drFileDialog.FileDialog(self.drframe, "Export Plugins To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
 
         if dlg.ShowModal() == wx.ID_OK:
-            filename = dlg.GetPath().replace("\\", "/")
+            filename = dlg.GetPath().replace('\\', '/')
             drZip.ExportDirectoryTo(self.drframe.pluginsdirectory, filename, 'plugins')
 
         dlg.Destroy()
@@ -135,7 +135,7 @@ class drSetupPreferencesDialog(wx.Dialog):
         dlg = drFileDialog.FileDialog(self.drframe, "Export Preferences To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
 
         if dlg.ShowModal() == wx.ID_OK:
-            filename = dlg.GetPath().replace("\\", "/")
+            filename = dlg.GetPath().replace('\\', '/')
             drZip.ExportPreferencesTo(self.drframe.pluginsdirectory, self.drframe.preferencesdirectory,
                                       self.drframe.datdirectory, filename, plugins=False, drscripts=False)
 
@@ -146,7 +146,7 @@ class drSetupPreferencesDialog(wx.Dialog):
             dlg = drFileDialog.FileDialog(self.drframe, "Import Preferences, Plugins, and DrScripts From", 'Zip File (*.zip)|*.zip')
 
             if dlg.ShowModal() == wx.ID_OK:
-                filename = dlg.GetPath().replace("\\", "/")
+                filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportPreferencesFrom(self.drframe.preferencesdirectory, filename)
                 self.drframe.ShowMessage('Successfully imported preferences, plugins, and drscripts.', 'Import Success')
 
@@ -157,7 +157,7 @@ class drSetupPreferencesDialog(wx.Dialog):
             dlg = drFileDialog.FileDialog(self.drframe, "Import DrScripts From", 'Zip File (*.zip)|*.zip')
 
             if dlg.ShowModal() == wx.ID_OK:
-                filename = dlg.GetPath().replace("\\", "/")
+                filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportDrScriptsFrom(self.drframe.preferencesdirectory, filename)
                 self.drframe.ShowMessage('Successfully imported drscripts.', 'Import Success')
 
@@ -168,7 +168,7 @@ class drSetupPreferencesDialog(wx.Dialog):
             dlg = drFileDialog.FileDialog(self.drframe, "Import Plugins From", 'Zip File (*.zip)|*.zip')
 
             if dlg.ShowModal() == wx.ID_OK:
-                filename = dlg.GetPath().replace("\\", "/")
+                filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportPluginsFrom(self.drframe.preferencesdirectory, filename)
                 self.drframe.ShowMessage('Successfully imported plugins.', 'Import Success')
 
@@ -179,7 +179,7 @@ class drSetupPreferencesDialog(wx.Dialog):
             dlg = drFileDialog.FileDialog(self.drframe, "Import Preferences From", 'Zip File (*.zip)|*.zip')
 
             if dlg.ShowModal() == wx.ID_OK:
-                filename = dlg.GetPath().replace("\\", "/")
+                filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportJustPreferencesFrom(self.drframe.preferencesdirectory, filename)
                 self.drframe.ShowMessage('Successfully imported preferences.', 'Import Success')
 

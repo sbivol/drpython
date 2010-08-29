@@ -286,7 +286,7 @@ class drScriptMenu(drMenu):
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Error Setting Default Directory To: " +
                     self.parent.drscriptsdirectory), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
-            filen = dlg.GetPath().replace("\\", "/")
+            filen = dlg.GetPath().replace('\\', '/')
             p = os.path.basename(filen) #patch by AB (suggests filename as title), 06.03.2007, thanks
             s = os.path.splitext(p)
             d = wx.TextEntryDialog(self.parent, 'Enter Script Title:', 'Add DrScript: Title', s[0]) #end patch by AB
@@ -337,7 +337,7 @@ class drScriptMenu(drMenu):
             except:
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Error Setting Default Directory To: " + self.parent.drscriptsdirectory), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
-            filename = dlg.GetPath().replace("\\", "/")
+            filename = dlg.GetPath().replace('\\', '/')
             if not filename.endswith('.py'):
                 filename += '.py'
             s = os.path.splitext(filename)[0]
@@ -397,7 +397,7 @@ class drScriptMenu(drMenu):
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Error Setting Default Directory To: " +
                     self.parent.drscriptsdirectory), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
-            filen = dlg.GetPath().replace("\\", "/")
+            filen = dlg.GetPath().replace('\\', '/')
             d = drNewShellDialog(self.parent, "New Shell Command")
             if self.parent.PLATFORM_IS_WIN:
                 d.SetSize((425, 350))
@@ -477,7 +477,7 @@ class drScriptMenu(drMenu):
             d.Destroy()
             if answer == wx.ID_OK:
                 i = d.GetSelection()
-                filename = array[i][1].replace("\\", "/")
+                filename = array[i][1].replace('\\', '/')
                 self.parent.OpenOrSwitchToFile(filename) #, editRecentFiles=False)
         else:
             drScrolledMessageDialog.ShowMessage(self.parent, ("There aren't any scripts to edit.\nTry \"New Script\" or \"Add Script\" Instead."), "Error")

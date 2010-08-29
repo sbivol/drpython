@@ -25,7 +25,7 @@ Dict1={}
 Dict2={}
 
 drFiles=["shortcuts.dat","stcshortcuts.dat","drscript.shortcuts.dat"]
-userpreferencesdirectory = os.path.join(os.environ["APPDATA"].replace("\\", "/"), 'drpython')
+userpreferencesdirectory = os.path.join(os.environ["APPDATA"].replace('\\', '/'), 'drpython')
 
 
 def convert(filename):

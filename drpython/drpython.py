@@ -79,10 +79,10 @@ import warnings
 
 DRPY_VER = "3.11.4"
 
-logdir = os.path.expanduser("~").replace("\\", "/")
+logdir = os.path.expanduser("~").replace('\\', '/')
 if sys.platform == "win32":
     if os.environ.has_key("APPDATA"):
-        logdir = os.environ["APPDATA"].replace("\\", "/")
+        logdir = os.environ["APPDATA"].replace('\\', '/')
     if not os.path.exists(logdir):
         logdir = '/'
 
@@ -174,7 +174,7 @@ class DrFrame(wx.Frame):
 
         self.stcshortcutlist = drShortcutsFile.GetSTCShortcutList()
 
-        self.programdirectory = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
+        self.programdirectory = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/')
 
         #Preferences
 
@@ -1141,8 +1141,8 @@ class DrFrame(wx.Frame):
         self.homedirectory = os.path.expanduser('~')
 
         if self.PLATFORM_IS_WIN:
-            self.pythexec = sys.prefix.replace("\\", "/") + "/python.exe"
-            self.pythexecw = sys.prefix.replace("\\", "/") + "/pythonw.exe"
+            self.pythexec = sys.prefix.replace('\\', '/') + "/python.exe"
+            self.pythexecw = sys.prefix.replace('\\', '/') + "/pythonw.exe"
         else:
             self.pythexec = sys.executable
 
@@ -1547,10 +1547,10 @@ class DrFrame(wx.Frame):
     def getFilePath(self, path):
         """Takes a path including a file name, and returns a tuple
         containing the path (minus file name), and just the file name."""
-        if path.find("\\") == -1:
-            return (path[:path.rfind("/") + 1], path[path.rfind("/") +1:path.rfind(".")])
+        if path.find('\\') == -1:
+            return (path[:path.rfind('/') + 1], path[path.rfind('/') +1:path.rfind(".")])
         else:
-            return (path[:path.rfind("\\") + 1], path[path.rfind("\\") + 1:path.rfind(".")])
+            return (path[:path.rfind('\\') + 1], path[path.rfind('\\') + 1:path.rfind(".")])
 
     # End Feb. 17 05 import all changes.
 
@@ -2331,7 +2331,7 @@ class DrFrame(wx.Frame):
                 pass
         if dlg.ShowModal() == wx.ID_OK:
             filenames = dlg.GetPaths()
-            filenames = map(lambda x: x.replace("\\", '/'), filenames)
+            filenames = map(lambda x: x.replace('\\', '/'), filenames)
 
             for fname in filenames:
                 if not os.path.exists(fname):
@@ -2509,7 +2509,7 @@ class DrFrame(wx.Frame):
                 largs = ' ' + self.lastprogargs
             if self.PLATFORM_IS_WIN:
                 self.runcommand((self.pythexecw + " -u " +  self.prefs.pythonargs + ' "' +
-                                 self.txtDocument.filename.replace("\\", "/") + '"' + largs),
+                                 self.txtDocument.filename.replace('\\', '/') + '"' + largs),
                                  "Running " + filen, filen)
             else:
                 self.runcommand((self.pythexec + " -u " +  self.prefs.pythonargs + ' "' + self.txtDocument.filename + '"'  + largs), "Running " + filen, filen)                #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window
@@ -2590,7 +2590,7 @@ class DrFrame(wx.Frame):
             old = self.txtDocument.filename
             if self.txtDocument.untitlednumber > 0:
                 self.txtDocument.untitlednumber = -1
-            self.txtDocument.filename = dlg.GetPath().replace("\\", "/")
+            self.txtDocument.filename = dlg.GetPath().replace('\\', '/')
             self.ddirectory = os.path.dirname(self.txtDocument.filename)
             if not self.SaveFile(self.docPosition, not (old == self.txtDocument.filename)):
                 self.txtDocument.filename = old
@@ -2643,7 +2643,7 @@ class DrFrame(wx.Frame):
                 self.ShowMessage("Error Setting Default Directory To: " + self.ddirectory, "DrPython Error")
         dlg.SetFilename(os.path.split(self.txtDocument.filename)[1])
         if dlg.ShowModal() == wx.ID_OK:
-            cfilename = dlg.GetPath().replace("\\", "/")
+            cfilename = dlg.GetPath().replace('\\', '/')
             self.ddirectory = os.path.dirname(cfilename)
             try:
                 shutil.copyfile(self.txtDocument.filename, cfilename)
@@ -2662,7 +2662,7 @@ class DrFrame(wx.Frame):
                 #franz: ddirectory
                 self.ShowMessage("Error Setting Default Directory To: " + self.ddirectory, "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
-            pfilename = dlg.GetPath().replace("\\", "/")
+            pfilename = dlg.GetPath().replace('\\', '/')
             self.ddirectory = os.path.dirname(pfilename)
             try:
                 ctext = drEncoding.DecodeText(self, self.txtPrompt.GetText())
@@ -2878,7 +2878,7 @@ class DrFrame(wx.Frame):
     def OpenFile(self, filename, OpenInNewTab, editrecentfiles = True, encoding='<Default Encoding>'):
         wx.BeginBusyCursor()
         self.PPost(self.EVT_DRPY_FILE_OPENING)
-        filename = os.path.abspath(filename).replace("\\", '/')
+        filename = os.path.abspath(filename).replace('\\', '/')
         if not os.path.exists(filename):
             self.ShowMessage("Error Opening: " + filename + " (File not exist)", "DrPython Error")
             wx.EndBusyCursor()
@@ -3117,7 +3117,7 @@ class DrFrame(wx.Frame):
         wx.EndBusyCursor()
 
     def OpenOrSwitchToFile(self, filename, editRecentFiles=True, encoding='<Default Encoding>', force=False):
-        filename = filename.replace("\\", "/")
+        filename = filename.replace('\\', '/')
         alreadyopen = self.GetAlreadyOpen()
         filename = os.path.abspath(filename)
         if filename.lower() in alreadyopen:

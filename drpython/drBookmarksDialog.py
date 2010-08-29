@@ -148,7 +148,7 @@ class drBookmarksDialog(drTreeDialog):
                         except:
                             drScrolledMessageDialog.ShowMessage(self.parent, ("Error Setting Default Directory To: " + self.parent.ddirectory), "DrPython Error")
                     if dlg.ShowModal() == wx.ID_OK:
-                        addentry = dlg.GetPath().replace("\\", "/")
+                        addentry = dlg.GetPath().replace('\\', '/')
                     dlg.Destroy()
                 else: # Select current file
                     if self.parent.txtDocument.filename:

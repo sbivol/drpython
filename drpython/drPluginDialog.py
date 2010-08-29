@@ -437,7 +437,7 @@ class drPluginInstallSelectPage(wx.wizard.WizardPageSimple):
                 dlg.SetDirectory(self.parent.ancestor.pluginsdirectory)
             if dlg.ShowModal() == wx.ID_OK:
                 filenames = dlg.GetPaths()
-                filenames = map(lambda x: x.replace("\\", '/'), filenames)
+                filenames = map(lambda x: x.replace('\\', '/'), filenames)
                 self.parent.pluginstoinstall.extend(filenames)
                 labels = map(lambda x: os.path.splitext(os.path.split(x)[1])[0], filenames)
                 self.parent.pluginlabels.extend(labels)

@@ -95,10 +95,10 @@ class drBookmarksMenu(wx.Menu):
         if not os.path.exists(self.bookmarks[bookmarkindex]):
             drScrolledMessageDialog.ShowMessage(self.parent, ("Error with: " + self.bookmarks[bookmarkindex] + "\nBookmark does not actually exist.\n"), "Error")
         elif os.path.isdir(self.bookmarks[bookmarkindex]):
-            self.parent.ddirectory = self.bookmarks[bookmarkindex].replace("\\", "/")
+            self.parent.ddirectory = self.bookmarks[bookmarkindex].replace('\\', '/')
             self.parent.OnOpen(event)
         else:
-            filename = self.bookmarks[bookmarkindex].replace("\\", "/")
+            filename = self.bookmarks[bookmarkindex].replace('\\', '/')
             self.parent.OpenOrSwitchToFile(filename)
 
     def reloadBookmarks(self):
