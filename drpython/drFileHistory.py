@@ -1,6 +1,6 @@
-#   Programmer: user marrin
+#   Programmer: BlackJack
 #
-#   Copyright 2010 user marrin
+#   Copyright 2010 BlackJack
 #
 #   Distributed under the terms of the GPL (GNU Public License)
 #

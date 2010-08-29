@@ -87,15 +87,15 @@
   - changed: classbrower: only python files, ignore all other (anyway senseless results for example in txt files,
       else no other classbrowser (for example c++) is supported (yet)
   - default '.txt' for saved regular expressions
-  - applied patch from user marrin: "Command line parsing - ID: 3053226", thanks
+  - applied patch from BlackJack: "Command line parsing - ID: 3053226", thanks
   - copied the list in drSingleChoiceDialog to remain unchanged after sorting
-  - applied patch from user marrin: "80 character line - ID: 3042753", thanks
-  - applied patch from user marrin: "Do no eval... - ID: 3042074", thanks
-  - applied patch from user marrin: "No explicit comparisons against `True` and `False` - ID: 3044882", thanks
-  - applied patch from user marrin: "Open files with `open()` - ID: 3044984", thanks
-  - applied patch from user marrin: "No self defined IDs anymore` - ID: 3053304", thanks
-  - applied patch from user marrin: "Coding cookie recognition` - ID: 3053456", thanks
-  - applied patch from user marrin: "Use `wx.FileHistory` - ID: 3053904", thanks
+  - applied patch from BlackJack: "80 character line - ID: 3042753", thanks
+  - applied patch from BlackJack: "Do no eval... - ID: 3042074", thanks
+  - applied patch from BlackJack: "No explicit comparisons against `True` and `False` - ID: 3044882", thanks
+  - applied patch from BlackJack: "Open files with `open()` - ID: 3044984", thanks
+  - applied patch from BlackJack: "No self defined IDs anymore` - ID: 3053304", thanks
+  - applied patch from BlackJack: "Coding cookie recognition` - ID: 3053456", thanks
+  - applied patch from BlackJack: "Use `wx.FileHistory` - ID: 3053904", thanks
 </Release>
 <Release Number=3.11.2>
   - preparing for wxPython 2.9 (Flexgridsize with first parameter 0)
