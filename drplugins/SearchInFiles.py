@@ -499,7 +499,7 @@ class FilesListCtrl (wx.ListCtrl):
         item = self.GetItem(index, 2)
         name = item.GetText()
         fname = os.path.join (path, name)
-        fname = fname.replace("\\", "/")
+        fname = fname.replace('\\', '/')
         self.parent.statusBar.SetStatusText (fname, 1)
         event.Skip()
 
@@ -1924,7 +1924,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         item = self.listctrlresults.GetItem(index, 2)
         name = item.GetText()
         fname = os.path.join (path, name)
-        fname = fname.replace("\\", "/")
+        fname = fname.replace('\\', '/')
         return fname
 
     def OnActivateItem(self, event, jump_to_line = -1, fname = ""):
@@ -2011,7 +2011,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
             if path:
                 path += ';'
             newpath = d.GetPath()
-            newpath = newpath.replace ('\\', "/")
+            newpath = newpath.replace ('\\', '/')
             if self.grandparent.SEARCHINFILESPREFSappenddironbrowse:
                 path += newpath
             else:
@@ -2218,7 +2218,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 j = i
                 #if changed from occurnaces to normal and last results was readed
                 j = j.split (';')[0]
-            fname = j.replace ("\\", "/")
+            fname = j.replace ('\\', '/')
 
             loaded = ' '
             farray = map(lambda x: x.filename, self.grandparent.txtDocumentArray)
@@ -2651,7 +2651,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         if not self.chkRegularExpression.GetValue():
             #replacetext = re.escape(replacetext)
-            replacetext = replacetext.replace("\\", "\\\\")
+            replacetext = replacetext.replace('\\', '\\\\')
 
         targets = []
         matches = []

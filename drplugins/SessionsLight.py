@@ -288,7 +288,7 @@ def Plugin(DrFrame):
 #                # set appropriately.
 #                cmdlineactivedoc=None
 #                for clidx in xrange(1,len(sys.argv)):
-#                    cmdfile = sys.argv[clidx].strip().replace("\\","/")
+#                    cmdfile = sys.argv[clidx].strip().replace('\\','/')
 #                    if os.path.exists(cmdfile):
 #                        comparetosessionfile = cmdfile.lower()
 #                        if testfilenames.has_key(comparetosessionfile):
@@ -332,16 +332,16 @@ def Plugin(DrFrame):
                         old = DrFrame.txtDocument.filename
                         x = 1
                         if l > 1:
-                            filename = filenames[0].replace("\\", "/")
+                            filename = filenames[0].replace('\\', '/')
                             DrFrame.SetStatusText("Currently loading:'%s' File:%d/%d" % (filename, x + 1, l), 2)
                             DrFrame.OpenOrSwitchToFile(filename)
                         while x < l:
-                            filename = filenames[x].replace("\\", "/")
+                            filename = filenames[x].replace('\\', '/')
                             DrFrame.SetStatusText("Currently loading:'%s' File:%d/%d" % (filename, x + 1, l), 2)
                             DrFrame.OpenOrSwitchToFile(filename)
                             x = x + 1
                         if l <= 1:
-                            filename = filenames[0].replace("\\", "/")
+                            filename = filenames[0].replace('\\', '/')
                             DrFrame.OpenOrSwitchToFile(filename)
                     #/Load the Files
 
@@ -466,7 +466,7 @@ def Plugin(DrFrame):
             dlg = None
         if not dlg or dlg.ShowModal() == wx.ID_OK:
             if dlg:
-                filename = dlg.GetPath().replace("\\", '/')
+                filename = dlg.GetPath().replace('\\', '/')
 
             if filename == DrFrame.SessionsLight_CurrentSession:
                 wx.MessageBox("This session is already active", "Sessions", wx.ICON_EXCLAMATION)
@@ -496,7 +496,7 @@ def Plugin(DrFrame):
         except:
             DrFrame.ShowMessage(("Error Setting Default Directory To: " + DrFrame.SessionsLight_PrefsDir), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
-            sessionfilename = dlg.GetPath().replace("\\", "/")
+            sessionfilename = dlg.GetPath().replace('\\', '/')
             try:
                 SaveSession(sessionfilename)
                 DestroyRecentSessionMenu()

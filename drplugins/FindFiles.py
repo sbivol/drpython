@@ -682,7 +682,7 @@ def Plugin(DrFrame):
                 if path:
                     path += ';'
                 newpath = d.GetPath()
-                newpath = newpath.replace ('\\', "/")
+                newpath = newpath.replace ('\\', '/')
                 path += newpath
                 self.txtDirectory.SetValue(path)
             wx.CallAfter(self.txtDirectory.SetMark, len (path), len (path))
@@ -733,7 +733,7 @@ def Plugin(DrFrame):
                 cdir = self.txtDirectory.GetValue().strip()
             else:
                 cdir = str
-            cdir = cdir.replace("\\", "/")
+            cdir = cdir.replace('\\', '/')
             if cdir != self.olddir:
                 self.olddir = cdir
                 for l in range (len(DrFrame.FindFiles_AllFiles)):
@@ -784,7 +784,7 @@ def Plugin(DrFrame):
 
             while x < l:
                 filename = os.path.normpath(os.path.join(cdir, dir_data[x]))
-                filename = filename.replace("\\", "/")
+                filename = filename.replace('\\', '/')
 
                 if subdir:
                     if not os.path.islink(filename):
@@ -818,7 +818,7 @@ def Plugin(DrFrame):
 
                     a = self.getColumnText(nItem, 2)
                     if DrFrame.PLATFORM_IS_WIN:
-                        a = a.replace("\\", "/")
+                        a = a.replace('\\', '/')
 
                     DrFrame.OpenOrSwitchToFile(a)#, editRecentFiles=False)
 
@@ -866,7 +866,7 @@ def Plugin(DrFrame):
                 if f:
                     #checkbox subdir
                     if not DrFrame.FindFiles_subdir:
-                        i = i.replace ("\\", "/")
+                        i = i.replace ('\\', '/')
                         if not os.path.dirname(i) in directories:
                             continue
                     if DrFrame.FindFiles_filter:
@@ -1011,7 +1011,7 @@ def Plugin(DrFrame):
 
         def OnbtnRefresh (self, event):
             cdir = self.txtDirectory.GetValue().strip()
-            cdir = cdir.replace("\\", "/")
+            cdir = cdir.replace('\\', '/')
             filelist = []
             dirs = cdir.split (';')
             self.ignoredirectories = []

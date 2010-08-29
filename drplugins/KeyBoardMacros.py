@@ -317,7 +317,7 @@ def Plugin(DrFrame):
         if not DrFrame.KeyBoardMacros_macro_recorded: #it was loaded before, suggest old name per default
             dlg.SetFilename(os.path.basename(DrFrame.KeyBoardMacros_macrofilename))
         if dlg.ShowModal() == wx.ID_OK:
-            fname = dlg.GetPath().replace("\\", "/")
+            fname = dlg.GetPath().replace('\\', '/')
             if fname.lower()[-4:] != '.dma':
                 fname += '.dma'
             DrFrame.KeyBoardMacros_CurrentMacroName = os.path.splitext (os.path.basename(fname)) [0]

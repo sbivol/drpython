@@ -83,7 +83,7 @@ def Plugin(DrFrame):
                     except:
                         DrFrame.ShowMessage(("Error Setting Default Directory To: " + d), "DrPython Error")
                 if dlg.ShowModal() == wx.ID_OK:
-                    projectfilename = dlg.GetPath().replace("\\", '/')
+                    projectfilename = dlg.GetPath().replace('\\', '/')
                 dlg.Destroy()
             if not os.path.exists(projectfilename):
                 return
@@ -107,14 +107,14 @@ def Plugin(DrFrame):
                     old = DrFrame.txtDocument.filename
                     x = 1
                     if l > 1:
-                        filename = filenames[0].replace("\\", "/")
+                        filename = filenames[0].replace('\\', '/')
                         DrFrame.OpenOrSwitchToFile(filename)
                     while x < l:
-                        filename = filenames[x].replace("\\", "/")
+                        filename = filenames[x].replace('\\', '/')
                         DrFrame.OpenOrSwitchToFile(filename)
                         x = x + 1
                     if l <= 1:
-                        filename = filenames[0].replace("\\", "/")
+                        filename = filenames[0].replace('\\', '/')
                         DrFrame.OpenOrSwitchToFile(filename)
             else:
                 DrFrame.ShowMessage("No File in Project: " + projectfilename, "Projects")
@@ -134,7 +134,7 @@ def Plugin(DrFrame):
     def OnSaveProject(event):
         dlg = wx.FileDialog(DrFrame, "Save Project As", "", "", cfg.projectwildcard, wx.SAVE|wx.OVERWRITE_PROMPT)
         if dlg.ShowModal() == wx.ID_OK:
-            projectfilename = dlg.GetPath().replace("\\", "/")
+            projectfilename = dlg.GetPath().replace('\\', '/')
             if not projectfilename.endswith('.prj'): #AB: bug of drFileDialog
                 projectfilename=projectfilename.split('.')[0]+'.prj'
                 auxSaveProject(projectfilename)

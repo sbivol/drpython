@@ -94,7 +94,7 @@ def Plugin(DrFrame):
         if DrFrame.lastprogargs:
             largs = " " + DrFrame.lastprogargs
 
-        command = '"' + fname.replace("\\", "/") + '"' + largs
+        command = '"' + fname.replace('\\', '/') + '"' + largs
         statustext = 'Running ' + DrFrame.txtDocument.GetFilenameTitle()
 
         DrFrame.ExecuteWithPython(command, statustext)
