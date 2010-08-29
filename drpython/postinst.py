@@ -25,18 +25,18 @@
 
 import sys, os
 
-if sys.platform.startswith('win'):
-    platform = 'win'
+if sys.platform.startswith("win"):
+    platform = "win"
 else:
-    platform = 'other'
+    platform = "other"
 
 from distutils.sysconfig import get_python_lib
 python_lib = get_python_lib()
 
-drpython_base = os.path.join(python_lib, 'drpython')
-drpython_prg = os.path.join(drpython_base, 'drpython.pyw')
-drpython_docs = os.path.join(drpython_base, 'documentation')
-drpython_help = os.path.join(drpython_docs, 'help.html')
+drpython_base = os.path.join(python_lib, "drpython")
+drpython_prg = os.path.join(drpython_base, "drpython.pyw")
+drpython_docs = os.path.join(drpython_base, "documentation")
+drpython_help = os.path.join(drpython_docs, "help.html")
 
 def install():
     """Routine to be run with the -install switch."""
@@ -45,10 +45,10 @@ def install():
         import wx
         wx = True
     except ImportError:
-        print 'DrPython needs wxPython (http://www.wxpython.org)'
+        print "DrPython needs wxPython (http://www.wxpython.org)"
         wx = False
 
-    if platform == 'win': # Windows specific part of installation
+    if platform == "win": # Windows specific part of installation
 
         if wx:
             # here, you could add a wx dialog asking the user:
@@ -72,20 +72,20 @@ def install():
                 create_shortcut(target, description, filename, *args, **kw)
                 file_created(filename)
 
-        desktop = get_special_folder_path('CSIDL_DESKTOPDIRECTORY')
+        desktop = get_special_folder_path("CSIDL_DESKTOPDIRECTORY")
 
         create_shortcut_safe(drpython_prg,
-            'DrPython Editor/Environment', desktop + '\\DrPython.lnk')
+            "DrPython Editor/Environment", desktop + "\\DrPython.lnk")
         create_shortcut_safe(drpython_help,
-            'DrPython Online Help', desktop + '\\DrPython Help.lnk')
+            "DrPython Online Help", desktop + "\\DrPython Help.lnk")
 
 def remove():
     """Routine to be run with the -remove switch."""
     pass
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     if len(sys.argv) > 1:
-        if sys.argv[1] == '-install':
+        if sys.argv[1] == "-install":
             install()
-        elif sys.argv[1] == '-remove':
+        elif sys.argv[1] == "-remove":
             remove()

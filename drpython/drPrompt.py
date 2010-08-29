@@ -58,7 +58,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
         self.reTFilename = re.compile('\".*\"')
         #self.reTLinenumber = re.compile('line.*\d')
         #AB:
-        self.reTLinenumber = re.compile('line \d+')
+        self.reTLinenumber = re.compile("line \d+")
 
         self.SetMarginType(1, wx.stc.STC_MARGIN_NUMBER)
         self.foundvalidline = False
@@ -71,7 +71,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
         #Horrible hack by AB:
         #I don't know why, but on Linux wx.EVT_IDLE doesn't work without focus
         self.Bind(wx.EVT_IDLE, self.OnIdle)
-        if wx.Platform == '__WXGTK__':
+        if wx.Platform == "__WXGTK__":
             self.Bind(wx.EVT_TIMER, self.OnIdle)
             self.t1 = wx.Timer(self)
             self.t1.Start(500)
@@ -83,7 +83,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
 
     def _addoutput(self, checkinput=True):
         wx.Usleep(25)
-        a = ''
+        a = ""
         if checkinput and self.process.IsInputAvailable():
             a = self._getoutput(self.inputstream)
         if self.process.IsErrorAvailable():
@@ -126,7 +126,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
             etext = drEncoding.EncodeText(self.grandparent, text)
             wx.stc.StyledTextCtrl.AddText(self, etext)
         except:
-            print 'Error Encoding Text'
+            print "Error Encoding Text"
 
     def AddText(self, text):
         ro = self.GetReadOnly()
@@ -148,7 +148,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
             try:
                 etext = drEncoding.EncodeText(self.grandparent, command)
             except:
-                print 'Error Encoding Text'
+                print "Error Encoding Text"
                 return
             self.outputstream.write(etext)
             self.GotoPos(self.GetLength())
@@ -166,7 +166,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
             etext = drEncoding.EncodeText(self.grandparent, text)
             wx.stc.StyledTextCtrl.InsertText(self, pos, etext)
         except:
-            print 'Error Encoding Text'
+            print "Error Encoding Text"
 
     def InsertText(self, pos, text):
         ro = self.GetReadOnly()
@@ -202,7 +202,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
         if not self.foundvalidline:
             #lua: .../path/../filename.lua:180: attempt to call ...
             root, ext = os.path.splitext(self.grandparent.txtDocument.filename)
-            if ext == '.lua':
+            if ext == ".lua":
                 if line.startswith("lua: "):
                     findpattern = "lua:"
                     pos = line.rfind(findpattern)
@@ -214,7 +214,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
                             self.foundvalidline = True
                             self.gotofilename = self.grandparent.txtDocument.filename
                             #if another file is imported, this could be processed more accurate
-                
+
 
         #pattern for traceback?
         if not self.foundvalidline:
@@ -224,10 +224,10 @@ class DrPrompt(drSTC.DrStyledTextControl):
               self.foundvalidline = True
               self.gotofilename = fn.group().strip('\"')
               try:
-                  self.gotolinenumber = int(ln.group().strip('line ')) - 1
+                  self.gotolinenumber = int(ln.group().strip("line ")) - 1
               except:
                   self.gotolinenumber = 0
-        
+
         #pattern for pycheckeroutput?
         if not self.foundvalidline:
             line = line.replace ('\\', '/')
@@ -242,8 +242,8 @@ class DrPrompt(drSTC.DrStyledTextControl):
                         self.gotolinenumber = int(split[1]) - 1
                     except:
                         self.gotolinenumber = 0
-                   
-                
+
+
         if self.foundvalidline:
             if os.path.exists(self.gotofilename):
                 self.grandparent.OpenOrSwitchToFile(self.gotofilename, editRecentFiles=False)
@@ -254,7 +254,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
                 if top < 0:
                     top = 0
                 self.grandparent.txtDocument.ScrollToLine(top)
-                
+
                 self.grandparent.txtDocument.GotoLine(self.gotolinenumber)
                 self.grandparent.txtDocument.EnsureCaretVisible()
                 self.grandparent.txtDocument.SetFocus()
@@ -268,7 +268,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
                 corrected = True
             newtext = newtext + c
         return newtext, corrected
-    
+
     def OnKeyDown(self, event):
         if self.pid == -1:
             return
@@ -301,14 +301,14 @@ class DrPrompt(drSTC.DrStyledTextControl):
                     try:
                         etext = drEncoding.EncodeText(self.grandparent, text)
                     except:
-                        print 'Error Encoding Text'
+                        print "Error Encoding Text"
                         return
 
                     #ugly hack, but otherwise, drpython crashes
                     etext, corrected = self.CheckAndCorrectAsciiText(etext)
                     if corrected:
                         self.grandparent.ShowMessage("Sorry, only ascii codes until 127 possible.\nOtherwiese the program crashes", "DrPython Error")
-                    
+
                     self.outputstream.write(etext)
                     self.GotoPos(self.GetLength())
                     self._addoutput()

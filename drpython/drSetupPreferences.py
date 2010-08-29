@@ -44,7 +44,7 @@ import drFileDialog
 class drSetupPreferencesDialog(wx.Dialog):
 
     def __init__(self, parent):
-        wx.Dialog.__init__(self, parent, -1, 'Setup Preferences', style=wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, "Setup Preferences", style=wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
 
@@ -62,34 +62,34 @@ class drSetupPreferencesDialog(wx.Dialog):
         self.ID_EXPORT_DRSCRIPTS = 507
         self.ID_IMPORT_DRSCRIPTS = 518
 
-        self.btnExportAll = wx.Button(self, self.ID_EXPORT_ALL, 'Export Preferences, Plugins, DrScripts To Zip')
-        self.btnImportAll = wx.Button(self, self.ID_IMPORT_ALL, 'Import Preferences, Plugins, DrScripts From Zip')
-        self.btnExportPrefs = wx.Button(self, self.ID_EXPORT_PREFS, 'Export Preferences To Zip')
-        self.btnImportPrefs = wx.Button(self, self.ID_IMPORT_PREFS, 'Import Preferences From Zip')
-        self.btnExportPlugins = wx.Button(self, self.ID_EXPORT_PLUGINS, 'Export Plugins To Zip')
-        self.btnImportPlugins = wx.Button(self, self.ID_IMPORT_PLUGINS, 'Import Plugins From Zip')
-        self.btnExportDrScripts = wx.Button(self, self.ID_EXPORT_DRSCRIPTS, 'Export DrScripts To Zip')
-        self.btnImportDrScripts = wx.Button(self, self.ID_IMPORT_DRSCRIPTS, 'Import DrScripts From Zip')
+        self.btnExportAll = wx.Button(self, self.ID_EXPORT_ALL, "Export Preferences, Plugins, DrScripts To Zip")
+        self.btnImportAll = wx.Button(self, self.ID_IMPORT_ALL, "Import Preferences, Plugins, DrScripts From Zip")
+        self.btnExportPrefs = wx.Button(self, self.ID_EXPORT_PREFS, "Export Preferences To Zip")
+        self.btnImportPrefs = wx.Button(self, self.ID_IMPORT_PREFS, "Import Preferences From Zip")
+        self.btnExportPlugins = wx.Button(self, self.ID_EXPORT_PLUGINS, "Export Plugins To Zip")
+        self.btnImportPlugins = wx.Button(self, self.ID_IMPORT_PLUGINS, "Import Plugins From Zip")
+        self.btnExportDrScripts = wx.Button(self, self.ID_EXPORT_DRSCRIPTS, "Export DrScripts To Zip")
+        self.btnImportDrScripts = wx.Button(self, self.ID_IMPORT_DRSCRIPTS, "Import DrScripts From Zip")
 
-        self.btnExit = wx.Button(self, wx.ID_CANCEL, 'Exit')
+        self.btnExit = wx.Button(self, wx.ID_CANCEL, "Exit")
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 1, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.EXPAND)
         self.theSizer.Add(self.btnExportAll, 0, wx.SHAPED | wx.ALIGN_CENTER)
         self.theSizer.Add(self.btnImportAll, 0, wx.SHAPED | wx.ALIGN_CENTER)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 1, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.EXPAND)
         self.theSizer.Add(self.btnExportPrefs, 0, wx.SHAPED | wx.ALIGN_CENTER)
         self.theSizer.Add(self.btnImportPrefs, 0, wx.SHAPED | wx.ALIGN_CENTER)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 1, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.EXPAND)
         self.theSizer.Add(self.btnExportPlugins, 0, wx.SHAPED | wx.ALIGN_CENTER)
         self.theSizer.Add(self.btnImportPlugins, 0, wx.SHAPED | wx.ALIGN_CENTER)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 1, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.EXPAND)
         self.theSizer.Add(self.btnExportDrScripts, 0, wx.SHAPED | wx.ALIGN_CENTER)
         self.theSizer.Add(self.btnImportDrScripts, 0, wx.SHAPED | wx.ALIGN_CENTER)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 1, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.EXPAND)
         self.theSizer.Add(self.btnExit, 0, wx.SHAPED | wx.ALIGN_CENTER)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 1, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.EXPAND)
 
         self.SetAutoLayout(True)
         self.SetSizerAndFit(self.theSizer)
@@ -104,7 +104,7 @@ class drSetupPreferencesDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnImportDrScripts, id=self.ID_IMPORT_DRSCRIPTS)
 
     def OnExportAll(self, event):
-        dlg = drFileDialog.FileDialog(self.drframe, "Export Preferences, Plugins, and DrScripts To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
+        dlg = drFileDialog.FileDialog(self.drframe, "Export Preferences, Plugins, and DrScripts To", "Zip File (*.zip)|*.zip", IsASaveDialog=True)
 
         if dlg.ShowModal() == wx.ID_OK:
             filename = dlg.GetPath().replace('\\', '/')
@@ -114,7 +114,7 @@ class drSetupPreferencesDialog(wx.Dialog):
         dlg.Destroy()
 
     def OnExportDrScripts(self, event):
-        dlg = drFileDialog.FileDialog(self.drframe, "Export DrScripts To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
+        dlg = drFileDialog.FileDialog(self.drframe, "Export DrScripts To", "Zip File (*.zip)|*.zip", IsASaveDialog=True)
 
         if dlg.ShowModal() == wx.ID_OK:
             filename = dlg.GetPath().replace('\\', '/')
@@ -123,16 +123,16 @@ class drSetupPreferencesDialog(wx.Dialog):
         dlg.Destroy()
 
     def OnExportPlugins(self, event):
-        dlg = drFileDialog.FileDialog(self.drframe, "Export Plugins To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
+        dlg = drFileDialog.FileDialog(self.drframe, "Export Plugins To", "Zip File (*.zip)|*.zip", IsASaveDialog=True)
 
         if dlg.ShowModal() == wx.ID_OK:
             filename = dlg.GetPath().replace('\\', '/')
-            drZip.ExportDirectoryTo(self.drframe.pluginsdirectory, filename, 'plugins')
+            drZip.ExportDirectoryTo(self.drframe.pluginsdirectory, filename, "plugins")
 
         dlg.Destroy()
 
     def OnExportPrefs(self, event):
-        dlg = drFileDialog.FileDialog(self.drframe, "Export Preferences To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
+        dlg = drFileDialog.FileDialog(self.drframe, "Export Preferences To", "Zip File (*.zip)|*.zip", IsASaveDialog=True)
 
         if dlg.ShowModal() == wx.ID_OK:
             filename = dlg.GetPath().replace('\\', '/')
@@ -142,45 +142,45 @@ class drSetupPreferencesDialog(wx.Dialog):
         dlg.Destroy()
 
     def OnImportAll(self, event):
-        if self.drframe.Ask('This will permanently overwrite all of your preferences, plugins, and drscript file.\n\nProceed?', 'Warning'):
-            dlg = drFileDialog.FileDialog(self.drframe, "Import Preferences, Plugins, and DrScripts From", 'Zip File (*.zip)|*.zip')
+        if self.drframe.Ask("This will permanently overwrite all of your preferences, plugins, and drscript file.\n\nProceed?", "Warning"):
+            dlg = drFileDialog.FileDialog(self.drframe, "Import Preferences, Plugins, and DrScripts From", "Zip File (*.zip)|*.zip")
 
             if dlg.ShowModal() == wx.ID_OK:
                 filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportPreferencesFrom(self.drframe.preferencesdirectory, filename)
-                self.drframe.ShowMessage('Successfully imported preferences, plugins, and drscripts.', 'Import Success')
+                self.drframe.ShowMessage("Successfully imported preferences, plugins, and drscripts.", "Import Success")
 
             dlg.Destroy()
 
     def OnImportDrScripts(self, event):
-        if self.drframe.Ask('This will permanently overwrite all of your drscript file.\n\nProceed?', 'Warning'):
-            dlg = drFileDialog.FileDialog(self.drframe, "Import DrScripts From", 'Zip File (*.zip)|*.zip')
+        if self.drframe.Ask("This will permanently overwrite all of your drscript file.\n\nProceed?", "Warning"):
+            dlg = drFileDialog.FileDialog(self.drframe, "Import DrScripts From", "Zip File (*.zip)|*.zip")
 
             if dlg.ShowModal() == wx.ID_OK:
                 filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportDrScriptsFrom(self.drframe.preferencesdirectory, filename)
-                self.drframe.ShowMessage('Successfully imported drscripts.', 'Import Success')
+                self.drframe.ShowMessage("Successfully imported drscripts.", "Import Success")
 
             dlg.Destroy()
 
     def OnImportPlugins(self, event):
-        if self.drframe.Ask('This will permanently overwrite all of your plugins.\n\nProceed?', 'Warning'):
-            dlg = drFileDialog.FileDialog(self.drframe, "Import Plugins From", 'Zip File (*.zip)|*.zip')
+        if self.drframe.Ask("This will permanently overwrite all of your plugins.\n\nProceed?", "Warning"):
+            dlg = drFileDialog.FileDialog(self.drframe, "Import Plugins From", "Zip File (*.zip)|*.zip")
 
             if dlg.ShowModal() == wx.ID_OK:
                 filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportPluginsFrom(self.drframe.preferencesdirectory, filename)
-                self.drframe.ShowMessage('Successfully imported plugins.', 'Import Success')
+                self.drframe.ShowMessage("Successfully imported plugins.", "Import Success")
 
             dlg.Destroy()
 
     def OnImportPrefs(self, event):
-        if self.drframe.Ask('This will permanently overwrite all of your preferences.\n\nProceed?', 'Warning'):
-            dlg = drFileDialog.FileDialog(self.drframe, "Import Preferences From", 'Zip File (*.zip)|*.zip')
+        if self.drframe.Ask("This will permanently overwrite all of your preferences.\n\nProceed?", "Warning"):
+            dlg = drFileDialog.FileDialog(self.drframe, "Import Preferences From", "Zip File (*.zip)|*.zip")
 
             if dlg.ShowModal() == wx.ID_OK:
                 filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportJustPreferencesFrom(self.drframe.preferencesdirectory, filename)
-                self.drframe.ShowMessage('Successfully imported preferences.', 'Import Success')
+                self.drframe.ShowMessage("Successfully imported preferences.", "Import Success")
 
             dlg.Destroy()

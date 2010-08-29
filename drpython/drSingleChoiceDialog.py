@@ -50,11 +50,11 @@ class drSingleChoiceDialog(wx.Dialog):
 
         if header:
             self.txtHeader = wx.StaticText(self, self.ID_TXT_STATIC, header, (0, 0), (300, -1))
-        self.txtChoice = wx.TextCtrl (self, self.ID_TXT_CHOICE, '', (0, 0), (250, -1), style=wx.TE_READONLY)
+        self.txtChoice = wx.TextCtrl (self, self.ID_TXT_CHOICE, "", (0, 0), (250, -1), style=wx.TE_READONLY)
 
         self.choices = choices[:]
 
-        self.listChoices.InsertColumn(0, 'Choices')
+        self.listChoices.InsertColumn(0, "Choices")
 
         if sort:
             self.choices.sort()
@@ -80,45 +80,45 @@ class drSingleChoiceDialog(wx.Dialog):
 
         self.textSizer = wx.BoxSizer(wx.HORIZONTAL)
 
-        self.textSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
+        self.textSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_RIGHT)
         self.textSizer.Add(self.txtChoice, 1, wx.EXPAND)
-        self.textSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.textSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
 
         if header:
             self.headerSizer = wx.BoxSizer(wx.HORIZONTAL)
 
-            self.headerSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
+            self.headerSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_RIGHT)
             self.headerSizer.Add(self.txtHeader, 1, wx.EXPAND)
-            self.headerSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+            self.headerSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
 
 
         self.listSizer = wx.BoxSizer(wx.HORIZONTAL)
 
-        self.listSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
+        self.listSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_RIGHT)
         self.listSizer.Add(self.listChoices, 1, wx.EXPAND)
-        self.listSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.listSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
 
         self.commandSizer = wx.BoxSizer(wx.HORIZONTAL)
 
-        self.commandSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
+        self.commandSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_RIGHT)
         self.commandSizer.Add(self.btnCancel, 0, wx.SHAPED | wx.ALIGN_LEFT)
         if editbutton:
-            self.commandSizer.Add(wx.StaticText(self, -1, '  '), 1, wx.SHAPED | wx.ALIGN_RIGHT)
+            self.commandSizer.Add(wx.StaticText(self, -1, "  "), 1, wx.SHAPED | wx.ALIGN_RIGHT)
             self.commandSizer.Add(self.btnEdit, 0, wx.SHAPED | wx.ALIGN_LEFT)
-        self.commandSizer.Add(wx.StaticText(self, -1, '  '), 1, wx.EXPAND)
+        self.commandSizer.Add(wx.StaticText(self, -1, "  "), 1, wx.EXPAND)
         self.commandSizer.Add(self.btnOk, 0, wx.SHAPED | wx.ALIGN_RIGHT)
-        self.commandSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
+        self.commandSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_RIGHT)
 
-        self.theSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
         if header:
             self.theSizer.Add(self.headerSizer, 0, wx.EXPAND)
-            self.theSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+            self.theSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
         self.theSizer.Add(self.textSizer, 0, wx.EXPAND)
-        self.theSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
         self.theSizer.Add(self.listSizer, 9, wx.EXPAND)
-        self.theSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
         self.theSizer.Add(self.commandSizer, 0, wx.EXPAND)
-        self.theSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
 
         self.SetAutoLayout(True)
 
@@ -137,7 +137,7 @@ class drSingleChoiceDialog(wx.Dialog):
         self.listChoices.Bind(wx.EVT_LEFT_DCLICK, self.OnbtnOk)
         self.txtChoice.Bind(wx.EVT_CHAR, self.OnChar)
 
-        if wx.Platform == '__WXGTK__':
+        if wx.Platform == "__WXGTK__":
             self.txtChoice.SetFocus()
         else:
             self.Bind(wx.EVT_CHAR, self.OnChar)
@@ -151,7 +151,7 @@ class drSingleChoiceDialog(wx.Dialog):
             self.listChoices.Select(0)
             self.listChoices.Focus(0)
 
-        self.typedchoice = ''
+        self.typedchoice = ""
 
     def GetSelection(self):
         return self.listChoices.GetItemData(self.listChoices.GetFirstSelected())
@@ -220,7 +220,7 @@ class drSingleChoiceDialog(wx.Dialog):
         if event is not None:
             event.Skip()
 
-    def setupchoices(self, findstr=''):
+    def setupchoices(self, findstr=""):
         self.listChoices.DeleteAllItems()
         x = 0
         sofar = 0
@@ -240,14 +240,14 @@ class drSingleChoiceDialog(wx.Dialog):
 
     def UpdateTypedChoice(self):
         self.txtChoice.SetValue(self.typedchoice)
-        if wx.Platform == '__WXGTK__':
+        if wx.Platform == "__WXGTK__":
             self.txtChoice.SetSelection(len (self.typedchoice), len(self.typedchoice))
         self.setupchoices(self.typedchoice)
         if self.listChoices.GetItemCount() > 0:
             self.listChoices.Select(0)
             self.listChoices.Focus(0)
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app = wx.App()
     w = drSingleChoiceDialog(None, "Test drSingleChoiceDialog:", ["a","b","c"], wx.CHOICEDLG_STYLE, header="Headertest") #optional headertest
     w.ShowModal()

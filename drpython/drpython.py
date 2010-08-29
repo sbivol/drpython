@@ -86,9 +86,9 @@ if sys.platform == "win32":
     if not os.path.exists(logdir):
         logdir = '/'
 
-err_file = os.path.join(logdir, 'drpython.err')
-out_file = os.path.join(logdir, 'drpython.out')
-firsterr_file = os.path.join(logdir, 'drpythonfirst.err')
+err_file = os.path.join(logdir, "drpython.err")
+out_file = os.path.join(logdir, "drpython.out")
+firsterr_file = os.path.join(logdir, "drpythonfirst.err")
 
 
 class drObject(wx.Object):
@@ -98,7 +98,7 @@ class drObject(wx.Object):
     :deprecated: Because it has just one method which is itself deprecated.
     """
     def __init__(self):
-        warnings.warn('`drObject` is deprecated.', DeprecationWarning, 2)
+        warnings.warn("`drObject` is deprecated.", DeprecationWarning, 2)
 
     def VariableExists(self, varname):
         """Checks if this object  has an attribute named `varname`.
@@ -107,8 +107,8 @@ class drObject(wx.Object):
             `hasattr()`.  Smuggling this class into the inheritance chain is
             way too complicated for such a simple task.
         """
-        warnings.warn('`VariableExists()` is deprecated.'
-                      ' Use `hasattr()` instead.', DeprecationWarning, 2)
+        warnings.warn("`VariableExists()` is deprecated."
+                      " Use `hasattr()` instead.", DeprecationWarning, 2)
         return hasattr(self, varname)
 
 
@@ -122,17 +122,17 @@ class DrFrame(wx.Frame):
 
         try:
             self.preferencesdirectory = os.path.expanduser(
-                get_option_value('--preferencesbasepath')
+                get_option_value("--preferencesbasepath")
             )
             self.invokeuserpreferencespath = True
         except KeyError:
-            self.preferencesdirectory = ''
+            self.preferencesdirectory = ""
             self.invokeuserpreferencespath = False
         else:
             if not os.path.exists(self.preferencesdirectory):
-                wx.MessageBox('Preferences Directory: %r does not exist!'
+                wx.MessageBox("Preferences Directory: %r does not exist!"
                               % self.preferencesdirectory,
-                              'Creating Directory!',
+                              "Creating Directory!",
                               wx.ICON_INFORMATION)
                 os.makedirs(self.preferencesdirectory)
 
@@ -143,7 +143,7 @@ class DrFrame(wx.Frame):
         self.lastprogargs = ""
 
         #: Simple object for attaching attributes in scripts to.
-        self.DrScript = type('Object', (object,), dict())()
+        self.DrScript = type("Object", (object,), dict())()
 
         self.Printer = DrPrinter(self)
 
@@ -156,7 +156,7 @@ class DrFrame(wx.Frame):
         self.FormatUnixReTarget = re.compile('(\r\n)|(\r(?!\n))', re.M)
         self.FormatWinReTarget = re.compile('((?<!\r)\n)|(\r(?!\n))', re.M)
 
-        self.rechecksyntax = re.compile('line \d+', re.M)
+        self.rechecksyntax = re.compile("line \d+", re.M)
 
         #Find/Replace
 
@@ -209,7 +209,7 @@ class DrFrame(wx.Frame):
                                 wx.CallAfter(self.Maximize)
                     f.close()
                 except:
-                    self.ShowMessage('Error Loading Window Size.  The file "%s" may be corrupt.' % sizeandpositionfile, 'Error')
+                    self.ShowMessage("Error Loading Window Size.  The file '%s' may be corrupt." % sizeandpositionfile, "Error")
 
         #Default position is for "General" preferences.
         self.prefdialogposition = 0
@@ -374,7 +374,7 @@ class DrFrame(wx.Frame):
         try:
             os.chdir(self.ddirectory)
         except:
-            self.ShowMessage('Error Changing to Default Directory: "%s"' % (self.ddirectory), 'Preferences Error')
+            self.ShowMessage("Error Changing to Default Directory: '%s'" % self.ddirectory, "Preferences Error")
             self.ddirectory = self.programdirectory
             os.chdir(self.ddirectory)
 
@@ -555,12 +555,12 @@ class DrFrame(wx.Frame):
         #Filenames to open from the commandline
         for f in sys.argv[1:]:
             if not os.path.exists(f):
-                if self.Ask('"' + f + '" Does not exist.  Create?', 'File Does Not Exist'):
+                if self.Ask("'" + f + "' Does not exist.  Create?", "File Does Not Exist"):
                     try:
                         fh = open(f, 'wb')
                         fh.close()
                     except:
-                        self.ShowMessage('Error Creating "' + f + '"')
+                        self.ShowMessage("Error Creating '" + f + "'")
                         continue
                 else:
                   continue
@@ -571,7 +571,7 @@ class DrFrame(wx.Frame):
         self.AddKeyEvent(self.CheckKey, wx.WXK_DOWN)
         self.AddKeyEvent(self.CheckKey, wx.WXK_RETURN) #needed for AutoComp like FindAndComplete
 
-    def Append_Menu(self, menu, id, s, LaunchesDialog = False, AmpersandAt = -1, absolutelabel=''):
+    def Append_Menu(self, menu, id, s, LaunchesDialog = False, AmpersandAt = -1, absolutelabel=""):
         label = s
         item = wx.MenuItem(menu, id, label, label)
         menuiconfile = os.path.join(self.bitmapdirectory, "16", s + ".png")
@@ -592,7 +592,7 @@ class DrFrame(wx.Frame):
 
         shortcut = drShortcuts.BuildShortcutString(Keycode, Control, Shift, Alt, Meta)
 
-        self.PluginShortcutNames.append('Plugin')
+        self.PluginShortcutNames.append("Plugin")
         self.PluginShortcuts.append(shortcut)
         self.PluginAction.append(function)
 
@@ -636,12 +636,12 @@ class DrFrame(wx.Frame):
         self.PluginToolBarLabels.append("<Plugin>:"+label)
         self.PluginToolBarFunctions.append(function)
 
-    def Ask(self, question, title='DrPython'):
+    def Ask(self, question, title="DrPython"):
         answer = wx.MessageBox(question, title, wx.YES_NO | wx.ICON_QUESTION)
         return (answer == wx.YES)
 
     def AskExitingDrPython(self):
-        if self.Ask('Would you like to quit DrPython?'):
+        if self.Ask("Would you like to quit DrPython?"):
             sys.exit()
 
     def checkiffileisCPP(self, filename):
@@ -667,7 +667,7 @@ class DrFrame(wx.Frame):
             docnumber = self.docPosition
         fn = self.txtDocumentArray[docnumber].GetFilename()
         if not self.txtDocumentArray[docnumber].filename:
-            self.ShowMessage('Cannot Run Check on "%s"' % fn, 'Cannot Check Untitled File')
+            self.ShowMessage("Cannot Run Check on '%s'" % fn, "Cannot Check Untitled File")
             return False
         #Check Syntax First
         try:
@@ -676,7 +676,7 @@ class DrFrame(wx.Frame):
             encoding = self.txtDocumentArray[docnumber].GetEncoding()
             ctext = drEncoding.DecodeText(self, self.txtDocumentArray[docnumber].GetText(), encoding)
             ctext = ctext.replace('\r\n', '\n').replace('\r', '\n')
-            compile(ctext, fn, 'exec')
+            compile(ctext, fn, "exec")
             #end patch Knut Gerwens, DrPython 164, Dec. 2006.
         except Exception, e:
             excstr = str(e)
@@ -688,15 +688,15 @@ class DrFrame(wx.Frame):
                     self.setDocumentTo(docnumber)
                     self.txtDocument.ScrollToLine(n)
                     self.txtDocument.GotoLine(n)
-                    self.ShowMessage('compile:\n' + excstr)
+                    self.ShowMessage("compile:\n" + excstr)
                     self.txtDocument.SetSTCFocus(True)
                     self.txtDocument.SetFocus()
                     #Stop the function here if something is found.
                     return False
                 except:
-                    self.ShowMessage('Line Number Error:\n\n'+excstr, 'SyntaxError')
+                    self.ShowMessage("Line Number Error:\n\n" + excstr, "SyntaxError")
             else:
-                self.ShowMessage('No Line Number Found:\n\n' + excstr, 'Syntax Error')
+                self.ShowMessage("No Line Number Found:\n\n" + excstr, "Syntax Error")
 
         #Now Check Indentation
         result = drTabNanny.Check(fn)
@@ -708,12 +708,12 @@ class DrFrame(wx.Frame):
                 self.setDocumentTo(docnumber)
                 self.txtDocument.ScrollToLine(n)
                 self.txtDocument.GotoLine(n)
-                self.ShowMessage('tabnanny:\n' + result)
+                self.ShowMessage("tabnanny:\n" + result)
                 self.txtDocument.SetSTCFocus(True)
                 self.txtDocument.SetFocus()
                 return False
             except:
-                self.ShowMessage('Line Number Error:\n\n'+result, 'TabNanny Trouble')
+                self.ShowMessage("Line Number Error:\n\n" + result, "TabNanny Trouble")
 
         return True
 
@@ -778,14 +778,14 @@ class DrFrame(wx.Frame):
         #(Slightly edited by Dan, if ... in replaces try ... except.
         self.OpenOrSwitchToFile(pluginfile)
 
-    def Execute(self, command, statustext = ''):
+    def Execute(self, command, statustext = ""):
         if not statustext:
             statustext = "Running Command"
         self.runcommand(command, statustext, command)
 
     def ExecutePython(self):
         self.txtPrompt.pythonintepreter = 1
-        self.ExecuteWithPython('', 'Running Python Interpreter', '-i', 'Python')
+        self.ExecuteWithPython("", "Running Python Interpreter", "-i", "Python")
         i = self.promptPosition
         try:
             wx.Yield()
@@ -793,12 +793,12 @@ class DrFrame(wx.Frame):
             pass
         #workaround by Dunderhead.
         if self.PLATFORM_IS_WIN:
-            self.txtPromptArray[i]._waitforoutput('>>>')
+            self.txtPromptArray[i]._waitforoutput(">>>")
         #self.txtPromptArray[i]._waitforoutput('>>>')
         self.txtPromptArray[i].ExecuteCommands(self.prefs.promptstartupscript)
 
-    def ExecuteWithPython(self, command = '', statustext = '', pythonargs='', pagetext='Python'):
-        commandstring = string.join([' -u', pythonargs, self.prefs.pythonargs, command], ' ').rstrip()
+    def ExecuteWithPython(self, command = "", statustext = "", pythonargs="", pagetext="Python"):
+        commandstring = string.join([' -u', pythonargs, self.prefs.pythonargs, command], " ").rstrip()
         if self.PLATFORM_IS_WIN:
             self.runcommand((self.pythexecw + commandstring), statustext, pagetext)
         else:
@@ -818,7 +818,7 @@ class DrFrame(wx.Frame):
     def getfileextensionstring(self, index):
         thelist = self.prefs.extensions[index].split(',')
 
-        thestring = ''
+        thestring = ""
 
         for t in thelist:
             thestring += '(\.' + t.strip() + '$)|'
@@ -828,9 +828,9 @@ class DrFrame(wx.Frame):
     def GetFileName(self):
         return self.txtDocument.filename
 
-    def getmenulabel(self, label, LaunchesDialog=False, AmpersandAt=-1, absolutelabel=''):
+    def getmenulabel(self, label, LaunchesDialog=False, AmpersandAt=-1, absolutelabel=""):
 
-        shortcuttext = ''
+        shortcuttext = ""
 
         if label in self.ShortcutNames:
             i = self.ShortcutNames.index(label)
@@ -848,7 +848,7 @@ class DrFrame(wx.Frame):
                 label = label[:AmpersandAt] + '&' + label[AmpersandAt:]
 
             if LaunchesDialog:
-                label += '...'
+                label += "..."
 
         if len(shortcuttext) > 1:
             return label + '\t' + shortcuttext
@@ -871,7 +871,7 @@ class DrFrame(wx.Frame):
             text = f.read()
             f.close()
         except:
-            self.ShowMessage('File error with: "' + filename + '".', "ERROR")
+            self.ShowMessage("File error with: '" + filename + "'.", "ERROR")
             return []
 
         rePopUpMenu = re.compile(r'^\s*?DrFrame\.AddPluginFunction\(.*\)', re.MULTILINE)
@@ -898,8 +898,8 @@ class DrFrame(wx.Frame):
 
         return PopUpArray
 
-    def GetPluginMenuLabel(self, plugin, functionlabel, menulabel=''):
-        shortcuttext = ''
+    def GetPluginMenuLabel(self, plugin, functionlabel, menulabel=""):
+        shortcuttext = ""
 
         searchlabel = plugin + ':' + functionlabel
 
@@ -930,7 +930,7 @@ class DrFrame(wx.Frame):
     def InitializeConstants(self):
         #Constant messages for file format checking.
         self.FFMESSAGE = ["Unix Mode ('\\n')", "DOS/Windows Mode ('\\r\\n')", "Mac Mode ('\\r')"]
-        self.TABMESSAGE = ['Spaces', 'Mixed', 'Tabs', 'None']
+        self.TABMESSAGE = ["Spaces", "Mixed", "Tabs", "None"]
 
         self.ID_DOCUMENT_BASE = 50
         self.ID_PROMPT_BASE = 340
@@ -1093,9 +1093,9 @@ class DrFrame(wx.Frame):
 
         #System constants
 
-        self.PLATFORM_IS_WIN = wx.Platform == '__WXMSW__' # (sys.platform == "win32") or #wx.PLATFORM_WINDOWS or wx.PLATFORM_WINDOWS
-        self.PLATFORM_IS_GTK = wx.Platform == '__WXGTK__'
-        self.PLATFORM_IS_MAC = wx.Platform == '__WXMAC__'
+        self.PLATFORM_IS_WIN = wx.Platform == "__WXMSW__" # (sys.platform == "win32") or #wx.PLATFORM_WINDOWS or wx.PLATFORM_WINDOWS
+        self.PLATFORM_IS_GTK = wx.Platform == "__WXGTK__"
+        self.PLATFORM_IS_MAC = wx.Platform == "__WXMAC__"
 
         self.PLATFORM_OTHER = False
         if not self.PLATFORM_IS_WIN and not self.PLATFORM_IS_GTK and not self.PLATFORM_IS_MAC:
@@ -1150,16 +1150,16 @@ class DrFrame(wx.Frame):
         #Check to see if the plugin is already loaded:
         if plugin in self.LoadedPlugins:
             if ShowDialog:
-                self.ShowMessage(('"' + plugin + '" has already been loaded.\nDrPython will not reload this plugin.'), "Plugin Already Loaded")
+                self.ShowMessage("'" + plugin + "' has already been loaded.\nDrPython will not reload this plugin.", "Plugin Already Loaded")
             return
 
         #Load the Plugin
         pluginfile = os.path.join (self.pluginsdirectory, plugin + ".py")
         self.LoadedPlugins.append(plugin)
         try:
-            exec(compile("import " + plugin, pluginfile, 'exec'))
-            exec(compile(plugin + ".Plugin(self)", pluginfile, 'exec'))
-            exec(compile('self.PluginModules.append('+plugin+')', pluginfile, 'exec'))
+            exec(compile("import " + plugin, pluginfile, "exec"))
+            exec(compile(plugin + ".Plugin(self)", pluginfile, "exec"))
+            exec(compile('self.PluginModules.append('+plugin+')', pluginfile, "exec"))
         except:
             self.ShowMessage("Error with: " + plugin + "\nDrPython will not load this plugin.", "Plugin Error")
 
@@ -1192,7 +1192,7 @@ class DrFrame(wx.Frame):
                 #f.write('\n')
                 f.close()
             except:
-                self.ShowMessage('Error Ceating Default Index for Plugins.\n\nPlugins may not work correctly.', 'Plugins Error')
+                self.ShowMessage("Error Ceating Default Index for Plugins.\n\nPlugins may not work correctly.", "Plugins Error")
 
     def LoadPluginShortcuts(self, plugin):
         if plugin in self.PluginShortcutsLoadedArray:
@@ -1261,32 +1261,32 @@ class DrFrame(wx.Frame):
         self.drscriptsdirectory = self.prefs.drscriptsdirectory
 
         #dat directory
-        self.datdirectory = os.path.join(self.preferencesdirectory, 'dat')
+        self.datdirectory = os.path.join(self.preferencesdirectory, "dat")
         if not os.path.exists(self.datdirectory):
             os.mkdir(self.datdirectory)
 
         #shortcuts directory
-        self.shortcutsdirectory = os.path.join(self.preferencesdirectory, 'shortcuts')
+        self.shortcutsdirectory = os.path.join(self.preferencesdirectory, "shortcuts")
         if not os.path.exists(self.shortcutsdirectory):
             os.mkdir(self.shortcutsdirectory)
 
         #plugins directory
-        self.pluginsbasepreferencesdir = os.path.join(self.preferencesdirectory, '.plugins')
+        self.pluginsbasepreferencesdir = os.path.join(self.preferencesdirectory, ".plugins")
         if not os.path.exists(self.pluginsbasepreferencesdir):
             os.mkdir(self.pluginsbasepreferencesdir)
 
         #plugins preferences directory
-        self.pluginspreferencesdirectory = os.path.join(self.pluginsbasepreferencesdir, 'preferences')
+        self.pluginspreferencesdirectory = os.path.join(self.pluginsbasepreferencesdir, "preferences")
         if not os.path.exists(self.pluginspreferencesdirectory):
             os.mkdir(self.pluginspreferencesdirectory)
 
         #plugins shortcuts directory
-        self.pluginsshortcutsdirectory = os.path.join(self.pluginsbasepreferencesdir, 'shortcuts')
+        self.pluginsshortcutsdirectory = os.path.join(self.pluginsbasepreferencesdir, "shortcuts")
         if not os.path.exists(self.pluginsshortcutsdirectory):
             os.mkdir(self.pluginsshortcutsdirectory)
 
         #plugins dat directory
-        self.pluginsdatdirectory = os.path.join(self.pluginsbasepreferencesdir, 'dat')
+        self.pluginsdatdirectory = os.path.join(self.pluginsbasepreferencesdir, "dat")
         if not os.path.exists(self.pluginsdatdirectory):
             os.mkdir(self.pluginsdatdirectory)
 
@@ -1376,7 +1376,7 @@ class DrFrame(wx.Frame):
                         #Check Stat Info:
                         if Document.mtime > -1:
                             if current_mtime != Document.mtime:
-                                if self.Ask('"%s" has been modified by an outside source.  Would you like to reload?' % (Document.filename), "Reload File?"):
+                                if self.Ask("'%s' has been modified by an outside source.  Would you like to reload?" % Document.filename, "Reload File?"):
                                     self.setDocumentTo(x)
                                     self.OpenFile(Document.filename, False)
                                 else:
@@ -1408,9 +1408,9 @@ class DrFrame(wx.Frame):
     def OnCheckSyntax(self, event):
         if self.CheckSyntax(self.docPosition):
             if self.prefs.enablefeedback:
-                self.ShowMessage(self.txtDocument.GetFilename() + '\nPassed Syntax Check', 'Syntax Check Ok')
+                self.ShowMessage(self.txtDocument.GetFilename() + "\nPassed Syntax Check", "Syntax Check Ok")
             else:
-                self.SetStatusText('Passed Syntax Check', 2)
+                self.SetStatusText("Passed Syntax Check", 2)
 
     def OnCleanUpSpaces(self, event):
         d = wx.TextEntryDialog(self, "Replace a tab with how many spaces?:", "Replace Tabs With Spaces", str(self.prefs.doctabwidth[self.txtDocument.filetype]))
@@ -1467,7 +1467,7 @@ class DrFrame(wx.Frame):
         self.PPost(self.EVT_DRPY_FILE_CLOSING)
         if self.txtDocument.GetModify():
             #prompt saving filename limodou 2004/04/19
-            answer = wx.MessageBox('Would you like to save "%s"?' % self.txtDocument.GetFilename(), "DrPython", wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
+            answer = wx.MessageBox("Would you like to save '%s'?" % self.txtDocument.GetFilename(), "DrPython", wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
             #end limodou
             if answer == wx.YES:
                 if not self.OnSave(event):
@@ -1586,7 +1586,7 @@ class DrFrame(wx.Frame):
             temp.close()
             os.chdir(cwd)
             # pop up a message to say it generated the file
-            wx.MessageBox('PyDoc: \n'+msg+'\nLocation: '+dir, 'PyDoc', wx.ICON_EXCLAMATION)
+            wx.MessageBox("PyDoc: \n" + msg + "\nLocation: " + dir, "PyDoc", wx.ICON_EXCLAMATION)
         else:
             wx.MessageBox ("Please specify a valid directory!", "PyDoc All", wx.ICON_INFORMATION)
 
@@ -1622,7 +1622,7 @@ class DrFrame(wx.Frame):
             temp.close()
             # pop up a message to say it generated the file
             os.chdir(cwd)
-            wx.MessageBox('PyDoc: '+msg+'Location: '+dir, 'PyDoc', wx.ICON_EXCLAMATION)
+            wx.MessageBox("PyDoc: " + msg + "Location: " + dir, "PyDoc", wx.ICON_EXCLAMATION)
         else:
             wx.MessageBox ("Please specify a valid directory!", "PyDoc Current File", wx.ICON_INFORMATION)
 
@@ -1641,7 +1641,7 @@ class DrFrame(wx.Frame):
 
         # pydoc gui doesn't close from within drpython, display a message to
         # tell the user to close it with the end button
-        self.txtPrompt.AddText('\n***Press the red "End" button on the DrPython toolbar (or CTRL+D) to stop***\n')
+        self.txtPrompt.AddText("\n***Press the red 'End' button on the DrPython toolbar (or CTRL+D) to stop***\n")
         self.txtPrompt.ExecuteCommands("pydoc.gui()")
 
     # End Feb. 17 05 pydoc changes.
@@ -1652,7 +1652,7 @@ class DrFrame(wx.Frame):
             self.setDocumentTo(x, True)
             if self.txtDocument.GetModify():
                 #prompt saving filename limodou 2004/04/19
-                if self.Ask('Would you like to save "%s"?' % self.txtDocument.GetFilename(), "DrPython"):
+                if self.Ask("Would you like to save '%s'?" % self.txtDocument.GetFilename(), "DrPython"):
                 #end limodou
                     self.OnSave(event)
             self.OnClose(event)
@@ -1676,7 +1676,7 @@ class DrFrame(wx.Frame):
                 self.setDocumentTo(x, True)
                 if self.txtDocument.GetModify():
                     #prompt saveing filename limodou 2004/04/19
-                    if self.Ask('Would you like to save "%s"?' % self.txtDocument.GetFilename(), "DrPython"):
+                    if self.Ask("Would you like to save '%s'?" % self.txtDocument.GetFilename(), "DrPython"):
                     #end limodou
                         self.OnSave(event)
                 self.OnClose(event)
@@ -1724,7 +1724,7 @@ class DrFrame(wx.Frame):
                 l = len(self.txtDocumentArray)
                 while x < l:
                     if self.txtDocumentArray[x].GetModify():
-                        answer = wx.MessageBox('Would you like to save "%s"?' % self.txtDocumentArray[x].GetFilename(),
+                        answer = wx.MessageBox("Would you like to save '%s'?" % self.txtDocumentArray[x].GetFilename(),
                             "DrPython", wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
                         if answer == wx.YES:
                             self.setDocumentTo(x)
@@ -1738,7 +1738,7 @@ class DrFrame(wx.Frame):
                     l = fromzero
                     while x < l:
                         if self.txtDocumentArray[x].GetModify():
-                            answer = wx.MessageBox('Would you like to save "%s"?' % self.txtDocumentArray[x].GetFilename(),
+                            answer = wx.MessageBox("Would you like to save '%s'?" % self.txtDocumentArray[x].GetFilename(),
                                 "DrPython", wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
                             if answer == wx.YES:
                                 self.setDocumentTo(x)
@@ -1769,7 +1769,7 @@ class DrFrame(wx.Frame):
                 f.write(str(x) + '\n' + str(y) + '\n' + str(px) + '\n' + str(py) + '\n' + str(wasMaximized))
                 f.close()
             except:
-                self.ShowMessage("Error Saving Window Size", 'Error')
+                self.ShowMessage("Error Saving Window Size", "Error")
 
         self.mainpanel.MemorizePanelSizes()
 
@@ -2157,16 +2157,16 @@ class DrFrame(wx.Frame):
         drGetBlockInfo.GoToBlockStart(self.txtDocument)
 
     def OnGoToClassEnd(self, event):
-        drGetBlockInfo.GoToBlockEnd(self.txtDocument, 'class')
+        drGetBlockInfo.GoToBlockEnd(self.txtDocument, "class")
 
     def OnGoToClassStart(self, event):
-        drGetBlockInfo.GoToBlockStart(self.txtDocument, 'class')
+        drGetBlockInfo.GoToBlockStart(self.txtDocument, "class")
 
     def OnGoToDefEnd(self, event):
-        drGetBlockInfo.GoToBlockEnd(self.txtDocument, 'def')
+        drGetBlockInfo.GoToBlockEnd(self.txtDocument, "def")
 
     def OnGoToDefStart(self, event):
-        drGetBlockInfo.GoToBlockStart(self.txtDocument, 'def')
+        drGetBlockInfo.GoToBlockStart(self.txtDocument, "def")
 
     def OnIndentRegion(self, event):
         #Submitted Patch:  Franz Steinhausler
@@ -2198,7 +2198,7 @@ class DrFrame(wx.Frame):
         d.Show()
 
     def OnInsertSeparator(self, event):
-        d = drSeparatorDialog(self, 'Insert Separator')
+        d = drSeparatorDialog(self, "Insert Separator")
         answer = d.ShowModal()
         label = d.GetLabel()
         d.Destroy()
@@ -2335,7 +2335,7 @@ class DrFrame(wx.Frame):
 
             for fname in filenames:
                 if not os.path.exists(fname):
-                    if wx.MessageBox('"' + fname + '" does not exist.\Do you want to create it?',
+                    if wx.MessageBox("'" + fname + "' does not exist.\Do you want to create it?",
                         "Warning", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION) == wx.YES:
                         f = open(fname, "w")
                         f.close()
@@ -2506,10 +2506,10 @@ class DrFrame(wx.Frame):
         if self.checkiffileisPython (self.txtDocument.filename):
             largs = ""
             if (len(self.lastprogargs) > 0):
-                largs = ' ' + self.lastprogargs
+                largs = " " + self.lastprogargs
             if self.PLATFORM_IS_WIN:
-                self.runcommand((self.pythexecw + " -u " +  self.prefs.pythonargs + ' "' +
-                                 self.txtDocument.filename.replace('\\', '/') + '"' + largs),
+                self.runcommand((self.pythexecw + " -u " +  self.prefs.pythonargs + " '" +
+                                 self.txtDocument.filename.replace('\\', '/') + "'" + largs),
                                  "Running " + filen, filen)
             else:
                 self.runcommand((self.pythexec + " -u " +  self.prefs.pythonargs + ' "' + self.txtDocument.filename + '"'  + largs), "Running " + filen, filen)                #patch: [ 1366679 ] Goto Line Should Not Display At Top Of Window
@@ -2543,7 +2543,7 @@ class DrFrame(wx.Frame):
                     tosaveLabels.append(self.txtDocumentArray[x].GetFilenameTitle())
                 x += 1
             if not tosaveLabels:
-                self.ShowMessage('No Modified Documents.', 'Save All')
+                self.ShowMessage("No Modified Documents.", "Save All")
                 return
             d = wx.lib.dialogs.MultipleChoiceDialog(self, "Save All Modified Documents?", "Save All", tosaveLabels, size=(300, 300))
             l = len(tosaveArray)
@@ -2654,7 +2654,7 @@ class DrFrame(wx.Frame):
         dlg.Destroy()
 
     def OnSavePrompt(self, event):
-        dlg = drFileDialog.FileDialog(self, 'Save Prompt Text To', 'Text File (*.txt)|*.txt|All files (*)|*', IsASaveDialog=True)
+        dlg = drFileDialog.FileDialog(self, "Save Prompt Text To", "Text File (*.txt)|*.txt|All files (*)|*", IsASaveDialog=True)
         if self.ddirectory:
             try:
                 dlg.SetDirectory(self.ddirectory)
@@ -2732,7 +2732,7 @@ class DrFrame(wx.Frame):
         try:
             self.txtDocument.ToggleFold(self.txtDocument.GetCurrentLine())
         except:
-            self.ShowMessage('Error Folding Line', 'Fold Error')
+            self.ShowMessage("Error Folding Line", "Fold Error")
 
     def OnTogglePrompt(self, event):
         if self.mainpanel.PromptIsVisible:
@@ -2750,7 +2750,7 @@ class DrFrame(wx.Frame):
 
     def OnToggleSourceBrowser(self, event):
         if self.SourceBrowser is None:
-            target, i = self.mainpanel.GetTargetNotebookPage(self.prefs.sourcebrowserpanel, 'Source Browser')
+            target, i = self.mainpanel.GetTargetNotebookPage(self.prefs.sourcebrowserpanel, "Source Browser")
             self.SourceBrowser = drSourceBrowserPanel(target, -1, self.prefs.sourcebrowserpanel, i)
             self.mainpanel.SetPanelSize(self.prefs.sourcebrowserpanel, self.prefs.sourcebrowsersize)
             target.SetPanel(self.SourceBrowser)
@@ -2875,7 +2875,7 @@ class DrFrame(wx.Frame):
             if zoom > -9:
                 self.txtDocument.SetZoom(zoom - 1)
 
-    def OpenFile(self, filename, OpenInNewTab, editrecentfiles = True, encoding='<Default Encoding>'):
+    def OpenFile(self, filename, OpenInNewTab, editrecentfiles = True, encoding="<Default Encoding>"):
         wx.BeginBusyCursor()
         self.PPost(self.EVT_DRPY_FILE_OPENING)
         filename = os.path.abspath(filename).replace('\\', '/')
@@ -2933,7 +2933,7 @@ class DrFrame(wx.Frame):
                 self.txtDocument.SetText(oof)
                 self.txtDocument.SetEncoding(e)
             except:
-                self.ShowMessage('There was an error opening the document %s.' % filename, 'Open Error')
+                self.ShowMessage("There was an error opening the document %s." % filename, "Open Error")
                 wx.EndBusyCursor()
                 self.OnClose(None)
                 return
@@ -2963,7 +2963,7 @@ class DrFrame(wx.Frame):
                     else:
                         i = -1
                     if (indentation != i) and (indentation != 2):
-                        answer = self.Ask((filename + ' is currently '\
+                        answer = self.Ask((filename + " is currently "\
                             + self.TABMESSAGE[indentation+1] +
                             ".\nWould you like to change it to the default?\nThe Default is: " +
                             self.TABMESSAGE[i+1]), "Indentation Not Default")
@@ -3068,7 +3068,7 @@ class DrFrame(wx.Frame):
 
             spaces = "\t".expandtabs(self.prefs.doctabwidth[self.txtDocument.filetype])
 
-            line = ''
+            line = ""
             length = 0
             x = 0
             for l in lines:
@@ -3077,7 +3077,7 @@ class DrFrame(wx.Frame):
                     length = len(l)
                 x += 1
 
-            line = line.replace('\t', spaces) + '000'
+            line = line.replace('\t', spaces) + "000"
 
             scrollwidth = self.txtDocument.TextWidth(wx.stc.STC_STYLE_DEFAULT, line)
 
@@ -3116,7 +3116,7 @@ class DrFrame(wx.Frame):
 
         wx.EndBusyCursor()
 
-    def OpenOrSwitchToFile(self, filename, editRecentFiles=True, encoding='<Default Encoding>', force=False):
+    def OpenOrSwitchToFile(self, filename, editRecentFiles=True, encoding="<Default Encoding>", force=False):
         filename = filename.replace('\\', '/')
         alreadyopen = self.GetAlreadyOpen()
         filename = os.path.abspath(filename)
@@ -3125,7 +3125,7 @@ class DrFrame(wx.Frame):
         else:
             if not os.path.exists(filename):
                 if not force:
-                    self.ShowMessage('"' + filename + '" Does Not Exist.', "File not found")
+                    self.ShowMessage("'" + filename + "' Does Not Exist.", "File not found")
                 else:
                     f = open(filename, 'w')
                     f.write("")
@@ -3289,7 +3289,7 @@ class DrFrame(wx.Frame):
     def RunShortcuts(self, event, stc = None, SplitView = 0):
         return drShortcuts.RunShortcuts(self, event, stc, SplitView)
 
-    def LoadDialogSizeAndPosition(self, dialog, dialogfile, defaultdir=''):
+    def LoadDialogSizeAndPosition(self, dialog, dialogfile, defaultdir=""):
         if self.prefs.rememberdialogsizesandpositions:
             if not defaultdir:
                 defaultdir = self.datdirectory
@@ -3303,12 +3303,12 @@ class DrFrame(wx.Frame):
                     dialog.SetSize((x, y))
                     dialog.Move(wx.Point(px, py))
             except:
-                drScrolledMessageDialog.ShowMessage(dialog, 'Error Loading Dialog Size.  The file: "%s" may be corrupt.'\
-                                                    % sizeposfile, 'Error')
+                drScrolledMessageDialog.ShowMessage(dialog, "Error Loading Dialog Size.  The file: '%s' may be corrupt."\
+                                                    % sizeposfile, "Error")
         dialog.Bind(wx.EVT_CLOSE, dialog.OnCloseW)
 
 
-    def SaveDialogSizeAndPosition(self, dialog, dialogfile, defaultdir=''):
+    def SaveDialogSizeAndPosition(self, dialog, dialogfile, defaultdir=""):
         if self.prefs.rememberdialogsizesandpositions:
             try:
                 if not defaultdir:
@@ -3319,16 +3319,16 @@ class DrFrame(wx.Frame):
                 f.write(str(x) + '\n' + str(y) + '\n' + str(px) + '\n' + str(py))
                 f.close()
             except:
-                drScrolledMessageDialog.ShowMessage(dialog, "Error Saving Dialog Size", 'Error')
+                drScrolledMessageDialog.ShowMessage(dialog, "Error Saving Dialog Size", "Error")
 
-    def SaveFile(self, docPos, IsSaveAs = False, encoding='FromText'):
+    def SaveFile(self, docPos, IsSaveAs = False, encoding="FromText"):
         self.PPost(self.EVT_DRPY_FILE_SAVING)
         #Submitted Write Access Patch.
         #Edited slightly by Dan (one if statement, string format).
         if (not os.access(self.txtDocumentArray[docPos].filename, os.W_OK)) and \
             (os.path.exists(self.txtDocumentArray[docPos].filename)):
               if not self.PLATFORM_IS_GTK: #because try for gtk below
-                  self.ShowMessage('Error: Write Access: "%s"' % (self.txtDocumentArray[docPos].filename), 'Save Error')
+                  self.ShowMessage("Error: Write Access: '%s'" % self.txtDocumentArray[docPos].filename, "Save Error")
                   return False
         try:
             if self.prefs.backupfileonsave and not IsSaveAs:
@@ -3337,7 +3337,7 @@ class DrFrame(wx.Frame):
                 except:
                     self.ShowMessage("Error Backing up to: " + self.txtDocumentArray[docPos].filename + ".bak", "DrPython Error")
 
-            if encoding == 'FromText':
+            if encoding == "FromText":
                 encoding = self.txtDocumentArray[docPos].GetEncoding()
 
             self.RemoveTrailingWhitespace(docPos)
@@ -3460,7 +3460,7 @@ class DrFrame(wx.Frame):
         else:
             title = "DrPython - " + self.txtDocument.filename
         if self.txtDocument.GetModify():
-            title += '[Modified]'
+            title += "[Modified]"
         if self.disableeventhandling:
             self.SetTitle(title)
 
@@ -3565,12 +3565,12 @@ class DrFrame(wx.Frame):
     def SetupToolBar(self):
         return drToolBarFile.SetupToolBar(self)
 
-    def ShowMessage(self, msg, title='DrPython'):
+    def ShowMessage(self, msg, title="DrPython"):
         drScrolledMessageDialog.ShowMessage(self, msg, title)
 
     def ShowSourceBrowser(self):
         if self.SourceBrowser is None:
-            target, i = self.mainpanel.GetTargetNotebookPage(self.prefs.sourcebrowserpanel, 'Source Browser')
+            target, i = self.mainpanel.GetTargetNotebookPage(self.prefs.sourcebrowserpanel, "Source Browser")
             self.SourceBrowser = drSourceBrowserPanel(target, -1, self.prefs.sourcebrowserpanel, i)
             self.mainpanel.SetPanelSize(self.prefs.sourcebrowserpanel, self.prefs.sourcebrowsersize)
             target.SetPanel(self.SourceBrowser)
@@ -3789,9 +3789,9 @@ class DrFrame(wx.Frame):
         docMenu.Destroy()
 
     def ViewURLInBrowser(self, url):
-        if url.find('http:') == -1:
+        if url.find("http:") == -1:
             url = os.path.normpath(url)
-        if self.prefs.documentationbrowser == '<os.startfile>' and self.PLATFORM_IS_WIN:
+        if self.prefs.documentationbrowser == "<os.startfile>" and self.PLATFORM_IS_WIN:
             os.startfile(url)
             return
         wx.Execute((self.prefs.documentationbrowser + ' "' + url + '"'), wx.EXEC_ASYNC)
@@ -3806,36 +3806,36 @@ class DrFrame(wx.Frame):
     #Initialize menus for Advanced mode (more items)
     def CreateMenus(self):
         self.filemenu = drMenu(self)
-        self.filemenu.Append(self.ID_NEW, 'New', False, 0)
-        self.filemenu.Append(self.ID_OPEN, 'Open', True, 0)
-        self.filemenu.Append(self.ID_OPEN_IMPORTED_MODULE, 'Open Imported Module', True)
+        self.filemenu.Append(self.ID_NEW, "New", False, 0)
+        self.filemenu.Append(self.ID_OPEN, "Open", True, 0)
+        self.filemenu.Append(self.ID_OPEN_IMPORTED_MODULE, "Open Imported Module", True)
         self.recentmenu = self.CreateRecentFileMenu()
         self.filemenu.AppendMenu(self.ID_OPEN_RECENT, "Op&en Recent", self.recentmenu)
-        self.filemenu.Append(self.ID_RELOAD, 'Reload File', False, 0)
-        self.filemenu.Append(self.ID_RESTORE_FROM_BACKUP, 'Restore From Backup')
+        self.filemenu.Append(self.ID_RELOAD, "Reload File", False, 0)
+        self.filemenu.Append(self.ID_RESTORE_FROM_BACKUP, "Restore From Backup")
         self.filemenu.AppendSeparator()
-        self.filemenu.Append(self.ID_CLOSE, 'Close', False, 0)
+        self.filemenu.Append(self.ID_CLOSE, "Close", False, 0)
         self.filemenu.AppendSeparator()
-        self.filemenu.Append(self.ID_CLEAR_RECENT, 'Clear Recent File List')
+        self.filemenu.Append(self.ID_CLEAR_RECENT, "Clear Recent File List")
         self.filemenu.AppendSeparator()
-        self.filemenu.Append(self.ID_SAVE, 'Save', False, 0)
-        self.filemenu.Append(self.ID_SAVE_AS, 'Save As', True, 5)
-        self.filemenu.Append(self.ID_SAVE_COPY, 'Save A Copy', True, 2)
-        self.filemenu.Append(self.ID_SAVE_PROMPT, 'Save Prompt Output To File', True)
+        self.filemenu.Append(self.ID_SAVE, "Save", False, 0)
+        self.filemenu.Append(self.ID_SAVE_AS, "Save As", True, 5)
+        self.filemenu.Append(self.ID_SAVE_COPY, "Save A Copy", True, 2)
+        self.filemenu.Append(self.ID_SAVE_PROMPT, "Save Prompt Output To File", True)
         self.filemenu.AppendSeparator()
-        self.filemenu.Append(self.ID_PRINT_SETUP, 'Print Setup', True)
-        self.filemenu.Append(self.ID_PRINT, 'Print File', True, 0)
-        self.filemenu.Append(self.ID_PRINTPROMPT, 'Print Prompt', True)
+        self.filemenu.Append(self.ID_PRINT_SETUP, "Print Setup", True)
+        self.filemenu.Append(self.ID_PRINT, "Print File", True, 0)
+        self.filemenu.Append(self.ID_PRINTPROMPT, "Print Prompt", True)
         self.filemenu.AppendSeparator()
-        self.filemenu.Append(self.ID_EXIT, 'Exit', False, 1)
+        self.filemenu.Append(self.ID_EXIT, "Exit", False, 1)
 
         self.commentmenu = drMenu(self)
-        self.commentmenu.Append(self.ID_COMMENT_REGION, 'Comment')
-        self.commentmenu.Append(self.ID_UNCOMMENT_REGION, 'UnComment')
+        self.commentmenu.Append(self.ID_COMMENT_REGION, "Comment")
+        self.commentmenu.Append(self.ID_UNCOMMENT_REGION, "UnComment")
 
         self.whitespacemenu = drMenu(self)
-        self.whitespacemenu.Append(self.ID_INDENT_REGION, 'Indent', False, 0)
-        self.whitespacemenu.Append(self.ID_DEDENT_REGION, 'Dedent', False, 0)
+        self.whitespacemenu.Append(self.ID_INDENT_REGION, "Indent", False, 0)
+        self.whitespacemenu.Append(self.ID_DEDENT_REGION, "Dedent", False, 0)
         self.whitespacemenu.AppendSeparator()
         self.whitespacemenu.Append(self.ID_CHECK_INDENTATION, "Check Indentation Type...")
         self.whitespacemenu.Append(self.ID_CLEAN_UP_TABS, "Set Indentation To Tabs...")
@@ -3846,47 +3846,47 @@ class DrFrame(wx.Frame):
         self.whitespacemenu.Append(self.ID_MACMODE, "Set Line Endings To Mac Mode (\"\\r\')")
 
         self.casemenu = drMenu(self)
-        self.casemenu.Append(self.ID_UPPERCASE, 'Uppercase', False, 0)
-        self.casemenu.Append(self.ID_LOWERCASE, 'Lowercase', False, 0)
+        self.casemenu.Append(self.ID_UPPERCASE, "Uppercase", False, 0)
+        self.casemenu.Append(self.ID_LOWERCASE, "Lowercase", False, 0)
 
         self.editmenu = drMenu(self)
 
-        self.editmenu.Append(self.ID_UNDO, 'Undo', False, 0)
-        self.editmenu.Append(self.ID_REDO, 'Redo', False, 1)
+        self.editmenu.Append(self.ID_UNDO, "Undo", False, 0)
+        self.editmenu.Append(self.ID_REDO, "Redo", False, 1)
         self.editmenu.AppendSeparator()
 
         #Order changed by drpython
         ##for keyboard macro (Keyboardmacro) recording; #ugly hack franz # removed again
 
-        self.editmenu.Append(self.ID_CUT, 'Cut')
-        self.editmenu.Append(self.ID_COPY, 'Copy')
-        self.editmenu.Append(self.ID_PASTE, 'Paste')
+        self.editmenu.Append(self.ID_CUT, "Cut")
+        self.editmenu.Append(self.ID_COPY, "Copy")
+        self.editmenu.Append(self.ID_PASTE, "Paste")
         ##end patch keyboard macro recording #end ugly hack franz # removed again
 
-        self.editmenu.Append(self.ID_DELETE, 'Delete')
+        self.editmenu.Append(self.ID_DELETE, "Delete")
 
         self.editmenu.AppendSeparator()
-        self.editmenu.Append(self.ID_SELECT_ALL, 'Select All')
+        self.editmenu.Append(self.ID_SELECT_ALL, "Select All")
         self.editmenu.AppendSeparator()
-        self.editmenu.Append(self.ID_INSERT_SEPARATOR, 'Insert Separator', True)
-        self.editmenu.Append(self.ID_INSERT_REGEX, 'Insert Regular Expression', True)
+        self.editmenu.Append(self.ID_INSERT_SEPARATOR, "Insert Separator", True)
+        self.editmenu.Append(self.ID_INSERT_REGEX, "Insert Regular Expression", True)
         self.editmenu.AppendSeparator()
-        self.editmenu.Append(self.ID_FIND_AND_COMPLETE, 'Find And Complete')
+        self.editmenu.Append(self.ID_FIND_AND_COMPLETE, "Find And Complete")
         self.editmenu.AppendSeparator()
         self.editmenu.AppendMenu(self.ID_COMMENT, "&Comments", self.commentmenu)
         self.editmenu.AppendMenu(self.ID_WHITESPACE, "&Whitespace", self.whitespacemenu)
         self.editmenu.AppendMenu(self.ID_CASE, "Case", self.casemenu)
 
         self.searchmenu = drMenu(self)
-        self.searchmenu.Append(self.ID_FIND, 'Find', True, 0)
-        self.searchmenu.Append(self.ID_FIND_NEXT, 'Find Next', False, 5)
-        self.searchmenu.Append(self.ID_FIND_PREVIOUS, 'Find Previous')
-        self.searchmenu.Append(self.ID_REPLACE, 'Replace', True, 0)
+        self.searchmenu.Append(self.ID_FIND, "Find", True, 0)
+        self.searchmenu.Append(self.ID_FIND_NEXT, "Find Next", False, 5)
+        self.searchmenu.Append(self.ID_FIND_PREVIOUS, "Find Previous")
+        self.searchmenu.Append(self.ID_REPLACE, "Replace", True, 0)
 
         self.foldmenu = drMenu(self)
-        self.foldmenu.Append(self.ID_TOGGLE_FOLD, 'Toggle Fold', False, 0)
-        self.foldmenu.Append(self.ID_FOLD_ALL, 'Fold All', False, 0)
-        self.foldmenu.Append(self.ID_EXPAND_ALL, 'Expand All', False, 0)
+        self.foldmenu.Append(self.ID_TOGGLE_FOLD, "Toggle Fold", False, 0)
+        self.foldmenu.Append(self.ID_FOLD_ALL, "Fold All", False, 0)
+        self.foldmenu.Append(self.ID_EXPAND_ALL, "Expand All", False, 0)
 
         self.highlightmenu = drMenu(self)
         self.highlightmenu.AppendRadioItem(self.ID_HIGHLIGHT_PYTHON, "Python")
@@ -3896,24 +3896,24 @@ class DrFrame(wx.Frame):
         self.highlightmenu.Check(self.ID_HIGHLIGHT_PYTHON, True)
 
         self.viewinpanelmenu = drMenu(self)
-        self.viewinpanelmenu.Append(self.ID_VIEW_IN_LEFT_PANEL, 'View In Left Panel')
-        self.viewinpanelmenu.Append(self.ID_VIEW_IN_RIGHT_PANEL, 'View In Right Panel')
-        self.viewinpanelmenu.Append(self.ID_VIEW_IN_TOP_PANEL, 'View In Top Panel')
+        self.viewinpanelmenu.Append(self.ID_VIEW_IN_LEFT_PANEL, "View In Left Panel")
+        self.viewinpanelmenu.Append(self.ID_VIEW_IN_RIGHT_PANEL, "View In Right Panel")
+        self.viewinpanelmenu.Append(self.ID_VIEW_IN_TOP_PANEL, "View In Top Panel")
 
         self.gotomenu = drMenu(self)
-        self.gotomenu.Append(self.ID_GOTO_BLOCK_START, 'Go To Block Start', False, -1, 'Block Start')
-        self.gotomenu.Append(self.ID_GOTO_BLOCK_END, 'Go To Block End', False, -1, 'Block End')
-        self.gotomenu.Append(self.ID_GOTO_CLASS_START, 'Go To Class Start', False, -1, 'Class Start')
-        self.gotomenu.Append(self.ID_GOTO_CLASS_END, 'Go To Class End', False, -1, 'Class End')
-        self.gotomenu.Append(self.ID_GOTO_DEF_START, 'Go To Def Start', False, -1, 'Def Start')
-        self.gotomenu.Append(self.ID_GOTO_DEF_END, 'Go To Def End', False, -1, 'Def End')
+        self.gotomenu.Append(self.ID_GOTO_BLOCK_START, "Go To Block Start", False, -1, "Block Start")
+        self.gotomenu.Append(self.ID_GOTO_BLOCK_END, "Go To Block End", False, -1, "Block End")
+        self.gotomenu.Append(self.ID_GOTO_CLASS_START, "Go To Class Start", False, -1, "Class Start")
+        self.gotomenu.Append(self.ID_GOTO_CLASS_END, "Go To Class End", False, -1, "Class End")
+        self.gotomenu.Append(self.ID_GOTO_DEF_START, "Go To Def Start", False, -1, "Def Start")
+        self.gotomenu.Append(self.ID_GOTO_DEF_END, "Go To Def End", False, -1, "Def End")
 
         self.viewmenu = drMenu(self)
-        self.viewmenu.Append(self.ID_GOTO, 'Go To', True, 0)
+        self.viewmenu.Append(self.ID_GOTO, "Go To", True, 0)
         self.viewmenu.AppendMenu(self.ID_GOTO_MENU, "Go To", self.gotomenu)
         self.viewmenu.AppendSeparator()
-        self.viewmenu.Append(self.ID_ZOOM_IN, 'Zoom In', False, 5)
-        self.viewmenu.Append(self.ID_ZOOM_OUT, 'Zoom Out', False, 5)
+        self.viewmenu.Append(self.ID_ZOOM_IN, "Zoom In", False, 5)
+        self.viewmenu.Append(self.ID_ZOOM_OUT, "Zoom Out", False, 5)
         self.viewmenu.AppendSeparator()
         self.viewmenu.AppendMenu(self.ID_FOLDING, "&Folding", self.foldmenu)
         self.viewmenu.AppendSeparator()
@@ -3921,27 +3921,27 @@ class DrFrame(wx.Frame):
         self.viewmenu.AppendSeparator()
         self.viewmenu.AppendMenu(self.ID_HIGHLIGHT, "&Syntax Highlighting", self.highlightmenu)
         self.viewmenu.AppendSeparator()
-        self.viewmenu.Append(self.ID_TOGGLE_SOURCEBROWSER, 'Toggle Source Browser')
-        self.viewmenu.Append(self.ID_SOURCEBROWSER_GOTO, 'Source Browser Go To', True)
+        self.viewmenu.Append(self.ID_TOGGLE_SOURCEBROWSER, "Toggle Source Browser")
+        self.viewmenu.Append(self.ID_SOURCEBROWSER_GOTO, "Source Browser Go To", True)
         self.viewmenu.AppendSeparator()
         #fix bug someone refered in forum limodou 2004/04/20
-        self.viewmenu.Append(self.ID_TOGGLE_VIEWWHITESPACE, 'Toggle View Whitespace', False, 12)
+        self.viewmenu.Append(self.ID_TOGGLE_VIEWWHITESPACE, "Toggle View Whitespace", False, 12)
         #end limodou
-        self.viewmenu.Append(self.ID_TOGGLE_PROMPT, 'Toggle Prompt')
+        self.viewmenu.Append(self.ID_TOGGLE_PROMPT, "Toggle Prompt")
 
         self.programmenu = drMenu(self)
-        self.programmenu.Append(self.ID_CHECK_SYNTAX, 'Check Syntax')
+        self.programmenu.Append(self.ID_CHECK_SYNTAX, "Check Syntax")
         self.programmenu.AppendSeparator()
-        self.programmenu.Append(self.ID_RUN, 'Run')
-        self.programmenu.Append(self.ID_SET_ARGS, 'Set Arguments', True)
-        self.programmenu.Append(self.ID_PYTHON, 'Python', False, -1, 'Open a Python Interpreter')
-        self.programmenu.Append(self.ID_END, 'End')
-        self.programmenu.Append(self.ID_CLOSE_PROMPT, 'Close Prompt')
+        self.programmenu.Append(self.ID_RUN, "Run")
+        self.programmenu.Append(self.ID_SET_ARGS, "Set Arguments", True)
+        self.programmenu.Append(self.ID_PYTHON, "Python", False, -1, "Open a Python Interpreter")
+        self.programmenu.Append(self.ID_END, "End")
+        self.programmenu.Append(self.ID_CLOSE_PROMPT, "Close Prompt")
         # Feb 17 - adding PyDoc menu items
         self.programmenu.AppendSeparator()
-        self.programmenu.Append(self.ID_PYDOC_CURR, self.getmenulabel('Pydoc Current File'))
-        self.programmenu.Append(self.ID_PYDOC_ALL, self.getmenulabel('Pydoc All Open Files'))
-        self.programmenu.Append(self.ID_VIEW_PYDOC, self.getmenulabel('Browse PyDoc...'))
+        self.programmenu.Append(self.ID_PYDOC_CURR, self.getmenulabel("Pydoc Current File"))
+        self.programmenu.Append(self.ID_PYDOC_ALL, self.getmenulabel("Pydoc All Open Files"))
+        self.programmenu.Append(self.ID_VIEW_PYDOC, self.getmenulabel("Browse PyDoc..."))
         # End Pydoc changes
 
         self.bookmarksmenu = drBookmarksMenu(self)
@@ -3960,13 +3960,13 @@ class DrFrame(wx.Frame):
         self.setupdocumentsmenu()
 
         self.optionsmenu = drMenu(self)
-        self.optionsmenu.Append(self.ID_PREFS, 'Preferences', True, 0)
-        self.optionsmenu.Append(self.ID_SHORTCUTS, 'Customize Shortcuts', True, 0)
-        self.optionsmenu.Append(self.ID_POPUP, 'Customize Pop Up Menu', True)
-        self.optionsmenu.Append(self.ID_CUSTOMIZE_TOOLBAR, 'Customize ToolBar', True)
+        self.optionsmenu.Append(self.ID_PREFS, "Preferences", True, 0)
+        self.optionsmenu.Append(self.ID_SHORTCUTS, "Customize Shortcuts", True, 0)
+        self.optionsmenu.Append(self.ID_POPUP, "Customize Pop Up Menu", True)
+        self.optionsmenu.Append(self.ID_CUSTOMIZE_TOOLBAR, "Customize ToolBar", True)
         self.optionsmenu.AppendSeparator()
-        self.optionsmenu.Append(self.ID_EDIT_BOOKMARKS, 'Edit Bookmarks', True, 0)
-        self.optionsmenu.Append(self.ID_EDIT_SCRIPT_MENU, 'Edit &Script Menu', True)
+        self.optionsmenu.Append(self.ID_EDIT_BOOKMARKS, "Edit Bookmarks", True, 0)
+        self.optionsmenu.Append(self.ID_EDIT_SCRIPT_MENU, "Edit &Script Menu", True)
         self.optionsmenu.AppendSeparator()
         self.optionsmenu.AppendMenu(self.ID_CONFIGURE_PLUGINS, "C&onfigure Plugins", self.pluginsconfiguremenu)
         self.optionsmenu.AppendMenu(self.ID_PLUGIN_PREFS, "Pl&ugin Preferences", self.pluginsprefsmenu)
@@ -3979,16 +3979,16 @@ class DrFrame(wx.Frame):
         self.helpmenu.Append(self.ID_ABOUT, "&About DrPython...")
         self.helpmenu.AppendMenu(self.ID_PLUGIN_ABOUT, "About Plugin", self.pluginsaboutmenu)
         self.helpmenu.AppendSeparator()
-        self.helpmenu.Append(self.ID_HELP, 'Help', True, 0, 'DrPython &Help...')
+        self.helpmenu.Append(self.ID_HELP, "Help", True, 0, "DrPython &Help...")
         self.helpmenu.AppendMenu(self.ID_PLUGIN_HELP, "Plugin Help", self.pluginshelpmenu)
         self.helpmenu.AppendSeparator()
-        self.helpmenu.Append(self.ID_PYTHON_DOCS, 'View Python Docs', True)
-        self.helpmenu.Append(self.ID_WXWIDGETS_DOCS, 'View WxWidgets Docs', True)
-        self.helpmenu.Append(self.ID_REHOWTO_DOCS, 'View Regular Expression Howto', True)
+        self.helpmenu.Append(self.ID_PYTHON_DOCS, "View Python Docs", True)
+        self.helpmenu.Append(self.ID_WXWIDGETS_DOCS, "View WxWidgets Docs", True)
+        self.helpmenu.Append(self.ID_REHOWTO_DOCS, "View Regular Expression Howto", True)
 
         if self.prefs.debugmodus:
             self.helpmenu.AppendSeparator()
-            self.helpmenu.Append(self.ID_INSPECT_TOOL, self.getmenulabel('&Inspect Tool'))
+            self.helpmenu.Append(self.ID_INSPECT_TOOL, self.getmenulabel("&Inspect Tool"))
 
         self.menuBar = wx.MenuBar()
         #ugly hack workaround
@@ -4047,7 +4047,7 @@ class DrFrame(wx.Frame):
         x = 0
         while x < len(self.txtDocumentArray):
             if self.txtDocumentArray[x].GetModify():
-                if self.Ask('Would you like to save "%s"?' % self.txtDocumentArray[x].GetFilename(), "DrPython"):
+                if self.Ask("Would you like to save #%s#?" % self.txtDocumentArray[x].GetFilename(), "DrPython"):
                     self.setDocumentTo(x)
                     self.OnSave(None)
             x += 1
@@ -4055,13 +4055,13 @@ class DrFrame(wx.Frame):
     def promptSaveCurrent(self):
         """ ask the user if they would like to save the current file """
         if self.txtDocument.GetModify():
-            if self.Ask('Would you like to save "%s"?' % self.txtDocument.GetFilename(), "DrPython"):
+            if self.Ask("Would you like to save '%s'?" % self.txtDocument.GetFilename(), "DrPython"):
                 self.OnSave(None)
 
     def promptDir(self, msg):
         """ open a directory browser and return the directory chosen """
         d = wx.DirDialog(self, msg, style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.THICK_FRAME)
-        dir = ''
+        dir = ""
         if d.ShowModal() == wx.ID_OK:
             dir = d.GetPath()
         d.Destroy()
@@ -4166,7 +4166,7 @@ class DrApp(wx.App):
         self.name = "SingleApp-%s" % (wx.GetUserId())
         self.instance = wx.SingleInstanceChecker(self.name)
 
-        if get_option('--s') and self.instance.IsAnotherRunning():
+        if get_option("--s") and self.instance.IsAnotherRunning():
             #at this time, there is no frame
             openfiletmp = os.path.join(os.path.expanduser('~'), "openfile.tmp")
             f = open(openfiletmp, 'w')
@@ -4237,23 +4237,23 @@ def get_option_value(name):
 
     :todo: Also handle options without ``=`` between option and value.
     """
-    name += '='
+    name += "="
     for index, argument in enumerate(sys.argv):
         if argument.startswith(name):
             del sys.argv[index]
             return argument[len(name):]
-    raise KeyError('option %r not found' % name)
+    raise KeyError("option %r not found" % name)
 #}
 
 
 def main():
     useredirecttofile = True
 
-    if get_option('--help'):
+    if get_option("--help"):
         print_help()
         sys.exit(1)
 
-    if get_option('--r'):
+    if get_option("--r"):
         useredirecttofile = False
 
     if useredirecttofile:
@@ -4274,7 +4274,7 @@ def main():
         ShowErrAndRemoveErrFile()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
 
 

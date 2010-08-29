@@ -53,7 +53,7 @@ def GetShortcuts(filename, frame):
         text = f.read()
         f.close()
     except:
-        drScrolledMessageDialog.ShowMessage(frame, 'File error with: "' + filename + '".', "ERROR")
+        drScrolledMessageDialog.ShowMessage(frame, "File error with: '" + filename + "'.", "ERROR")
         return ""
 
     reShortcuts = re.compile(r'^\s*?DrFrame\.AddPluginShortcutFunction\(.*\)', re.MULTILINE)
@@ -159,8 +159,8 @@ class drShortcutPanel(wx.Panel):
                 takenby = self.parent.DrScriptShortcutNamesAlpha[self.parent.ShortcutsArray[alreadytaken].index(newv)]
             else:
                 takenby = self.parent.PluginShortcutNameList[alreadytaken-3][self.parent.ShortcutsArray[alreadytaken].index(newv)]
-            drScrolledMessageDialog.ShowMessage(self, ('The Shortcut "' + newv + \
-            '"\nis already being used by "' + takenby + '".\nDrPython will politely ignore your request.'),\
+            drScrolledMessageDialog.ShowMessage(self, "The Shortcut '" + newv + \
+            "'\nis already being used by '" + takenby + "'.\nDrPython will politely ignore your request.",\
             "Shortcut Already Taken")
             return
         self.parent.ShortcutsArray[self.listIndex][self.shortcutIndex] = newv
@@ -330,7 +330,7 @@ class drShortcutsDialog(wx.Dialog):
         self.Bind(wx.EVT_COMBOBOX, self.OnList, id=self.ID_LIST)
         self.Bind(wx.EVT_LISTBOX, self.OnSelect, id=self.ID_SHORTCUTS)
 
-        self.parent.LoadDialogSizeAndPosition(self, 'shortcutsdialog.sizeandposition.dat')
+        self.parent.LoadDialogSizeAndPosition(self, "shortcutsdialog.sizeandposition.dat")
         if parent.PLATFORM_IS_GTK: #does not get initially the focus (bug tracker #1903778, "Open Imported Module: focus problem", 29.02.2008: from Jon White, thanks.
             self.SetFocus()
 
@@ -433,7 +433,7 @@ class drShortcutsDialog(wx.Dialog):
                 pass
 
     def OnCloseW(self, event):
-        self.parent.SaveDialogSizeAndPosition(self, 'shortcutsdialog.sizeandposition.dat')
+        self.parent.SaveDialogSizeAndPosition(self, "shortcutsdialog.sizeandposition.dat")
         if event is not None:
             event.Skip()
 

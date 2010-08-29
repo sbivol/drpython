@@ -36,7 +36,7 @@ def GetToolBarLabels(filename, frame):
         text = f.read()
         f.close()
     except:
-        drScrolledMessageDialog.ShowMessage(frame, 'File error with: "' + filename + '".', "ERROR")
+        drScrolledMessageDialog.ShowMessage(frame, "File error with: '" + filename + "".", "ERROR")
         return []
 
         # modified 22/10/2006 Jean-Pierre MANDON
@@ -275,10 +275,10 @@ class drToolBarDialog(wx.Dialog):
         self.Bind(wx.EVT_COMBOBOX, self.OnList, id=self.ID_LIST)
         self.Bind(wx.EVT_LISTBOX, self.OnSelect, id=self.ID_PROGRAM)
 
-        self.parent.LoadDialogSizeAndPosition(self, 'toolbardialog.sizeandposition.dat')
+        self.parent.LoadDialogSizeAndPosition(self, "toolbardialog.sizeandposition.dat")
 
     def OnCloseW(self, event):
-        self.parent.SaveDialogSizeAndPosition(self, 'toolbardialog.sizeandposition.dat')
+        self.parent.SaveDialogSizeAndPosition(self, "toolbardialog.sizeandposition.dat")
         if event is not None:
             event.Skip()
 
@@ -298,7 +298,7 @@ class drToolBarDialog(wx.Dialog):
         self.toolbaritems.SetSelection(sel+1)
 
     def OnbtnChange16(self, event):
-        d = wx.SingleChoiceDialog(self.parent, 'Change Icon For 16x16:', "Change Icon", ["Default", "Select File"], wx.CHOICEDLG_STYLE)
+        d = wx.SingleChoiceDialog(self.parent, "Change Icon For 16x16:", "Change Icon", ["Default", "Select File"], wx.CHOICEDLG_STYLE)
         d.SetSize((250, 250))
         answer = d.ShowModal()
         d.Destroy()
@@ -325,7 +325,7 @@ class drToolBarDialog(wx.Dialog):
                 self.customFiles24.append("")
 
     def OnbtnChange24(self, event):
-        d = wx.SingleChoiceDialog(self.parent, 'Change Icon For 24x24:', "Change Icon", ["Default", "Select File"], wx.CHOICEDLG_STYLE)
+        d = wx.SingleChoiceDialog(self.parent, "Change Icon For 24x24:", "Change Icon", ["Default", "Select File"], wx.CHOICEDLG_STYLE)
         d.SetSize((250, 250))
         answer = d.ShowModal()
         d.Destroy()

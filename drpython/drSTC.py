@@ -238,7 +238,7 @@ class DrStyledTextControl(wx.stc.StyledTextCtrl):
         self.SetTargetEnd(self.GetSelectionEnd())
         self.ReplaceTarget(text)
 
-    def SetToSpaces(self, tabwidth=-1, text=''):
+    def SetToSpaces(self, tabwidth=-1, text=""):
         print tabwidth
         if tabwidth < 0:
             tabwidth = self.grandparent.prefs.doctabwidth[self.filetype]
@@ -269,7 +269,7 @@ class DrStyledTextControl(wx.stc.StyledTextCtrl):
         else:
             return newtext
 
-    def SetToTabs(self, tabwidth=-1, text='', skipfirstline=False):
+    def SetToTabs(self, tabwidth=-1, text="", skipfirstline=False):
         if tabwidth < 0:
             tabwidth = self.grandparent.prefs.doctabwidth[self.filetype] - 1
         else:
@@ -299,7 +299,7 @@ class DrStyledTextControl(wx.stc.StyledTextCtrl):
                 if x == 0 and skipfirstline:
                     newline = newline + line[end:]
                 else:
-                    newline = newline.replace(' ', '') + line[end:]
+                    newline = newline.replace(" ", "") + line[end:]
                 new_lines.append(newline)
             else:
                 new_lines.append(line)

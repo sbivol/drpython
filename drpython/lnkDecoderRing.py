@@ -59,7 +59,7 @@ def IsNetwork(text):
 def GetPrintableStrings(text):
     strings = []
 
-    cs = ''
+    cs = ""
 
     for character in text:
         if character in string.printable:
@@ -69,7 +69,7 @@ def GetPrintableStrings(text):
                 if (refile.search(cs) is not None) and (reinvalid.search(cs) is None):
                     if cs[0] != '/':
                         strings.append(cs)
-            cs = ''
+            cs = ""
 
     return strings
 

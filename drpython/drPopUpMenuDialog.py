@@ -33,7 +33,7 @@ def GetPopUpMenuLabels(filename, frame):
         text = f.read()
         f.close()
     except:
-        drScrolledMessageDialog.ShowMessage(frame, 'File error with: "' + filename + '".', "ERROR")
+        drScrolledMessageDialog.ShowMessage(frame, "File error with: '" + filename + "'.", "ERROR")
         return []
 
     rePopUpMenu = re.compile(r'^\s*?DrFrame\.AddPluginPopUpMenuFunction\(.*\)', re.MULTILINE)
@@ -230,10 +230,10 @@ class drPopUpMenuDialog(wx.Dialog):
 
         self.Bind(wx.EVT_COMBOBOX, self.OnList, id=self.ID_LIST)
 
-        self.parent.LoadDialogSizeAndPosition(self, 'popupmenudialog.sizeandposition.dat')
+        self.parent.LoadDialogSizeAndPosition(self, "popupmenudialog.sizeandposition.dat")
 
     def OnCloseW(self, event):
-        self.parent.SaveDialogSizeAndPosition(self, 'popupmenudialog.sizeandposition.dat')
+        self.parent.SaveDialogSizeAndPosition(self, "popupmenudialog.sizeandposition.dat")
         if event is not None:
             event.Skip()
 

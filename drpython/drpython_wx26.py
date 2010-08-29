@@ -24,7 +24,7 @@
 #
 
 # drpython 2.6
-  
+
 #  To Run:
 #
 #   Windows Users:  Make sure ".pyw" files are associated with the pythonw.exe file in your python-directory.
@@ -39,7 +39,7 @@
 import wxversion
 wxversion.select("2.60-msw-ansi")
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import drpython
     app = drpython.DrApp(0)
     app.MainLoop()

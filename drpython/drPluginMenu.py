@@ -88,7 +88,7 @@ class drPluginConfigureMenu(drMenu):
                 f.close()
 
                 try:
-                    code = compile((scripttext + '\n'), plugininstallfile, 'exec')
+                    code = compile((scripttext + '\n'), plugininstallfile, "exec")
                 except:
                     drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling install script."), "Error", wx.DefaultPosition, (550,300))
                     return
@@ -113,14 +113,14 @@ class drPluginConfigureMenu(drMenu):
             try:
                 copyf = True
                 if os.path.exists(pluginrfile):
-                    answer = wx.MessageBox('Overwrite"' + pluginrfile + '"?', "DrPython", wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
+                    answer = wx.MessageBox("Overwrite'" + pluginrfile + "'?", "DrPython", wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
                     if answer == wx.NO:
                         copyf = False
                 if copyf:
                     shutil.copyfile(pluginfile, pluginrfile)
                     #there could be an error check: if idx file does not exist in source, simply create one.
-                    shutil.copyfile(os.path.splitext(pluginfile)[0] + '.idx',
-                                    os.path.splitext(pluginrfile)[0] + '.idx')
+                    shutil.copyfile(os.path.splitext(pluginfile)[0] + ".idx",
+                                    os.path.splitext(pluginrfile)[0] + ".idx")
                 try:
                     f = open(pluginsfile, 'rU')
                     pluginstoload = [x.strip() for x in f]
@@ -263,7 +263,7 @@ class drPluginFunctionMenu(wx.Menu):
     def AddItem(self, plugin):
         try:
             i = self.parent.LoadedPlugins.index(plugin)
-            exec(compile('self.parent.PluginModules[i]' + self.functionstring, plugin, 'exec'))
+            exec(compile("self.parent.PluginModules[i]" + self.functionstring, plugin, "exec"))
             x = len(self.pluginsArray)
             i = self.GetInsertPosition(plugin)
             self.pluginsMenuArray.insert(i, plugin)
@@ -277,7 +277,7 @@ class drPluginAboutMenu(drPluginFunctionMenu):
     def __init__(self, parent):
         self.ID_LOAD_PLUGIN_ABOUT_BASE = 4305
 
-        drPluginFunctionMenu.__init__(self, parent, self.ID_LOAD_PLUGIN_ABOUT_BASE, '.OnAbout', self.OnLoadPluginsAbout)
+        drPluginFunctionMenu.__init__(self, parent, self.ID_LOAD_PLUGIN_ABOUT_BASE, ".OnAbout", self.OnLoadPluginsAbout)
 
     def OnLoadPluginsAbout(self, event):
         idnum = event.GetId()
@@ -293,7 +293,7 @@ class drPluginHelpMenu(drPluginFunctionMenu):
     def __init__(self, parent):
         self.ID_LOAD_PLUGIN_HELP_BASE = 4705
 
-        drPluginFunctionMenu.__init__(self, parent, self.ID_LOAD_PLUGIN_HELP_BASE, '.OnHelp', self.OnLoadPluginsHelp)
+        drPluginFunctionMenu.__init__(self, parent, self.ID_LOAD_PLUGIN_HELP_BASE, ".OnHelp", self.OnLoadPluginsHelp)
 
     def OnLoadPluginsHelp(self, event):
         idnum = event.GetId()
@@ -309,7 +309,7 @@ class drPluginPreferencesMenu(drPluginFunctionMenu):
     def __init__(self, parent):
         self.ID_LOAD_PLUGIN_PREFS_BASE = 4905
 
-        drPluginFunctionMenu.__init__(self, parent, self.ID_LOAD_PLUGIN_PREFS_BASE, '.OnPreferences', self.OnLoadPluginsPreferences)
+        drPluginFunctionMenu.__init__(self, parent, self.ID_LOAD_PLUGIN_PREFS_BASE, ".OnPreferences", self.OnLoadPluginsPreferences)
 
     def OnLoadPluginsPreferences(self, event):
         idnum = event.GetId()

@@ -57,7 +57,7 @@ class DrText(drSTC.DrStyledTextControl):
 
         self.filetype = 0
 
-        self.encoding = '<Default Encoding>'
+        self.encoding = "<Default Encoding>"
 
         self.SetupTabs()
 
@@ -240,24 +240,24 @@ class DrText(drSTC.DrStyledTextControl):
                     #Check to make sure you are just looking at spaces:
                     target = ltext[fiendsat:]
                     for a in target:
-                        if a != ' ':
+                        if a != " ":
                             return
 
                     #Remove the extra spaces
                     self.SetTargetStart(pos - difftwixt)
                     self.SetTargetEnd(pos)
-                    self.ReplaceTarget('')
+                    self.ReplaceTarget("")
                     #/Check Indentation for trailing spaces
             elif result == wx.stc.STC_CMD_DELETEBACK:
                 #if self.indentationtype == -1:
                 if self.indentationtype == -1 and self.grandparent.prefs.docuseintellibackspace[self.filetype]:
                     pos = self.GetCurrentPos() - 1
-                    if chr(self.GetCharAt(pos)) == ' ':
+                    if chr(self.GetCharAt(pos)) == " ":
                         x = 0
                         l = self.grandparent.prefs.doctabwidth[self.filetype]
                         while x < l:
                             c = chr(self.GetCharAt(pos))
-                            if c == ' ':
+                            if c == " ":
                                 self.CmdKeyExecute(wx.stc.STC_CMD_DELETEBACK)
                             else:
                                 x = l
@@ -300,7 +300,7 @@ class DrText(drSTC.DrStyledTextControl):
                     title = "DrPython - " + self.filename
                     pagetext = os.path.basename(self.filename)
                 if self.modified:
-                    title += '[Modified]'
+                    title += "[Modified]"
                 #wx.CallAfter(self.grandparent.SetTitle, title) #workaround one for gtk, 15.03.2008, else segmentation fault
                 self.grandparent.SetTitle(title)
                 self.notebookparent.SetPageText(self.targetPosition, pagetext)
@@ -356,7 +356,7 @@ class DrText(drSTC.DrStyledTextControl):
         if self.lineendingsaremixed:
             eolmodestr = "MIXED: "
         else:
-            eolmodestr = ''
+            eolmodestr = ""
         emode = self.GetEOLMode()
         if emode == wx.stc.STC_EOL_CR:
             eolmodestr += "MAC"

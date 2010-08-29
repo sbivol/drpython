@@ -26,76 +26,76 @@ import re
 import wx.stc
 import wx
 
-wxKeyDictionary = {wx.WXK_F1:'F1',
-wx.WXK_F2:'F2',
-wx.WXK_F3:'F3',
-wx.WXK_F4:'F4',
-wx.WXK_F5:'F5',
-wx.WXK_F6:'F6',
-wx.WXK_F7:'F7',
-wx.WXK_F8:'F8',
-wx.WXK_F9:'F9',
-wx.WXK_F10:'F10',
-wx.WXK_F11:'F11',
-wx.WXK_F12:'F12',
-wx.WXK_MENU:'Menu',
-wx.WXK_PAUSE:'Pause',
-wx.WXK_CAPITAL:'CAPS',
-wx.WXK_PRIOR:'Page Up',
-wx.WXK_NEXT:'Page Down',
-wx.WXK_END:'End',
-wx.WXK_HOME:'Home',
-wx.WXK_LEFT:'Left',
-wx.WXK_UP:'Up',
-wx.WXK_RIGHT:'Right',
-wx.WXK_DOWN:'Down',
-wx.WXK_INSERT:'Insert',
-wx.WXK_PRINT:'Print',
-wx.WXK_BACK:'Backspace',
-wx.WXK_TAB:'Tab',
-wx.WXK_RETURN:'Enter',
-wx.WXK_ESCAPE:'Esc',
-wx.WXK_SPACE:'Space',
-wx.WXK_DELETE:'Delete',
-wx.WXK_ADD:'+',
-wx.WXK_SUBTRACT:'-',
-wx.WXK_SEPARATOR:'_',
-wx.WXK_MULTIPLY:'*',
-wx.WXK_DIVIDE:'/',
-wx.WXK_ADD:'+',
-wx.WXK_NUMPAD_SPACE:'Numpad Space',
-wx.WXK_NUMPAD_TAB:'Numpad Tab',
-wx.WXK_NUMPAD_ENTER:'Enter',
-wx.WXK_NUMPAD_F1:'Numpad F1',
-wx.WXK_NUMPAD_F2:'Numpad F2',
-wx.WXK_NUMPAD_F3:'Numpad F3',
-wx.WXK_NUMPAD_F4:'Numpad F4',
-wx.WXK_NUMPAD_HOME:'Numpad Home',
-wx.WXK_NUMPAD_LEFT:'Numpad Left',
-wx.WXK_NUMPAD_UP:'Numpad Up',
-wx.WXK_NUMPAD_RIGHT:'Numpad Right',
-wx.WXK_NUMPAD_DOWN:'Numpad Down',
-wx.WXK_NUMPAD_PRIOR:'Numpad Page Up',
-wx.WXK_NUMPAD_PAGEUP:'Numpad Page Up',
-wx.WXK_NUMPAD_NEXT:'Numpad Page Down',
-wx.WXK_NUMPAD_PAGEDOWN:'Numpad Page Down',
-wx.WXK_NUMPAD_END:'Numpad End',
-wx.WXK_NUMPAD_BEGIN:'Numpad Begin',
-wx.WXK_NUMPAD_INSERT:'Numpad Insert',
-wx.WXK_NUMPAD_DELETE:'Numpad Delete',
-wx.WXK_NUMPAD_EQUAL:'Numpad =',
-wx.WXK_NUMPAD_MULTIPLY:'Numpad *',
-wx.WXK_NUMPAD_ADD:'Numpad +',
-wx.WXK_NUMPAD_SEPARATOR:'Numpad _',
-wx.WXK_NUMPAD_SUBTRACT:'Numpad -',
-wx.WXK_NUMPAD_DECIMAL:'Numpad .',
-wx.WXK_NUMPAD_DIVIDE:'Numpad /'}
+wxKeyDictionary = {wx.WXK_F1:"F1",
+wx.WXK_F2:"F2",
+wx.WXK_F3:"F3",
+wx.WXK_F4:"F4",
+wx.WXK_F5:"F5",
+wx.WXK_F6:"F6",
+wx.WXK_F7:"F7",
+wx.WXK_F8:"F8",
+wx.WXK_F9:"F9",
+wx.WXK_F10:"F10",
+wx.WXK_F11:"F11",
+wx.WXK_F12:"F12",
+wx.WXK_MENU:"Menu",
+wx.WXK_PAUSE:"Pause",
+wx.WXK_CAPITAL:"CAPS",
+wx.WXK_PRIOR:"Page Up",
+wx.WXK_NEXT:"Page Down",
+wx.WXK_END:"End",
+wx.WXK_HOME:"Home",
+wx.WXK_LEFT:"Left",
+wx.WXK_UP:"Up",
+wx.WXK_RIGHT:"Right",
+wx.WXK_DOWN:"Down",
+wx.WXK_INSERT:"Insert",
+wx.WXK_PRINT:"Print",
+wx.WXK_BACK:"Backspace",
+wx.WXK_TAB:"Tab",
+wx.WXK_RETURN:"Enter",
+wx.WXK_ESCAPE:"Esc",
+wx.WXK_SPACE:"Space",
+wx.WXK_DELETE:"Delete",
+wx.WXK_ADD:"+",
+wx.WXK_SUBTRACT:"-",
+wx.WXK_SEPARATOR:"_",
+wx.WXK_MULTIPLY:"*",
+wx.WXK_DIVIDE:"/",
+wx.WXK_ADD:"+",
+wx.WXK_NUMPAD_SPACE:"Numpad Space",
+wx.WXK_NUMPAD_TAB:"Numpad Tab",
+wx.WXK_NUMPAD_ENTER:"Enter",
+wx.WXK_NUMPAD_F1:"Numpad F1",
+wx.WXK_NUMPAD_F2:"Numpad F2",
+wx.WXK_NUMPAD_F3:"Numpad F3",
+wx.WXK_NUMPAD_F4:"Numpad F4",
+wx.WXK_NUMPAD_HOME:"Numpad Home",
+wx.WXK_NUMPAD_LEFT:"Numpad Left",
+wx.WXK_NUMPAD_UP:"Numpad Up",
+wx.WXK_NUMPAD_RIGHT:"Numpad Right",
+wx.WXK_NUMPAD_DOWN:"Numpad Down",
+wx.WXK_NUMPAD_PRIOR:"Numpad Page Up",
+wx.WXK_NUMPAD_PAGEUP:"Numpad Page Up",
+wx.WXK_NUMPAD_NEXT:"Numpad Page Down",
+wx.WXK_NUMPAD_PAGEDOWN:"Numpad Page Down",
+wx.WXK_NUMPAD_END:"Numpad End",
+wx.WXK_NUMPAD_BEGIN:"Numpad Begin",
+wx.WXK_NUMPAD_INSERT:"Numpad Insert",
+wx.WXK_NUMPAD_DELETE:"Numpad Delete",
+wx.WXK_NUMPAD_EQUAL:"Numpad =",
+wx.WXK_NUMPAD_MULTIPLY:"Numpad *",
+wx.WXK_NUMPAD_ADD:"Numpad +",
+wx.WXK_NUMPAD_SEPARATOR:"Numpad _",
+wx.WXK_NUMPAD_SUBTRACT:"Numpad -",
+wx.WXK_NUMPAD_DECIMAL:"Numpad .",
+wx.WXK_NUMPAD_DIVIDE:"Numpad /"}
 
-recontrol = re.compile('Control')
-reshift = re.compile('Shift')
-realt = re.compile('Alt')
-remeta = re.compile('Meta')
-rekeycode = re.compile('\d+')
+recontrol = re.compile("Control")
+reshift = re.compile("Shift")
+realt = re.compile("Alt")
+remeta = re.compile("Meta")
+rekeycode = re.compile("\d+")
 
 def MatchControl(shortcut):
     return recontrol.search(shortcut) is not None
@@ -128,7 +128,7 @@ def GetKeycodeStringFromShortcut(shortcut):
     kstr = rekeycode.search(shortcut)
     if kstr is not None:
         return kstr.group()
-    return ''
+    return ""
 
 def GetKeycodeFromShortcut(shortcut):
     kstr = rekeycode.search(shortcut)
@@ -141,21 +141,21 @@ def GetKeycodeFromShortcut(shortcut):
     return 0
 
 def GetShortcutLabel(shortcut):
-    label = ''
+    label = ""
 
     if MatchControl(shortcut):
-        label += 'Ctrl+'
+        label += "Ctrl+"
     if MatchShift(shortcut):
-        label += 'Shift+'
+        label += "Shift+"
     if MatchAlt(shortcut):
-        label += 'Alt+'
+        label += "Alt+"
     if MatchMeta(shortcut):
-        label += 'Meta+'
+        label += "Meta+"
 
     try:
         kc = GetKeycodeFromShortcut(shortcut)
     except:
-        return ''
+        return ""
 
     if wxKeyDictionary.has_key(kc):
         label += wxKeyDictionary[kc]
@@ -165,7 +165,7 @@ def GetShortcutLabel(shortcut):
         label += chr(kc)
         return label
 
-    return ''
+    return ""
 
 
 def GetDefaultSTCShortcut(stcindex):
@@ -346,22 +346,22 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
         #File
         if(ShortcutNames[x] == "New"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('N'))
+                Shortcuts[x] = "Control" + str(ord('N'))
             shortcutsActionArray.append(frame.OnNew)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Open"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('O'))
+                Shortcuts[x] = "Control" + str(ord('O'))
             shortcutsActionArray.append(frame.OnOpen)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Open Imported Module"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('M'))
+                Shortcuts[x] = "Control" + str(ord('M'))
             shortcutsActionArray.append(frame.OnOpenImportedModule)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Save"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('S'))
+                Shortcuts[x] = "Control" + str(ord('S'))
             shortcutsActionArray.append(frame.OnSave)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Save As"):
@@ -381,7 +381,7 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Close"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('W'))
+                Shortcuts[x] = "Control" + str(ord('W'))
             shortcutsActionArray.append(frame.OnClose)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Close All Documents"):
@@ -395,19 +395,19 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Print File"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('P'))
+                Shortcuts[x] = "Control" + str(ord('P'))
             shortcutsActionArray.append(frame.OnPrint)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Print Prompt"):
             if useDefault:
-                Shortcuts[x] = 'ControlShift' + str(ord('P'))
+                Shortcuts[x] = "ControlShift" + str(ord('P'))
             shortcutsActionArray.append(frame.OnPrintPrompt)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Exit"):
             #applied patch from Cedric Delfosse (cdelfosse) of bug tracker : [ 1214909 ], on 11.04.2007:
             #ctrl_q_to_exit_as_default_shortcut.patch
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('Q'))
+                Shortcuts[x] = "Control" + str(ord('Q'))
             shortcutsActionArray.append(frame.OnExit)
             shortcutsArgumentsArray.append("frame, event")
 
@@ -432,7 +432,7 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
         #Edit
         elif(ShortcutNames[x] == "Find"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('F'))
+                Shortcuts[x] = "Control" + str(ord('F'))
             shortcutsActionArray.append(frame.OnMenuFind)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Find Next"):
@@ -442,12 +442,12 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Find Previous"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(wx.WXK_F3)
+                Shortcuts[x] = "Control" + str(wx.WXK_F3)
             shortcutsActionArray.append(frame.OnMenuFindPrevious)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Replace"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('R'))
+                Shortcuts[x] = "Control" + str(ord('R'))
             shortcutsActionArray.append(frame.OnMenuReplace)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Find In Files"):
@@ -464,44 +464,44 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Comment"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('['))
+                Shortcuts[x] = "Control" + str(ord('['))
             shortcutsActionArray.append(frame.OnCommentRegion)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "UnComment"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord(']'))
+                Shortcuts[x] = "Control" + str(ord(']'))
             shortcutsActionArray.append(frame.OnUnCommentRegion)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Indent"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('I'))
+                Shortcuts[x] = "Control" + str(ord('I'))
             shortcutsActionArray.append(frame.OnIndentRegion)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Dedent"):
             if useDefault:
-                Shortcuts[x] = 'ControlShift' + str(ord('I'))
+                Shortcuts[x] = "ControlShift" + str(ord('I'))
             shortcutsActionArray.append(frame.OnDedentRegion)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Find And Complete"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(wx.WXK_RETURN)
+                Shortcuts[x] = "Control" + str(wx.WXK_RETURN)
             shortcutsActionArray.append(frame.OnFindAndComplete)
             shortcutsArgumentsArray.append("frame, event")
 
         #View
         elif(ShortcutNames[x] == "Go To"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('G'))
+                Shortcuts[x] = "Control" + str(ord('G'))
             shortcutsActionArray.append(frame.OnGoTo)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Go To Block Start"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('B'))
+                Shortcuts[x] = "Control" + str(ord('B'))
             shortcutsActionArray.append(frame.OnGoToBlockStart)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Go To Block End"):
             if useDefault:
-                Shortcuts[x] = 'ControlShift' + str(ord('B'))
+                Shortcuts[x] = "ControlShift" + str(ord('B'))
             shortcutsActionArray.append(frame.OnGoToBlockEnd)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Go To Class Start"):
@@ -527,7 +527,7 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Source Browser Go To"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(wx.WXK_F8)
+                Shortcuts[x] = "Control" + str(wx.WXK_F8)
             shortcutsActionArray.append(frame.OnSourceBrowserGoTo)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Toggle Source Browser"):
@@ -537,7 +537,7 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Toggle View Whitespace"):
             if useDefault:
-                Shortcuts[x] = 'ControlShift' + str(ord('W'))
+                Shortcuts[x] = "ControlShift" + str(ord('W'))
             shortcutsActionArray.append(frame.OnToggleViewWhiteSpace)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Toggle Prompt"):
@@ -562,7 +562,7 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Run"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(ord('E'))
+                Shortcuts[x] = "Control" + str(ord('E'))
             shortcutsActionArray.append(frame.OnRun)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Set Arguments"):
@@ -575,7 +575,7 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "End"):
             if useDefault:
-                Shortcuts[x] = 'ControlShift' + str(ord('E'))
+                Shortcuts[x] = "ControlShift" + str(ord('E'))
             shortcutsActionArray.append(frame.OnEnd)
             shortcutsArgumentsArray.append("frame, event")
         elif(ShortcutNames[x] == "Close Prompt"):
@@ -620,13 +620,13 @@ def SetShortcuts(frame, Shortcuts, ShortcutNames, useDefault=0):
         #General
         elif(ShortcutNames[x] == "Toggle Maximize"):
             if useDefault:
-                Shortcuts[x] = 'Control' + str(wx.WXK_F5)
+                Shortcuts[x] = "Control" + str(wx.WXK_F5)
             shortcutsActionArray.append(frame.Maximize)
             shortcutsArgumentsArray.append("maximize")
 
         elif(ShortcutNames[x] == "Inspect Tool"):
             if useDefault:
-                Shortcuts[x] = 'Alt' + str(ord('T'))
+                Shortcuts[x] = "Alt" + str(ord('T'))
             shortcutsActionArray.append(frame.OnOpenWidgetInspector)
             shortcutsArgumentsArray.append("frame, event")
 

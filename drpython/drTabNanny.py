@@ -38,11 +38,11 @@ def errprint(*args):
     printstr(args)
 
 def printstr(*args):
-    result = ''
-    sep = ''
+    result = ""
+    sep = ""
     for arg in args:
         result += sep + str(arg)
-        sep = ' '
+        sep = " "
     return result + '\n'
 
 def Check(file):
@@ -55,7 +55,7 @@ def Check(file):
     written to standard output using the print statement.
     """
 
-    result = ''
+    result = ""
 
     if os.path.isdir(file) and not os.path.islink(file):
         if verbose:
@@ -91,7 +91,7 @@ def Check(file):
             result += printstr("offending line:", `line`)
             result += printstr(nag.get_msg())
         else:
-            if ' ' in file: file = '"' + file + '"'
+            if " " in file: file = '"' + file + '"'
             if filename_only: result += printstr(file)
             else: result += printstr(file, badline, `line`)
         return result

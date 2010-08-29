@@ -63,7 +63,7 @@ def AddDrScriptsToZipFile(prefdir, zip):
     if os.path.exists(scriptfile):
         newlines = []
 
-        dirstrings = ['drscripts']
+        dirstrings = ["drscripts"]
         lastCount = 0
         #Read from the file
         f = open(scriptfile, 'rb')
@@ -91,7 +91,7 @@ def AddDrScriptsToZipFile(prefdir, zip):
                     zippath = string.join(dirstrings, '/')
                     zipname = os.path.join(zippath, line_filename)
                     zip.write(line_path, zipname)
-                    newlines.append(indentationstring + '<path>' + zipname + '</path><title>' + line_title + '</title>')
+                    newlines.append(indentationstring + "<path>" + zipname + "</path><title>" + line_title + "</title>")
 
             lastCount = c
             line = f.readline()
@@ -107,13 +107,13 @@ def AddDrScriptsToZipFile(prefdir, zip):
         f.write(newtext)
         f.close()
 
-        zip.write(tdrscript, 'drscript.dat')
+        zip.write(tdrscript, "drscript.dat")
 
         #Remove the temporary file:
         os.remove(tdrscript)
 
         #Add Shortcuts
-        zip.write(os.path.join(prefdir, "drscript.shortcuts.dat"), 'drscript.shortcuts.dat')
+        zip.write(os.path.join(prefdir, "drscript.shortcuts.dat"), "drscript.shortcuts.dat")
 
 
 def CreateDirectories(targetdir, zippedfilename):
@@ -127,7 +127,7 @@ def CreateDirectories(targetdir, zippedfilename):
         zippedfilename = zippedfilename[d+1:]
         d = zippedfilename.find('/')
 
-def ExportDirectoryTo(targetdirectory, filename, ziproot = ''):
+def ExportDirectoryTo(targetdirectory, filename, ziproot = ""):
     zf = zipfile.ZipFile(filename, 'w')
 
     AddDirectoryToZipFile(targetdirectory, ziproot, zf)
@@ -147,37 +147,37 @@ def ExportPreferencesTo(pluginsdirectory, prefdir, shortcutsdir, datdirectory, f
 
     #Add Plugins
     if plugins:
-        AddDirectoryToZipFile(pluginsdirectory, '', zf)
+        AddDirectoryToZipFile(pluginsdirectory, "", zf)
 
     if drscripts:
         AddDrScriptsToZipFile(prefdir, zf)
 
     #Add Preferences
-    zf.write(os.path.join(prefdir, "preferences.dat"), 'preferences.dat')
+    zf.write(os.path.join(prefdir, "preferences.dat"), "preferences.dat")
 
     #Add Shortcuts
     if shortcuts:
-        zf.write(os.path.join(shortcutsdir, "shortcuts.dat"), 'shortcuts.dat')
-        zf.write(os.path.join(shortcutsdir, "stcshortcuts.dat"), 'stcshortcuts.dat')
+        zf.write(os.path.join(shortcutsdir, "shortcuts.dat"), "shortcuts.dat")
+        zf.write(os.path.join(shortcutsdir, "stcshortcuts.dat"), "stcshortcuts.dat")
 
     #Add Pop Up Menu
     if popupmenu:
-        zf.write(os.path.join(datdirectory, "popupmenu.dat"), 'popupmenu.dat')
+        zf.write(os.path.join(datdirectory, "popupmenu.dat"), "popupmenu.dat")
 
     #Add ToolBar
     if toolbar:
-        zf.write(os.path.join(datdirectory, "toolbar.dat"), 'toolbar.dat')
+        zf.write(os.path.join(datdirectory, "toolbar.dat"), "toolbar.dat")
 
     zf.close()
 
 
 
 def ImportDrScriptsFrom(prefdir, filename):
-    UnPackIf(prefdir, filename, 'drscript')
+    UnPackIf(prefdir, filename, "drscript")
     SetupImportedDrScripts(prefdir)
 
 def ImportPluginsFrom(prefdir, filename):
-    UnPackIf(prefdir, filename, 'plugins')
+    UnPackIf(prefdir, filename, "plugins")
 
 def ImportPreferencesFrom(prefdir, filename):
     UnPack(prefdir, filename)
@@ -211,7 +211,7 @@ def SetupImportedDrScripts(prefdir):
                 new_path = os.path.join(prefdir, line_path)
 
                 if os.path.exists(new_path):
-                    newlines.append(identationstring + '<path>' + new_path + '</path><title>' + line_title + '</title>\n')
+                    newlines.append(identationstring + "<path>" + new_path + "</path><title>" + line_title + "</title>\n")
             else:
                 newlines.append(identationstring + line)
 
@@ -219,7 +219,7 @@ def SetupImportedDrScripts(prefdir):
         f.writelines(newlines)
         f.close()
 
-def UnPack(targetdirectory, filename, label=''):
+def UnPack(targetdirectory, filename, label=""):
     zf = zipfile.ZipFile(filename, 'r')
 
     dir = targetdirectory + label
@@ -242,7 +242,7 @@ def UnPack(targetdirectory, filename, label=''):
 
     zf.close()
 
-def UnPackIf(targetdirectory, filename, prefix, label=''):
+def UnPackIf(targetdirectory, filename, prefix, label=""):
     zf = zipfile.ZipFile(filename, 'r')
 
     dir = targetdirectory + label
@@ -266,7 +266,7 @@ def UnPackIf(targetdirectory, filename, prefix, label=''):
 
     zf.close()
 
-def UnPackJustPreferences(targetdirectory, filename, label=''):
+def UnPackJustPreferences(targetdirectory, filename, label=""):
     zf = zipfile.ZipFile(filename, 'r')
 
     dir = targetdirectory + label
@@ -278,7 +278,7 @@ def UnPackJustPreferences(targetdirectory, filename, label=''):
 
     zippedfiles = []
 
-    targets = ['preferences.dat', 'popupmenu.dat', 'shortcuts.dat', 'stcshortcuts.dat', 'toolbar.dat']
+    targets = ["preferences.dat", "popupmenu.dat", "shortcuts.dat", "stcshortcuts.dat", "toolbar.dat"]
 
     for rz in rawzippedfiles:
         if rz in targets:

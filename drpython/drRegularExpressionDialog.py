@@ -103,7 +103,7 @@ class drRegularExpressionDialog(wx.Frame):
         self.defaultdirectory = self.drpyframe.prefs.defaultdirectory
         self.enablefeedback = self.drpyframe.prefs.enablefeedback
         self.filedialogparent = self.drpyframe
-        self.regdatdirectory = os.path.join(self.drpyframe.datdirectory, 'regex')
+        self.regdatdirectory = os.path.join(self.drpyframe.datdirectory, "regex")
         if not os.path.exists(self.regdatdirectory):
             os.mkdir(self.regdatdirectory)
 
@@ -374,8 +374,8 @@ class drRegularExpressionDialog(wx.Frame):
                 drScrolledMessageDialog.ShowMessage(self, ("Error Setting Default Directory To: " + self.regdatdirectory), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
             refile = dlg.GetPath().replace('\\', '/')
-            if refile.lower()[-4:] != '.txt':
-                refile += '.dma'
+            if refile.lower()[-4:] != ".txt":
+                refile += ".txt"
             try:
                 f = open(refile, 'w')
                 f.write(self.txtRE.GetValue())

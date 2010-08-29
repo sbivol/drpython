@@ -90,7 +90,7 @@ def GetDefaultProgramShortcuts(ShortcutList):
     l = len(ShortcutList)
     x = 0
     while x < l:
-        shortcutArray.append('')
+        shortcutArray.append("")
         x = x + 1
 
     return shortcutArray
@@ -134,7 +134,7 @@ def ReadSTCShortcuts(filename):
 
         x = x + 1
 
-    return shortcutArray, shortcutNames, ''
+    return shortcutArray, shortcutNames, ""
 
 
 def ReadShortcuts(filename, getIgnoreString = 1):

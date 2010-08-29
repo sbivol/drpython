@@ -39,14 +39,14 @@ class DrPrinter(wx.html.HtmlEasyPrinting):
 
         #Line numbers:
         if linenumbers:
-            text = "1<a href=\"#\">00000</a>" + text.replace(' ', " &nbsp;")
+            text = "1<a href=\"#\">00000</a>" + text.replace(" ", " &nbsp;")
             x = 0
             l = len(text)
             line = 2
             n = ""
             while x < l:
                 if text[x] == '\n':
-                    n = n + "\n" + str(line)
+                    n = n + '\n' + str(line)
                     if line < 10:
                         n = n + "<a href=\"#\">00000</a>"
                     elif line < 100:
@@ -93,7 +93,7 @@ class DrPrinter(wx.html.HtmlEasyPrinting):
 
         if dlg.ShowModal() == wx.ID_OK:
             data = dlg.GetPrintDialogData()
-            #self.log.WriteText('GetAllPages: %d\n' % data.GetAllPages())
+            #self.log.WriteText("GetAllPages: %d\n" % data.GetAllPages())
 
         dlg.Destroy()
 

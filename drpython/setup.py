@@ -52,11 +52,11 @@ from drpython import DRPY_VER
 MY_VER=DRPY_VER
 
 # package name, do not change
-MY_NAME = 'drpython'
+MY_NAME = "drpython"
 
-AUTHOR = 'Daniel Pozmanter'
-AUTHOR_EMAIL = 'drpython@bluebottle.com'
-URL = 'http://drpython.sourceforge.net'
+AUTHOR = "Daniel Pozmanter"
+AUTHOR_EMAIL = "drpython@bluebottle.com"
+URL = "http://drpython.sourceforge.net"
 
 # Trove classification (get list with python setup.py register --list-classifiers)
 classifiers = """
@@ -84,16 +84,16 @@ Topic :: Text Editors :: Integrated Development Environments (IDE)
 
 # take name and description from setup.py docstring
 description = __doc__.split('\n\n', 1)
-name=description[0].split(' ', 1)[0]
+name=description[0].split(" ", 1)[0]
 
 # please add every package data file to be installed to the list
 DATA = [
-    'documentation/*',
-    'examples/DrScript/*',
-    'bitmaps/*.ico', 'bitmaps/*.png',
-    'bitmaps/16/*.png', 'bitmaps/24/*.png',
+    "documentation/*",
+    "examples/DrScript/*",
+    "bitmaps/*.ico", "bitmaps/*.png",
+    "bitmaps/16/*.png", "bitmaps/24/*.png",
     # adding runner scripts, TODO: drpython startup should be probably redone
-    'drpython.pyw', 'drpython.lin'
+    "drpython.pyw", "drpython.lin"
 ]
 
 from distutils.core import setup
@@ -108,9 +108,9 @@ setup(name=name,
     author_email=AUTHOR_EMAIL,
     url=URL,
     platforms = "any",
-    license = 'GPL',
+    license = "GPL",
     packages=[ MY_NAME ],
     package_dir={ MY_NAME : '.' },
     package_data={ MY_NAME : DATA },
-    scripts=['postinst.py'],
+    scripts=["postinst.py"],
 )

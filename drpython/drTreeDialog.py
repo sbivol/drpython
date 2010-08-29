@@ -213,7 +213,7 @@ class drTree(wx.TreeCtrl):
     def SetModified(self, mod=True):
         self.modified = mod
         if self.modified:
-            self.parent.SetTitle(self.parent.title + ' [Modified]')
+            self.parent.SetTitle(self.parent.title + " [Modified]")
         else:
             self.parent.SetTitle(self.parent.title)
 
@@ -292,7 +292,7 @@ class drTreeDialog(wx.Dialog):
                 self.BuildTreeFromString(self, self.datatree.GetRootItem(), f.read())
                 f.close()
             except:
-                drScrolledMessageDialog.ShowMessage(self.parent, ('File Error.\n"'+self.targetfile+'"\n'), "Error")
+                drScrolledMessageDialog.ShowMessage(self.parent, "File Error.\n'" + self.targetfile + "'\n", "Error")
 
     def OnbtnAddFolder(self, event):
         sel = self.datatree.GetSelection()
@@ -302,7 +302,7 @@ class drTreeDialog(wx.Dialog):
             else:
                 return
         if self.datatree.GetItemText(sel)[0] == '>':
-            d = wx.TextEntryDialog(self, 'Enter Tree Folder:', 'Add Folder', '')
+            d = wx.TextEntryDialog(self, "Enter Tree Folder:", "Add Folder", "")
             if d.ShowModal() == wx.ID_OK:
                 v = d.GetValue()
                 item = self.datatree.AppendItem(self.datatree.GetSelection(), ">" + v)
@@ -315,7 +315,7 @@ class drTreeDialog(wx.Dialog):
 
     def OnbtnClose(self, event):
         if self.datatree.GetModified():
-            answer = wx.MessageBox('Save Changes?', self.title, wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
+            answer = wx.MessageBox("Save Changes?", self.title, wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
             if answer == wx.YES:
                 self.OnbtnSave(event)
             elif answer == wx.CANCEL:

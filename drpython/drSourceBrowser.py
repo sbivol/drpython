@@ -145,7 +145,7 @@ class drTree(wx.TreeCtrl):
             else:
                 self.grandparent.txtDocument.SetFocus()
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Error Activating Item', 'Source Browser Error')
+            drScrolledMessageDialog.ShowMessage(self.parent, "Error Activating Item", "Source Browser Error")
 
 class drSourceBrowserPanel(wx.Panel):
     def __init__(self, parent, id, Position, Index):
@@ -155,7 +155,7 @@ class drSourceBrowserPanel(wx.Panel):
 
         self.mixed = 0
 
-        self.renext = re.compile(r'^[ \t]*[^#^\s]', re.M)
+        self.renext = re.compile(r"^[ \t]*[^#^\s]", re.M)
 
         self.reinspect = re.compile(r'(^[ \t]*?class\s.*[(:])|(^[ \t]*?def\s.*[(:])|(^[ \t]*?import\s.*$)|(^[ \t]*?from\s.*$)|(^\s*#---.+)', re.MULTILINE)
 
@@ -189,7 +189,7 @@ class drSourceBrowserPanel(wx.Panel):
 
         if not self.Browse():
             self.mixed = 1
-            msg = 'This document is mixed.  It uses tabs and spaces for indentation.\nDrPython may not be able to correctly display the class browser.  Please use "Edit:Whitespace:Clean Up Indentation" to fix this.'
+            msg = "This document is mixed.  It uses tabs and spaces for indentation.\nDrPython may not be able to correctly display the class browser.  Please use 'Edit:Whitespace:Clean Up Indentation' to fix this."
             drScrolledMessageDialog.ShowMessage(self, msg, "Check Indentation Results")
 
         self.SetAutoLayout(True)
@@ -249,7 +249,7 @@ class drSourceBrowserPanel(wx.Panel):
             compchar = '\t'
             dec = 1
         else:
-            compchar = ' '
+            compchar = " "
             dec = self.parent.prefs.doctabwidth[0]
 
         #Handle Triple Quoted Strings:
@@ -279,7 +279,7 @@ class drSourceBrowserPanel(wx.Panel):
                         cR = cR - 1
                         cI = cI - 1
 
-                i = matchedtext[4:].find('---')
+                i = matchedtext[4:].find("---")
                 if i > -1:
                     a = matchedtext[4:i+4]
                 else:
@@ -303,7 +303,7 @@ class drSourceBrowserPanel(wx.Panel):
                         self.classtree.SetItemTextColour(currentitem, convertColorPropertyToColorArray(colours[0]))
                         self.classtree.SetItemBackgroundColour(currentitem, convertColorPropertyToColorArray(colours[1]))
                     except Exception, e:
-                        print 'Error Setting Label Colour:', e
+                        print "Error Setting Label Colour:", e
                 self.classtree.SetItemImage(currentitem, 3, wx.TreeItemIcon_Normal)
                 self.classtree.SetItemImage(currentitem, 3, wx.TreeItemIcon_Expanded)
             else:
@@ -331,7 +331,7 @@ class drSourceBrowserPanel(wx.Panel):
                         self.classtree.SetItemTextColour(Roots[currentRoot], fg)
                         self.classtree.SetItemBackgroundColour(Roots[currentRoot], bg)
                     except Exception, e:
-                        print 'Error Setting Class Colour:', e
+                        print "Error Setting Class Colour:", e
                     self.classtree.SetItemImage(Roots[currentRoot], 0, wx.TreeItemIcon_Normal)
                     self.classtree.SetItemImage(Roots[currentRoot], 0, wx.TreeItemIcon_Expanded)
                 elif matchedtext[0] == 'd':
@@ -340,7 +340,7 @@ class drSourceBrowserPanel(wx.Panel):
                         self.classtree.SetItemTextColour(Roots[currentRoot], fg)
                         self.classtree.SetItemBackgroundColour(Roots[currentRoot], bg)
                     except Exception, e:
-                        print 'Error Setting Def Colour:', e
+                        print "Error Setting Def Colour:", e
                     self.classtree.SetItemImage(Roots[currentRoot], 1, wx.TreeItemIcon_Normal)
                     self.classtree.SetItemImage(Roots[currentRoot], 1, wx.TreeItemIcon_Expanded)
                 else:
@@ -407,7 +407,7 @@ class drSourceBrowserPanel(wx.Panel):
         self.mixed = 0
         if not self.Browse():
             self.mixed = 1
-            msg = 'This document is mixed.  It uses tabs and spaces for indentation.\nDrPython may not be able to correctly display the class browser.  Please use "Edit:Whitespace:Clean Up Indentation" to fix this.'
+            msg = "This document is mixed.  It uses tabs and spaces for indentation.\nDrPython may not be able to correctly display the class browser.  Please use 'Edit:Whitespace:Clean Up Indentation' to fix this."
             drScrolledMessageDialog.ShowMessage(self, msg, "Check Indentation Results")
         if event is not None:
             event.Skip()

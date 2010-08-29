@@ -79,8 +79,8 @@ def BuildTreeFromString(dialog, branch, thestring):
 
 class drScriptDialog(drTreeDialog):
     def __init__(self, parent):
-        drTreeDialog.__init__(self, parent, 'Edit DrScript Menu', 'DrScript Menu', parent.preferencesdirectory + "/drscript.dat", parent.prefs.drscriptstyle, \
-        'drscriptdialog.sizeandposition.dat', parent.bitmapdirectory + '/16/drscript.png', BuildTreeFromString, self.WriteBranch)
+        drTreeDialog.__init__(self, parent, "Edit DrScript Menu", "DrScript Menu", parent.preferencesdirectory + "/drscript.dat", parent.prefs.drscriptstyle, \
+        "drscriptdialog.sizeandposition.dat", os.path.join(parent.bitmapdirectory, "16/drscript.png"), BuildTreeFromString, self.WriteBranch)
 
         self.SetupSizer()
         if parent.PLATFORM_IS_GTK: #does not get initially the focus (bug tracker #1903778, "Open Imported Module: focus problem", 29.02.2008: from Jon White, thanks.
@@ -153,7 +153,7 @@ class drScriptDialog(drTreeDialog):
             else:
                 return
         if self.datatree.GetItemText(sel)[0] == '>':
-            d = wx.TextEntryDialog(self, 'Enter Tree Folder:', 'Add Folder', '')
+            d = wx.TextEntryDialog(self, "Enter Tree Folder:", "Add Folder", "")
             if d.ShowModal() == wx.ID_OK:
                 v = d.GetValue()
                 sel = self.datatree.GetSelection()

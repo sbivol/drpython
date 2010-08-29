@@ -194,7 +194,7 @@ class DocumentPanel(PrefsPanel):
         self.chkdocautoreload = wx.CheckBox(self, -1, "")
         self.chkdocparenthesismatching = wx.CheckBox(self, -1, "")
         self.chkdocupdateindentation = wx.CheckBox(self, -1, "")
-        self.chkdocusefileindentation = wx.CheckBox(self, -1, '')
+        self.chkdocusefileindentation = wx.CheckBox(self, -1, "")
         self.chkWhitespace = wx.CheckBox(self, -1, "")
         self.txtcaretwidth = wx.TextCtrl(self, self.grandparent.ID_DOC_CARET_WIDTH, str(self.grandparent.prefs.doccaretwidth), wx.Point(225, 215), (35, -1))
         self.chkhighlightcurrentline = wx.CheckBox(self, -1, "")
@@ -485,10 +485,10 @@ class FileDialogPanel(PrefsPanel):
 
         self.chkusewxfiledialog = wx.CheckBox(self, -1, "")
         self.chkdefaultextension = wx.CheckBox(self, -1, "")
-        self.btnwildcard = wx.Button(self, self.grandparent.ID_BTN_WILDCARD, ' Edit Wildcard ')
-        self.btnlnkreplacetable = wx.Button(self, self.grandparent.ID_BTN_LNK_REPLACE_TABLE, ' Windows Shortcut Replace Table ')
+        self.btnwildcard = wx.Button(self, self.grandparent.ID_BTN_WILDCARD, " Edit Wildcard ")
+        self.btnlnkreplacetable = wx.Button(self, self.grandparent.ID_BTN_LNK_REPLACE_TABLE, " Windows Shortcut Replace Table ")
 
-        self.Add(self.chkdefaultextension, 'Default Extension (".py"):')
+        self.Add(self.chkdefaultextension, "Default Extension ('.py'):")
         self.Add(self.chkusewxfiledialog, "Use wx.FileDialog:")
         self.Add(self.btnwildcard)
         self.Add(self.btnlnkreplacetable)
@@ -543,19 +543,19 @@ class FileTypesPanel(PrefsPanel):
         self.ID_USEINTELLIBACKSPACE = 709
         self.ID_REMOVETRAILINGWHITESPACE = 710
 
-        self.cboFileType = wx.ComboBox(self, self.ID_FILETYPE, choices=['Python', 'C/C++', 'HTML', 'Text'])
+        self.cboFileType = wx.ComboBox(self, self.ID_FILETYPE, choices=["Python", "C/C++", "HTML", "Text"])
 
         self.filetype = self.drframe.txtDocument.filetype
 
-        self.txtExtensions = wx.TextCtrl(self, self.ID_EXTENSIONS, '', wx.Point(225, 215), (225, -1))
+        self.txtExtensions = wx.TextCtrl(self, self.ID_EXTENSIONS, "", wx.Point(225, 215), (225, -1))
 
         self.chkdocusetabs = wx.CheckBox(self, self.ID_USETABS, "")
         self.chkdocuseintellibackspace = wx.CheckBox(self, self.ID_USEINTELLIBACKSPACE, "")
         self.chkdocremovetrailingwhitespace = wx.CheckBox(self, self.ID_REMOVETRAILINGWHITESPACE, "")
         self.chkdocwordwrap = wx.CheckBox(self, self.ID_WORDWRAP, "")
         self.chkfolding = wx.CheckBox(self, self.ID_FOLDING, "")
-        self.txtdoccommentstring = wx.TextCtrl(self, self.ID_COMMENTSTRING, '', wx.Point(225, 215), (35, -1))
-        self.txttabwidth = wx.TextCtrl(self, self.ID_TABWIDTH, '', wx.Point(225, 215), (35, -1))
+        self.txtdoccommentstring = wx.TextCtrl(self, self.ID_COMMENTSTRING, "", wx.Point(225, 215), (35, -1))
+        self.txttabwidth = wx.TextCtrl(self, self.ID_TABWIDTH, "", wx.Point(225, 215), (35, -1))
         self.radFormat = wx.Choice(self, self.ID_EOLMODE, wx.Point(15, 80), wx.DefaultSize, [" Unix ('\\n')  "," DOS/Windows ('\\r\\n')  "," Mac ('\\r')  "])
 
         self.Add(self.cboFileType, "File Type:")
@@ -708,9 +708,9 @@ class GeneralPanel(PrefsPanel):
         except:
             defaultlocale = None
         if defaultlocale is not None:
-            self.encodings = [defaultlocale, 'ascii', 'latin-1', 'cp1252', 'utf-8', 'utf-16']
+            self.encodings = [defaultlocale, "ascii", "latin-1", "cp1252", "utf-8", "utf-16"]
         else:
-            self.encodings = ['ascii', 'latin-1', 'cp1252', 'utf-8', 'utf-16']
+            self.encodings = ["ascii", "latin-1", "cp1252", "utf-8", "utf-16"]
 
         self.chkrememberwindowsizeandposition = wx.CheckBox(self, -1, "")
         self.chkrememberdialogsizesandpositions = wx.CheckBox(self, -1, "")
@@ -840,21 +840,21 @@ class GeneralPanel(PrefsPanel):
         dlg = drFileDialog.FileDialog(self.drframe, "Export Preferences, Plugins, and DrScripts To", 'Zip File (*.zip)|*.zip', IsASaveDialog=True)
         if dlg.ShowModal() == wx.ID_OK:
             filename = dlg.GetPath().replace('\\', '/')
-            if not filename.endswith('.zip'): #AB: bug of drFileDialog
-                filename=filename.split('.')[0]+'.zip'
+            if not filename.endswith(".zip"): #AB: bug of drFileDialog
+                filename=filename.split('.')[0] + ".zip"
             zf = zipfile.ZipFile(filename, 'w')
-            drZip.AddDirectoryToZipFile(self.drframe.preferencesdirectory,'',zf)
+            drZip.AddDirectoryToZipFile(self.drframe.preferencesdirectory, "", zf)
             zf.close()
         dlg.Destroy()
 
     def OnbtnImportPrefs(self, event):
         import drZip
-        if self.drframe.Ask('This will permanently overwrite all of your preferences, plugins, and drscript file.\n\nProceed?', 'Warning'):
-            dlg = drFileDialog.FileDialog(self.drframe, "Import Preferences, Plugins, and DrScripts From", 'Zip File (*.zip)|*.zip')
+        if self.drframe.Ask("This will permanently overwrite all of your preferences, plugins, and drscript file.\n\nProceed?", "Warning"):
+            dlg = drFileDialog.FileDialog(self.drframe, "Import Preferences, Plugins, and DrScripts From", "Zip File (*.zip)|*.zip")
             if dlg.ShowModal() == wx.ID_OK:
                 filename = dlg.GetPath().replace('\\', '/')
                 drZip.ImportPreferencesFrom(self.drframe.preferencesdirectory, filename)
-                self.drframe.ShowMessage('Successfully imported preferences, plugins, and drscripts.', 'Import Success')
+                self.drframe.ShowMessage("Successfully imported preferences, plugins, and drscripts.", "Import Success")
 
             dlg.Destroy()
 
@@ -961,7 +961,7 @@ class PromptPanel(PrefsPanel):
         self.chkscrollextrapage = wx.CheckBox(self, -1, "")
         self.sldrSize =  wx.Slider(self, -1, self.grandparent.prefs.promptsize, 25, 100, wx.Point(150, 55), (75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
         self.sldrSize.SetTickFreq(25, 1)
-        self.txttabwidth = wx.TextCtrl(self, self.ID_TABWIDTH, '', wx.Point(225, 215), (35, -1))
+        self.txttabwidth = wx.TextCtrl(self, self.ID_TABWIDTH, "", wx.Point(225, 215), (35, -1))
         self.radFormat = wx.Choice(self, -1, wx.Point(15, 80), wx.DefaultSize, [" Unix ('\\n')  "," DOS/Windows ('\\r\\n')  "," Mac ('\\r')  "])
         self.txtStartupScript = wx.TextCtrl(self, -1, self.grandparent.prefs.promptstartupscript, wx.Point(225, 215), (250, 150), wx.TE_MULTILINE)
 
@@ -1134,7 +1134,7 @@ class SourceBrowserPanel(PrefsPanel):
         PrefsPanel.__init__(self, parent, id, name, 4)
 
         self.btnCStyle = wx.Button(self, self.grandparent.ID_CLASS_BROWSER_STYLE, " Edit Source Browser Style ")
-        self.positionchooser = wx.RadioBox(self, -1, "", wx.DefaultPosition, wx.DefaultSize, ['Left', 'Right', 'Top'], 3, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
+        self.positionchooser = wx.RadioBox(self, -1, "", wx.DefaultPosition, wx.DefaultSize, ["Left", "Right", "Top"], 3, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
         self.sldrSize =  wx.Slider(self, -1, self.grandparent.prefs.sourcebrowsersize, 1, 100, wx.Point(150, 55), (75, -1), wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS )
         self.sldrSize.SetTickFreq(1, 1)
         self.chkIsVisible = wx.CheckBox(self, -1, "")
@@ -1309,12 +1309,12 @@ class drPrefsDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON,  self.OnbtnUpdate, id=self.ID_UPDATE)
         self.Bind(wx.EVT_BUTTON,  self.OnbtnSave, id=self.ID_SAVE)
 
-        parent.LoadDialogSizeAndPosition(self, 'preferencesdialog.sizeandposition.dat')
+        parent.LoadDialogSizeAndPosition(self, "preferencesdialog.sizeandposition.dat")
         if parent.PLATFORM_IS_GTK: #does not get initially the focus (bug tracker #1903778, "Open Imported Module: focus problem", 29.02.2008: from Jon White, thanks.
             self.SetFocus()
 
     def OnCloseW(self, event):
-        self.parent.SaveDialogSizeAndPosition(self, 'preferencesdialog.sizeandposition.dat')
+        self.parent.SaveDialogSizeAndPosition(self, "preferencesdialog.sizeandposition.dat")
         if event is not None:
             event.Skip()
 

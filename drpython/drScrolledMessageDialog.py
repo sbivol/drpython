@@ -68,7 +68,7 @@ class ScrolledMessageDialog(wx.Dialog):
 
         self.btnClose.Bind(wx.EVT_KEY_DOWN, self.OnKeyDown)
 
-        if wx.Platform == '__WXGTK__':
+        if wx.Platform == "__WXGTK__":
             self.SetFocus() # important on gtk, otherwise the dialog cannot be closed with the escape key
 
     def OnbtnClose(self, event):
@@ -83,7 +83,7 @@ def ShowMessage(parent, message, title, position = wx.DefaultPosition, size = (4
     d.ShowModal()
     d.Destroy()
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app = wx.App()
     d = ScrolledMessageDialog(None, "Test text for dialog", "DrScrolledMessageDialog")
     d.ShowModal()

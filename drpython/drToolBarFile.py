@@ -58,8 +58,8 @@ def getCustomBitmaps(datdirectory):
     line = f.readline()
     while line:
         nameArray.append(drPrefsFile.ExtractPreferenceFromText(line, "Name"))
-        fileArray16.append(drPrefsFile.ExtractPreferenceFromText(line, '16'))
-        fileArray24.append(drPrefsFile.ExtractPreferenceFromText(line, '24'))
+        fileArray16.append(drPrefsFile.ExtractPreferenceFromText(line, "16"))
+        fileArray24.append(drPrefsFile.ExtractPreferenceFromText(line, "24"))
         line = f.readline()
     f.close()
 

@@ -163,7 +163,7 @@ class drScriptMenu(drMenu):
         self.loadscripts()
 
     def getdrscriptmenulabel(self, label):
-        shortcuttext = ''
+        shortcuttext = ""
 
         if not self.parent.DrScriptShortcuts:
             return label
@@ -289,7 +289,7 @@ class drScriptMenu(drMenu):
             filen = dlg.GetPath().replace('\\', '/')
             p = os.path.basename(filen) #patch by AB (suggests filename as title), 06.03.2007, thanks
             s = os.path.splitext(p)
-            d = wx.TextEntryDialog(self.parent, 'Enter Script Title:', 'Add DrScript: Title', s[0]) #end patch by AB
+            d = wx.TextEntryDialog(self.parent, "Enter Script Title:", "Add DrScript: Title", s[0]) #end patch by AB
             title = ""
             if d.ShowModal() == wx.ID_OK:
                 title = d.GetValue()
@@ -311,7 +311,7 @@ class drScriptMenu(drMenu):
             self.scripts.append(filen)
             self.titles.append(title)
 
-            self.parent.DrScriptShortcuts.append('')
+            self.parent.DrScriptShortcuts.append("")
             self.parent.DrScriptShortcutNames.append(title)
 
             self.scriptcount += 1
@@ -338,8 +338,8 @@ class drScriptMenu(drMenu):
                 drScrolledMessageDialog.ShowMessage(self.parent, ("Error Setting Default Directory To: " + self.parent.drscriptsdirectory), "DrPython Error")
         if dlg.ShowModal() == wx.ID_OK:
             filename = dlg.GetPath().replace('\\', '/')
-            if not filename.endswith('.py'):
-                filename += '.py'
+            if not filename.endswith(".py"):
+                filename += ".py"
             s = os.path.splitext(filename)[0]
             s = os.path.basename(s)
             d = wx.TextEntryDialog(self.parent, "Enter Script Title:", "Add DrScript: Title", s)
@@ -409,7 +409,7 @@ class drScriptMenu(drMenu):
                 d.Destroy()
                 return
             if not title:
-                drScrolledMessageDialog.ShowMessage(self.parent, ("Bad shell title.\nDrPython will politely ignore your request to add this shell command."), "Error")
+                drScrolledMessageDialog.ShowMessage(self.parent, "Bad shell title.\nDrPython will politely ignore your request to add this shell command.", "Error")
                 return
 
             if args.find("<Current File>") > -1:
@@ -436,7 +436,7 @@ class drScriptMenu(drMenu):
             self.scripts.append(filen)
             self.titles.append(title)
 
-            self.parent.DrScriptShortcuts.append('')
+            self.parent.DrScriptShortcuts.append("")
             self.parent.DrScriptShortcutNames.append(title)
 
             self.scriptcount = self.scriptcount + 1
@@ -497,12 +497,12 @@ class drScriptMenu(drMenu):
             scriptdescription = " no description: script file: '%s' not registered in DrPython Scripts" % scriptfname
 
         namespace = {
-            'DrFilename': self.parent.txtDocument.filename,
-            'DrScript': self.parent.DrScript,
-            'DrDocument': self.parent.txtDocument,
-            'DrPrompt': self.parent.txtPrompt,
-            'DrFrame': self.parent,
-            'self': self
+            "DrFilename": self.parent.txtDocument.filename,
+            "DrScript": self.parent.DrScript,
+            "DrDocument": self.parent.txtDocument,
+            "DrPrompt": self.parent.txtPrompt,
+            "DrFrame": self.parent,
+            "self": self
             }
 
         try:
@@ -511,7 +511,7 @@ class drScriptMenu(drMenu):
             self.lastscriptfname = scriptfname
             self.parent.SetStatusText("Executed Script: " + scriptdescription , 2)
         except Exception, error:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Error running script: ', 'Error: ' + str(error), wx.DefaultPosition, (550, 300))
+            drScrolledMessageDialog.ShowMessage(self.parent, "Error running script: ", "Error: " + str(error), wx.DefaultPosition, (550, 300))
             if wx.MessageBox("Do you want to edit/correct that script '%s'?" % scriptfname, "DrPython", wx.YES_NO) == wx.YES:
                 self.parent.OpenOrSwitchToFile(scriptfname)
 

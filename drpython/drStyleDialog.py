@@ -170,9 +170,9 @@ class drSeparatorDialog(wx.Dialog):
         self.favorites = {0:('#000000', '#CAFFFF'), 1:('#000000', '#FFFFC6'), 2:('#000000', '#BEFFC6'),
         3:('#000000', '#FFA400'), 4:('#00FF00', '#000000')}
 
-        self.favoritefile = os.path.join(self.parent.datdirectory, 'separator.favorite.colours.dat')
+        self.favoritefile = os.path.join(self.parent.datdirectory, "separator.favorite.colours.dat")
 
-        self.txtLabel = wx.TextCtrl(self, -1, 'Label', size=(300, -1), style=wx.TE_PROCESS_ENTER|wx.TE_RICH2)
+        self.txtLabel = wx.TextCtrl(self, -1, "Label", size=(300, -1), style=wx.TE_PROCESS_ENTER|wx.TE_RICH2)
 
         self.txtLabel.SetSelection(0, 5)
 
@@ -182,7 +182,7 @@ class drSeparatorDialog(wx.Dialog):
         self.btn3 = wx.Button(self, 3, '&3', style=wx.BU_EXACTFIT)
         self.btn4 = wx.Button(self, 4, '&4', style=wx.BU_EXACTFIT)
 
-        self.btnSave = wx.Button(self, self.ID_SAVE, '&Save Favorite')
+        self.btnSave = wx.Button(self, self.ID_SAVE, "&Save Favorite")
 
         self.fgPanel = drColorPanel(self, -1, wx.Point(10, 200), (400, 350), True)
 
@@ -220,12 +220,12 @@ class drSeparatorDialog(wx.Dialog):
         self.textSizer.Add(self.txtLabel, 1, wx.SHAPED | wx.ALIGN_CENTER)
 
         self.theSizer.Add(self.textSizer, 0, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, 'Favorite Colours:'), 0, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "Favorite Colours:"), 0, wx.SHAPED)
         self.theSizer.Add(self.favoritesSizer, 0, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
         self.theSizer.Add(self.panelSizer, 1, wx.EXPAND)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
         self.theSizer.Add(self.buttonSizer, 0, wx.EXPAND)
 
         self.SetAutoLayout(True)
@@ -263,7 +263,7 @@ class drSeparatorDialog(wx.Dialog):
                         if len(results) == 2:
                             self.favorites[fL] = results
             except:
-                self.parent.ShowMessage('Error Loading Favorite Colours', 'Error')
+                self.parent.ShowMessage("Error Loading Favorite Colours", "Error")
 
     def OnbtnCancel(self, event):
         self.EndModal(wx.ID_CANCEL)
@@ -287,7 +287,7 @@ class drSeparatorDialog(wx.Dialog):
                     x += 1
                 f.close()
             except:
-                self.parent.ShowMessage('Error Saving Favorite Colours', 'Error')
+                self.parent.ShowMessage("Error Saving Favorite Colours", "Error")
 
 
     def OnChar(self, event):
@@ -361,7 +361,7 @@ class drSimpleStyleDialog(wx.Dialog):
         if self.font not in self.FontList:
             old=self.font
             self.size = '12'
-            options=['Courier','Courier 10 Pitch','Monospace','Sans','']
+            options=["Courier","Courier 10 Pitch","Monospace","Sans",""]
             for font in options:
                 if font in self.FontList:
                     self.font=font
@@ -449,9 +449,9 @@ class drSimpleStyleDialog(wx.Dialog):
         self.styleSizerLeft.Add(self.chkUnderline, 0, wx.ALL|wx.SHAPED,4)
 
         self.styleSizerRight.Add(self.txtPreview, 0, wx.ALL|wx.SHAPED,4)
-        self.styleSizerRight.Add(wx.StaticText(self, -1, 'Foreground:'), 0, wx.ALL|wx.SHAPED,4)
+        self.styleSizerRight.Add(wx.StaticText(self, -1, "Foreground:"), 0, wx.ALL|wx.SHAPED,4)
         self.styleSizerRight.Add(self.fgPanel, 0, wx.ALL|wx.SHAPED,4)
-        self.styleSizerRight.Add(wx.StaticText(self, -1, 'Background:'), 0, wx.ALL|wx.SHAPED,4)
+        self.styleSizerRight.Add(wx.StaticText(self, -1, "Background:"), 0, wx.ALL|wx.SHAPED,4)
         self.styleSizerRight.Add(self.bgPanel, 1, wx.ALL|wx.SHAPED,4)
 
         self.theSizer.Add(self.styleSizerLeft, 0, wx.ALL|wx.SHAPED,4)
@@ -650,9 +650,9 @@ class drStyleDialog(wx.Dialog):
         self.styleSizerLeft.Add(self.chkUnderline, 0, wx.SHAPED)
 
         self.styleSizerRight.Add(self.txtPreview, 0, wx.SHAPED)
-        self.styleSizerRight.Add(wx.StaticText(self, -1, 'Foreground:'), 0, wx.SHAPED)
+        self.styleSizerRight.Add(wx.StaticText(self, -1, "Foreground:"), 0, wx.SHAPED)
         self.styleSizerRight.Add(self.fgPanel, 0, wx.SHAPED)
-        self.styleSizerRight.Add(wx.StaticText(self, -1, 'Background:'), 0, wx.SHAPED)
+        self.styleSizerRight.Add(wx.StaticText(self, -1, "Background:"), 0, wx.SHAPED)
         self.styleSizerRight.Add(self.bgPanel, 1, wx.SHAPED)
 
         self.listSizer.Add(wx.StaticText(self, -1, "Language: "), 0, wx.ALIGN_CENTER | wx.SHAPED)
@@ -887,7 +887,7 @@ class drStyleDialog(wx.Dialog):
         if self.font not in self.FontList:
             old=self.font
             self.size = '12'
-            options=['Courier','Courier 10 Pitch','Monospace','Sans','']
+            options=["Courier","Courier 10 Pitch","Monospace","Sans",""]
             for font in options:
                 if font in self.FontList:
                     self.font=font

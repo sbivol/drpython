@@ -51,26 +51,26 @@ def GetMatches(text, resourcebrowser):
 class drSourceBrowserGoToDialog(drSingleChoiceDialog):
 
     def __init__(self, parent, Document, matches, positions):
-        drSingleChoiceDialog.__init__(self, parent, 'Source Browser Go To', matches, False, SetSizer=False)
+        drSingleChoiceDialog.__init__(self, parent, "Source Browser Go To", matches, False, SetSizer=False)
 
         self.Document = Document
 
         self.positions = positions
 
-        self.txtLine = wx.TextCtrl(self, -1, '', (0, 0), (350, -1), style=wx.TE_READONLY)
-        self.txtDefinedIn = wx.TextCtrl(self, -1, '', (0, 0), (350, -1), style=wx.TE_READONLY)
+        self.txtLine = wx.TextCtrl(self, -1, "", (0, 0), (350, -1), style=wx.TE_READONLY)
+        self.txtDefinedIn = wx.TextCtrl(self, -1, "", (0, 0), (350, -1), style=wx.TE_READONLY)
 
         self.lineSizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.lineSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.lineSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
         self.lineSizer.Add(self.txtLine, 1, wx.EXPAND)
-        self.lineSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.lineSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
 
         self.defSizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.defSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.defSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
         self.defSizer.Add(self.txtDefinedIn, 1, wx.EXPAND)
-        self.defSizer.Add(wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.defSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
 
-        self.theSizer.Insert(2, wx.StaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.theSizer.Insert(2, wx.StaticText(self, -1, "  "), 0, wx.SHAPED)
         self.theSizer.Insert(3, self.lineSizer, 0, wx.EXPAND)
         self.theSizer.Insert(4, self.defSizer, 0, wx.EXPAND)
 
@@ -101,8 +101,8 @@ class drSourceBrowserGoToDialog(drSingleChoiceDialog):
 
             linenumber = str(self.Document.LineFromPosition(self.positions[pos]) + 1)
 
-            self.txtLine.SetValue('Line Number:      ' + linenumber)
-            self.txtDefinedIn.SetValue('Defined In:    ' + definedin)
+            self.txtLine.SetValue("Line Number:      " + linenumber)
+            self.txtDefinedIn.SetValue("Defined In:    " + definedin)
 
 def SourceBrowserGoTo(frame, Document):
     compchar = Document.GetIndentationCharacter()

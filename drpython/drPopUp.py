@@ -81,7 +81,7 @@ def OnPopUpMenu(stc, event):
         if label in stc.actiondict:
             stc.actiondict[label](event)
         elif label in stc.stclabelarray:
-            if label == 'Paste':
+            if label == "Paste":
                 stc.Paste()
             else:
                 i = stc.stclabelarray.index(label)
