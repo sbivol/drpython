@@ -11,6 +11,6 @@ arguments = getattr(DrScript, 'RunInTerminalArgs', '')
 dialog = wx.TextEntryDialog(DrFrame,
                             'Arguments:',
                             'Set Arguments For Run In Terminal',
-                            arguments)c
+                            arguments)
 if dialog.ShowModal() == wx.ID_OK:
     DrScript.RunInTerminalArgs = dialog.GetValue()
