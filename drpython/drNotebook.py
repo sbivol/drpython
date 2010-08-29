@@ -184,7 +184,7 @@ class drMainPanel(wx.Panel):
 
         self.OnSize(None)
 
-    def GetTargetNotebookPage(self, Position=1, Title='  '):
+    def GetTargetNotebookPage(self, Position=1, Title="  "):
         #Left
         if Position == 0:
             l = self.leftNotebook.GetPageCount()
@@ -229,7 +229,7 @@ class drMainPanel(wx.Panel):
                 f.write(str(self.promptsize) + '\n' + str(self.leftsize) + '\n' + str(self.rightsize) + '\n' + str(self.topsize))
                 f.close()
             except:
-                self.parent.ShowMessage('Error Memorizing Panel Sizes.')
+                self.parent.ShowMessage("Error Memorizing Panel Sizes.")
 
     def OnSashDrag(self, event):
         evtheight = event.GetDragRect().height
@@ -379,7 +379,7 @@ class drMainPanel(wx.Panel):
                 self.rightsize = r
                 self.topsize = t
             except:
-                self.parent.ShowMessage('Error Remembering Panel Sizes.\nThe File: "%s" may be corrupt.\nTry removing it, and restarting DrPython.' % self.panelsizesfile)
+                self.parent.ShowMessage("Error Remembering Panel Sizes.\nThe File: '%s' may be corrupt.\nTry removing it, and restarting DrPython." % self.panelsizesfile)
 
     def SetPanelSize(self, Position, size):
         if Position == 0:
@@ -825,7 +825,7 @@ class drSplitTextPanel(wx.Panel):
         text = self.txtDoc.GetText()
 
         #Scrolling
-        bufferstring = drEncoding.EncodeText(self.grandparent, '000', self.txtDoc.GetEncoding())
+        bufferstring = drEncoding.EncodeText(self.grandparent, "000", self.txtDoc.GetEncoding())
         lines = text.split(self.txtDoc.GetEndOfLineCharacter())
         spaces = "\t".expandtabs(self.grandparent.prefs.doctabwidth[self.txtDoc.filetype])
         line = ""

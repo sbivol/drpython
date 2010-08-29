@@ -59,10 +59,10 @@ class drDynamicDrScriptDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON,  self.OnbtnClose, id=101)
         self.Bind(wx.EVT_BUTTON,  self.OnbtnOk, id=102)
 
-        self.parent.LoadDialogSizeAndPosition(self, 'dynamicdrscriptdialog.sizeandposition.dat')
+        self.parent.LoadDialogSizeAndPosition(self, "dynamicdrscriptdialog.sizeandposition.dat")
 
     def OnCloseW(self, event):
-        self.parent.SaveDialogSizeAndPosition(self, 'dynamicdrscriptdialog.sizeandposition.dat')
+        self.parent.SaveDialogSizeAndPosition(self, "dynamicdrscriptdialog.sizeandposition.dat")
         if event is not None:
             event.Skip()
 
@@ -85,7 +85,7 @@ class drDynamicDrScriptDialog(wx.Dialog):
         try:
             #Bug-Report/Fix (Submitted, Edited) Franz Steinhausier
             value = value.replace('\r', '\n')
-            code = compile((value + '\n'), "Dynamic DrScript", 'exec')
+            code = compile((value + '\n'), "Dynamic DrScript", "exec")
         except:
             drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling dynamic script."), "Error", wx.DefaultPosition, (550,300))
             return

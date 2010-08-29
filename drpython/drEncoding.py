@@ -77,7 +77,7 @@ CODING_COOKIE_RE = re.compile(r'coding[:=]\s*([-\w.]+)')
 def CheckForEncodingComment(text):
     """Checks the first two lines of given `text` for a coding cookie as
     defined by `PEP 263 <http://www.python.org/dev/peps/pep-0263/>`_.
-    
+
     :returns: the encoding name found or `None` if there is no cookie.
     :rtype: str or `NoneType`
     """
@@ -131,12 +131,12 @@ def DecodeTextWith(text, encoding):
 
     return None
 
-def DecodeText(frame, text, encoding='<Default Encoding>'):
+def DecodeText(frame, text, encoding="<Default Encoding>"):
     if wx.USE_UNICODE:
 
         etext = None
 
-        if encoding != '<Default Encoding>':
+        if encoding != "<Default Encoding>":
             etext = DecodeTextWith(text, encoding)
             if etext is not None:
                 return etext
@@ -151,14 +151,14 @@ def DecodeText(frame, text, encoding='<Default Encoding>'):
                     return etext
 
             if utf8Detect(text):
-                etext = DecodeTextWith(text, 'utf-8')
+                etext = DecodeTextWith(text, "utf-8")
                 if etext is not None:
                     return etext
 
         if defaultencoding:
             etext = DecodeTextWith(text, frame.prefs.defaultencoding)
             if etext is None:
-                frame.ShowMessage('There was an error using the encoding "%s".' % (frame.prefs.defaultencoding), 'Decoding Error')
+                frame.ShowMessage("There was an error using the encoding '%s'." % frame.prefs.defaultencoding, "Decoding Error")
             else:
                 return etext
 
@@ -168,7 +168,7 @@ def DecodeText(frame, text, encoding='<Default Encoding>'):
         if etext is None:
             etext = DecodeTextWith(text, wx.GetDefaultPyEncoding())
             if etext is None:
-                raise Exception, 'Encoding Error!'
+                raise Exception, "Encoding Error!"
             else:
                 return etext
 
@@ -189,13 +189,13 @@ def EncodeTextWith(text, encoding):
         return None
 
 
-def EncodeText(frame, text, encoding='<Default Encoding>', returnEncoding=False):
+def EncodeText(frame, text, encoding="<Default Encoding>", returnEncoding=False):
 
     if wx.USE_UNICODE:
 
         etext = None
 
-        if encoding != '<Default Encoding>':
+        if encoding != "<Default Encoding>":
             etext = EncodeTextWith(text, encoding)
             if etext is not None:
                 if returnEncoding:
@@ -216,17 +216,17 @@ def EncodeText(frame, text, encoding='<Default Encoding>', returnEncoding=False)
                         return etext
 
             if utf8Detect(text):
-                etext = EncodeTextWith(text, 'utf-8')
+                etext = EncodeTextWith(text, "utf-8")
                 if etext is not None:
                     if returnEncoding:
-                        return etext, 'utf-8'
+                        return etext, "utf-8"
                     else:
                         return etext
 
         if defaultencoding:
             etext = EncodeTextWith(text, frame.prefs.defaultencoding)
             if etext is None:
-                frame.ShowMessage('There was an error using the encoding "%s".' % (frame.prefs.defaultencoding), 'Encoding Error')
+                frame.ShowMessage("There was an error using the encoding '%s'." % frame.prefs.defaultencoding, "Encoding Error")
             else:
                 if returnEncoding:
                     return etext, frame.prefs.defaultencoding
@@ -235,7 +235,7 @@ def EncodeText(frame, text, encoding='<Default Encoding>', returnEncoding=False)
 
         if CheckAscii(text):
             if returnEncoding:
-                return text, 'ascii'
+                return text, "ascii"
             else:
                 return text
 
@@ -245,7 +245,7 @@ def EncodeText(frame, text, encoding='<Default Encoding>', returnEncoding=False)
             if etext is None:
                 # Patch by knuger, Jan 2007: added "Please try..." to error message
                 raise Exception, \
-                'Encoding Error! Please try another Default Encoding  (See Options  -> Preferences -> General)'
+                "Encoding Error! Please try another Default Encoding  (See Options  -> Preferences -> General)"
             else:
                 if returnEncoding:
                     return text, wx.GetDefaultPyEncoding()
@@ -254,6 +254,6 @@ def EncodeText(frame, text, encoding='<Default Encoding>', returnEncoding=False)
 
     else:
         if returnEncoding:
-            return text, '<Default Encoding>'
+            return text, "<Default Encoding>"
         else:
             return text

@@ -32,7 +32,7 @@ class drGetTextCtrl(wx.TextCtrl):
 
         self.ancestor = grandparent
 
-        self.valuestring = ''
+        self.valuestring = ""
 
         self.allowControl = not (ignorestring.find("Control") > -1)
         self.allowShift = not (ignorestring.find("Shift") > -1)
@@ -63,7 +63,7 @@ class drGetTextCtrl(wx.TextCtrl):
     def SetValue(self, value):
         self.valuestring = value
 
-        vstring = ''
+        vstring = ""
         if drShortcuts.MatchControl(value):
             vstring += "Control + "
         if drShortcuts.MatchShift(value):

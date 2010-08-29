@@ -32,7 +32,7 @@ class FileListCtrl(wx.ListView):
     def __init__(self, parent, id, fsize, fstyle):
         wx.ListView.__init__(self, parent, id, size=fsize, style=fstyle)
 
-        bDir = os.path.join(parent.parent.bitmapdirectory, '16')
+        bDir = os.path.join(parent.parent.bitmapdirectory, "16")
 
         self.parent = parent
 
@@ -44,18 +44,18 @@ class FileListCtrl(wx.ListView):
         self.pyfilter = re.compile('.*\.py$')
 
         self.imagelist = wx.ImageList(16, 16)
-        self.images = [wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'folder.png'), wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'py.png'), wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'pyw.png'), wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'unknown.png'), wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'up.png'), wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'down.png'), wx.BITMAP_TYPE_PNG))]
+        self.images = [wx.BitmapFromImage(wx.Image(os.path.join(bDir, "folder.png"), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, "py.png"), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, "pyw.png"), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, "unknown.png"), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, "up.png"), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, "down.png"), wx.BITMAP_TYPE_PNG))]
 
         map(self.imagelist.Add, self.images)
 
         self.AssignImageList(self.imagelist, wx.IMAGE_LIST_SMALL)
 
-        self.directories = ['']
+        self.directories = [""]
         self.dirposition = -1
 
         self.ShowHiddenFiles = False
@@ -88,7 +88,7 @@ class FileListCtrl(wx.ListView):
         self.SetDirectoryTo(self.directories[self.dirposition], filter, False)
 
     def IsDirectory(self, index):
-        return self.DataArray[index][2] == '<Dir>'
+        return self.DataArray[index][2] == "<Dir>"
 
     def OnColumnClick(self, event):
         oldcol = self.currentcolumn
@@ -119,7 +119,7 @@ class FileListCtrl(wx.ListView):
             event.Skip()
 
     def SetDirectoryTo(self, directory, filter="*", updatedirectories=True):
-        self.parent.cboFile.SetValue('')
+        self.parent.cboFile.SetValue("")
         self.parent.cboFile.Clear()
         directory = os.path.normpath(directory).replace('\\', '/').replace('//', '/')
         if not os.path.exists(directory):
@@ -171,7 +171,7 @@ class FileListCtrl(wx.ListView):
             filter = filter.replace('.', '\.').replace('*', '.*').replace(';', '$|') + '$'
             refilter = re.compile(filter)
 
-            dirs.insert(0, '..')
+            dirs.insert(0, "..")
 
             for item in dirs:
                 additem = True
@@ -190,10 +190,10 @@ class FileListCtrl(wx.ListView):
                         mtime = time.strftime(self.timeformat ,time.localtime(st.st_mtime))
                         mmode = str(oct(stat.S_IMODE(st.st_mode)))
 
-                        self.DataArray.append((item, '', '<Dir>', mtime, mmode))
+                        self.DataArray.append((item, "", "<Dir>", mtime, mmode))
 
-                        self.SetStringItem(i, 1, '')
-                        self.SetStringItem(i, 2, '<Dir>')
+                        self.SetStringItem(i, 1, "")
+                        self.SetStringItem(i, 2, "<Dir>")
                         self.SetStringItem(i, 3, mtime)
                         self.SetStringItem(i, 4, mmode)
             for item in thelist:
@@ -222,7 +222,7 @@ class FileListCtrl(wx.ListView):
                             if type > -1:
                                 type_ = item[type_+1:]
                             else:
-                                type_ = ''
+                                type_ = ""
 
                             self.DataArray.append((item, size, type_, mtime, mmode))
 
@@ -231,7 +231,7 @@ class FileListCtrl(wx.ListView):
                             self.SetStringItem(i, 3, mtime)
                             self.SetStringItem(i, 4, mmode)
         except:
-            self.grandparent.ShowMessage('Error Setting Directory To:' + directory, 'File Dialog Error')
+            self.grandparent.ShowMessage("Error Setting Directory To:" + directory, "File Dialog Error")
 
     def SetShowHiddenFiles(self, showhidden):
         self.ShowHiddenFiles = showhidden
@@ -240,11 +240,11 @@ class FileListCtrl(wx.ListView):
         self.DeleteAllItems()
         self.SetWindowStyleFlag(fstyle|wx.LC_REPORT)
         self.IsDetailed = True
-        self.InsertColumn(0, 'Name')
-        self.InsertColumn(1, 'Size')
-        self.InsertColumn(2, 'Type')
-        self.InsertColumn(3, 'Modified')
-        self.InsertColumn(4, 'Permissions')
+        self.InsertColumn(0, "Name")
+        self.InsertColumn(1, "Size")
+        self.InsertColumn(2, "Type")
+        self.InsertColumn(3, "Modified")
+        self.InsertColumn(4, "Permissions")
 
         self.SetColumnImage(0, 5)
 
@@ -330,7 +330,7 @@ class FileListCtrl(wx.ListView):
 
 class DirPanel(wx.Dialog):
     def __init__(self, parent, id, pos, size):
-        wx.Dialog.__init__(self, parent, id, 'Look In:', pos, size)
+        wx.Dialog.__init__(self, parent, id, "Look In:", pos, size)
 
         self.parent = parent
 
@@ -338,7 +338,7 @@ class DirPanel(wx.Dialog):
 
         self.dirControl = wx.GenericDirCtrl(self, -1, size=size, style=wx.DIRCTRL_DIR_ONLY)
 
-        self.btnClose = wx.Button(self, self.ID_CLOSE, 'Close')
+        self.btnClose = wx.Button(self, self.ID_CLOSE, "Close")
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
         self.theSizer.Add(self.dirControl, 1, wx.EXPAND)
@@ -419,44 +419,44 @@ class drFileDialog(wx.Dialog):
         except:
             defaultlocale = None
         if defaultlocale is not None:
-            encodings = ['<Default Encoding>', defaultlocale, 'ascii', 'latin-1', 'cp1252', 'utf-8', 'utf-16']
+            encodings = ["<Default Encoding>", defaultlocale, "ascii", "latin-1", "cp1252", "utf-8", "utf-16"]
         else:
-            encodings = ['<Default Encoding>', 'ascii', 'latin-1', 'cp1252', 'utf-8', 'utf-16']
+            encodings = ["<Default Encoding>", "ascii", "latin-1", "cp1252", "utf-8", "utf-16"]
 
         self.cboEncoding = wx.ComboBox(self, self.ID_ENCODING, size=(250, -1), choices=encodings)
 
         if 1: #not self.parent.PLATFORM_IS_WIN:
-            self.chkShowHiddenFiles = wx.CheckBox(self, self.ID_SHOW_HIDDEN_FILES, '  Show Hidden Files  ')
+            self.chkShowHiddenFiles = wx.CheckBox(self, self.ID_SHOW_HIDDEN_FILES, "  Show Hidden Files  ")
 
         self.btnCancel = wx.Button(self, self.ID_CANCEL, "  &Cancel  ")
 
-        bDir = os.path.join(self.parent.bitmapdirectory, '24')
+        bDir = os.path.join(self.parent.bitmapdirectory, "24")
 
-        self.btnDisplayList = wx.BitmapButton(self, self.ID_DISPLAY_LIST, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'list.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnDisplayDetailed = wx.BitmapButton(self, self.ID_DISPLAY_DETAILED, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'detailed.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnBack = wx.BitmapButton(self, self.ID_BACK, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'back.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnForward = wx.BitmapButton(self, self.ID_FORWARD, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'forward.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnUp = wx.BitmapButton(self, self.ID_UP, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'up.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnHome = wx.BitmapButton(self, self.ID_HOME, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'home.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnRefresh = wx.BitmapButton(self, self.ID_REFRESH, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'Reload File.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnBookmarks = wx.BitmapButton(self, self.ID_BOOKMARKS, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'bookmarks.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnDir = wx.BitmapButton(self, self.ID_BROWSE, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'folder.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnNewDirectory = wx.BitmapButton(self, self.ID_NEW_DIRECTORY, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'new directory.png'), wx.BITMAP_TYPE_PNG)))
-        self.btnDeleteFile = wx.BitmapButton(self, self.ID_DELETE_FILE, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'Delete.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnDisplayList = wx.BitmapButton(self, self.ID_DISPLAY_LIST, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "list.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnDisplayDetailed = wx.BitmapButton(self, self.ID_DISPLAY_DETAILED, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "detailed.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnBack = wx.BitmapButton(self, self.ID_BACK, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "back.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnForward = wx.BitmapButton(self, self.ID_FORWARD, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "forward.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnUp = wx.BitmapButton(self, self.ID_UP, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "up.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnHome = wx.BitmapButton(self, self.ID_HOME, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "home.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnRefresh = wx.BitmapButton(self, self.ID_REFRESH, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "Reload File.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnBookmarks = wx.BitmapButton(self, self.ID_BOOKMARKS, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "bookmarks.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnDir = wx.BitmapButton(self, self.ID_BROWSE, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "folder.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnNewDirectory = wx.BitmapButton(self, self.ID_NEW_DIRECTORY, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "new directory.png"), wx.BITMAP_TYPE_PNG)))
+        self.btnDeleteFile = wx.BitmapButton(self, self.ID_DELETE_FILE, wx.BitmapFromImage(wx.Image(os.path.join(bDir, "Delete.png"), wx.BITMAP_TYPE_PNG)))
 
-        self.btnDisplayList.SetToolTipString('List View')
-        self.btnDisplayDetailed.SetToolTipString('Detailed View')
-        self.btnBookmarks.SetToolTipString('Bookmarks')
-        self.btnBack.SetToolTipString('Back')
-        self.btnForward.SetToolTipString('Forward')
-        self.btnUp.SetToolTipString('Up')
-        self.btnHome.SetToolTipString('Home')
-        self.btnRefresh.SetToolTipString('Refresh')
-        self.btnDir.SetToolTipString('Look In')
-        self.btnNewDirectory.SetToolTipString('New Directory')
-        self.btnDeleteFile.SetToolTipString('Delete')
+        self.btnDisplayList.SetToolTipString("List View")
+        self.btnDisplayDetailed.SetToolTipString("Detailed View")
+        self.btnBookmarks.SetToolTipString("Bookmarks")
+        self.btnBack.SetToolTipString("Back")
+        self.btnForward.SetToolTipString("Forward")
+        self.btnUp.SetToolTipString("Up")
+        self.btnHome.SetToolTipString("Home")
+        self.btnRefresh.SetToolTipString("Refresh")
+        self.btnDir.SetToolTipString("Look In")
+        self.btnNewDirectory.SetToolTipString("New Directory")
+        self.btnDeleteFile.SetToolTipString("Delete")
 
-        self.txtDirectory = wx.TextCtrl(self, self.ID_DIR, '', size=(350, -1), style=wx.TE_PROCESS_ENTER)
+        self.txtDirectory = wx.TextCtrl(self, self.ID_DIR, "", size=(350, -1), style=wx.TE_PROCESS_ENTER)
 
         if MultipleSelection:
             self.lstFiles = FileListCtrl(self, self.ID_LIST_FILES, (500, 230), wx.LC_LIST)
@@ -514,72 +514,72 @@ class drFileDialog(wx.Dialog):
 
         self.commandSizer = wx.BoxSizer(wx.HORIZONTAL)
 
-        self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
+        self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
         self.commandSizer.Add(self.btnDisplayList, 0, wx.SHAPED)
         self.commandSizer.Add(self.btnDisplayDetailed, 0, wx.SHAPED)
-        self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
-        self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
+        self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
+        self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
 
-        self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
+        self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
         self.commandSizer.Add(self.btnBack, 0, wx.SHAPED)
         self.commandSizer.Add(self.btnForward, 0, wx.SHAPED)
         self.commandSizer.Add(self.btnUp, 0, wx.SHAPED)
         self.commandSizer.Add(self.btnHome, 0, wx.SHAPED)
         self.commandSizer.Add(self.btnRefresh, 0, wx.SHAPED)
-        self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
+        self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
 
-        self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
+        self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
         self.commandSizer.Add(self.btnBookmarks, 0, wx.SHAPED)
-        self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
-        self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
+        self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
+        self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
         self.commandSizer.Add(self.btnDir, 0, wx.SHAPED)
 
         if 1: #not self.parent.PLATFORM_IS_WIN:
-            self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED | wx.ALIGN_RIGHT)
+            self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED | wx.ALIGN_RIGHT)
             self.commandSizer.Add(self.chkShowHiddenFiles, 1, wx.SHAPED | wx.ALIGN_RIGHT)
         else:
-            self.commandSizer.Add(wx.StaticText(self, -1, '   '), 1, wx.EXPAND)
+            self.commandSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.EXPAND)
 
         self.commandSizer.Add(self.btnNewDirectory, 0, wx.SHAPED)
         self.commandSizer.Add(self.btnDeleteFile, 0, wx.SHAPED)
-        self.commandSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.SHAPED)
+        self.commandSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
 
         self.dirSizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.dirSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.dirSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.dirSizer.Add(self.txtDirectory, 9, wx.EXPAND)
-        self.dirSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.dirSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
 
         self.listSizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.listSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.listSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.listSizer.Add(self.lstFiles, 9, wx.EXPAND)
-        self.listSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.listSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
 
         self.OkSizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.OkSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.OkSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.OkSizer.Add(self.cboFile, 9, wx.EXPAND | wx.ALIGN_LEFT)
-        self.OkSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.OkSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.OkSizer.Add(self.btnOk, 0, wx.ALIGN_RIGHT)
-        self.OkSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.OkSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
 
         self.CancelSizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.CancelSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.CancelSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.CancelSizer.Add(self.cboExtension, 2, wx.EXPAND)
-        self.CancelSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.CancelSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.CancelSizer.Add(self.cboEncoding, 2, wx.EXPAND)
-        self.CancelSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.CancelSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.CancelSizer.Add(self.btnCancel, 0, wx.ALIGN_RIGHT)
-        self.CancelSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.CancelSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
 
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.theSizer.Add(self.commandSizer, 0, wx.EXPAND | wx.ALIGN_CENTER)
         self.theSizer.Add(self.dirSizer, 0, wx.EXPAND)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.theSizer.Add(self.listSizer, 9, wx.EXPAND)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.theSizer.Add(self.OkSizer, 0, wx.EXPAND)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
         self.theSizer.Add(self.CancelSizer, 0, wx.EXPAND)
-        self.theSizer.Add(wx.StaticText(self, -1, '   '), 0, wx.EXPAND)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.EXPAND)
 
         self.SetAutoLayout(True)
         self.SetSizerAndFit(self.theSizer)
@@ -619,10 +619,10 @@ class drFileDialog(wx.Dialog):
 
         #/Events
 
-        self.parent.LoadDialogSizeAndPosition(self, 'filedialog.sizeandposition.dat')
+        self.parent.LoadDialogSizeAndPosition(self, "filedialog.sizeandposition.dat")
 
     def OnCloseW(self, event):
-        self.parent.SaveDialogSizeAndPosition(self, 'filedialog.sizeandposition.dat')
+        self.parent.SaveDialogSizeAndPosition(self, "filedialog.sizeandposition.dat")
         if event is not None:
             event.Skip()
 
@@ -630,7 +630,7 @@ class drFileDialog(wx.Dialog):
         if self.IsASaveDialog:
             filename = self.GetPath()
             if os.path.exists(filename):
-                msg = 'File "' + filename + '" already exists.  Overwrite?'
+                msg = "File '" + filename + "' already exists.  Overwrite?"
                 if not self.parent.Ask(msg, "OverWrite File?"):
                     return
         self.OnCloseW(None)
@@ -650,7 +650,7 @@ class drFileDialog(wx.Dialog):
         path = self.getNormedPath(self.cboFile.GetValue())
         if self.IsASaveDialog and self.parent.prefs.defaultextension:
             if path.find('.') == -1:
-                path += '.py'
+                path += ".py"
         return path
 
     def GetPaths(self):
@@ -691,7 +691,7 @@ class drFileDialog(wx.Dialog):
                     else:
                         return filename.replace(result.group(), self.lnkReplaceB[x])
                 x += 1
-        self.parent.ShowMessage('Windows Shortcut Error:\n\nCould not Find: "%s".' % (filename), 'Error')
+        self.parent.ShowMessage("Windows Shortcut Error:\n\nCould not Find: '%s'." % filename, "Error")
         return None
 
     def HandleDesktop(self, filename):
@@ -700,7 +700,7 @@ class drFileDialog(wx.Dialog):
         f.close()
 
         for line in lines:
-            if line.find('URL=') > -1:
+            if line.find("URL=") > -1:
                 return line[4:]
 
         return None
@@ -726,9 +726,9 @@ class drFileDialog(wx.Dialog):
             self.parent.bookmarksmenu.reloadBookmarks()
 
             if self.parent.prefs.enablefeedback:
-                self.parent.ShowMessage('Successfully Added ' + cdir, 'Success')
+                self.parent.ShowMessage("Successfully Added " + cdir, "Success")
         except:
-            self.parent.ShowMessage('Error Adding Bookmark', 'Error')
+            self.parent.ShowMessage("Error Adding Bookmark", "Error")
 
     def OnBookmark(self, event):
         bookmarkindex = event.GetId() - self.ID_BOOKMARK_BASE
@@ -747,9 +747,9 @@ class drFileDialog(wx.Dialog):
         bookfile = os.path.join(self.parent.datdirectory, "bookmarks.dat")
         bookmarksmenu = wx.Menu()
 
-        bookmarksmenu.Append(self.ID_BOOKMARK_ADD, 'Bookmark Current Directory')
-        bookmarksmenu.Append(self.ID_BOOKMARK_FILE, 'File Current Directory...')
-        bookmarksmenu.Append(self.ID_EDIT_BOOKMARKS, 'Edit Bookmarks...')
+        bookmarksmenu.Append(self.ID_BOOKMARK_ADD, "Bookmark Current Directory")
+        bookmarksmenu.Append(self.ID_BOOKMARK_FILE, "File Current Directory...")
+        bookmarksmenu.Append(self.ID_EDIT_BOOKMARKS, "Edit Bookmarks...")
         bookmarksmenu.AppendSeparator()
 
         self.Bind(wx.EVT_MENU, self.OnAddBookmark, id=self.ID_BOOKMARK_ADD)
@@ -806,7 +806,7 @@ class drFileDialog(wx.Dialog):
                 return
         else:
             f = open(bookfile, 'wb')
-            f.write('>Bookmarks\n')
+            f.write(">Bookmarks\n")
             f.close()
 
         posX, posY = self.btnBookmarks.GetPosition()
@@ -828,14 +828,14 @@ class drFileDialog(wx.Dialog):
     def OnbtnDelete(self, event):
         filename = self.cboFile.GetValue()
         if os.path.exists(filename) and not os.path.isdir(filename):
-            msg = 'Delete "' + filename + '"?'
+            msg = "Delete '" + filename + "'?"
             if self.parent.Ask(msg, "Delete File?"):
                 try:
                     os.remove(filename)
                     self.cboFile.SetValue('')
                     self.OnbtnRefresh(None)
                 except:
-                    drScrolledMessageDialog.ShowMessage(self, 'Error Removing "' + filename + '".', "Error")
+                    drScrolledMessageDialog.ShowMessage(self, "Error Removing '" + filename + "'.", "Error")
 
     def OnbtnDisplayDetailed(self, event):
         if self.MultipleSelection:
@@ -858,7 +858,7 @@ class drFileDialog(wx.Dialog):
         try:
             self.lstFiles.SetDirectoryTo(os.path.expanduser('~'), self.wildcards[self.currentextension])
         except:
-            drScrolledMessageDialog.ShowMessage(self, 'Error Setting Current Directory to Home', "DrPython Error")
+            drScrolledMessageDialog.ShowMessage(self, "Error Setting Current Directory to Home", "DrPython Error")
 
     def OnbtnNewDirectory(self, event):
         d = wx.TextEntryDialog(self, "Enter New Directory:", "New Directory", "")
@@ -878,15 +878,15 @@ class drFileDialog(wx.Dialog):
             filename = self.HandleLnk(filename)
             if filename is None:
                 return
-        elif filename.find('.desktop') > -1:
+        elif filename.find(".desktop") > -1:
             filename = self.HandleDesktop(filename)
             if filename is None:
                 return
         if not self.IsASaveDialog:
             if not os.path.exists(filename):
-                if wx.MessageBox('"' + filename + '" does not exist.\Do you want to create it?',
+                if wx.MessageBox("'" + filename + "' does not exist.\Do you want to create it?",
                     "Warning", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION) == wx.YES:
-                    f = open(filename, "w")
+                    f = open(filename, 'w')
                     f.close()
                 else:
                     return
@@ -917,7 +917,7 @@ class drFileDialog(wx.Dialog):
         if os.path.exists(directory):
             self.lstFiles.SetDirectoryTo(directory, self.wildcards[self.currentextension])
         else:
-            self.parent.ShowMessage('"%s" does not exist.' % (directory), 'Error')
+            self.parent.ShowMessage("'%s' does not exist." % directory, "Error")
 
     def OnExtension(self, event):
         self.currentextension = self.cboExtension.GetSelection()
@@ -930,13 +930,13 @@ class drFileDialog(wx.Dialog):
             filename = self.HandleLnk(filename)
             if filename is None:
                 return
-        elif filename.find('.desktop') > -1:
+        elif filename.find(".desktop") > -1:
             filename = self.HandleDesktop(filename)
             if filename is None:
                 return
         if not self.IsASaveDialog:
             if not os.path.exists(filename):
-                self.parent.ShowMessage('"' + filename + '" does not exist.', 'Error')
+                self.parent.ShowMessage("'" + filename + "' does not exist.", "Error")
                 return
         if os.path.isdir(filename):
             self.lstFiles.SetDirectoryTo(filename, self.wildcards[self.currentextension])
@@ -959,7 +959,7 @@ class drFileDialog(wx.Dialog):
 
             for line in lines:
                 c = line.count('\t')
-                pre = line[:c].replace('\t', '    ')
+                pre = line[:c].replace('\t', "    ")
                 line = line[c:].rstrip()
                 if line[0] == '>':
                     folders.append(pre + line[1:])
@@ -968,7 +968,7 @@ class drFileDialog(wx.Dialog):
 
             cdir = self.lstFiles.GetDirectory()
 
-            d = wx.SingleChoiceDialog(self.parent, 'Select Bookmark Folder:', "File Bookmark", folders, wx.CHOICEDLG_STYLE)
+            d = wx.SingleChoiceDialog(self.parent, "Select Bookmark Folder:", "File Bookmark", folders, wx.CHOICEDLG_STYLE)
             answer = d.ShowModal()
             result = d.GetSelection()
 
@@ -992,9 +992,9 @@ class drFileDialog(wx.Dialog):
                 self.parent.bookmarksmenu.reloadBookmarks()
 
                 if self.parent.prefs.enablefeedback:
-                    self.parent.ShowMessage('Successfully Added ' + cdir, 'Success')
+                    self.parent.ShowMessage("Successfully Added " + cdir, "Success")
         except:
-            self.parent.ShowMessage('Error Filing Bookmark', 'Error')
+            self.parent.ShowMessage("Error Filing Bookmark", "Error")
 
     def OnFileSelected(self, event):
         seltext = event.GetLabel()
@@ -1020,7 +1020,7 @@ class drWxFileDialog(wx.FileDialog):
         wx.FileDialog.__init__(self, parent, message, defaultDir, defaultFile, wildcard, style)
 
     def GetEncoding(self):
-        return '<Default Encoding>'
+        return "<Default Encoding>"
 
 #Wrapper for drFileDialog
 def FileDialog(parent, title, wildcard, point=(0, 0), size=wx.DefaultSize, IsASaveDialog=0, MultipleSelection=0, ShowRecentFiles=0):

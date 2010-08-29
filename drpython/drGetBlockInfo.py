@@ -74,7 +74,7 @@ def RestructureExplicitLineJoining(lines):
         lline = len(lines[x-1])
         if lline > 0:
             if lines[x-1][lline - 1] == '\\':
-                editedlines.append(' ')
+                editedlines.append(" ")
             else:
                 editedlines.append(lines[x])
         else:

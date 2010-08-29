@@ -41,7 +41,7 @@ class drUpdatePluginListDialog(wx.Dialog):
 
         self.stxtDownload = wx.StaticText(self, -1, "Downloading...")
 
-        self.txtStatus = wx.TextCtrl(self, -1, '', size=(250, -1), style=wx.TE_READONLY)
+        self.txtStatus = wx.TextCtrl(self, -1, "", size=(250, -1), style=wx.TE_READONLY)
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
@@ -59,19 +59,19 @@ class drUpdatePluginListDialog(wx.Dialog):
 
     def RunInThread(self):
         self.error = False
-        wx.PostEvent(self, UpdatePluginDialog(status = 'Plugin List: Connecting...'))
+        wx.PostEvent(self, UpdatePluginDialog(status = "Plugin List: Connecting..."))
         targetfile = os.path.join(self.parent.ancestor.pluginsdirectory, "drpython.plugin.list.dat")
         try:
-            u = urllib.urlopen('http://drpython.sourceforge.net/cgi-bin/GetPluginList.py')
+            u = urllib.urlopen("http://drpython.sourceforge.net/cgi-bin/GetPluginList.py")
 
-            result = 'Philosophia'
-            data = ''
+            result = "Philosophia"
+            data = ""
             x = 0
             while len(result) > 0:
                 result = u.read(1)
 
                 if (x % 1024) == 0:
-                    wx.PostEvent(self, UpdatePluginDialog(status = 'Plugin List: ' + str(x / 1024) + 'kb Read'))
+                    wx.PostEvent(self, UpdatePluginDialog(status = "Plugin List: " + str(x / 1024) + "kb Read"))
 
                 x += 1
 
@@ -81,12 +81,12 @@ class drUpdatePluginListDialog(wx.Dialog):
             u.close()
         except:
             self.error = True
-            wx.PostEvent(self, UpdatePluginDialog(status = 'Plugin List: Error'))
+            wx.PostEvent(self, UpdatePluginDialog(status = "Plugin List: Error"))
             return
 
-        if data.find('<Plugins>') != 0:
+        if data.find("<Plugins>") != 0:
             self.error = True
-            wx.PostEvent(self, UpdatePluginDialog(status = 'Plugin List: Error'))
+            wx.PostEvent(self, UpdatePluginDialog(status = "Plugin List: Error"))
             return
 
         try:
@@ -95,10 +95,10 @@ class drUpdatePluginListDialog(wx.Dialog):
             f.close()
         except:
             self.error = True
-            wx.PostEvent(self, UpdatePluginDialog(status = 'Plugin List: Error'))
+            wx.PostEvent(self, UpdatePluginDialog(status = "Plugin List: Error"))
             return
 
-        wx.PostEvent(self, UpdatePluginDialog(status = 'Plugin List: Done.'))
+        wx.PostEvent(self, UpdatePluginDialog(status = "Plugin List: Done."))
 
         self.EndModal(0)
 
@@ -111,7 +111,7 @@ which came with this version of the core program.
 This copy may be out of date.
 
 Please try a different mirror.'''
-            drScrolledMessageDialog.ShowMessage(self, errormessage, 'Plugin List Error')
+            drScrolledMessageDialog.ShowMessage(self, errormessage, "Plugin List Error")
             self.EndModal(0)
 
 
@@ -132,10 +132,10 @@ class drSelectPluginsDialog(wx.Dialog):
         if not os.path.exists(self.pluginlistfile):
             self.pluginlistfile = os.path.join(parent.programdirectory, "drpython.plugin.list.dat")
 
-        self.txtSearch = wx.TextCtrl(self, -1, '', size=(150, -1), style=wx.TE_PROCESS_ENTER)
-        self.choType = wx.Choice(self, -1, choices=['Keyword', 'Title', 'Author', 'Description'])
-        self.chkCaseSensitive = wx.CheckBox(self, -1, 'Case Sensitive')
-        self.btnSearch = wx.Button(self, wx.ID_FIND, 'Search')
+        self.txtSearch = wx.TextCtrl(self, -1, "", size=(150, -1), style=wx.TE_PROCESS_ENTER)
+        self.choType = wx.Choice(self, -1, choices=["Keyword", "Title", "Author", "Description"])
+        self.chkCaseSensitive = wx.CheckBox(self, -1, "Case Sensitive")
+        self.btnSearch = wx.Button(self, wx.ID_FIND, "Search")
         self.btnClear = wx.Button(self, wx.ID_CLEAR)
 
         self.choType.SetSelection(0)
@@ -176,7 +176,7 @@ class drSelectPluginsDialog(wx.Dialog):
 
     def GetPluginFileText(self, text):
         #Protects against invalid values in the plugin list file.
-        data = ''
+        data = ""
         for character in text:
             c = ord(character)
             if (c < 128) and (c >= 0):
@@ -205,12 +205,12 @@ class drSelectPluginsDialog(wx.Dialog):
         pluginfilenames = []
 
         for selection in selections:
-            pluginfilenames.append(self.lstPlugins.GetString(selection) + '-' + self.PluginDataArray[selection][0] + '.zip')
+            pluginfilenames.append(self.lstPlugins.GetString(selection) + "-" + self.PluginDataArray[selection][0] + ".zip")
 
         return pluginfilenames
 
     def OnbtnClear(self, event):
-        self.txtSearch.SetValue('')
+        self.txtSearch.SetValue("")
         self.OnbtnSearch(event)
 
     def OnbtnSearch(self, event):
@@ -262,24 +262,24 @@ class drSelectPluginsDialog(wx.Dialog):
             text = self.GetPluginFileText(f.read())
             f.close()
 
-            self.Plugins = ExtractPreferenceFromText(text, 'Plugins').strip().split('\n')
+            self.Plugins = ExtractPreferenceFromText(text, "Plugins").strip().split('\n')
 
             if not self.Plugins:
-                drScrolledMessageDialog.ShowMessage(self, 'Corrupt Plugin List, Trying Default', 'Error')
+                drScrolledMessageDialog.ShowMessage(self, "Corrupt Plugin List, Trying Default", "Error")
                 self.pluginlistfile = os.path.join(self.parent.programdirectory, "drpython.plugin.list.dat")
                 f = open(self.pluginlistfile, 'r')
                 text = f.read()
                 f.close()
 
-                self.Plugins = ExtractPreferenceFromText(text, 'Plugins').strip().split('\n')
+                self.Plugins = ExtractPreferenceFromText(text, "Plugins").strip().split('\n')
 
             self.PluginDataArray = []
 
             for plugin in self.Plugins:
                 plugintext = ExtractPreferenceFromText(text, plugin).strip()
-                version = ExtractPreferenceFromText(plugintext, 'Version').strip()
-                author = ExtractPreferenceFromText(plugintext, 'Author').strip()
-                description = ExtractPreferenceFromText(plugintext, 'Description').strip()
+                version = ExtractPreferenceFromText(plugintext, "Version").strip()
+                author = ExtractPreferenceFromText(plugintext, "Author").strip()
+                description = ExtractPreferenceFromText(plugintext, "Description").strip()
                 self.PluginDataArray.append([version, author, description])
 
             self.PluginDataArrayForLST = list(self.PluginDataArray)
@@ -287,7 +287,7 @@ class drSelectPluginsDialog(wx.Dialog):
             self.lstPlugins.Set(self.Plugins)
 
         except:
-            drScrolledMessageDialog.ShowMessage(self, 'Error Reading "' + self.pluginlistfile + '".', 'Error Reading Plugin List')
+            drScrolledMessageDialog.ShowMessage(self, "Error Reading '" + self.pluginlistfile + "'.", "Error Reading Plugin List")
 
     def SearchPlugin(self, searchtext, type, pluginname, casesensitive):
         if casesensitive:
@@ -345,13 +345,13 @@ class drPluginInstallLocationPage(wx.wizard.WizardPageSimple):
 
         self.radLocation = wx.RadioBox(self, wx.ID_ANY, "", wx.DefaultPosition, wx.DefaultSize, ["Local", "SourceForge Mirror"], 1, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
 
-        mirrors = ['Bern, Switzerland (Europe)', 'Brussels, Belgium (Europe)', 'Chapel Hill, NC (North America)', 'Duesseldorf, Germany (Europe)', \
-        'Dublin, Ireland (Europe)', 'Minneapolis, MN (North America)', 'New York, New York (North America)', 'Paris, France (Europe)', \
-        'Phoenix, AZ (North America)', 'Reston, VA (North America)', 'SourceForge (OSDN)', 'Sydney, Australia (Australia)', 'Zurich, Switzerland  (Europe)']
+        mirrors = ["Bern, Switzerland (Europe)", "Brussels, Belgium (Europe)", "Chapel Hill, NC (North America)", "Duesseldorf, Germany (Europe)", \
+        "Dublin, Ireland (Europe)", "Minneapolis, MN (North America)", "New York, New York (North America)", "Paris, France (Europe)", \
+        "Phoenix, AZ (North America)", "Reston, VA (North America)", "SourceForge (OSDN)", "Sydney, Australia (Australia)", "Zurich, Switzerland  (Europe)"]
 
-        self.mirrorAddresses = ['http://puzzle.dl.sourceforge.net/', 'http://belnet.dl.sourceforge.net/', 'http://unc.dl.sourceforge.net/', 'http://mesh.dl.sourceforge.net/', \
-        'http://heanet.dl.sourceforge.net/', 'http://umn.dl.sourceforge.net/', 'http://voxel.dl.sourceforge.net/', 'http://ovh.dl.sourceforge.net/', \
-        'http://easynews.dl.sourceforge.net/sourceforge/', 'http://aleron.dl.sourceforge.net/', 'http://osdn.dl.sourceforge.net/', 'http://optusnet.dl.sourceforge.net/', 'http://switch.dl.sourceforge.net/']
+        self.mirrorAddresses = ["http://puzzle.dl.sourceforge.net/", "http://belnet.dl.sourceforge.net/", "http://unc.dl.sourceforge.net/", "http://mesh.dl.sourceforge.net/", \
+        "http://heanet.dl.sourceforge.net/", "http://umn.dl.sourceforge.net/", "http://voxel.dl.sourceforge.net/", "http://ovh.dl.sourceforge.net/", \
+        "http://easynews.dl.sourceforge.net/sourceforge/", "http://aleron.dl.sourceforge.net/", "http://osdn.dl.sourceforge.net/", "http://optusnet.dl.sourceforge.net/", "http://switch.dl.sourceforge.net/"]
 
         self.lstMirrors = wx.ListBox(self, wx.ID_ANY, size=(300, 300), choices=mirrors)
         self.lstMirrors.SetSelection(0)
@@ -424,7 +424,7 @@ class drPluginInstallSelectPage(wx.wizard.WizardPageSimple):
             if answer == wx.ID_OK:
                 selectedplugins = d.GetSelectedPlugins()
                 for plugin in selectedplugins:
-                    self.parent.pluginstodownload.append(self.parent.Mirror + 'sourceforge/drpython/' + plugin)
+                    self.parent.pluginstodownload.append(self.parent.Mirror + "sourceforge/drpython/" + plugin)
                 labels = map(lambda x: os.path.splitext(x)[0], selectedplugins)
                 self.parent.pluginlabels.extend(labels)
                 self.parent.pluginsinstallmethod.extend(map(lambda x: 0, labels))
@@ -449,7 +449,7 @@ class drPluginInstallSelectPage(wx.wizard.WizardPageSimple):
         i = self.lstPlugins.GetSelection()
         if i < 0:
             return
-        answer = wx.MessageBox('Remove "%s"?' % self.parent.pluginlabels[i], "Remove Plugin From List", wx.YES_NO | wx.ICON_QUESTION)
+        answer = wx.MessageBox("Remove '%s'?" % self.parent.pluginlabels[i], "Remove Plugin From List", wx.YES_NO | wx.ICON_QUESTION)
         if answer == wx.YES:
             self.parent.pluginlabels.pop(i)
             if self.parent.Location:
@@ -460,7 +460,7 @@ class drPluginInstallSelectPage(wx.wizard.WizardPageSimple):
 
     def Run(self):
         if self.parent.Location:
-            answer = wx.MessageBox('Update Plugin List?', "Update Plugin List", wx.YES_NO | wx.ICON_QUESTION)
+            answer = wx.MessageBox("Update Plugin List?", "Update Plugin List", wx.YES_NO | wx.ICON_QUESTION)
             if answer == wx.YES:
                 e = drUpdatePluginListDialog(self)
                 e.ShowModal()
@@ -493,7 +493,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
         self.gDownload = wx.Gauge(self, -1, 0, size=(250, -1))
         self.gUnPack = wx.Gauge(self, -1, 0, size=(250, -1))
 
-        self.txtStatus = wx.TextCtrl(self, -1, '', size=(250, -1), style=wx.TE_READONLY)
+        self.txtStatus = wx.TextCtrl(self, -1, "", size=(250, -1), style=wx.TE_READONLY)
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
@@ -526,23 +526,23 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
 
     def Download(self, remotefile, label):
         try:
-            targetfile = os.path.join(self.parent.tempdir, label + '.zip')
-            wx.PostEvent(self, UpdateDownloadPage(step = 0, range = -1, value = -1, done = False, status = label + '.zip: Connecting...'))
+            targetfile = os.path.join(self.parent.tempdir, label + ".zip")
+            wx.PostEvent(self, UpdateDownloadPage(step = 0, range = -1, value = -1, done = False, status = label + ".zip: Connecting..."))
             u = urllib.urlopen(remotefile)
             mimetype = u.info().gettype()
-            if mimetype != 'application/zip':
+            if mimetype != "application/zip":
                 u.close()
-                self.errors.append([remotefile, 'MimeType Info: "' + mimetype + '"'])
-                return ''
+                self.errors.append([remotefile, "MimeType Info: '" + mimetype + "'" ])
+                return ""
 
-            result = 'Philosophia'
-            data = ''
+            result = "Philosophia"
+            data = ""
             x = 0
             while len(result) > 0:
                 result = u.read(1)
 
                 if (x % 1024) == 0:
-                    wx.PostEvent(self, UpdateDownloadPage(step = 0, range = -1, value = -1, done = False, status = label + '.zip: ' + str(x / 1024) + 'kb Read'))
+                    wx.PostEvent(self, UpdateDownloadPage(step = 0, range = -1, value = -1, done = False, status = label + ".zip: " + str(x / 1024) + "kb Read"))
 
                 x += 1
 
@@ -558,7 +558,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
             return targetfile
         except:
             self.errors.append([remotefile, str(sys.exc_info()[0]).lstrip("exceptions.") + ": " + str(sys.exc_info()[1])])
-        return ''
+        return ""
 
     def Run(self):
         thread.start_new_thread(self.RunInThread, ())
@@ -568,33 +568,33 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
         if self.parent.Location:
             l = len(self.parent.pluginstodownload)
             x = 0
-            wx.PostEvent(self, UpdateDownloadPage(step = 0, range = l, value = x, done = False, status=''))
+            wx.PostEvent(self, UpdateDownloadPage(step = 0, range = l, value = x, done = False, status=""))
             self.parent.pluginstoinstall = []
             while x < l:
                 result = self.Download(self.parent.pluginstodownload[x], self.parent.pluginlabels[x])
                 if result:
                     self.parent.pluginstoinstall.append(result)
                 x = x + 1
-                wx.PostEvent(self, UpdateDownloadPage(step = 0, range = l, value = x, done = False, status= ''))
+                wx.PostEvent(self, UpdateDownloadPage(step = 0, range = l, value = x, done = False, status= ""))
 
             #Update arrays based on what was downloaded
             self.parent.pluginlabels = map(lambda x: os.path.splitext(os.path.split(x)[1])[0], self.parent.pluginstoinstall)
             self.parent.pluginsinstallmethod = (map(lambda x: 0, self.parent.pluginlabels))
 
-            wx.PostEvent(self, UpdateDownloadPage(step = 0, range = l, value = x, done = True, status= ''))
+            wx.PostEvent(self, UpdateDownloadPage(step = 0, range = l, value = x, done = True, status= ""))
 
         #UnPack
         l = len(self.parent.pluginstoinstall)
 
-        wx.PostEvent(self, UpdateDownloadPage(step = 1, range = l, value = 0, done = False, status= ''))
+        wx.PostEvent(self, UpdateDownloadPage(step = 1, range = l, value = 0, done = False, status= ""))
 
         x = 0
         while x < l:
             self.UnPack(self.parent.pluginstoinstall[x], self.parent.pluginlabels[x])
             x = x + 1
-            wx.PostEvent(self, UpdateDownloadPage(step = 1, range = l, value = x, done = False, status= ''))
+            wx.PostEvent(self, UpdateDownloadPage(step = 1, range = l, value = x, done = False, status= ""))
 
-        wx.PostEvent(self, UpdateDownloadPage(step = 1, range = l, value = x, done = True, status= ''))
+        wx.PostEvent(self, UpdateDownloadPage(step = 1, range = l, value = x, done = True, status= ""))
 
     def UnPack(self, filename, label):
         zf = zipfile.ZipFile(filename, 'r')
@@ -647,7 +647,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
 
         if self.errors:
             error = self.errors.pop(0)
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Error Downloading File "' + error[0] + '".\n\n' + error[1], "Error", wx.DefaultPosition, (550,300))
+            drScrolledMessageDialog.ShowMessage(self.parent, "Error Downloading File '" + error[0] + "'.\n\n" + error[1], "Error", wx.DefaultPosition, (550,300))
 
 class drPluginInstallIndexPage(wx.wizard.WizardPageSimple):
     def __init__(self, parent):
@@ -719,7 +719,7 @@ class drPluginInstallIndexPage(wx.wizard.WizardPageSimple):
             if pluginname.find('.') > -1:
                 pluginname = pluginname[:pluginname.find('.')]
             for fn in self.parent.UnZippedFilesArray[x]:
-                if fn.find(pluginname + '.idx') > -1:
+                if fn.find(pluginname + ".idx") > -1:
                     indexlabels.append(label)
                     break
             x += 1
@@ -808,21 +808,21 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                 f.write(pluginname + '\n')
                 f.close()
             except:
-                drScrolledMessageDialog.ShowMessage(self.parent, 'Error Adding Plugin "' + pluginname +
-                    '" to default.idx"', "Error",  wx.DefaultPosition, (550,300))
+                drScrolledMessageDialog.ShowMessage(self.parent, "Error Adding Plugin '" + pluginname +
+                    "' to default.idx'", "Error",  wx.DefaultPosition, (550,300))
                 return
 
         elif installmethod == 1:
-            target = pluginname + '.idx'
+            target = pluginname + ".idx"
 
-            indexfile = ''
+            indexfile = ""
 
             for fname in unzippedfiles:
                 if os.path.split(fname)[1] == target:
                     indexfile = os.path.join(dir, fname)
 
             if not indexfile:
-                drScrolledMessageDialog.ShowMessage(self.parent, 'Error Installing "' + label + '"', 'Install Index Error')
+                drScrolledMessageDialog.ShowMessage(self.parent, "Error Installing '" + label + "'", "Install Index Error")
                 return
 
             shutil.copyfile(indexfile, os.path.join(self.parent.pluginsdirectory , target))
@@ -836,16 +836,16 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
 
         dir = os.path.join(self.parent.tempdir, label)
 
-        target = pluginname + '.py'
+        target = pluginname + ".py"
 
-        pluginfile = ''
+        pluginfile = ""
 
         for fname in unzippedfiles:
             if os.path.split(fname)[1] == target:
                 pluginfile = os.path.join(dir, fname)
 
         if not pluginfile:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Error Installing "' + label + '"', 'Install Error')
+            drScrolledMessageDialog.ShowMessage(self.parent, "Error Installing '" + label + "'", "Install Error")
         else:
             #Do the Install
             pluginrfile = os.path.join(self.parent.pluginsdirectory, target)
@@ -859,9 +859,9 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                 f.close()
 
                 try:
-                    code = compile((scripttext + '\n'), plugininstallfile, 'exec')
+                    code = compile((scripttext + '\n'), plugininstallfile, "exec")
                 except:
-                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error compiling install script."), "Error", wx.DefaultPosition, (550,300))
+                    drScrolledMessageDialog.ShowMessage(self.parent, "Error compiling install script.", "Error", wx.DefaultPosition, (550,300))
                     return
                 try:
                     cwd = os.getcwd()
@@ -877,17 +877,17 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                 try:
                     copyf = True
                     if os.path.exists(pluginrfile):
-                        answer = wx.MessageBox('Overwrite"' + pluginrfile + '"?', "DrPython", wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
+                        answer = wx.MessageBox("Overwrite'" + pluginrfile + "'?", "DrPython", wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION)
                         if answer == wx.NO:
                             copyf = False
                     if copyf:
                         shutil.copyfile(pluginfile, pluginrfile)
                         #there could be an error check: if idx file does not exist in source, simply create one.
-                        shutil.copyfile(os.path.splitext(pluginfile)[0] + '.idx',
-                                        os.path.splitext(pluginrfile)[0] + '.idx')
+                        shutil.copyfile(os.path.splitext(pluginfile)[0] + ".idx",
+                                        os.path.splitext(pluginrfile)[0] + ".idx")
 
                 except:
-                    drScrolledMessageDialog.ShowMessage(self.parent, ("Error with: " + pluginfile), "Install Error")
+                    drScrolledMessageDialog.ShowMessage(self.parent, "Error with: " + pluginfile, "Install Error")
                     return
 
     def Run(self):
@@ -929,7 +929,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                 self.RemoveTempDir(dir)
                 if self.parent.Location:
                     #Remove the Downloaded File, if it exists.
-                    downloadedfile = os.path.join(self.parent.tempdir, label + '.zip')
+                    downloadedfile = os.path.join(self.parent.tempdir, label + ".zip")
                     if os.path.exists(downloadedfile):
                         os.remove(downloadedfile)
             except:
@@ -960,7 +960,7 @@ class drPluginInstallWizard(wx.wizard.Wizard):
 
         self.Location = 0
 
-        self.Mirror = ''
+        self.Mirror = ""
 
         try:
             #TempDir
@@ -1055,7 +1055,7 @@ class drPluginUnInstallSelectPage(wx.wizard.WizardPageSimple):
         i = self.lstPlugins.GetSelection()
         if i < 0:
             return
-        answer = wx.MessageBox('Remove "%s"?' % self.parent.pluginstoremove[i], "Remove Plugin From List", wx.YES_NO | wx.ICON_QUESTION)
+        answer = wx.MessageBox("Remove '%s'?" % self.parent.pluginstoremove[i], "Remove Plugin From List", wx.YES_NO | wx.ICON_QUESTION)
         if answer == wx.YES:
             self.parent.pluginstoremove.pop(i)
             self.lstPlugins.Set(self.parent.pluginstoremove)
@@ -1139,10 +1139,10 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
         pluginpreferencesfilebase = os.path.join(self.parent.pluginsdirectory , plugin)
         pluginshortcutsfilebase = os.path.join(self.parent.pluginsshortcutsdirectory, plugin)
         try:
-            if os.path.exists(pluginpreferencesfilebase + '.preferences.dat'):
-                os.remove(pluginpreferencesfilebase + '.preferences.dat')
-            if os.path.exists(pluginshortcutsfilebase + '.shortcuts.dat'):
-                os.remove(pluginshortcutsfilebase + '.shortcuts.dat')
+            if os.path.exists(pluginpreferencesfilebase + ".preferences.dat"):
+                os.remove(pluginpreferencesfilebase + ".preferences.dat")
+            if os.path.exists(pluginshortcutsfilebase + ".shortcuts.dat"):
+                os.remove(pluginshortcutsfilebase + ".shortcuts.dat")
         except:
             drScrolledMessageDialog.ShowMessage(self.parent, "Error Removing Plugin Preference Files", "Uninstall Error")
 
@@ -1164,7 +1164,7 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
                 f.write(plugin + '\n')
             f.close()
         else:
-            if idx != 'default.idx':
+            if idx != "default.idx":
                 os.remove(idxfile)
 
     def Run(self):
@@ -1202,7 +1202,7 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
             try:
                 self.RemoveFromIndex(idx)
             except:
-                drScrolledMessageDialog.ShowMessage(self.parent, ('Error Removing Plugins From Index: "' + idx + '".'), "Uninstall Error")
+                drScrolledMessageDialog.ShowMessage(self.parent, "Error Removing Plugins From Index: '" + idx + "'.", "Uninstall Error")
             x = x + 1
             self.gUnIndex.SetValue(x)
 
@@ -1214,8 +1214,8 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
         try:
             continueuninstall = True
             try:
-                exec(compile("import " + plugin, plugin, 'exec'))
-                exec(compile("continueuninstall = " + plugin + ".UnInstall(self.parent.ancestor)", plugin, 'exec'))
+                exec(compile("import " + plugin, plugin, "exec"))
+                exec(compile("continueuninstall = " + plugin + ".UnInstall(self.parent.ancestor)", plugin, "exec"))
             except:
                 pass
             if continueuninstall:
@@ -1244,7 +1244,7 @@ class drPluginUnInstallWizard(wx.wizard.Wizard):
         wx.wizard.WizardPageSimple_Chain(self.DataPage, self.UnInstallPage)
 
         self.Location = 0
-        self.Mirror = ''
+        self.Mirror = ""
 
         self.Bind(wx.wizard.EVT_WIZARD_PAGE_CHANGED, self.OnPageChanged, self)
 
@@ -1290,10 +1290,10 @@ class drEditIndexDialog(wx.Dialog):
                 self.IndexList.append(p)
         ##AB:
         #if len(self.IndexList)==0:
-            #self.IndexList.append('default.idx')
+            #self.IndexList.append("default.idx")
 
         ##FS: 25.03.2007: added again
-        self.IndexList.append('default.idx')
+        self.IndexList.append("default.idx")
 
         self.PluginList.sort()
         self.IndexList.sort()
@@ -1310,7 +1310,7 @@ class drEditIndexDialog(wx.Dialog):
 
         self.cboIndex = wx.Choice(self, wx.ID_ANY, wx.DefaultPosition, (250, -1), self.IndexList)
 
-        self.cboIndex.SetStringSelection('default.idx')
+        self.cboIndex.SetStringSelection("default.idx")
 
         self.btnClose = wx.Button(self, wx.ID_CANCEL, "&Close Dialog")
         self.btnDelete = wx.Button(self, wx.ID_DELETE)
@@ -1382,12 +1382,12 @@ class drEditIndexDialog(wx.Dialog):
 
         self.Bind(wx.EVT_CHOICE, self.OnOpen, self.cboIndex)
 
-        self.parent.LoadDialogSizeAndPosition(self, 'editindexdialog.sizeandposition.dat')
+        self.parent.LoadDialogSizeAndPosition(self, "editindexdialog.sizeandposition.dat")
 
         self.OnOpen(None)
 
     def OnCloseW(self, event):
-        self.parent.SaveDialogSizeAndPosition(self, 'plugindialog.sizeandposition.dat')
+        self.parent.SaveDialogSizeAndPosition(self, "plugindialog.sizeandposition.dat")
         if event is not None:
             event.Skip()
 
@@ -1395,7 +1395,7 @@ class drEditIndexDialog(wx.Dialog):
         tselection = self.boxNotInIndex.GetStringSelection()
         try:
             self.indexplugins.index(tselection)
-            drScrolledMessageDialog.ShowMessage(self, 'Plugin "' + tselection + '" has already been added.', "Already Added")
+            drScrolledMessageDialog.ShowMessage(self, "Plugin '" + tselection + "' has already been added.", "Already Added")
         except:
             tsel = self.boxNotInIndex.GetSelection()
             if tsel == -1:
@@ -1411,27 +1411,27 @@ class drEditIndexDialog(wx.Dialog):
 
     def OnbtnDelete(self, event):
         indexname = self.cboIndex.GetStringSelection()
-        if indexname == 'default.idx':
-            drScrolledMessageDialog.ShowMessage(self, 'You Cannot Delete the Default Index', 'Error')
+        if indexname == "default.idx":
+            drScrolledMessageDialog.ShowMessage(self, "You Cannot Delete the Default Index", "Error")
             return
-        answer = wx.MessageBox('Delete "%s"?' % (indexname), "DrPython", wx.YES_NO | wx.ICON_QUESTION)
+        answer = wx.MessageBox("Delete '%s'?" % indexname, "DrPython", wx.YES_NO | wx.ICON_QUESTION)
         if answer == wx.YES:
             indexfile = os.path.join(self.parent.pluginsbasepreferencesdir, indexname)
             if not os.path.exists(indexfile):
-                drScrolledMessageDialog.ShowMessage(self, '"%s" does not exist.' % (indexfile), 'Error')
+                drScrolledMessageDialog.ShowMessage(self, "'%s' does not exist." % indexfile, "Error")
                 return
             try:
                 os.remove(indexfile)
             except:
-                drScrolledMessageDialog.ShowMessage(self, 'Error Removing "%s".' % (indexfile), 'Error')
+                drScrolledMessageDialog.ShowMessage(self, "Error Removing '%s'." % indexfile, "Error")
             if indexname in self.IndexList:
                 i = self.IndexList.index(indexname)
                 self.IndexList.pop(i)
                 self.cboIndex.Delete(i)
-            self.cboIndex.SetStringSelection('default.idx')
+            self.cboIndex.SetStringSelection("default.idx")
             self.OnOpen(None)
             if self.parent.prefs.enablefeedback:
-                drScrolledMessageDialog.ShowMessage(self, 'Successfully Removed "%s".' % (indexfile), 'Deleted Index')
+                drScrolledMessageDialog.ShowMessage(self, "Successfully Removed '%s'." % indexfile, "Deleted Index")
 
     def OnbtnDown(self, event):
         sel = self.boxInIndex.GetSelection()
@@ -1449,7 +1449,7 @@ class drEditIndexDialog(wx.Dialog):
         v = d.GetValue()
         d.Destroy()
         if answer == wx.ID_OK:
-            indexname = v + '.idx'
+            indexname = v + ".idx"
             indexfile = os.path.join(self.parent.pluginsbasepreferencesdir , indexname)
             self.IndexList.append(indexname)
             self.cboIndex.Append(indexname)
@@ -1459,7 +1459,7 @@ class drEditIndexDialog(wx.Dialog):
                 f.write('\n')
                 f.close()
             except:
-                drScrolledMessageDialog.ShowMessage(self, 'Error Creating "%s".' % (indexfile), 'Error')
+                drScrolledMessageDialog.ShowMessage(self, "Error Creating '%s'." % indexfile, "Error")
                 return
 
             self.OnOpen(None)
@@ -1485,12 +1485,12 @@ class drEditIndexDialog(wx.Dialog):
 
     def OnbtnSaveAs(self, event):
         idx = self.cboIndex.GetStringSelection()
-        d = wx.TextEntryDialog(self, 'Save "%s" As(No .idx):' % (idx), "Save Index As", "")
+        d = wx.TextEntryDialog(self, "Save '%s' As(No .idx):" % idx, "Save Index As", "")
         answer = d.ShowModal()
         v = d.GetValue()
         d.Destroy()
         if answer == wx.ID_OK:
-            indexname = v + '.idx'
+            indexname = v + ".idx"
             indexfile = os.path.join(self.parent.pluginsbasepreferencesdir , indexname)
             self.IndexList.append(indexname)
             self.cboIndex.Append(indexname)
@@ -1503,7 +1503,7 @@ class drEditIndexDialog(wx.Dialog):
                 if self.parent.prefs.enablefeedback:
                     drScrolledMessageDialog.ShowMessage(self, ("Succesfully wrote to:\n"  + indexfile), "Saved Changes to Index File")
             except:
-                drScrolledMessageDialog.ShowMessage(self, 'Error Saving "%s" As "%s".' % (idx, indexname), 'Error')
+                drScrolledMessageDialog.ShowMessage(self, "Error Saving '%s' As '%s'." % (idx, indexname), "Error")
                 return
 
     def OnbtnUp(self, event):

@@ -95,8 +95,8 @@ class drBookmarksDialog(drTreeDialog):
 
     def __init__(self, parent, bookmarksfile):
 
-        drTreeDialog.__init__(self, parent, 'Edit Bookmarks', 'Bookmarks', bookmarksfile, parent.prefs.bookmarksstyle, \
-        'bookmarksdialog.sizeandposition.dat', os.path.join(parent.bitmapdirectory, "16/bookmark.png"), BuildTreeFromString, WriteBranch)
+        drTreeDialog.__init__(self, parent, "Edit Bookmarks", "Bookmarks", bookmarksfile, parent.prefs.bookmarksstyle, \
+        "bookmarksdialog.sizeandposition.dat", os.path.join(parent.bitmapdirectory, "16/bookmark.png"), BuildTreeFromString, WriteBranch)
 
         self.ID_ADD = 1001
 
@@ -126,7 +126,7 @@ class drBookmarksDialog(drTreeDialog):
                 s = d.GetStringSelection()
                 addentry = str()
                 if s == "Type It In":
-                    d = wx.TextEntryDialog(self, 'Enter Bookmark:', 'Add Bookmark', '')
+                    d = wx.TextEntryDialog(self, "Enter Bookmark:", "Add Bookmark", "")
                     if d.ShowModal() == wx.ID_OK:
                         addentry =  d.GetValue().replace('\\', '/')
                     d.Destroy()
@@ -161,7 +161,7 @@ class drBookmarksDialog(drTreeDialog):
                     add = True
                     self.GetCurrentItems()
                     if addentry in self.curentries:
-                        answer = wx.MessageBox('Duplicate entry: \'' + addentry + '\'\nAdd again to bookmarks?', "Info", wx.YES_NO | wx.ICON_QUESTION | wx.NO_DEFAULT)
+                        answer = wx.MessageBox("Duplicate entry: '" + addentry + "'\nAdd again to bookmarks?", "Info", wx.YES_NO | wx.ICON_QUESTION | wx.NO_DEFAULT)
                         if answer != wx.YES:
                             add = False
                     if add:

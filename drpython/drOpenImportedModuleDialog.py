@@ -33,17 +33,17 @@ from drSingleChoiceDialog import drSingleChoiceDialog
 def GetModulePath(filepath, selmodule, platformiswin):
     moduletext = selmodule
     #Special Cases:
-    if selmodule == 'os.path':
+    if selmodule == "os.path":
         if platformiswin:
-            selmodule = 'ntpath'
-        elif os.name == 'mac':
-            selmodule = 'macpath'
+            selmodule = "ntpath"
+        elif os.name == "mac":
+            selmodule = "macpath"
         else:
-            selmodule = 'posixpath'
+            selmodule = "posixpath"
 
-    selectedmodule = selmodule.replace('.', '') + '.py'
+    selectedmodule = selmodule.replace('.', '') + ".py"
     #Handle cases like 'import wx' == import 'wx.__init__'
-    selectedinitmodule = selmodule.replace('.', '/') + '/__init__.py'
+    selectedinitmodule = selmodule.replace('.', '/') + "/__init__.py"
 
     fselectedmodule = os.path.join(filepath, selectedmodule)
     if os.path.exists(fselectedmodule):
@@ -68,7 +68,7 @@ def ParseImportStatement(matches):
     results = []
     for item in targetarray:
         x = 0
-        isfrom = (item[0] == 'from')
+        isfrom = (item[0] == "from")
         l = len(item)
         while x < l:
             if item[x].find(',') > -1:
@@ -84,7 +84,7 @@ def ParseImportStatement(matches):
                         counter += 1
                 item.extend(ya)
                 l = l + len(ya) - 1
-            elif item[x] == 'as':
+            elif item[x] == "as":
                 item.pop(x)
                 try:
                     item.pop(x)
@@ -117,7 +117,7 @@ class drOpenImportedModuleDialog(drSingleChoiceDialog):
 
         self.Bind(wx.EVT_CLOSE, self.OnCloseW)
 
-        self.parent.LoadDialogSizeAndPosition(self, 'openimportedmoduledialog.sizeandposition.dat')
+        self.parent.LoadDialogSizeAndPosition(self, "openimportedmoduledialog.sizeandposition.dat")
         if parent.PLATFORM_IS_GTK: #does not get initially the focus (bug tracker #1903778, "Open Imported Module: focus problem", 29.02.2008: from Jon White, thanks.
             self.SetFocus()
 
@@ -133,6 +133,6 @@ class drOpenImportedModuleDialog(drSingleChoiceDialog):
         drSingleChoiceDialog.OnbtnOk(self, event)
 
     def OnCloseW(self, event):
-        self.parent.SaveDialogSizeAndPosition(self, 'openimportedmoduledialog.sizeandposition.dat')
+        self.parent.SaveDialogSizeAndPosition(self, "openimportedmoduledialog.sizeandposition.dat")
         if event is not None:
             event.Skip()

@@ -52,7 +52,7 @@ class drDropTarget(wx.DropTarget):
 
     def DropFiles(self, filenames):
         filenames = map(lambda x: x.replace('\\', '/'), filenames)
-        
+
         for fname in filenames:
             self.window.OpenOrSwitchToFile(fname)
 
@@ -61,7 +61,7 @@ class drDropTarget(wx.DropTarget):
             if self.draginitiatedfromstc:
                 if ((self.window.prefs.draganddroptextmode == 0) and self.moddown) or \
                 ((self.window.prefs.draganddroptextmode == 1) and (not self.moddown)):
-                    self.window.txtDocument.SetSelectedText('')
+                    self.window.txtDocument.SetSelectedText("")
             position = self.window.txtDocument.PositionFromPoint(point)
             self.window.txtDocument.InsertText(position, text)
             self.window.txtDocument.GotoPos(position+len(text))
@@ -72,12 +72,12 @@ class drDropTarget(wx.DropTarget):
             return False
         else:
             return True
-        
+
     def OnData(self, x, y, theData):
         self.GetData()
         if self.dtext.GetTextLength() > 1:
             self.DropText(self.dtext.GetText(), wx.Point(x, y))
-            self.dtext.SetText('')
+            self.dtext.SetText("")
         else:
             self.DropFiles(self.dfilename.GetFilenames())
 

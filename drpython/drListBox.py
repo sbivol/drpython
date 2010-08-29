@@ -24,7 +24,7 @@ import wx
 class drListBox(wx.ListBox):
     def __init__(self, parent, *args, **kwargs):
         super(drListBox, self).__init__(parent, *args, **kwargs)
-        if wx.Platform == '__WXGTK__':
+        if wx.Platform == "__WXGTK__":
             self.Bind(wx.EVT_KEY_DOWN, self.OnKey)
 
     def OnKey(self, event):
@@ -32,7 +32,6 @@ class drListBox(wx.ListBox):
         i1 = None
         p = 10 #todo: calculate steps; here six is a good value (on windows)
         key = event.GetKeyCode()
-        #print('key %d.' % key)
         if key >= 32 and key <= 127:
             s = chr(key)
             #start from actual pos
@@ -71,7 +70,7 @@ class drListBox(wx.ListBox):
         #event.Skip()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app = wx.App()
     win = wx.Frame(None, title="Hello drListBox Test!")
     w = drListBox(win, choices=["APython", "DPython", "DrPython", "DwxPython", "ZPython"])

@@ -85,34 +85,34 @@ class drAboutContentPanel(wx.Panel):
 
         standardfont = wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD)
 
-        app = wx.lib.stattext.GenStaticText(self, -1, 'DrPython - Python IDE')
+        app = wx.lib.stattext.GenStaticText(self, -1, "DrPython - Python IDE")
         app.SetBackgroundColour(wx.WHITE)
 
         app.SetFont(standardfont)
 
-        author = wx.lib.stattext.GenStaticText(self, -1, '(c) 2003-2010, Daniel Pozmanter')
+        author = wx.lib.stattext.GenStaticText(self, -1, "(c) 2003-2010, Daniel Pozmanter")
         author.SetBackgroundColour(wx.WHITE)
 
         author.SetFont(standardfont)
 
-        credits = drStaticLink(self, 1, ' Credits ', os.path.join(drframe.programdirectory, "documentation/credits.html"), drframe)
+        credits = drStaticLink(self, 1, " Credits ", os.path.join(drframe.programdirectory, "documentation/credits.html"), drframe)
 
-        website = drStaticLink(self, 2, ' http://drpython.sourceforge.net/ ', 'http://drpython.sourceforge.net/', drframe)
+        website = drStaticLink(self, 2, " http://drpython.sourceforge.net/ ", "http://drpython.sourceforge.net/", drframe)
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
-        tempstat = wx.lib.stattext.GenStaticText(self, -1, '   ')
+        tempstat = wx.lib.stattext.GenStaticText(self, -1, "   ")
         tempstat.SetBackgroundColour(wx.WHITE)
         self.theSizer.Add(tempstat, 0, wx.SHAPED | wx.ALIGN_CENTER_HORIZONTAL)
         self.theSizer.Add(app, 0, wx.SHAPED | wx.ALIGN_CENTER_HORIZONTAL)
-        tempstat = wx.lib.stattext.GenStaticText(self, -1, '   ')
+        tempstat = wx.lib.stattext.GenStaticText(self, -1, "   ")
         tempstat.SetBackgroundColour(wx.WHITE)
         self.theSizer.Add(tempstat, 0, wx.SHAPED | wx.ALIGN_CENTER_HORIZONTAL)
         self.theSizer.Add(author, 0, wx.SHAPED | wx.ALIGN_CENTER_HORIZONTAL)
-        tempstat = wx.lib.stattext.GenStaticText(self, -1, '   ')
+        tempstat = wx.lib.stattext.GenStaticText(self, -1, "   ")
         tempstat.SetBackgroundColour(wx.WHITE)
         self.theSizer.Add(tempstat, 0, wx.SHAPED | wx.ALIGN_CENTER_HORIZONTAL)
         self.theSizer.Add(credits, 0, wx.SHAPED | wx.ALIGN_CENTER_HORIZONTAL)
-        tempstat = wx.lib.stattext.GenStaticText(self, -1, '   ')
+        tempstat = wx.lib.stattext.GenStaticText(self, -1, "   ")
         tempstat.SetBackgroundColour(wx.WHITE)
         self.theSizer.Add(tempstat, 0, wx.SHAPED | wx.ALIGN_CENTER_HORIZONTAL)
         self.theSizer.Add(website, 0, wx.SHAPED | wx.ALIGN_CENTER_HORIZONTAL)
@@ -138,11 +138,11 @@ class drLicensePanel(wx.Panel):
         wx.Panel.__init__(self, parent, id)
 
         try:
-            f = open(os.path.join(drframe.programdirectory, "documentation/gpl.html"), 'rb')
+            f = open(os.path.join(drframe.programdirectory, "documentation/gpl.html"), "rb")
             text = f.read()
             f.close()
         except:
-            drframe.ShowMessage('Error Reading the GPL!', 'About Dialog Error')
+            drframe.ShowMessage("Error Reading the GPL!", "About Dialog Error")
             return
 
         self.htmlBox = wx.html.HtmlWindow(self, -1)
@@ -199,34 +199,34 @@ class drAboutDialog(wx.Dialog):
 
         self.notebook = wx.Notebook(self, -1, style=wx.CLIP_CHILDREN)
 
-        self.notebook.AddPage(drAboutPanel(self.notebook, -1, parent), 'About')
-        self.notebook.AddPage(drLicensePanel(self.notebook, -1, parent), 'License Agreement')
-        self.notebook.AddPage(drSystemPanel(self.notebook, -1), 'System Info')
+        self.notebook.AddPage(drAboutPanel(self.notebook, -1, parent), "About")
+        self.notebook.AddPage(drLicensePanel(self.notebook, -1, parent), "License Agreement")
+        self.notebook.AddPage(drSystemPanel(self.notebook, -1), "System Info")
 
         self.btnClose = wx.Button(self, 101, "&Close")
 
-        stext = wx.lib.stattext.GenStaticText(self, -1, 'DrPython - ' + app_version)
+        stext = wx.lib.stattext.GenStaticText(self, -1, "DrPython - " + app_version)
         stext.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
         self.topSizer = wx.BoxSizer(wx.HORIZONTAL)
 
-        self.topSizer.Add(wx.lib.stattext.GenStaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
+        self.topSizer.Add(wx.lib.stattext.GenStaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
 
         self.topSizer.Add(wx.StaticBitmap(self, -1,
             wx.BitmapFromImage(wx.Image(os.path.join(parent.programdirectory, "documentation/drpython.png"), wx.BITMAP_TYPE_PNG))),
             0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
 
-        self.topSizer.Add(wx.lib.stattext.GenStaticText(self, -1, '  '), 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
+        self.topSizer.Add(wx.lib.stattext.GenStaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
 
         self.topSizer.Add(stext, 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
 
-        self.theSizer.Add(wx.lib.stattext.GenStaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.theSizer.Add(wx.lib.stattext.GenStaticText(self, -1, "  "), 0, wx.SHAPED)
         self.theSizer.Add(self.topSizer, 0, wx.SHAPED)
-        self.theSizer.Add(wx.lib.stattext.GenStaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.theSizer.Add(wx.lib.stattext.GenStaticText(self, -1, "  "), 0, wx.SHAPED)
         self.theSizer.Add(self.notebook, 1, wx.EXPAND)
-        self.theSizer.Add(wx.lib.stattext.GenStaticText(self, -1, '  '), 0, wx.SHAPED)
+        self.theSizer.Add(wx.lib.stattext.GenStaticText(self, -1, "  "), 0, wx.SHAPED)
         self.theSizer.Add(self.btnClose, 0, wx.SHAPED | wx.ALIGN_CENTER)
 
         self.SetAutoLayout(True)

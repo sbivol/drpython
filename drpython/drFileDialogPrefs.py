@@ -30,8 +30,8 @@ class drEditTwoStringsDialog(wx.Dialog):
     def __init__(self, parent, label1, label2, title):
         wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
 
-        self.txt1 = wx.TextCtrl(self, -1, '', size=(300, -1))
-        self.txt2 = wx.TextCtrl(self, -1, '', size=(300, -1))
+        self.txt1 = wx.TextCtrl(self, -1, "", size=(300, -1))
+        self.txt2 = wx.TextCtrl(self, -1, "", size=(300, -1))
 
         self.btnCancel = wx.Button(self, wx.ID_CANCEL)
         self.btnOk = wx.Button(self, wx.ID_OK)
@@ -109,7 +109,7 @@ class drFilePrefsDialogBase(wx.Dialog):
         sel = self.lstItems.GetFirstSelected()
         if sel == -1:
             return
-        d = drEditTwoStringsDialog(self, self.dlabel1, self.dlabel2, 'Edit ' + self.dtitle)
+        d = drEditTwoStringsDialog(self, self.dlabel1, self.dlabel2, "Edit " + self.dtitle)
         d.SetValues(self.lstItems.GetItemText(sel), self.lstItems.GetItem(sel, 1).GetText())
         answer = d.ShowModal()
         v = d.GetValues()
@@ -121,7 +121,7 @@ class drFilePrefsDialogBase(wx.Dialog):
             self.lstItems.SetStringItem(y, 1, v[1])
 
     def OnAdd(self, event):
-        d = drEditTwoStringsDialog(self, self.dlabel1, self.dlabel2, 'Add ' + self.dtitle)
+        d = drEditTwoStringsDialog(self, self.dlabel1, self.dlabel2, "Add " + self.dtitle)
         answer = d.ShowModal()
         v = d.GetValues()
         d.Destroy()
@@ -179,20 +179,20 @@ class drFilePrefsDialogBase(wx.Dialog):
 
 class drFilePrefsDialog(drFilePrefsDialogBase):
     def __init__(self, parent):
-        drFilePrefsDialogBase.__init__(self, parent, 'Edit Wildcard')
+        drFilePrefsDialogBase.__init__(self, parent, "Edit Wildcard")
 
         self.ancestor = parent.grandparent
 
-        self.SetColumns('Label', 'File Pattern')
+        self.SetColumns("Label", "File Pattern")
 
-        self.SetDialog('Label:', 'File Pattern:', 'Wildcard Entry')
+        self.SetDialog("Label:", "File Pattern:", "Wildcard Entry")
 
         self.txtConstant = wx.TextCtrl(self, -1, self.ancestor.prefs.constantwildcard, size=(500, -1))
 
-        self.theSizer.Insert(2, wx.StaticText(self, -1, ' '), 1, wx.EXPAND)
-        self.theSizer.Insert(3, wx.StaticText(self, -1, ' '), 1, wx.EXPAND)
+        self.theSizer.Insert(2, wx.StaticText(self, -1, " "), 1, wx.EXPAND)
+        self.theSizer.Insert(3, wx.StaticText(self, -1, " "), 1, wx.EXPAND)
 
-        self.theSizer.Insert(4, wx.StaticText(self, -1, 'Constant Wildcard:'), 1, wx.EXPAND)
+        self.theSizer.Insert(4, wx.StaticText(self, -1, "Constant Wildcard:"), 1, wx.EXPAND)
         self.theSizer.Insert(5, self.txtConstant, 0, wx.SHAPED)
 
         self.Fit()
@@ -214,7 +214,7 @@ class drFilePrefsDialog(drFilePrefsDialogBase):
     def GetWildcard(self):
         l = self.lstItems.GetItemCount()
         if l < 1:
-            return 'All Files (*)|*'
+            return "All Files (*)|*"
         wcstring = self.lstItems.GetItemText(0) + '|' + self.lstItems.GetItem(0, 1).GetText()
         x = 1
         while x < l:
@@ -227,14 +227,14 @@ class drFilePrefsDialog(drFilePrefsDialogBase):
 
 class drReplaceTableDialog(drFilePrefsDialogBase):
     def __init__(self, parent):
-        drFilePrefsDialogBase.__init__(self, parent, 'Windows Shortcut Replace Table')
+        drFilePrefsDialogBase.__init__(self, parent, "Windows Shortcut Replace Table")
 
         self.btnUp.Show(False)
         self.btnDown.Show(False)
 
-        self.SetColumns('Windows Pattern', 'Replace String')
+        self.SetColumns("Windows Pattern", "Replace String")
 
-        self.SetDialog('Windows Pattern:', 'Replace String:', 'Replace Table Entry')
+        self.SetDialog("Windows Pattern:", "Replace String:", "Replace Table Entry")
 
         self.ancestor = parent.grandparent
 
@@ -254,7 +254,7 @@ class drReplaceTableDialog(drFilePrefsDialogBase):
     def GetReplaceTable(self):
         l = self.lstItems.GetItemCount()
         if l < 1:
-            return ''
+            return ""
         wcstring = self.lstItems.GetItemText(0) + ',' + self.lstItems.GetItem(0, 1).GetText()
         x = 1
         while x < l:

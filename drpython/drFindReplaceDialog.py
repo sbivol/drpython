@@ -78,18 +78,17 @@ class drFinder:
         if self.findpos == -1:
             if self.stc.FindText(self.targetStart, self.targetEnd, findtext, findflags) == -1:
                 if self.parent.prefs.enablefeedback:
-                    drScrolledMessageDialog.ShowMessage(self.parent, ('Search string "' + findtext + '" not found.'), "DrPython Find")
+                    drScrolledMessageDialog.ShowMessage(self.parent, "Search string '" + findtext + "' not found.", "DrPython Find")
                 else:
-                    #wx.MessageBox ('Search string "' + findtext + '" not found.', "DrPython Find", wx.ICON_INFORMATION)
-                    self.parent.SetStatusText('NOT FOUND: ' + findtext, 2)
+                    self.parent.SetStatusText("NOT FOUND: " + findtext, 2)
                 return
             if ((self.findpos >= doclength) or (self.findpos < 0)) and (doclength > 0):
                 self.lastposition = -1
                 if self.backwards:
-                    msg = 'Start of document reached: "' + findtext + '".\nStart again from the end?'
+                    msg = "Start of document reached: '" + findtext + "'.\nStart again from the end?"
                     fpos =  self.targetEnd
                 else:
-                    msg = 'End of document reached: "' + findtext + '".\nStart again from the beginning?'
+                    msg = "End of document reached: '" + findtext + "'.\nStart again from the beginning?"
                     fpos =  self.targetStart
 
                 if self.parent.prefs.findreplaceautowrap:
@@ -142,7 +141,7 @@ class drFinder:
         try:
             regularexpression = re.compile(findtext, case | re.MULTILINE)
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Regular Expression Error', "DrPython Find")
+            drScrolledMessageDialog.ShowMessage(self.parent, "Regular Expression Error", "DrPython Find")
             return
 
         endpos = self.targetEnd
@@ -150,7 +149,7 @@ class drFinder:
         nextoffset = self.findpos
         text = self.stc.GetText()
         if findtext[0] == "^":
-            self.parent.SetStatusText('find regex with \'^\' is a little tricky, it has problems with first and last line', 2)
+            self.parent.SetStatusText("find regex with '^' is a little tricky, it has problems with first and last line", 2)
             if self.findpos > 0:
                 nextoffset = text[self.findpos:endpos].find("\n") + 1
                 if nextoffset != -1:
@@ -167,7 +166,7 @@ class drFinder:
         if matchedtext is None:
             testforexist = regularexpression.search(text)
             if testforexist is None:
-                drScrolledMessageDialog.ShowMessage(self.parent, ('Regular expression "' + findtext + '" not found.'), "DrPython Find")
+                drScrolledMessageDialog.ShowMessage(self.parent, "Regular expression '" + findtext + "' not found.", "DrPython Find")
                 return
             self.lastposition = -1
             if prev > self.targetStart:
@@ -176,7 +175,7 @@ class drFinder:
                 if self.parent.prefs.findreplaceautowrap:
                     answer = wx.YES
                 else:
-                    answer = wx.MessageBox('End of document reached: "' + findtext + '".\nStart again from the beginning?', "DrPython Find", wx.YES_NO | wx.ICON_QUESTION)
+                    answer = wx.MessageBox("End of document reached: '" + findtext + "'.\nStart again from the beginning?", "DrPython Find", wx.YES_NO | wx.ICON_QUESTION)
 
                 if answer == wx.YES:
                     self.stc.GotoPos(self.findpos)
@@ -216,7 +215,7 @@ class drFinder:
         try:
             regularexpression = re.compile(findtext, case | re.MULTILINE)
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Regular Expression Error', "DrPython Find")
+            drScrolledMessageDialog.ShowMessage(self.parent, "Regular Expression Error", "DrPython Find")
             return
 
         endpos = self.targetEnd
@@ -237,14 +236,14 @@ class drFinder:
             #anything found at all?
             testforexist = regularexpression.search(self.stc.GetText())
             if testforexist is None:
-                drScrolledMessageDialog.ShowMessage(self.parent, ('Regular expression "' + findtext + '" not found backwards.'), "DrPython Find")
+                drScrolledMessageDialog.ShowMessage(self.parent, "Regular expression '" + findtext + "' not found backwards.", "DrPython Find")
                 return
             self.lastposition = -1
 
             if self.parent.prefs.findreplaceautowrap:
                 answer = wx.YES
             else:
-                answer = wx.MessageBox('Begin of document reached: "' + findtext + '".\nStart again from the end?', "DrPython Find", wx.YES_NO | wx.ICON_QUESTION)
+                answer = wx.MessageBox("Begin of document reached: '" + findtext + "'.\nStart again from the end?", "DrPython Find", wx.YES_NO | wx.ICON_QUESTION)
 
             if answer == wx.YES:
                 matchedtext = regularexpression.finditer(self.stc.GetText())
@@ -273,7 +272,7 @@ class drFinder:
 
     def DoFindNext(self):
         if not self.findtext:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'No search string', "DrPython Find Next")
+            drScrolledMessageDialog.ShowMessage(self.parent, "No search string", "DrPython Find Next")
             return
         if not self.inselection:
             textlength = self.stc.GetTextLength()
@@ -295,7 +294,7 @@ class drFinder:
 
     def DoFindPrevious(self):
         if not self.findtext:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'No search string', "DrPython Find Previous")
+            drScrolledMessageDialog.ShowMessage(self.parent, "No search string", "DrPython Find Previous")
             return
         if not self.inselection:
             textlength = self.stc.GetTextLength()
@@ -316,7 +315,6 @@ class drFinder:
             self.ScrollFewLinesBelow()
         else:
             self.DoREFindBackward(self.findtext, self.findflags)
-            #drScrolledMessageDialog.ShowMessage(self.parent, 'Find Previous Not Possible:\nRegular Expressions Are On.', 'DrPython Find')
 
     def ScrollFewLinesAbove(self):
         top = self.parent.txtDocument.GetCurrentLine() - (self.parent.txtDocument.LinesOnScreen() - 5)
@@ -370,15 +368,15 @@ class drFinder:
             else:
                 notFound = self.findInArray(0, 0) == -1
             if notFound:
-                drScrolledMessageDialog.ShowMessage(self.parent, ('Search string "' + findtext + '" not found.'), "DrPython Find")
+                drScrolledMessageDialog.ShowMessage(self.parent, "Search string '" + findtext + "' not found.", "DrPython Find")
                 return
             if ((self.findpos >= doclength) or (self.findpos < 0)) and (doclength > 0):
                 self.lastposition = -1
                 if self.backwards:
-                    msg = 'Start of document reached: "' + findtext + '".\nStart again from the end?'
+                    msg = "Start of document reached: '" + findtext + "'.\nStart again from the end?"
                     self.findpos = self.targetEnd + 1
                 else:
-                    msg = 'End of document reached: "' + findtext + '".\nStart again from the beginning?'
+                    msg = "End of document reached: '" + findtext + "'.\nStart again from the beginning?"
                     self.findpos = self.targetStart
 
                 if self.parent.prefs.findreplaceautowrap:
@@ -424,7 +422,7 @@ class drFinder:
         try:
             regularexpression = re.compile(findtext, case | re.MULTILINE)
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Regular Expression Error', "DrPython Find")
+            drScrolledMessageDialog.ShowMessage(self.parent, "Regular Expression Error", "DrPython Find")
             return
 
         endpos = self.targetEnd
@@ -450,7 +448,7 @@ class drFinder:
         if matchedtext is None:
             testforexist, nap, reloffset = self.searchInArray(regularexpression, 0, 0)
             if testforexist is None:
-                drScrolledMessageDialog.ShowMessage(self.parent, ('Regular expression "' + findtext + '" not found.'), "DrPython Find")
+                drScrolledMessageDialog.ShowMessage(self.parent, "Regular expression '" + findtext + "' not found.", "DrPython Find")
                 return
             self.lastposition = -1
             if prev > self.targetStart:
@@ -459,7 +457,7 @@ class drFinder:
                 if self.parent.prefs.findreplaceautowrap:
                     answer = wx.YES
                 else:
-                    answer = wx.MessageBox('End of document reached: "' + findtext + '".\nStart again from the beginning?', "DrPython Find", wx.YES_NO | wx.ICON_QUESTION)
+                    answer = wx.MessageBox("End of document reached: '" + findtext + "'.\nStart again from the beginning?", "DrPython Find", wx.YES_NO | wx.ICON_QUESTION)
 
                 if answer == wx.YES:
                     self.stc.GotoPos(self.findpos)
@@ -568,7 +566,7 @@ class drFinder:
         try:
             regularexpression = re.compile(findtext, case | re.MULTILINE)
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Regular Expression Error', "DrPython Replace")
+            drScrolledMessageDialog.ShowMessage(self.parent, "Regular Expression Error", "DrPython Replace")
             return
 
         targetText = self.stc.GetSelectedText()
@@ -652,7 +650,7 @@ class drFinder:
         try:
             regularexpression = re.compile(findtext, case | re.MULTILINE)
         except:
-            drScrolledMessageDialog.ShowMessage(self.parent, 'Regular Expression Error', "DrPython Replace")
+            drScrolledMessageDialog.ShowMessage(self.parent, "Regular Expression Error", "DrPython Replace")
             return
 
         #important, that in selection, start < begin
@@ -663,9 +661,9 @@ class drFinder:
             pos = self.stc.GetCurrentPos()
             newtext, x = regularexpression.subn(replacetext, oldtext[self.findpos:self.targetEnd])
             if x == 0:
-                drScrolledMessageDialog.ShowMessage(self.parent, 'Regular Expression: \'' + findtext + '\' not found - Nothing replaced', "DrPython Regular Expression Replace")
+                drScrolledMessageDialog.ShowMessage(self.parent, "Regular Expression: '" + findtext + "' not found - Nothing replaced", "DrPython Regular Expression Replace")
             else:
-                self.parent.SetStatusText( str(x) + ' times  regular expresions replaced', 2)
+                self.parent.SetStatusText( str(x) + " times  regular expresions replaced", 2)
 
             self.stc.SetText(oldtext[0:self.findpos] + newtext + oldtext[self.targetEnd:])
             self.stc.SetSelection(pos, pos)
@@ -767,7 +765,7 @@ class drFinder:
 
         self.Lines = self.targetText.strip().split(eolchar)
 
-        self.targetText = self.targetText.replace(eolchar, '')
+        self.targetText = self.targetText.replace(eolchar, "")
 
         c = self.stc.GetColumn(self.targetStart)
 
@@ -944,7 +942,6 @@ class drFindTextCtrl(wx.ComboBox):
         if self.GetCount() > 0:
             self.Clear()
         l = len(history)
-        #self.Append('')
         x = l - 1
         while x > -1:
             self.Append(history[x])
@@ -953,10 +950,10 @@ class drFindTextCtrl(wx.ComboBox):
             self.SetMark(0, len(history[l-1]))
 
 class drFindReplaceDialog(wx.Dialog):
-    
+
     ID_BTNSF = None
     ID_BTNRW = None
-    
+
     def __init__(self, parent, id, title, stc, IsReplace = 0):
         wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
@@ -1085,10 +1082,10 @@ class drFindReplaceDialog(wx.Dialog):
 
         self.Bind(wx.EVT_TEXT, self.OnTextChanged, self.txtSearchFor)
 
-        self.parent.LoadDialogSizeAndPosition(self, 'findreplacedialog.sizeandposition.dat')
+        self.parent.LoadDialogSizeAndPosition(self, "findreplacedialog.sizeandposition.dat")
 
     def OnCloseW(self, event):
-        self.parent.SaveDialogSizeAndPosition(self, 'findreplacedialog.sizeandposition.dat')
+        self.parent.SaveDialogSizeAndPosition(self, "findreplacedialog.sizeandposition.dat")
         if event is not None:
             event.Skip()
 
@@ -1162,9 +1159,9 @@ class drFindReplaceDialog(wx.Dialog):
             self.stc.Finder.SetFindPos(selstart)
 
 
-        statustext = "Search for: '" + self.txtSearchFor.GetText() + '\''
+        statustext = "Search for: '" + self.txtSearchFor.GetText() + "'"
         if self.IsReplace:
-            statustext += ", Replace by: '" + self.txtReplaceWith.GetText()  + '\''
+            statustext += ", Replace by: '" + self.txtReplaceWith.GetText()  + "'"
         self.parent.SetStatusText(statustext, 2)
 
         #Do Search
@@ -1173,14 +1170,14 @@ class drFindReplaceDialog(wx.Dialog):
                 x = self.stc.Finder.REReplaceAll(self.txtSearchFor.GetText(), self.txtReplaceWith.GetText(), isMatchCase, self.chkPromptOnReplace.GetValue())
                 if x == 0:
                     if self.parent.prefs.enablefeedback:
-                        drScrolledMessageDialog.ShowMessage(self, 'Search string: "' + self.txtSearchFor.GetText() + '" not found.', 'DrPython Replace')
+                        drScrolledMessageDialog.ShowMessage(self, "Search string: '" + self.txtSearchFor.GetText() + "' not found.", 'DrPython Replace')
                     else:
-                        self.parent.SetStatusText( '"'+self.txtSearchFor.GetText() + '" NOT FOUND', 2)
+                        self.parent.SetStatusText("'" + self.txtSearchFor.GetText() + "' NOT FOUND", 2)
                 else:
                     if self.parent.prefs.enablefeedback:
                         drScrolledMessageDialog.ShowMessage(self, (str(x) + " occurances of \"" + self.txtSearchFor.GetText() + "\" replaced with \"" + self.txtReplaceWith.GetText() + "\""), "Replace")
                     else:
-                        self.parent.SetStatusText(str(x) + ' occurances of "' + self.txtSearchFor.GetText() + '" replaced with "' + self.txtReplaceWith.GetText() + '"', 2)
+                        self.parent.SetStatusText(str(x) + " occurances of '" + self.txtSearchFor.GetText() + "' replaced with '" + self.txtReplaceWith.GetText() + "'", 2)
             else:
                 if findbackwards:
                     self.stc.Finder.DoREFindBackward(self.txtSearchFor.GetText(), isMatchCase)
@@ -1197,14 +1194,14 @@ class drFindReplaceDialog(wx.Dialog):
                 x = self.stc.Finder.ReplaceAll(self.txtSearchFor.GetText(), self.txtReplaceWith.GetText(), findflags, self.chkPromptOnReplace.GetValue())
                 if x == 0:
                     if self.parent.prefs.enablefeedback:
-                        drScrolledMessageDialog.ShowMessage(self, 'Search string: "' + self.txtSearchFor.GetText() + '" not found.', 'DrPython Replace')
+                        drScrolledMessageDialog.ShowMessage(self, "Search string: '" + self.txtSearchFor.GetText() + "' not found.", "DrPython Replace")
                     else:
-                        self.parent.SetStatusText( '"'+self.txtSearchFor.GetText() + '" NOT FOUND', 2)
+                        self.parent.SetStatusText("'" + self.txtSearchFor.GetText() + "' NOT FOUND", 2)
                 else:
                     if self.parent.prefs.enablefeedback:
                         drScrolledMessageDialog.ShowMessage(self, (str(x) + " occurances of \"" + self.txtSearchFor.GetText() + "\" replaced with \"" + self.txtReplaceWith.GetText() + "\""), "Replace")
                     else:
-                        self.parent.SetStatusText(str(x) + ' occurances of "' + self.txtSearchFor.GetText() + '" replaced with "' + self.txtReplaceWith.GetText() + '"', 2)
+                        self.parent.SetStatusText(str(x) + " occurances of '" + self.txtSearchFor.GetText() + "' replaced with '" + self.txtReplaceWith.GetText() + "'", 2)
             else:
                 self.stc.Finder.DoFind(self.txtSearchFor.GetText(), findflags, findbackwards)
 
