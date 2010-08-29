@@ -518,7 +518,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
         d = zippedfilename.find('/')
         while d > -1:
             dir = zippedfilename[:d]
-            targetdir = targetdir + '/' + dir
+            targetdir = os.path.join(targetdir, dir)
             if not os.path.exists(targetdir):
                 os.mkdir(targetdir)
             zippedfilename = zippedfilename[d+1:]
@@ -526,7 +526,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
 
     def Download(self, remotefile, label):
         try:
-            targetfile = self.parent.tempdir + label + '.zip'
+            targetfile = os.path.join(self.parent.tempdir, label + '.zip')
             wx.PostEvent(self, UpdateDownloadPage(step = 0, range = -1, value = -1, done = False, status = label + '.zip: Connecting...'))
             u = urllib.urlopen(remotefile)
             mimetype = u.info().gettype()
@@ -599,7 +599,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
     def UnPack(self, filename, label):
         zf = zipfile.ZipFile(filename, 'r')
 
-        dir = self.parent.tempdir + label
+        dir = os.path.join(self.parent.tempdir, label)
 
         if not os.path.exists(dir):
             os.mkdir(dir)
@@ -615,7 +615,7 @@ class drPluginInstallDownloadPage(wx.wizard.WizardPageSimple):
             else:
                 self.CreateDirectories(dir, zippedfile)
                 data = zf.read(zippedfile)
-                f = open(dir + '/' + zippedfile, 'wb')
+                f = open(os.path.join(dir, zippedfile), 'wb')
                 f.write(data)
                 f.close()
 
@@ -770,7 +770,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
         entries = os.listdir(tempdir)
 
         for entry in entries:
-            fname = tempdir + '/' + entry
+            fname = os.path.join(tempdir, entry)
             if os.path.isdir(fname):
                 self.RemoveTempDir(fname)
             else:
@@ -779,7 +779,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
         os.rmdir(tempdir)
 
     def Index(self, label, unzippedfiles, installmethod):
-        dir = self.parent.tempdir + label
+        dir = os.path.join(self.parent.tempdir, label)
 
         pluginname = label
         if pluginname.find('-') > -1:
@@ -820,7 +820,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
 
             for fname in unzippedfiles:
                 if os.path.split(fname)[1] == target:
-                    indexfile = dir + '/' + fname
+                    indexfile = os.path.join(dir, fname)
 
             if not indexfile:
                 drScrolledMessageDialog.ShowMessage(self.parent, 'Error Installing "' + label + '"', 'Install Index Error')
@@ -835,7 +835,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
         if pluginname.find('.') > -1:
             pluginname = pluginname[:pluginname.find('.')]
 
-        dir = self.parent.tempdir + label
+        dir = os.path.join(self.parent.tempdir, label)
 
         target = pluginname + '.py'
 
@@ -843,7 +843,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
 
         for fname in unzippedfiles:
             if os.path.split(fname)[1] == target:
-                pluginfile = dir + '/' + fname
+                pluginfile = os.path.join(dir, fname)
 
         if not pluginfile:
             drScrolledMessageDialog.ShowMessage(self.parent, 'Error Installing "' + label + '"', 'Install Error')
@@ -866,7 +866,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                     return
                 try:
                     cwd = os.getcwd()
-                    os.chdir(dir + '/' + os.path.commonprefix(unzippedfiles))
+                    os.chdir(os.path.join(dir, os.path.commonprefix(unzippedfiles)))
                     exec(code)
                     continueinstallation = Install(self.parent.ancestor)
                     os.chdir(cwd)
@@ -886,7 +886,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                         #there could be an error check: if idx file does not exist in source, simply create one.
                         shutil.copyfile(os.path.splitext(pluginfile)[0] + '.idx',
                                         os.path.splitext(pluginrfile)[0] + '.idx')
-                        
+
                 except:
                     drScrolledMessageDialog.ShowMessage(self.parent, ("Error with: " + pluginfile), "Install Error")
                     return
@@ -925,12 +925,12 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
 
         #Remove All Temporary Files.
         for label in self.parent.pluginlabels:
-            dir = self.parent.tempdir + label
+            dir = os.path.join(self.parent.tempdir, label)
             try:
                 self.RemoveTempDir(dir)
                 if self.parent.Location:
                     #Remove the Downloaded File, if it exists.
-                    downloadedfile = self.parent.tempdir + label + '.zip'
+                    downloadedfile = os.path.join(self.parent.tempdir, label + '.zip')
                     if os.path.exists(downloadedfile):
                         os.remove(downloadedfile)
             except:
@@ -965,7 +965,7 @@ class drPluginInstallWizard(wx.wizard.Wizard):
 
         try:
             #TempDir
-            self.tempdir = os.path.split(tempfile.mktemp())[0].replace('\\', '/') + '/'
+            self.tempdir = os.path.split(tempfile.mktemp())[0].replace('\\', '/')
         except:
             drScrolledMessageDialog.ShowMessage(parent, "Error Getting Temporary Directory.", "Install Error")
             return
@@ -1295,7 +1295,7 @@ class drEditIndexDialog(wx.Dialog):
 
         ##FS: 25.03.2007: added again
         self.IndexList.append('default.idx')
-            
+
         self.PluginList.sort()
         self.IndexList.sort()
 

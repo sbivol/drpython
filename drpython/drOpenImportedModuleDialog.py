@@ -41,19 +41,21 @@ def GetModulePath(filepath, selmodule, platformiswin):
         else:
             selmodule = 'posixpath'
 
-    selectedmodule = '/' + selmodule.replace('.', '/') + '.py'
+    selectedmodule = selmodule.replace('.', '') + '.py'
     #Handle cases like 'import wx' == import 'wx.__init__'
-    selectedinitmodule = '/' + selmodule.replace('.', '/') + '/__init__.py'
+    selectedinitmodule = selmodule.replace('.', '/') + '/__init__.py'
 
-    if os.path.exists(filepath + selectedmodule):
-        return moduletext, (filepath + selectedmodule)
-    if os.path.exists(filepath + selectedinitmodule):
-        return moduletext, (filepath + selectedinitmodule)
+    fselectedmodule = os.path.join(filepath, selectedmodule)
+    if os.path.exists(fselectedmodule):
+        return moduletext, (fselectedmodule)
+    fselectedinitmodule = os.path.join(filepath, selectedinitmodule)
+    if os.path.exists(fselectedinitmodule):
+        return moduletext, (fselectedinitmodule)
 
     #Search for the file:
     for somepath in sys.path:
-        modulefile = somepath.replace('\\', '/') + selectedmodule
-        initfile = somepath.replace('\\', '/') + selectedinitmodule
+        modulefile = os.path.join(somepath.replace('\\', '/'), selectedmodule)
+        initfile = os.path.join(somepath.replace('\\', '/'), selectedinitmodule)
         if os.path.exists(modulefile):
             return moduletext, modulefile
         elif os.path.exists(initfile):

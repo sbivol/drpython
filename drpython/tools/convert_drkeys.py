@@ -25,13 +25,13 @@ Dict1={}
 Dict2={}
 
 drFiles=["shortcuts.dat","stcshortcuts.dat","drscript.shortcuts.dat"]
-userpreferencesdirectory = os.environ["APPDATA"].replace("\\", "/") +'/drpython/'
+userpreferencesdirectory = os.path.join(os.environ["APPDATA"].replace("\\", "/"), 'drpython')
 
 
 def convert(filename):
 	print 'Converting: ',filename
 	text='#version=%s\n' %wx.VERSION_STRING
-	f = open(userpreferencesdirectory +filename, 'rb')
+	f = open(os.path.join(userpreferencesdirectory, filename), 'rb')
 	line = f.readline()
 	if line.find("version")>0:
 		print '------> allready converted!'
@@ -54,7 +54,7 @@ def convert(filename):
 			text+=line
 		line = f.readline()
 	f.close()
-	f = open(userpreferencesdirectory +filename, 'w')
+	f = open(os.path.join(userpreferencesdirectory, filename), 'w')
 	f.write(text)
 	f.close()
 	print 'ok'

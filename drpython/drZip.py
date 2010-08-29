@@ -121,7 +121,7 @@ def CreateDirectories(targetdir, zippedfilename):
     d = zippedfilename.find('/')
     while d > -1:
         dir = zippedfilename[:d]
-        targetdir = targetdir + '/' + dir
+        targetdir = os.path.join(targetdir, dir)
         if not os.path.exists(targetdir):
             os.mkdir(targetdir)
         zippedfilename = zippedfilename[d+1:]
@@ -236,7 +236,7 @@ def UnPack(targetdirectory, filename, label=''):
         else:
             CreateDirectories(dir, zippedfile)
             data = zf.read(zippedfile)
-            f = open(dir + '/' + zippedfile, 'wb')
+            f = open(os.path.join(dir, zippedfile), 'wb')
             f.write(data)
             f.close()
 
@@ -260,7 +260,7 @@ def UnPackIf(targetdirectory, filename, prefix, label=''):
             else:
                 CreateDirectories(dir, zippedfile)
                 data = zf.read(zippedfile)
-                f = open(dir + '/' + zippedfile, 'wb')
+                f = open(os.path.join(dir, zippedfile), 'wb')
                 f.write(data)
                 f.close()
 
@@ -291,7 +291,7 @@ def UnPackJustPreferences(targetdirectory, filename, label=''):
         else:
             CreateDirectories(dir, zippedfile)
             data = zf.read(zippedfile)
-            f = open(dir + '/' + zippedfile, 'wb')
+            f = open(os.path.join(dir, zippedfile), 'wb')
             f.write(data)
             f.close()
 

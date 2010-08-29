@@ -85,12 +85,10 @@ if sys.platform == "win32":
         logdir = os.environ["APPDATA"].replace("\\", "/")
     if not os.path.exists(logdir):
         logdir = '/'
-if not logdir.endswith('/'):
-    logdir += '/'
 
-err_file = logdir + 'drpython.err'
-out_file = logdir + 'drpython.out'
-firsterr_file = logdir + 'drpythonfirst.err'
+err_file = os.path.join(logdir, 'drpython.err')
+out_file = os.path.join(logdir, 'drpython.out')
+firsterr_file = os.path.join(logdir, 'drpythonfirst.err')
 
 
 class drObject(wx.Object):
@@ -3295,7 +3293,7 @@ class DrFrame(wx.Frame):
         if self.prefs.rememberdialogsizesandpositions:
             if not defaultdir:
                 defaultdir = self.datdirectory
-            sizeposfile = defaultdir + '/' + dialogfile
+            sizeposfile = os.path.join(defaultdir, dialogfile)
             try:
                 if os.path.exists(sizeposfile):
                     f = open(sizeposfile, 'rb')
@@ -3315,7 +3313,7 @@ class DrFrame(wx.Frame):
             try:
                 if not defaultdir:
                     defaultdir = self.datdirectory
-                f = open(defaultdir + '/' + dialogfile, 'wb')
+                f = open(os.path.join(defaultdir, dialogfile), 'wb')
                 x, y = dialog.GetSizeTuple()
                 px, py = dialog.GetPositionTuple()
                 f.write(str(x) + '\n' + str(y) + '\n' + str(px) + '\n' + str(py))

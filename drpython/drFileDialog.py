@@ -32,7 +32,7 @@ class FileListCtrl(wx.ListView):
     def __init__(self, parent, id, fsize, fstyle):
         wx.ListView.__init__(self, parent, id, size=fsize, style=fstyle)
 
-        bDir = parent.parent.bitmapdirectory + '/16/'
+        bDir = os.path.join(parent.parent.bitmapdirectory, '16')
 
         self.parent = parent
 
@@ -44,12 +44,12 @@ class FileListCtrl(wx.ListView):
         self.pyfilter = re.compile('.*\.py$')
 
         self.imagelist = wx.ImageList(16, 16)
-        self.images = [wx.BitmapFromImage(wx.Image(bDir+'folder.png', wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(bDir+'py.png', wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(bDir+'pyw.png', wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(bDir+'unknown.png', wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(bDir+'up.png', wx.BITMAP_TYPE_PNG)), \
-        wx.BitmapFromImage(wx.Image(bDir+'down.png', wx.BITMAP_TYPE_PNG))]
+        self.images = [wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'folder.png'), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'py.png'), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'pyw.png'), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'unknown.png'), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'up.png'), wx.BITMAP_TYPE_PNG)), \
+        wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'down.png'), wx.BITMAP_TYPE_PNG))]
 
         map(self.imagelist.Add, self.images)
 
@@ -155,7 +155,7 @@ class FileListCtrl(wx.ListView):
             l = len(thelist)
             x = 0
             while x < l:
-                if os.path.isdir(directory + '/' + thelist[x]):
+                if os.path.isdir(os.path.join(directory, thelist[x])):
                     dirs.append(thelist.pop(x))
                     x = x - 1
                     l = l - 1
@@ -185,7 +185,7 @@ class FileListCtrl(wx.ListView):
                     self.SetItemImage(i, 0, 0)
                     if self.IsDetailed:
                         self.SetItemData(i, i)
-                        st = os.stat(directory + '/' + item)
+                        st = os.stat(os.path.join(directory, item))
 
                         mtime = time.strftime(self.timeformat ,time.localtime(st.st_mtime))
                         mmode = str(oct(stat.S_IMODE(st.st_mode)))
@@ -214,7 +214,7 @@ class FileListCtrl(wx.ListView):
                             self.SetItemImage(i, 3, 3)
                         if self.IsDetailed:
                             self.SetItemData(i, i)
-                            st = os.stat(directory + '/' + item)
+                            st = os.stat(os.path.join(directory, item))
                             size = str(st.st_size)
                             mtime = time.strftime(self.timeformat ,time.localtime(st.st_mtime))
                             mmode = str(oct(stat.S_IMODE(st.st_mode)))
@@ -430,19 +430,19 @@ class drFileDialog(wx.Dialog):
 
         self.btnCancel = wx.Button(self, self.ID_CANCEL, "  &Cancel  ")
 
-        bDir = self.parent.bitmapdirectory + '/24/'
+        bDir = os.path.join(self.parent.bitmapdirectory, '24')
 
-        self.btnDisplayList = wx.BitmapButton(self, self.ID_DISPLAY_LIST, wx.BitmapFromImage(wx.Image(bDir+'list.png', wx.BITMAP_TYPE_PNG)))
-        self.btnDisplayDetailed = wx.BitmapButton(self, self.ID_DISPLAY_DETAILED, wx.BitmapFromImage(wx.Image(bDir+'detailed.png', wx.BITMAP_TYPE_PNG)))
-        self.btnBack = wx.BitmapButton(self, self.ID_BACK, wx.BitmapFromImage(wx.Image(bDir+'back.png', wx.BITMAP_TYPE_PNG)))
-        self.btnForward = wx.BitmapButton(self, self.ID_FORWARD, wx.BitmapFromImage(wx.Image(bDir+'forward.png', wx.BITMAP_TYPE_PNG)))
-        self.btnUp = wx.BitmapButton(self, self.ID_UP, wx.BitmapFromImage(wx.Image(bDir+'up.png', wx.BITMAP_TYPE_PNG)))
-        self.btnHome = wx.BitmapButton(self, self.ID_HOME, wx.BitmapFromImage(wx.Image(bDir+'home.png', wx.BITMAP_TYPE_PNG)))
-        self.btnRefresh = wx.BitmapButton(self, self.ID_REFRESH, wx.BitmapFromImage(wx.Image(bDir+'Reload File.png', wx.BITMAP_TYPE_PNG)))
-        self.btnBookmarks = wx.BitmapButton(self, self.ID_BOOKMARKS, wx.BitmapFromImage(wx.Image(bDir+'bookmarks.png', wx.BITMAP_TYPE_PNG)))
-        self.btnDir = wx.BitmapButton(self, self.ID_BROWSE, wx.BitmapFromImage(wx.Image(bDir+'folder.png', wx.BITMAP_TYPE_PNG)))
-        self.btnNewDirectory = wx.BitmapButton(self, self.ID_NEW_DIRECTORY, wx.BitmapFromImage(wx.Image(bDir+'new directory.png', wx.BITMAP_TYPE_PNG)))
-        self.btnDeleteFile = wx.BitmapButton(self, self.ID_DELETE_FILE, wx.BitmapFromImage(wx.Image(bDir+'Delete.png', wx.BITMAP_TYPE_PNG)))
+        self.btnDisplayList = wx.BitmapButton(self, self.ID_DISPLAY_LIST, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'list.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnDisplayDetailed = wx.BitmapButton(self, self.ID_DISPLAY_DETAILED, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'detailed.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnBack = wx.BitmapButton(self, self.ID_BACK, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'back.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnForward = wx.BitmapButton(self, self.ID_FORWARD, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'forward.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnUp = wx.BitmapButton(self, self.ID_UP, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'up.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnHome = wx.BitmapButton(self, self.ID_HOME, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'home.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnRefresh = wx.BitmapButton(self, self.ID_REFRESH, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'Reload File.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnBookmarks = wx.BitmapButton(self, self.ID_BOOKMARKS, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'bookmarks.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnDir = wx.BitmapButton(self, self.ID_BROWSE, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'folder.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnNewDirectory = wx.BitmapButton(self, self.ID_NEW_DIRECTORY, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'new directory.png'), wx.BITMAP_TYPE_PNG)))
+        self.btnDeleteFile = wx.BitmapButton(self, self.ID_DELETE_FILE, wx.BitmapFromImage(wx.Image(os.path.join(bDir, 'Delete.png'), wx.BITMAP_TYPE_PNG)))
 
         self.btnDisplayList.SetToolTipString('List View')
         self.btnDisplayDetailed.SetToolTipString('Detailed View')
@@ -867,16 +867,13 @@ class drFileDialog(wx.Dialog):
         d.Destroy()
         if answer == wx.ID_OK:
             if v:
-                os.mkdir(self.lstFiles.GetDirectory() + '/' + v)
+                os.mkdir(os.path.join(self.lstFiles.GetDirectory(), v))
                 self.OnbtnRefresh(None)
 
     def OnbtnOk(self, event):
         filename = self.cboFile.GetValue()
         if not os.path.isabs(filename):
-            fname = self.txtDirectory.GetValue()
-            if not fname.endswith ('/'):
-                fname += '/'
-            filename = fname + filename
+            filename = os.path.join(self.txtDirectory.GetValue(), filename)
         if filename.find(".lnk") > -1:
             filename = self.HandleLnk(filename)
             if filename is None:
@@ -928,7 +925,7 @@ class drFileDialog(wx.Dialog):
 
     def OnFileActivated(self, event):
         seltext = event.GetLabel()
-        filename = self.lstFiles.GetDirectory() + '/' + seltext
+        filename = os.path.join(self.lstFiles.GetDirectory(), seltext)
         if filename.find(".lnk") > -1:
             filename = self.HandleLnk(filename)
             if filename is None:
@@ -1001,10 +998,7 @@ class drFileDialog(wx.Dialog):
 
     def OnFileSelected(self, event):
         seltext = event.GetLabel()
-        filename = self.lstFiles.GetDirectory()
-        if not filename.endswith ('/'):
-            filename += '/'
-        filename += seltext
+        filename = os.path.join(self.lstFiles.GetDirectory(), seltext)
         if not os.path.isdir(filename):
             self.cboFile.SetValue(filename)
 
