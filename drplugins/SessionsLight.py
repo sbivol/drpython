@@ -1,5 +1,5 @@
 #  Programmer: Daniel Pozmanter, Franz Steinhaeusler
-#  Copyright 2003-2007 Daniel Pozmanter, Franz Steinhaeusler
+#  Copyright 2003-2010 Daniel Pozmanter, Franz Steinhaeusler
 #
 #  Distributed under the terms of the GPL (GNU Public License)
 #

@@ -84,7 +84,7 @@ def Plugin(DrFrame):
     def OnRunFromBuffer(event):
         text = DrFrame.txtDocument.GetText()
         if DrFrame.txtDocument.filename:
-            fname = os.path.dirname(DrFrame.txtDocument.filename) + "/" + os.path.split(tempfile.mktemp(".py"))[1]
+            fname = os.path.join(os.path.dirname(DrFrame.txtDocument.filename), os.path.split(tempfile.mktemp(".py"))[1])
         else:
             fname = tempfile.mktemp(".py")
         f = open(fname, 'wb')

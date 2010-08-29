@@ -66,16 +66,18 @@ reported every time you run "Step" or "Next".
     DrFrame.ShowMessage(HelpString, "SimpleDebugger: Help")
 
 def checkandremove(plugindir, pngname):
-    if os.path.exists(plugindir + "/bitmaps/16/" + pngname + ".png"):
-        os.remove(plugindir + "/bitmaps/16/" + pngname + ".png")
-    if os.path.exists(plugindir + "/bitmaps/24/" + pngname + ".png"):
-        os.remove(plugindir + "/bitmaps/24/" + pngname + ".png")
+    bmp16file = os.path.join(plugindir, "bitmaps/16", pngname + ".png")
+    if os.path.exists(bmp16file):
+        os.remove(bmp16file)
+    bmp24file = os.path.join(plugindir, "bitmaps/24", pngname + ".png")
+    if os.path.exists(bmp24file):
+        os.remove(bmp24file)
 
 def UnInstall(DrFrame):
     plugindir = DrFrame.GetPluginDirectory()
-    if os.path.exists(plugindir + "/SimpleDebugger/drPythonDebugger.py"):
-        os.remove(plugindir + "/SimpleDebugger/drPythonDebugger.py")
-        os.rmdir(plugindir + "/SimpleDebugger")
+    if os.path.exists(os.path.join(plugindir, "SimpleDebugger/drPythonDebugger.py")):
+        os.remove(os.path.join(plugindir, "SimpleDebugger/drPythonDebugger.py"))
+        os.rmdir(os.path.join(plugindir, "SimpleDebugger"))
 
     checkandremove(plugindir, 'debug')
     checkandremove(plugindir, 'continue')

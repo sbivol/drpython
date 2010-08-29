@@ -2473,7 +2473,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
             lookfornoext = True
 
         while (x < l) and self.search_thread_run:
-            #filename = os.path.normpath(os.path.join(cdir, + "/" + dir_data[x])
             filename = os.path.normpath(os.path.join(cdir, dir_data[x]))
             filename = filename.replace ('\\', '/')
             if not os.path.isdir(filename):
@@ -2563,7 +2562,6 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         while x < l:
             filename = os.path.normpath(os.path.join(cdir, dir_data[x]))
-            #filename = os.path.normpath(cdir + "/" + dir_data[x])
             filename = filename.replace ('\\', '/')
             if not os.path.isdir(filename):
                 v = query.match(dir_data[x])
@@ -2665,7 +2663,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
             if self.replace_abort:
                 break
 
-            filename = os.path.normpath(cdir + "/" + dir_data[curfptr])
+            filename = os.path.normpath(os.path.join(cdir, dir_data[curfptr]))
             filename = filename.replace ('\\', '/')
 
             v = query.match(dir_data[curfptr])

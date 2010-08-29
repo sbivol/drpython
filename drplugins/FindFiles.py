@@ -782,7 +782,7 @@ def Plugin(DrFrame):
                 return matches
 
             while x < l:
-                filename = os.path.normpath(cdir + "/" + dir_data[x])
+                filename = os.path.normpath(os.path.join(cdir, dir_data[x]))
                 filename = filename.replace("\\", "/")
 
                 if subdir:
