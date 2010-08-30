@@ -64,11 +64,11 @@ class drDropTarget(wx.DropTarget):
                     self.window.txtDocument.SetSelectedText("")
             position = self.window.txtDocument.PositionFromPoint(point)
             self.window.txtDocument.InsertText(position, text)
-            self.window.txtDocument.GotoPos(position+len(text))
+            self.window.txtDocument.GotoPos(position + len(text))
 
 
     def OnDrop(self, x, y):
-        if self.draginitiatedfromstc==1 and self.window.prefs.draganddropmode==2:
+        if self.draginitiatedfromstc == 1 and self.window.prefs.draganddropmode == 2:
             return False
         else:
             return True

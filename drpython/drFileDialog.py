@@ -187,7 +187,7 @@ class FileListCtrl(wx.ListView):
                         self.SetItemData(i, i)
                         st = os.stat(os.path.join(directory, item))
 
-                        mtime = time.strftime(self.timeformat ,time.localtime(st.st_mtime))
+                        mtime = time.strftime(self.timeformat, time.localtime(st.st_mtime))
                         mmode = str(oct(stat.S_IMODE(st.st_mode)))
 
                         self.DataArray.append((item, "", "<Dir>", mtime, mmode))
@@ -216,7 +216,7 @@ class FileListCtrl(wx.ListView):
                             self.SetItemData(i, i)
                             st = os.stat(os.path.join(directory, item))
                             size = str(st.st_size)
-                            mtime = time.strftime(self.timeformat ,time.localtime(st.st_mtime))
+                            mtime = time.strftime(self.timeformat, time.localtime(st.st_mtime))
                             mmode = str(oct(stat.S_IMODE(st.st_mode)))
                             type_ = item.rfind('.')
                             if type > -1:

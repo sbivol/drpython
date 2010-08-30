@@ -1023,7 +1023,7 @@ class drFindReplaceDialog(wx.Dialog):
             self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
 
             self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
-            self.theSizer.Add(self.txtReplaceWith, 1 ,wx.SHAPED)
+            self.theSizer.Add(self.txtReplaceWith, 1, wx.SHAPED)
             self.theSizer.Add(self.btnPopUpReplaceWith, 1, wx.SHAPED)
 
             #self.chkFromCursor.Disable()

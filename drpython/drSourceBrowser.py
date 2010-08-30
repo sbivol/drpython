@@ -98,7 +98,7 @@ class drTree(wx.TreeCtrl):
         self.Bind(wx.EVT_TREE_ITEM_EXPANDED, self.OnExpandedCollapse, id=id)
         self.Bind(wx.EVT_TREE_ITEM_COLLAPSED, self.OnExpandedCollapse, id=id)
 
-    def OnExpandedCollapse(self,event):
+    def OnExpandedCollapse(self, event):
         event.Skip()
         #AB: it is necesserary to do something to refresh scroll bars
 
@@ -172,7 +172,7 @@ class drSourceBrowserPanel(wx.Panel):
         self.bSizer = wx.BoxSizer(wx.HORIZONTAL)
         self.bSizer.Add(self.btnRefresh, 0,  wx.SHAPED | wx.ALIGN_LEFT)
         self.bSizer.Add(self.btnClose, 0,  wx.SHAPED | wx.ALIGN_LEFT)
-        self.edSearch = wx.TextCtrl(self, -1, "",size=(-1,-1)) #edit for search in tree
+        self.edSearch = wx.TextCtrl(self, -1, "", size=(-1,-1)) #edit for search in tree
         self.bSizer.Add(self.edSearch, 1,   wx.ALIGN_RIGHT)
 
         self.theSizer.Add(self.bSizer, 0, wx.EXPAND)
@@ -196,7 +196,7 @@ class drSourceBrowserPanel(wx.Panel):
         self.SetSizer(self.theSizer)
 
         #AB:
-        self.Bind(wx.EVT_WINDOW_DESTROY,self.OnClose)
+        self.Bind(wx.EVT_WINDOW_DESTROY, self.OnClose)
 
     def OnClose(self, event):
         """Cleaning old references.
@@ -379,7 +379,7 @@ class drSourceBrowserPanel(wx.Panel):
             if start:
                 z = self.classtree.GetItemText(item).lower()
                 if z.find(s) > 0:
-                    self.classtree.SelectItem(item,True)
+                    self.classtree.SelectItem(item, True)
                     self.classtree.OnItemActivated(None)
                     o.SetFocus()
                     o.SetInsertionPointEnd()
@@ -392,7 +392,7 @@ class drSourceBrowserPanel(wx.Panel):
             for item in self.ItemsIndex:
                 z = self.classtree.GetItemText(item).lower()
                 if z.find(s) > 0:
-                    self.classtree.SelectItem(item,True)
+                    self.classtree.SelectItem(item, True)
                     self.classtree.OnItemActivated(None)
                     o.SetFocus()
                     o.SetInsertionPointEnd()

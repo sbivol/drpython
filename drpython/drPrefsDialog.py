@@ -130,7 +130,7 @@ class PrefsPanel(wx.ScrolledWindow):
         if label:
             self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
             self.theSizer.Add(wx.StaticText(self, -1, label), 1, wx.EXPAND)
-            self.theSizer.Add(wxitem,1,wx.SHAPED)
+            self.theSizer.Add(wxitem, 1, wx.SHAPED)
         else:
             self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
             self.theSizer.Add(wxitem, 1, wx.SHAPED)
@@ -148,8 +148,8 @@ class PrefsPanel(wx.ScrolledWindow):
 
     def AddTwoItems(self, wxitem1, wxitem2):
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wxitem1,1,wx.SHAPED)
-        self.theSizer.Add(wxitem2,1,wx.SHAPED)
+        self.theSizer.Add(wxitem1, 1, wx.SHAPED)
+        self.theSizer.Add(wxitem2, 1, wx.SHAPED)
 
     def SetPanelSizer(self):
         self.SetAutoLayout(True)
@@ -368,11 +368,11 @@ class DocumentationPanel(PrefsPanel):
         self.AddLabel("Browser:")
         self.AddTwoItems(self.txtbrowser, self.btnBrowse)
         self.AddLabel("Python Docs:")
-        self.AddTwoItems(self.txtpython,self.btnBrowseP)
+        self.AddTwoItems(self.txtpython, self.btnBrowseP)
         self.AddLabel("WxWidgets Docs:")
-        self.AddTwoItems(self.txtwxwidgets,self.btnBrowseW)
+        self.AddTwoItems(self.txtwxwidgets, self.btnBrowseW)
         self.AddLabel("Regular Expression Howto:")
-        self.AddTwoItems(self.txtrehowto,self.btnBrowseR)
+        self.AddTwoItems(self.txtrehowto, self.btnBrowseR)
         self.SetPanelSizer()
 
         self.reset()
@@ -1293,7 +1293,7 @@ class drPrefsDialog(wx.Dialog):
         self.buttonSizer.Add(self.btnUpdate, 0, wx.ALL|wx.EXPAND, 4)
         self.buttonSizer.Add(self.btnSave, 0, wx.ALL|wx.EXPAND, 4)
 
-        #self.theSizer.Add(self.lbPrefs, 1, wx.ALL|wx.EXPAND,4)
+        #self.theSizer.Add(self.lbPrefs, 1, wx.ALL|wx.EXPAND, 4)
         #if border is used, the right scrollbar doesn't show entirely (!)
         self.theSizer.Add(self.lbPrefs, 1, wx.EXPAND)
 

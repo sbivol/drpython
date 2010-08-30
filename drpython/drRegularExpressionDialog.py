@@ -153,8 +153,8 @@ class drRegularExpressionDialog(wx.Frame):
         InsertMenu.Append(self.ID_GROUP, "&Group  \"( )\"")
 
         menuBar = wx.MenuBar()
-        menuBar.Append(FileMenu,"&File")
-        menuBar.Append(InsertMenu,"&Insert")
+        menuBar.Append(FileMenu, "&File")
+        menuBar.Append(InsertMenu, "&Insert")
 
         self.SetMenuBar(menuBar)
 

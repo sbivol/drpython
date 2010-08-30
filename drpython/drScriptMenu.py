@@ -509,7 +509,7 @@ class drScriptMenu(drMenu):
             with open(scriptfname) as script_file:
                 exec script_file in namespace
             self.lastscriptfname = scriptfname
-            self.parent.SetStatusText("Executed Script: " + scriptdescription , 2)
+            self.parent.SetStatusText("Executed Script: " + scriptdescription, 2)
         except Exception, error:
             drScrolledMessageDialog.ShowMessage(self.parent, "Error running script: ", "Error: " + str(error), wx.DefaultPosition, (550, 300))
             if wx.MessageBox("Do you want to edit/correct that script '%s'?" % scriptfname, "DrPython", wx.YES_NO) == wx.YES:

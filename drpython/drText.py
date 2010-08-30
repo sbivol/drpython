@@ -373,7 +373,6 @@ class DrText(drSTC.DrStyledTextControl):
         % {"line": self.GetCurrentLine()+1, "col": self.GetColumn(self.GetCurrentPos()), \
         "mode": eolmodestr, "ovrstring": ovrstring, "ind": self.indentationstring}
         #reason gtk ; workaround tow for gtk, 15.03.2008, else segmentation fault
-        #wx.CallAfter (self.grandparent.SetStatusText,statustext, 1)
         self.grandparent.SetStatusText(statustext, 1)
 
         if event is not None:
@@ -528,10 +527,10 @@ class DrText(drSTC.DrStyledTextControl):
         self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDEREND, wx.stc.STC_MARK_BOXPLUSCONNECTED, foldback, foldfore)
         self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDEROPENMID, wx.stc.STC_MARK_BOXMINUSCONNECTED, foldback, foldfore)
         self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDERMIDTAIL, wx.stc.STC_MARK_TCORNER, foldback, foldfore)
-        self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDERTAIL,wx.stc.STC_MARK_LCORNER, foldback, foldfore)
+        self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDERTAIL, wx.stc.STC_MARK_LCORNER, foldback, foldfore)
         self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDERSUB, wx.stc.STC_MARK_VLINE, foldback, foldfore)
-        self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDER,wx.stc.STC_MARK_BOXPLUS, foldback, foldfore)
-        self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDEROPEN,wx.stc.STC_MARK_BOXMINUS, foldback, foldfore)
+        self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDER, wx.stc.STC_MARK_BOXPLUS, foldback, foldfore)
+        self.MarkerDefine(wx.stc.STC_MARKNUM_FOLDEROPEN, wx.stc.STC_MARK_BOXMINUS, foldback, foldfore)
 
         #Margin:
         self.marginbackground = foldback
@@ -600,13 +599,13 @@ class DrText(drSTC.DrStyledTextControl):
             #Modify the demo.py stuff to act like pype.py:
             for line in lines:
                 a = self.GetLastChild(line, -1)
-                self.ShowLines(line+1,a)
+                self.ShowLines(line+1, a)
                 self.SetFoldExpanded(line, True)
         else:
             #Get pype.py funky(Ever so slightly modified old bean)!
             for line in lines:
                 a = self.GetLastChild(line, -1)
-                self.HideLines(line+1,a)
+                self.HideLines(line+1, a)
                 self.SetFoldExpanded(line, False)
 
     def Expand(self, line, doExpand, force=False, visLevels=0, level=-1):

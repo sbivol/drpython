@@ -825,7 +825,7 @@ class drPluginInstallInstallPage(wx.wizard.WizardPageSimple):
                 drScrolledMessageDialog.ShowMessage(self.parent, "Error Installing '" + label + "'", "Install Index Error")
                 return
 
-            shutil.copyfile(indexfile, os.path.join(self.parent.pluginsdirectory , target))
+            shutil.copyfile(indexfile, os.path.join(self.parent.pluginsdirectory, target))
 
     def Install(self, filename, label, unzippedfiles):
         pluginname = label
@@ -1136,7 +1136,7 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
         self.SetSizer(self.theSizer)
 
     def RemoveDatFiles(self, plugin):
-        pluginpreferencesfilebase = os.path.join(self.parent.pluginsdirectory , plugin)
+        pluginpreferencesfilebase = os.path.join(self.parent.pluginsdirectory, plugin)
         pluginshortcutsfilebase = os.path.join(self.parent.pluginsshortcutsdirectory, plugin)
         try:
             if os.path.exists(pluginpreferencesfilebase + ".preferences.dat"):
@@ -1147,7 +1147,7 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
             drScrolledMessageDialog.ShowMessage(self.parent, "Error Removing Plugin Preference Files", "Uninstall Error")
 
     def RemoveFromIndex(self, idx):
-        idxfile = os.path.join(self.parent.pluginsdirectory , idx)
+        idxfile = os.path.join(self.parent.pluginsdirectory, idx)
 
         f = open(idxfile, 'r')
         plugins = f.read().strip().split('\n')
@@ -1450,7 +1450,7 @@ class drEditIndexDialog(wx.Dialog):
         d.Destroy()
         if answer == wx.ID_OK:
             indexname = v + ".idx"
-            indexfile = os.path.join(self.parent.pluginsbasepreferencesdir , indexname)
+            indexfile = os.path.join(self.parent.pluginsbasepreferencesdir, indexname)
             self.IndexList.append(indexname)
             self.cboIndex.Append(indexname)
             self.cboIndex.SetStringSelection(indexname)
@@ -1491,7 +1491,7 @@ class drEditIndexDialog(wx.Dialog):
         d.Destroy()
         if answer == wx.ID_OK:
             indexname = v + ".idx"
-            indexfile = os.path.join(self.parent.pluginsbasepreferencesdir , indexname)
+            indexfile = os.path.join(self.parent.pluginsbasepreferencesdir, indexname)
             self.IndexList.append(indexname)
             self.cboIndex.Append(indexname)
             self.cboIndex.SetStringSelection(indexname)

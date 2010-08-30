@@ -3099,7 +3099,7 @@ class DrFrame(wx.Frame):
             if editrecentfiles:
                 self.ddirectory = os.path.dirname(filename)
         except:
-            self.ShowMessage("Error Opening: " + filename + "Processing failed" , "DrPython Error")
+            self.ShowMessage("Error Opening: " + filename + "Processing failed", "DrPython Error")
 
         #The following chunk of code is an ugly way to work around a bug in wx.STC.
         #As things stand, word wrap may not update on file load.

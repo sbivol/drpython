@@ -61,7 +61,7 @@ class drListBox(wx.ListBox):
             i1 = self.GetCount()
         if  i1 is None:
             return
-        i1 = max(i1,0)
+        i1 = max(i1, 0)
         i1 = min(i1, self.GetCount() - 1)
         self.SetSelection(i1)
         #self.lb1.EnsureVisible(i1) #Doesn't work on gtk
