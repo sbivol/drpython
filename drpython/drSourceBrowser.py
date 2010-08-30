@@ -29,6 +29,7 @@ import wx
 import drScrolledMessageDialog
 from drProperty import *
 import wx.stc
+import os
 import re
 
 recolour = re.compile('#\w+')
