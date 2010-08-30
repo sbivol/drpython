@@ -24,8 +24,8 @@ History:
     drScrolledMessageDialog.ShowMessage(DrFrame, HelpString, "Help")
 
 class cfg(object): #Globals
-    recentprojects=[]
-    actualproject=""
+    recentprojects = []
+    actualproject = ""
     myprefsfile = ""
     projectwildcard = "DrPython Project File (*.prj)|*.prj|All Files (*)|*"
 
@@ -55,11 +55,11 @@ def Plugin(DrFrame):
             DrFrame.Bind(wx.EVT_MENU, OnUpdateProject, id=ID_UPDATE)
         if len(cfg.recentprojects):
             menu.AppendSeparator()
-            id=0
+            id = 0
             for s in cfg.recentprojects:
                 menu.Append(id, "Load %s" %s.split('/')[-1].split('.')[0])
                 DrFrame.Bind(wx.EVT_MENU, OnRecentProject, id=id)
-                id+=1
+                id += 1
 
         (x,y) = DrFrame.ScreenToClient(wx.GetMousePosition())
         DrFrame.PopupMenu(menu, (x,y+40))
@@ -69,12 +69,12 @@ def Plugin(DrFrame):
         auxSaveProject(cfg.actualproject)
 
     def OnRecentProject(event):
-        id=event.GetId()
-        OnLoadProject(None,cfg.recentprojects[id])
+        id = event.GetId()
+        OnLoadProject(None, cfg.recentprojects[id])
 
-    def OnLoadProject(event,projectfilename=""):
+    def OnLoadProject(event, projectfilename=""):
         try:
-            if projectfilename=="":
+            if projectfilename == "":
                 dlg = wx.FileDialog(DrFrame, "Load Project", "", "", cfg.projectwildcard, wx.OPEN|wx.HIDE_READONLY)
                 if DrFrame.ddirectory:
                     try:
@@ -127,16 +127,16 @@ def Plugin(DrFrame):
             for s in cfg.recentprojects:
                 f.write(s + '\n')
             f.close()
-            cfg.actualproject=projectfilename
+            cfg.actualproject = projectfilename
         except :
-            DrFrame.ShowMessage("Error Reading Project" , "Read Project Error")
+            DrFrame.ShowMessage("Error Reading Project", "Read Project Error")
 
     def OnSaveProject(event):
         dlg = wx.FileDialog(DrFrame, "Save Project As", "", "", cfg.projectwildcard, wx.SAVE|wx.OVERWRITE_PROMPT)
         if dlg.ShowModal() == wx.ID_OK:
             projectfilename = dlg.GetPath().replace('\\', '/')
-            if not projectfilename.endswith('.prj'): #AB: bug of drFileDialog
-                projectfilename=projectfilename.split('.')[0]+'.prj'
+            if not projectfilename.endswith(".prj"): #AB: bug of drFileDialog
+                projectfilename = projectfilename.split('.')[0]+".prj"
                 auxSaveProject(projectfilename)
             dlg.Destroy()
 
@@ -152,9 +152,9 @@ def Plugin(DrFrame):
         DrFrame.SetStatusText(projectfilename, 2)
 
         if cfg.recentprojects.__contains__(projectfilename):
-            i=cfg.recentprojects.index(projectfilename)
+            i = cfg.recentprojects.index(projectfilename)
             cfg.recentprojects.pop(i)
-        cfg.recentprojects.insert(0,projectfilename)
+        cfg.recentprojects.insert(0, projectfilename)
         if len(cfg.recentprojects)>10:
             cfg.recentprojects.pop(-1)
 
@@ -172,7 +172,7 @@ def Plugin(DrFrame):
             cfg.recentprojects.append(s.strip())
         f.close()
 
-    DrFrame.LoadPluginShortcuts('myProject')
+    DrFrame.LoadPluginShortcuts("myProject")
 
     ID_MYPROJECT = DrFrame.GetNewId()
     DrFrame.programmenu.AppendSeparator()

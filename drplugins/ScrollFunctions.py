@@ -60,11 +60,11 @@ def Plugin(DrFrame):
     DrFrame.AddPluginFunction("ScrollFunctions", "Scroll To Middle", OnScrollToMiddle)
     DrFrame.AddPluginFunction("ScrollFunctions", "Scroll To End", OnScrollToEnd)
 
-    DrFrame.LoadPluginShortcuts('ScrollFunctions')
+    DrFrame.LoadPluginShortcuts("ScrollFunctions")
     scrollmenu = wx.Menu()
-    scrollmenu.Append(ID_SCROLL_TO_BEGIN, DrFrame.GetPluginMenuLabel('ScrollFunctions', 'Scroll To Begin', 'Scroll To Begin'))
-    scrollmenu.Append(ID_SCROLL_TO_MIDDLE, DrFrame.GetPluginMenuLabel('ScrollFunctions', 'Scroll To Middle', 'Scroll To Middle'))
-    scrollmenu.Append(ID_SCROLL_TO_END, DrFrame.GetPluginMenuLabel('ScrollFunctions', 'Scroll To End', 'Scroll To End'))
+    scrollmenu.Append(ID_SCROLL_TO_BEGIN, DrFrame.GetPluginMenuLabel("ScrollFunctions", "Scroll To Begin", "Scroll To Begin"))
+    scrollmenu.Append(ID_SCROLL_TO_MIDDLE, DrFrame.GetPluginMenuLabel("ScrollFunctions", "Scroll To Middle", "Scroll To Middle"))
+    scrollmenu.Append(ID_SCROLL_TO_END, DrFrame.GetPluginMenuLabel("ScrollFunctions", "Scroll To End", "Scroll To End"))
 
     DrFrame.viewmenu.AppendSeparator()
     DrFrame.viewmenu.AppendMenu(DrFrame.GetNewId(), "Scroll to", scrollmenu)

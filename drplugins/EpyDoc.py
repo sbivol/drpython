@@ -33,8 +33,8 @@ def OnPreferences(DrFrame):
 
 def _getPreferences(DrFrame):
     epydoc_script = ""
-    htmlpath=""
-    options=""
+    htmlpath = ""
+    options = ""
     if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "Epydoc.preferences.dat")):
         HomeDir = os.path.join(DrFrame.pluginspreferencesdirectory, "Epydoc.preferences.dat")
         f = open(HomeDir, 'r')
@@ -47,7 +47,7 @@ def _getPreferences(DrFrame):
             epydoc_script = ""
     return epydoc_script,htmlpath,options
 
-def _setPreferences(DrFrame,EpydocLocation,HtmlPath,Options):
+def _setPreferences(DrFrame, EpydocLocation, HtmlPath, Options):
     HomeDir = os.path.join(DrFrame.pluginspreferencesdirectory, "Epydoc.preferences.dat")
     f = open(HomeDir, 'w')
     f.write("<Epydoc.Location>" + EpydocLocation + "</Epydoc.Location>\n")
@@ -58,7 +58,7 @@ def _setPreferences(DrFrame,EpydocLocation,HtmlPath,Options):
 class PrefsDialog(wx.Dialog):
     def __init__(self, *args, **kwds):
         kwds["style"] = wx.DEFAULT_DIALOG_STYLE
-        self.parent=kwds["parent"]
+        self.parent = kwds["parent"]
         wx.Dialog.__init__(self, *args, **kwds)
         self.label_1 = wx.StaticText(self, -1, "Epydoc Path")
         self.edEpydocPath = wx.TextCtrl(self, -1, "", style=wx.NO_BORDER)
@@ -112,8 +112,8 @@ class PrefsDialog(wx.Dialog):
         self.btOk.Bind(wx.EVT_BUTTON, self.onbtOk)
         self.btDefault.Bind(wx.EVT_BUTTON, self.onbtDefault)
         self.btCancel.Bind(wx.EVT_BUTTON, self.onbtCancel)
-        self.Bind(wx.EVT_CLOSE,self.onExit)
-        epydoc_script,htmlpath,options=_getPreferences(self.parent)
+        self.Bind(wx.EVT_CLOSE, self.onExit)
+        epydoc_script, htmlpath, options = _getPreferences(self.parent)
         self.edEpydocPath.SetValue(epydoc_script)
         self.edHtmlPath.SetValue(htmlpath)
         self.edOptions.SetValue(options)
@@ -137,13 +137,13 @@ class PrefsDialog(wx.Dialog):
         EpydocLocation = self.edEpydocPath.GetValue()
         HtmlPath = self.edHtmlPath.GetValue()
         Options = self.edOptions.GetValue()
-        _setPreferences(self.parent,EpydocLocation,HtmlPath,Options)
+        _setPreferences(self.parent, EpydocLocation, HtmlPath, Options)
         self.Close()
 
     def onbtDefault(self, event):
-        self.edOptions.SetValue('--html -v --docformat restructuredtext --parse-only')
-        self.edEpydocPath.SetValue('C:/Python24/Scripts/epydoc.py')
-        self.edHtmlPath.SetValue('./docs')
+        self.edOptions.SetValue("--html -v --docformat restructuredtext --parse-only")
+        self.edEpydocPath.SetValue("C:/Python24/Scripts/epydoc.py")
+        self.edHtmlPath.SetValue("./docs")
 
     def onbtCancel(self, event):
         self.Close()
@@ -164,7 +164,7 @@ def Plugin(DrFrame):
         DrFrame.txtPrompt.SetReadOnly(ro)
 
     def OnEpydocAll(event):
-        epydoc_script,htmlpath,options=_getPreferences(DrFrame)
+        epydoc_script, htmlpath, options = _getPreferences(DrFrame)
         if epydoc_script == "":
             wx.MessageBox("Location of Epydoc has not been set up.\nPlease set it up first.", "DrPython", wx.OK | wx.ICON_EXCLAMATION)
             return
@@ -173,27 +173,27 @@ def Plugin(DrFrame):
         if not mainpanel.PromptIsVisible:
             mainpanel.PromptIsVisible = True
             mainpanel.OnSize(None)
-        PromptAddLine('\n------------------ EPYDOC ------------------------------------\n')
-        PromptAddLine('epydoc_script: '+epydoc_script)
-        PromptAddLine('options: '+options)
-        PromptAddLine('htmlpath: '+htmlpath)
-        PromptAddLine('------------------------------------------------------------------')
+        PromptAddLine("\n------------------ EPYDOC ------------------------------------\n")
+        PromptAddLine("epydoc_script: "+epydoc_script)
+        PromptAddLine("options: "+options)
+        PromptAddLine("htmlpath: "+htmlpath)
+        PromptAddLine("------------------------------------------------------------------")
         wx.Yield()
-        names=[]
-        directory=''
+        names = []
+        directory = ""
         #for document in DrFrame.txtDocumentArray
         for x in range(len(DrFrame.txtDocumentArray)):
             filePath = DrFrame.getFilePath(DrFrame.txtDocumentArray[x].GetFilename())
-            directory=filePath[0]
-            PromptAddLine('---> %s' %filePath[1])
+            directory = filePath[0]
+            PromptAddLine("---> %s" %filePath[1])
             names.append(filePath[1])
-        if names==['Untitled ']:
-            PromptAddLine('\n***NO MODULES!**')
+        if names == ["Untitled "]:
+            PromptAddLine("\n***NO MODULES!**")
             return
-        executable = '%s --output  %s %s' %(epydoc_script,htmlpath,options)
+        executable = "%s --output  %s %s" %(epydoc_script, htmlpath, options)
         for name in names:
-            executable+=' '+name
-        PromptAddLine('---> %s' %executable)
+            executable += " " + name
+        PromptAddLine("---> %s" %executable)
         wx.BeginBusyCursor()
         from popen2 import popen4
         os.chdir(directory)
@@ -205,16 +205,16 @@ def Plugin(DrFrame):
                 break
             PromptAddLine(output)
         wx.EndBusyCursor()
-        PromptAddLine('\n**** OK ****')
-        if htmlpath[0]=='.': #Relativ Path
-            os.startfile('%s%s/index.html' %(directory,htmlpath)) # without dos box
+        PromptAddLine("\n**** OK ****")
+        if htmlpath[0] == '.': #Relativ Path
+            os.startfile("%s%s/index.html" %(directory, htmlpath)) # without dos box
         else:
-            os.startfile('%s/index.html' %(htmlpath)) # without dos box
+            os.startfile("%s/index.html" %(htmlpath)) # without dos box
 
     #------------------------------------------------------------------------------------
     ID_EPYDOC = DrFrame.GetNewId()
 
-    DrFrame.LoadPluginShortcuts('EpyDoc')
+    DrFrame.LoadPluginShortcuts("EpyDoc")
 
     DrFrame.programmenu.AppendSeparator()
     DrFrame.programmenu.Append(ID_EPYDOC, "Epydoc All", " Creates Documentation with Epydoc")

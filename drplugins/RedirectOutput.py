@@ -50,10 +50,10 @@ def Plugin(DrFrame):
 
     ID_TOGGLE_REDIRECTOutput = DrFrame.GetNewId()
 
-    DrFrame.LoadPluginShortcuts('RedirectOutput')
+    DrFrame.LoadPluginShortcuts("RedirectOutput")
     DrFrame.optionsmenu.AppendSeparator()
     DrFrame.optionsmenu.AppendCheckItem(ID_TOGGLE_REDIRECTOutput, "Redirect Output")
 
     DrFrame.Bind(wx.EVT_MENU, OnToggleRedirectOutput, id=ID_TOGGLE_REDIRECTOutput)
 
-    DrFrame.AddPluginFunction('RedirectOutput', 'Redirect Output', OnToggleRedirectOutput)
+    DrFrame.AddPluginFunction("RedirectOutput", "Redirect Output", OnToggleRedirectOutput)

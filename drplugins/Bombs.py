@@ -97,12 +97,12 @@ class BombsGame:
 
     # Unhides a cell
     def Unhide(self, x, y):
-        if not self.IsHidden(x,y):
+        if not self.IsHidden(x, y):
             return
 
         self.m_field [x + y * self.m_width] &= ~BG_HIDDEN
 
-        if not self.IsBomb(x,y):
+        if not self.IsBomb(x, y):
             self.m_numRemainingCells -= 1
 
     # Makes a cell exploded
@@ -216,7 +216,7 @@ class BombsCanvas (wx.Panel):
 
         for x in range(xc1, xc2 + 1):
             for y in range(yc1, yc2 + 1):
-                if self.m_game.IsMarked(x,y):
+                if self.m_game.IsMarked(x, y):
                     dc.SetPen (blackPen)
 
                     if self.m_game.IsFocussed(x, y):
@@ -226,7 +226,7 @@ class BombsCanvas (wx.Panel):
 
                     dc.DrawRectangle (x * self.m_cellWidth * X_UNIT, y * self.m_cellHeight * Y_UNIT, self.m_cellWidth * X_UNIT + 1, self.m_cellHeight * Y_UNIT + 1)
                     buf = "M"
-                    if not self.m_game.IsHidden (x, y) and self.m_game.IsBomb(x,y):
+                    if not self.m_game.IsHidden (x, y) and self.m_game.IsBomb(x, y):
                         dc.SetTextForeground(wx.Blue)
                     else:
                         dc.SetTextForeground(wx.Red)
@@ -235,7 +235,7 @@ class BombsCanvas (wx.Panel):
                     chw, chh = dc.GetTextExtent(buf)
                     dc.DrawText (buf, x * self.m_cellWidth * X_UNIT + (self.m_cellWidth * X_UNIT-chw) / 2, y * self.m_cellHeight * Y_UNIT + (self.m_cellHeight * Y_UNIT - chh) / 2 )
 
-                    if not self.m_game.IsHidden(x,y) and self.m_game.IsBomb(x,y):
+                    if not self.m_game.IsHidden(x, y) and self.m_game.IsBomb(x, y):
                         dc.SetPen (redPen)
                         dc.DrawLine (x * self.m_cellWidth * X_UNIT, y * self.m_cellHeight * Y_UNIT, (x + 1) * self.m_cellWidth * X_UNIT, (y + 1) * self.m_cellHeight * Y_UNIT)
                         dc.DrawLine (x * self.m_cellWidth * X_UNIT, (y + 1) * self.m_cellHeight * Y_UNIT,   (x + 1) * self.m_cellWidth * X_UNIT, y * self.m_cellHeight * Y_UNIT)
@@ -247,7 +247,7 @@ class BombsCanvas (wx.Panel):
                         dc.SetBrush (greyBrush)
 
                     dc.DrawRectangle (x * self.m_cellWidth * X_UNIT, y * self.m_cellHeight * Y_UNIT, self.m_cellWidth * X_UNIT+1, self.m_cellHeight * Y_UNIT + 1)
-                elif self.m_game.IsBomb(x,y):
+                elif self.m_game.IsBomb(x, y):
                     dc.SetPen (blackPen)
                     dc.SetBrush (redBrush)
                     dc.DrawRectangle (x * self.m_cellWidth * X_UNIT, y * self.m_cellHeight * Y_UNIT, self.m_cellWidth * X_UNIT + 1, self.m_cellHeight * Y_UNIT + 1)
@@ -302,11 +302,11 @@ class BombsCanvas (wx.Panel):
         gridHeight = self.m_game.GetHeight()
 
         hasWon = self.m_game.GetNumRemainingCells() == 0
-        if self.m_game.IsBomb (x,y) or hasWon:
+        if self.m_game.IsBomb (x, y) or hasWon:
             wx.Bell()
             if hasWon:
                 wx.MessageBox("Nice! You found all the bombs!", "wxWin Bombs", wx.OK | wx.CENTRE)
-            else: # x,y is a bomb
+            else: # x, y is a bomb
                 self.m_game.Explode(x, y)
 
             for x in range (0, gridWidth):
@@ -342,7 +342,7 @@ class BombsCanvas (wx.Panel):
         x = fx / (self.m_cellWidth * X_UNIT)
         y = fy / (self.m_cellHeight * Y_UNIT)
         if x < gridWidth and y < gridHeight:
-            if ((event.RightDown() or (event.LeftDown() and event.ShiftDown())) or (self.m_game.IsHidden(x,y) and not self.m_game.GetNumRemainingCells())):
+            if ((event.RightDown() or (event.LeftDown() and event.ShiftDown())) or (self.m_game.IsHidden(x, y) and not self.m_game.GetNumRemainingCells())):
                 #// store previous and current field
                 prevFocusX = self.m_game.m_gridFocusX
                 prevFocusY = self.m_game.m_gridFocusY
@@ -352,7 +352,7 @@ class BombsCanvas (wx.Panel):
                 self.m_game.Mark (x, y)
                 self.RefreshField (x, y, x, y)
                 return
-            elif event.LeftDown() and self.m_game.IsHidden(x,y) and not self.m_game.IsMarked(x,y):
+            elif event.LeftDown() and self.m_game.IsHidden(x, y) and not self.m_game.IsMarked(x, y):
                 #// store previous and current field
                 prevGridFocusX = self.m_game.m_gridFocusX
                 prevGridFocusY = self.m_game.m_gridFocusY
@@ -423,7 +423,7 @@ class BombsFrame (wx.Frame):
                 pass
         else:
             try:
-                self.SetIcon(wx.Icon('bombs.ico', wx.BITMAP_TYPE_ICO))
+                self.SetIcon(wx.Icon("bombs.ico", wx.BITMAP_TYPE_ICO))
             except:
                 pass
 
@@ -548,10 +548,10 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU, OnBombs, id = ID_BOMBS)
 
     DrFrame.AddPluginFunction("Bombs", "Bombs", OnBombs)
-    DrFrame.LoadPluginShortcuts('Bombs')
+    DrFrame.LoadPluginShortcuts("Bombs")
 
-    DrFrame.miscmenu.Append(ID_BOMBS, DrFrame.GetPluginMenuLabel('Bombs', 'Bombs', 'Bombs'))
+    DrFrame.miscmenu.Append(ID_BOMBS, DrFrame.GetPluginMenuLabel("Bombs", "Bombs", "Bombs"))
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app = BombsApp(0)
     app.MainLoop()

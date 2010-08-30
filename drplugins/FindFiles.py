@@ -40,7 +40,7 @@
 
 #for pychecker
 #import sys
-#sys.path.append('c:/Eigene Dateien/python/drpython')
+#sys.path.append('...')
 
 import wx
 import drScrolledMessageDialog
@@ -111,7 +111,7 @@ class FindFilesPrefsDialog(wx.Dialog):
 
     def OnSizePos (self, event):
         if event.GetSelection() == 0:
-            sizeposdatfile = os.path.join(self.parent.pluginsdatdirectory, 'FindFiles.sizepos.dat')
+            sizeposdatfile = os.path.join(self.parent.pluginsdatdirectory, "FindFiles.sizepos.dat")
             if os.path.exists (sizeposdatfile):
                 answer = wx.MessageBox("Delete sizeandposition entries?", "Warning", wx.YES_NO | wx.ICON_QUESTION)
                 if answer == wx.YES:
@@ -237,7 +237,7 @@ def Plugin(DrFrame):
                         index = self.parent.results.GetNextItem(index, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
                         if index == -1:
                             break
-                        self.parent.results.SetItemState(index, wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                        self.parent.results.SetItemState(index, wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                         olditem = index
 
                     if itemcount > 0:
@@ -271,7 +271,7 @@ def Plugin(DrFrame):
                                     newindex = itemcount - 1
                                 else:
                                     newindex = 0
-                        self.parent.results.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                        self.parent.results.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                         self.parent.results.EnsureVisible(newindex)
 
             else:
@@ -395,8 +395,8 @@ def Plugin(DrFrame):
             self.txtFileName = FileTextCtrl(self, 5002, "", wx.DefaultPosition, (550, -1))
             self.results = FileListCtrl (self, -1, wx.DefaultPosition, (550, 300), wx.LC_REPORT|wx.SUNKEN_BORDER )
             self.results.InsertColumn(0, "Filename",  wx.LIST_FORMAT_LEFT, 150)
-            self.results.InsertColumn(1, "Ext",  wx.LIST_FORMAT_LEFT,70)
-            self.results.InsertColumn(2, "Path",  wx.LIST_FORMAT_LEFT,400)
+            self.results.InsertColumn(1, "Ext",  wx.LIST_FORMAT_LEFT, 70)
+            self.results.InsertColumn(2, "Path",  wx.LIST_FORMAT_LEFT, 400)
             self.btnBrowse = wx.Button(self, self.ID_BROWSE, "&Browse", size = (90, -1))
             self.btnRefresh = wx.Button(self, self.ID_REFRESH, "&Refresh", size = (90, -1))
             self.chksubdir = wx.CheckBox(self, self.ID_CHKSUBDIR, "Sub&Dirs:", style = wx.ALIGN_RIGHT)
@@ -457,7 +457,7 @@ def Plugin(DrFrame):
             self.btnSaveSize.Enable (self.parent.FindFiles_savesizeposition == 1)
             if DrFrame.FindFiles_AllFiles:
                 self.OnRefreshFileList()
-            self.olddir = ''
+            self.olddir = ""
             if DrFrame.DirectoryHistory:
                 self.olddir = DrFrame.DirectoryHistory[0]
             commandSizer = wx.BoxSizer(wx.VERTICAL)
@@ -496,11 +496,11 @@ def Plugin(DrFrame):
             leftSizer.Add(self.results, 1, wx.EXPAND | wx.ALL, 5)
 
             newSizer = wx.BoxSizer(wx.HORIZONTAL)
-            newSizer.Add(leftSizer,1, wx.EXPAND | wx.ALL, 10)
-            newSizer.Add(commandSizer,0, wx.ALIGN_TOP | wx.ALL, 10)
+            newSizer.Add(leftSizer, 1, wx.EXPAND | wx.ALL, 10)
+            newSizer.Add(commandSizer, 0, wx.ALIGN_TOP | wx.ALL, 10)
             self.SetSizer(newSizer)
 
-            self.results.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+            self.results.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
             self.SetSizeHints(500, 438)
 
             self.txtFileName.SetFocus()
@@ -537,7 +537,7 @@ def Plugin(DrFrame):
             self.Bind(wx.EVT_MENU,  self.OnSortExt,  id = self.ID_SORTEXT_FOCUS)
             self.Bind(wx.EVT_LIST_COL_CLICK, self.OnHeaderClick, id = -1)
             if self.parent.FindFiles_savesizeposition:
-                self.parent.LoadDialogSizeAndPosition(self, 'FindFiles.sizepos.dat', self.parent.pluginsdatdirectory)
+                self.parent.LoadDialogSizeAndPosition(self, "FindFiles.sizepos.dat", self.parent.pluginsdatdirectory)
 
             # for wxMSW
             self.results.Bind(wx.EVT_COMMAND_RIGHT_CLICK, self.OnRightClick)
@@ -547,7 +547,7 @@ def Plugin(DrFrame):
 
             self.allow = True
 
-            if DrFrame.FindFiles_lastentered != '':
+            if DrFrame.FindFiles_lastentered != "":
                 self.txtFileName.SetValue (DrFrame.FindFiles_lastentered)
                 self.txtFileName.SetSelection (0, len(DrFrame.FindFiles_lastentered))
                 self.OnRefreshFileList()
@@ -646,7 +646,7 @@ def Plugin(DrFrame):
 
         def OnCloseW (self, event):
             if self.parent.FindFiles_savesizeposition == 2:
-                self.parent.SaveDialogSizeAndPosition(self, 'FindFiles.sizepos.dat', self.parent.pluginsdatdirectory)
+                self.parent.SaveDialogSizeAndPosition(self, "FindFiles.sizepos.dat", self.parent.pluginsdatdirectory)
             DrFrame.Raise()
             DrFrame.SetFocus()
             DrFrame.txtDocument.SetFocus()
@@ -690,7 +690,7 @@ def Plugin(DrFrame):
 
         def OnSettings (self, event):
             if self.parent.FindFiles_savesizeposition == 1:
-                self.parent.SaveDialogSizeAndPosition(self, 'FindFiles.sizepos.dat', self.parent.pluginsdatdirectory)
+                self.parent.SaveDialogSizeAndPosition(self, "FindFiles.sizepos.dat", self.parent.pluginsdatdirectory)
 
         def SaveDialogSizePosColumn(self, dialog, dialogfile):
             f = open(os.path.join(self.parent.pluginsdatdirectory, dialogfile), 'w')
@@ -891,7 +891,7 @@ def Plugin(DrFrame):
 
                     index += 1
 
-            self.results.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+            self.results.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
             if self.oldsortcolumn != -1:
                 self.SortHeader(False)
 
@@ -918,7 +918,7 @@ def Plugin(DrFrame):
                     self.results.SetStringItem(index, 2, self.listfiles[index][2])
                     self.results.SetItemData(index, index)
                     index += 1
-                self.results.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                self.results.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                 if self.oldsortcolumn != -1:
                     self.SortHeader(False)
 
@@ -1239,6 +1239,6 @@ def Plugin(DrFrame):
 
     DrFrame.AddPluginFunction("FindFiles", "Find Files", OnFindFiles)
 
-    DrFrame.LoadPluginShortcuts('FindFiles')
+    DrFrame.LoadPluginShortcuts("FindFiles")
     DrFrame.searchmenu.AppendSeparator()
-    DrFrame.searchmenu.Append(ID_FINDFILES, DrFrame.GetPluginMenuLabel('FindFiles', 'Find Files', 'Find Files'))
+    DrFrame.searchmenu.Append(ID_FINDFILES, DrFrame.GetPluginMenuLabel("FindFiles", "Find Files", "Find Files"))

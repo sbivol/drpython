@@ -158,9 +158,9 @@ def Plugin(DrFrame):
 
     DrFrame.AddPluginFunction("MakefileSupport", "MakefileSupport", OnMakefileSupport)
 
-    DrFrame.LoadPluginShortcuts('MakefileSupport')
+    DrFrame.LoadPluginShortcuts("MakefileSupport")
     DrFrame.programmenu.AppendSeparator()
-    DrFrame.programmenu.Append(ID_MAKEFILE_SUPPORT, DrFrame.GetPluginMenuLabel('MakefileSupport', 'MakefileSupport', 'MakefileSupport'))
+    DrFrame.programmenu.Append(ID_MAKEFILE_SUPPORT, DrFrame.GetPluginMenuLabel("MakefileSupport", "MakefileSupport", "MakefileSupport"))
 
     DrFrame.PBind(DrFrame.EVT_DRPY_PROMPT_GOTO, OnMakeFileGotoSelectedLine)
 

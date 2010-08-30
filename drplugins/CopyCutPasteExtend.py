@@ -53,7 +53,7 @@
 #todo: comment this out again
 #for pychecker
 #import sys
-#sys.path.append('c:/Eigene Dateien/python/drpython')
+#sys.path.append('...')
 
 
 import wx
@@ -90,7 +90,7 @@ def OnPreferences(DrFrame):
 
     chkUseMultipleClipBoards = wx.CheckBox(d, -1, "Use Multiple Clipboards", wx.Point(20, 160))
     chkSaveMultipleClipBoards = wx.CheckBox(d, -1, "Save Multiple Clipboards", wx.Point(20, 180))
-    chkAdjustText = wx.CheckBox(d,-1,"AdjustText",wx.Point(20,200))
+    chkAdjustText = wx.CheckBox(d, -1, "AdjustText", wx.Point(20, 200))
 
     #default before
     chkPutCursorToFirstRow.SetValue(DrFrame.CopyCutPasteExtend_PutCursorToFirstRow)
@@ -165,7 +165,7 @@ def Plugin(DrFrame):
         DrFrame.CopyCutPasteExtend_SelectAfterPaste = drPrefsFile.GetPrefFromText(DrFrame.CopyCutPasteExtend_SelectAfterPaste, text, "copycutpasteextend.selectafterpaste", True)
         DrFrame.CopyCutPasteExtend_UseMultipleClipBoards = drPrefsFile.GetPrefFromText(DrFrame.CopyCutPasteExtend_UseMultipleClipBoards, text, "copycutpasteextend.usemultipleclipboards", True)
         DrFrame.CopyCutPasteExtend_SaveMultipleClipBoards = drPrefsFile.GetPrefFromText(DrFrame.CopyCutPasteExtend_SaveMultipleClipBoards, text, "copycutpasteextend.savemultipleclipboards", True)
-        DrFrame.CopyCutPasteExtend_AdjustText = drPrefsFile.GetPrefFromText(DrFrame.CopyCutPasteExtend_AdjustText,text,"copycutpasteextend.adjusttext",True)
+        DrFrame.CopyCutPasteExtend_AdjustText = drPrefsFile.GetPrefFromText(DrFrame.CopyCutPasteExtend_AdjustText, text, "copycutpasteextend.adjusttext", True)
 
     if DrFrame.CopyCutPasteExtend_UseMultipleClipBoards:
         if DrFrame.CopyCutPasteExtend_SaveMultipleClipBoards:
@@ -329,7 +329,7 @@ def Plugin(DrFrame):
         line_cut = False
         if x == y and DrFrame.CopyCutPasteExtend_CopyCutAppendWholeLine:
             lin = DrFrame.txtDocument.GetCurrentLine()
-            text,posinline = DrFrame.txtDocument.GetCurLine()
+            text, posinline = DrFrame.txtDocument.GetCurLine()
             endlinepos = DrFrame.txtDocument.GetLineEndPosition(lin)
             offset = 0
             if text != "":
@@ -616,20 +616,20 @@ def Plugin(DrFrame):
         DrFrame.AddPluginFunction("CopyCutPasteExtend", "Previous MultiClip", OnPreviousMultiClip)
         DrFrame.AddPluginFunction("CopyCutPasteExtend", "Show MultiClip", OnShowMultiClip)
 
-    DrFrame.LoadPluginShortcuts('CopyCutPasteExtend')
+    DrFrame.LoadPluginShortcuts("CopyCutPasteExtend")
 
     copycutpasteextend = wx.Menu()
-    copycutpasteextend.Append(ID_COPYSPECIAL, DrFrame.GetPluginMenuLabel('CopyCutPasteExtend', 'Copy Special', 'Copy Special'))
-    copycutpasteextend.Append(ID_CUTSPECIAL, DrFrame.GetPluginMenuLabel('CopyCutPasteExtend', 'Cut Special', 'Cut Special'))
-    copycutpasteextend.Append(ID_COPYAPPEND, DrFrame.GetPluginMenuLabel('CopyCutPasteExtend', 'Copy Append', 'Copy Append'))
-    copycutpasteextend.Append(ID_CUTAPPEND, DrFrame.GetPluginMenuLabel('CopyCutPasteExtend', 'Cut Append', 'Cut Append'))
-    copycutpasteextend.Append(ID_COPYCURRENTWORDTOCLIPBOARD, DrFrame.GetPluginMenuLabel('CopyCutPasteExtend', 'Copy Current Word', 'Copy Current Word'))
-    copycutpasteextend.Append(ID_ALTERNATIVEPASTE, DrFrame.GetPluginMenuLabel('CopyCutPasteExtend', 'Alternative Paste', 'Alternative Paste'))
+    copycutpasteextend.Append(ID_COPYSPECIAL, DrFrame.GetPluginMenuLabel("CopyCutPasteExtend", "Copy Special", "Copy Special"))
+    copycutpasteextend.Append(ID_CUTSPECIAL, DrFrame.GetPluginMenuLabel("CopyCutPasteExtend", "Cut Special", "Cut Special"))
+    copycutpasteextend.Append(ID_COPYAPPEND, DrFrame.GetPluginMenuLabel("CopyCutPasteExtend", "Copy Append", "Copy Append"))
+    copycutpasteextend.Append(ID_CUTAPPEND, DrFrame.GetPluginMenuLabel("CopyCutPasteExtend", "Cut Append", "Cut Append"))
+    copycutpasteextend.Append(ID_COPYCURRENTWORDTOCLIPBOARD, DrFrame.GetPluginMenuLabel("CopyCutPasteExtend", "Copy Current Word", "Copy Current Word"))
+    copycutpasteextend.Append(ID_ALTERNATIVEPASTE, DrFrame.GetPluginMenuLabel("CopyCutPasteExtend", "Alternative Paste", "Alternative Paste"))
     copycutpasteextend.AppendSeparator()
     if DrFrame.CopyCutPasteExtend_UseMultipleClipBoards:
-        copycutpasteextend.Append(ID_NEXTMULTICLIP, DrFrame.GetPluginMenuLabel('CopyCutPasteExtend', 'Next MultiClip', 'Next MultiClip'))
-        copycutpasteextend.Append(ID_PREVIOUSMULTICLIP, DrFrame.GetPluginMenuLabel('CopyCutPasteExtend', 'Previous MultiClip', 'Previous MultiClip'))
-        copycutpasteextend.Append(ID_SHOWMULTICLIP, DrFrame.GetPluginMenuLabel('CopyCutPasteExtend', 'Show MultiClip', 'Show MultiClip'))
+        copycutpasteextend.Append(ID_NEXTMULTICLIP, DrFrame.GetPluginMenuLabel("CopyCutPasteExtend", "Next MultiClip", "Next MultiClip"))
+        copycutpasteextend.Append(ID_PREVIOUSMULTICLIP, DrFrame.GetPluginMenuLabel("CopyCutPasteExtend", "Previous MultiClip", "Previous MultiClip"))
+        copycutpasteextend.Append(ID_SHOWMULTICLIP, DrFrame.GetPluginMenuLabel("CopyCutPasteExtend", "Show MultiClip", "Show MultiClip"))
         #TODO!!!should it be handled a new clipstring, if the position is changed?
 
     DrFrame.editmenu.AppendSeparator()

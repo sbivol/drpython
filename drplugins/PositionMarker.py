@@ -93,7 +93,7 @@ def Plugin(DrFrame):
     DrFrame.PositionMarker_BOOKMARKNUMBER = 2
 
     def OnTogglePositionMarker (event):
-        DrFrame.txtDocument.MarkerDefine(DrFrame.PositionMarker_BOOKMARKNUMBER, wx.stc.STC_MARK_ARROW, 'blue', 'blue')
+        DrFrame.txtDocument.MarkerDefine(DrFrame.PositionMarker_BOOKMARKNUMBER, wx.stc.STC_MARK_ARROW, "blue", "blue")
         #reason: each file has its DrFrame.txtDocument object
         #therefore it should be initalised
 
@@ -244,16 +244,16 @@ def Plugin(DrFrame):
     DrFrame.AddPluginFunction("PositionMarker", "Get Next Global Position Markers", OnGetNextGlobalPositionMarkers)
     DrFrame.AddPluginFunction("PositionMarker", "Get Previous Global Position Markers", OnGetPreviousGlobalPositionMarkers)
 
-    DrFrame.LoadPluginShortcuts('PositionMarker')
+    DrFrame.LoadPluginShortcuts("PositionMarker")
 
     positionmarkermenu = wx.Menu()
-    positionmarkermenu.Append(ID_SETPOSITIONMARKER, DrFrame.GetPluginMenuLabel('PositionMarker', 'Toggle Position Marker', 'Toggle Position Marker'))
-    positionmarkermenu.Append(ID_GOTONEXTPOSITIONMARKER, DrFrame.GetPluginMenuLabel('PositionMarker', 'Goto Next Position Marker', 'Goto Next Position Marker'))
-    positionmarkermenu.Append(ID_GOTOPREVIOUSPOSITIONMARKER, DrFrame.GetPluginMenuLabel('PositionMarker', 'Goto Previous Position Marker', 'Goto Previous Position Marker'))
-    positionmarkermenu.Append(ID_CLEARALLPOSITIONMARKER, DrFrame.GetPluginMenuLabel('PositionMarker', 'Clear All Position Markers', 'Clear All Position Markers'))
-    positionmarkermenu.Append(ID_SHOWALLPOSITIONMARKER, DrFrame.GetPluginMenuLabel('PositionMarker', 'Show All Position Markers', 'Show All Position Markers'))
-    positionmarkermenu.Append(ID_GETNEXTGLOBALPOSITIONMARKER, DrFrame.GetPluginMenuLabel('PositionMarker', 'Get Next Global Position Markers', 'Get Next Global Position Markers'))
-    positionmarkermenu.Append(ID_GETPREVIOUSGLOBALPOSITIONMARKER, DrFrame.GetPluginMenuLabel('PositionMarker', 'Get Previous Global Position Markers', 'Get Previous Global Position Markers'))
+    positionmarkermenu.Append(ID_SETPOSITIONMARKER, DrFrame.GetPluginMenuLabel("PositionMarker", "Toggle Position Marker", "Toggle Position Marker"))
+    positionmarkermenu.Append(ID_GOTONEXTPOSITIONMARKER, DrFrame.GetPluginMenuLabel("PositionMarker", "Goto Next Position Marker", "Goto Next Position Marker"))
+    positionmarkermenu.Append(ID_GOTOPREVIOUSPOSITIONMARKER, DrFrame.GetPluginMenuLabel("PositionMarker", "Goto Previous Position Marker", "Goto Previous Position Marker"))
+    positionmarkermenu.Append(ID_CLEARALLPOSITIONMARKER, DrFrame.GetPluginMenuLabel("PositionMarker", "Clear All Position Markers", "Clear All Position Markers"))
+    positionmarkermenu.Append(ID_SHOWALLPOSITIONMARKER, DrFrame.GetPluginMenuLabel("PositionMarker", "Show All Position Markers", "Show All Position Markers"))
+    positionmarkermenu.Append(ID_GETNEXTGLOBALPOSITIONMARKER, DrFrame.GetPluginMenuLabel("PositionMarker", "Get Next Global Position Markers", "Get Next Global Position Markers"))
+    positionmarkermenu.Append(ID_GETPREVIOUSGLOBALPOSITIONMARKER, DrFrame.GetPluginMenuLabel("PositionMarker", "Get Previous Global Position Markers", "Get Previous Global Position Markers"))
 
     DrFrame.viewmenu.AppendSeparator()
     DrFrame.viewmenu.AppendMenu(DrFrame.GetNewId(), "Position Marker", positionmarkermenu)

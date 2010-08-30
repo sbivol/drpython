@@ -33,8 +33,8 @@ def OnPreferences(DrFrame):
 
 class ListenThread:
     def __init__(self, parent):
-        self.parent=parent
-        self.clientsocket=None
+        self.parent = parent
+        self.clientsocket = None
         self.keepGoing = True
         thread.start_new_thread(self.Run, ())
 
@@ -51,8 +51,8 @@ class ListenThread:
         self.ListenSocket.bind ( ( '', 12345 ) )
         self.ListenSocket.listen ( 1)
         while True:
-            (self.clientsocket, address)= self.ListenSocket.accept()
-            mess=self.clientsocket.recv ( 1024 )
+            (self.clientsocket, address) = self.ListenSocket.accept()
+            mess = self.clientsocket.recv ( 1024 )
             evt = myTraceEvent(value = mess)
             wx.PostEvent(self.parent, evt)
 
@@ -64,7 +64,7 @@ def Plugin(DrFrame):
         event.Skip()
 
     def OnTrace( event):
-        s=event.value.split('|')
+        s = event.value.split('|')
         filename = s[0]
         linenumber = int(s[1])-1
         DrFrame.OpenOrSwitchToFile(filename)
@@ -77,6 +77,6 @@ def Plugin(DrFrame):
         DrFrame.txtDocument.EnsureCaretVisible()
         DrFrame.txtDocument.SetFocus()
 
-    DrFrame.Bind(wx.EVT_CLOSE,OnExit)
+    DrFrame.Bind(wx.EVT_CLOSE, OnExit)
     DrFrame.Bind(TRACE_EVENT, OnTrace)
-    DrFrame.ListenTread=ListenThread(DrFrame)
+    DrFrame.ListenTread = ListenThread(DrFrame)

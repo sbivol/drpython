@@ -113,8 +113,8 @@ class drFindAllDialog(drFindReplaceDialog.drFindReplaceDialog):
           items = []
           while item is not None:
             if item.group():
-              line=self.stc.LineFromPosition(item.start())
-              buff=self.stc.GetLineRaw(line).strip()
+              line = self.stc.LineFromPosition(item.start())
+              buff = self.stc.GetLineRaw(line).strip()
               self.stc.FindAll.AppendResult(item.start(), buff, item.group())
               #self.stc.FindAll.AppendResult(item.start(), self.stc.LineFromPosition(item.start()), item.group())
             try:
@@ -129,8 +129,8 @@ class drFindAllDialog(drFindReplaceDialog.drFindReplaceDialog):
       last = 0
       while i > -1:
         #self.stc.FindAll.AppendResult(i, text[i:i+l])
-        line=self.stc.LineFromPosition(i)
-        buff=self.stc.GetLineRaw(line).strip()
+        line = self.stc.LineFromPosition(i)
+        buff = self.stc.GetLineRaw(line).strip()
         self.stc.FindAll.AppendResult(i, buff, findtext)
         last = i + 1
         i = self.stc.FindText(last, endpos, findtext, findflags)
@@ -249,7 +249,7 @@ def Plugin(DrFrame):
 
   DrFrame.AddPluginFunction("FindAll", "Find All", OnFindAll)
 
-  DrFrame.LoadPluginShortcuts('FindAll')
+  DrFrame.LoadPluginShortcuts("FindAll")
 
   DrFrame.searchmenu.AppendSeparator()
-  DrFrame.searchmenu.Append(ID_FIND_ALL, DrFrame.GetPluginMenuLabel('FindAll', 'Find All', 'Find All'))
+  DrFrame.searchmenu.Append(ID_FIND_ALL, DrFrame.GetPluginMenuLabel("FindAll", "Find All", "Find All"))

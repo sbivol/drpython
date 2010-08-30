@@ -103,7 +103,7 @@ def Plugin(DrFrame):
     ID_ADD_TRACEBACKS = DrFrame.GetNewId()
     ID_REMOVE_TRACEBACKS = DrFrame.GetNewId()
 
-    DrFrame.LoadPluginShortcuts('TracebackMenu')
+    DrFrame.LoadPluginShortcuts("TracebackMenu")
 
     tracebackmenu = wx.Menu()
     tracebackmenu.Append(ID_INSERT_TRACEBACK, "Insert Traceback")

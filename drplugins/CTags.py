@@ -31,7 +31,7 @@
 
 #for pychecker
 #import sys
-#sys.path.append('c:/Eigene Dateien/python/drpython')
+#sys.path.append('...')
 
 
 import wx
@@ -195,7 +195,7 @@ def Plugin(DrFrame):
 
         basepath = os.path.split (DrFrame.CTags_CTagsLocation) [0]
         b = g.groups() [0]
-        b= os.path.join(basepath, b)
+        b = os.path.join(basepath, b)
         if DrFrame.PLATFORM_IS_GTK:
             pass
             #b = b + '/' + g.groups() [0]
@@ -373,13 +373,13 @@ def Plugin(DrFrame):
         DrFrame.AddPluginFunction("CTags", "Search Tag Forward", OnSearchTagForward)
         DrFrame.AddPluginFunction("CTags", "Refresh Tag File", OnRefreshTagFile)
 
-        DrFrame.LoadPluginShortcuts('CTags')
+        DrFrame.LoadPluginShortcuts("CTags")
         ctagsmenu = wx.Menu()
-        ctagsmenu.Append(ID_SEARCHFORTAG, DrFrame.GetPluginMenuLabel('CTags', 'Search For Tag', 'Search For Tag'))
-        ctagsmenu.Append(ID_SEARCHFORTAGMANUALLY, DrFrame.GetPluginMenuLabel('CTags', 'Search For Tag Manually', 'Search For Tag Manually'))
-        ctagsmenu.Append(ID_SEARCHTAGBACKWARD, DrFrame.GetPluginMenuLabel('CTags', 'Search Tag Backward', 'Search For Tag Backward'))
-        ctagsmenu.Append(ID_SEARCHTAGFORWARD, DrFrame.GetPluginMenuLabel('CTags', 'Search Tag Forward', 'Search For Tag Forward'))
-        ctagsmenu.Append(ID_REFRESHTAGFILE, DrFrame.GetPluginMenuLabel('CTags', 'Refresh Tag File', 'Refresh Tag File'))
+        ctagsmenu.Append(ID_SEARCHFORTAG, DrFrame.GetPluginMenuLabel("CTags", "Search For Tag", "Search For Tag"))
+        ctagsmenu.Append(ID_SEARCHFORTAGMANUALLY, DrFrame.GetPluginMenuLabel("CTags", "Search For Tag Manually", "Search For Tag Manually"))
+        ctagsmenu.Append(ID_SEARCHTAGBACKWARD, DrFrame.GetPluginMenuLabel("CTags", "Search Tag Backward", "Search For Tag Backward"))
+        ctagsmenu.Append(ID_SEARCHTAGFORWARD, DrFrame.GetPluginMenuLabel("CTags", "Search Tag Forward", "Search For Tag Forward"))
+        ctagsmenu.Append(ID_REFRESHTAGFILE, DrFrame.GetPluginMenuLabel("CTags", "Refresh Tag File", "Refresh Tag File"))
 
         DrFrame.searchmenu.AppendSeparator()
         DrFrame.searchmenu.AppendMenu(DrFrame.GetNewId(), "&CTags", ctagsmenu)

@@ -219,7 +219,7 @@ def Plugin(DrFrame):
 
     DrFrame.SwitcherooHistory = []
 
-    DrFrame.LoadPluginShortcuts('Switcheroo')
+    DrFrame.LoadPluginShortcuts("Switcheroo")
     DrFrame.searchmenu.AppendSeparator()
     DrFrame.searchmenu.Append(ID_SWITCHEROO, "Switcheroo...", " Switch all occurences of A with B, and B with A")
 

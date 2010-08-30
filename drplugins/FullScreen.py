@@ -45,7 +45,7 @@ wx.FULLSCREEN_NOTOOLBAR | wx.FULLSCREEN_NOBORDER | wx.FULLSCREEN_NOCAPTION)
 
     ID_TOGGLE_FULLSCREEN = DrFrame.GetNewId()
 
-    DrFrame.LoadPluginShortcuts('FullScreen')
+    DrFrame.LoadPluginShortcuts("FullScreen")
     DrFrame.viewmenu.AppendSeparator()
     DrFrame.viewmenu.Append(ID_TOGGLE_FULLSCREEN, "Toggle FullScreen Mode")
 

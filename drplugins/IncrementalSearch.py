@@ -30,7 +30,7 @@
 import wx
 #this is needed for PyChecker
 #import sys
-#sys.path.append('c:/Eigene Dateien/python/drpython')
+#sys.path.append('...')
 
 def OnAbout(DrFrame):
     IncrementalSearch_Version = "0.0.2"
@@ -208,8 +208,8 @@ def Plugin(DrFrame):
 
     DrFrame.AddPluginFunction("IncrementalSearch", "Incremental Search", OnIncrementalSearch)
 
-    DrFrame.LoadPluginShortcuts('IncrementalSearch')
+    DrFrame.LoadPluginShortcuts("IncrementalSearch")
     DrFrame.searchmenu.AppendSeparator()
-    DrFrame.searchmenu.Append(ID_INCREMENTALSEARCH, DrFrame.GetPluginMenuLabel('IncrementalSearch', 'Incremental Search', 'Incremental Search...'))
+    DrFrame.searchmenu.Append(ID_INCREMENTALSEARCH, DrFrame.GetPluginMenuLabel("IncrementalSearch", "Incremental Search", "Incremental Search..."))
 
 

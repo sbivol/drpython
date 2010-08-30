@@ -95,7 +95,7 @@ def Plugin(DrFrame):
             largs = " " + DrFrame.lastprogargs
 
         command = '"' + fname.replace('\\', '/') + '"' + largs
-        statustext = 'Running ' + DrFrame.txtDocument.GetFilenameTitle()
+        statustext = "Running " + DrFrame.txtDocument.GetFilenameTitle()
 
         DrFrame.ExecuteWithPython(command, statustext)
 
@@ -107,6 +107,6 @@ def Plugin(DrFrame):
 
     DrFrame.AddPluginFunction("RunFromBuffer", "Run From Buffer", OnRunFromBuffer)
 
-    DrFrame.LoadPluginShortcuts('RunFromBuffer')
+    DrFrame.LoadPluginShortcuts("RunFromBuffer")
     DrFrame.programmenu.AppendSeparator()
     DrFrame.programmenu.Append(ID_RUN_FROM_BUFFER, "Run From Buffer")

@@ -66,15 +66,15 @@ class CleanUpPrefsDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
-        self.theSizer.Add(wx.StaticText(self, -1, "Check Eol:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Check Eol:"), 1, wx.GROW)
         self.theSizer.Add(self.chkeol, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
-        self.theSizer.Add(wx.StaticText(self, -1, "Check Indentation:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Check Indentation:"), 1, wx.GROW)
         self.theSizer.Add(self.chkindentation, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
-        self.theSizer.Add(wx.StaticText(self, -1, "Check Trailing Spaces:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Check Trailing Spaces:"), 1, wx.GROW)
         self.theSizer.Add(self.chktrailingspaces, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
@@ -187,7 +187,7 @@ def Plugin(DrFrame):
             #manuell (auch settings ignorieren)
             #if ext[1] in ('.pyw', '.py') or userinvoked:
             #if ext[1] in ('.pyw', '.py', '.txt') or userinvoked:
-            if ext[1] in ('.pyw', '.py') or userinvoked:
+            if ext[1] in (".pyw", ".py") or userinvoked:
                 indentation = self.txtDocument.CheckIndentation(self.txtDocument.GetText())
                 if self.CleanUpFile_CheckIndentation or userinvoked: #self.prefs.checkindentation: #todo: replace with my preferences
                 #todo fileextensionmask
@@ -199,7 +199,7 @@ def Plugin(DrFrame):
                             indentation = 1
 
                         messedup = True
-                        answer = wx.MessageBox((filename + ' is currently ' + "MIXED" + ".\nWould you like to change it to " \
+                        answer = wx.MessageBox((filename + " is currently " + "MIXED" + ".\nWould you like to change it to " \
                             + self.TABMESSAGE[u] + " ?" ), "Indentation Not Default", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
                         if answer == wx.OK:
                             tabwidth = self.prefs.doctabwidth[self.txtDocument.filetype]
@@ -290,7 +290,7 @@ def Plugin(DrFrame):
                             emode = wx.stc.STC_EOL_LF
                         self.txtDocument.SetEOLMode(emode)
 
-                if self.CleanUpFile_CheckTrailingSpaces and ext[1] in ('.txt') or userinvoked:
+                if self.CleanUpFile_CheckTrailingSpaces and ext[1] in (".txt") or userinvoked:
                 #print "remt"
                     if OnRemoveTrailingWhiteSpaces(DrFrame):
                         messedup = True
@@ -328,8 +328,8 @@ def Plugin(DrFrame):
     DrFrame.AddPluginFunction("CleanUpFile", "Cleanup File", OnCheckAndCleanUpFile)
 
     DrFrame.editmenu.AppendSeparator()
-    DrFrame.LoadPluginShortcuts('CleanUpFile')
-    menutext = DrFrame.GetPluginMenuLabel('CleanUpFile', 'Cleanup File', "Cleanup File...")
+    DrFrame.LoadPluginShortcuts("CleanUpFile")
+    menutext = DrFrame.GetPluginMenuLabel("CleanUpFile", "Cleanup File", "Cleanup File...")
     DrFrame.editmenu.Append(ID_CLEANUPFILE, menutext)
 
     DrFrame.Bind(wx.EVT_MENU, OnCheckAndCleanUpFile, id = ID_CLEANUPFILE)

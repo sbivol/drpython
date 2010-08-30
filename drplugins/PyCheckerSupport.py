@@ -31,7 +31,7 @@ import wx, wx.lib.dialogs
 import drPrefsFile
 from drPreferences import drPreferences
 def MsgBox (window, string):
-    wx.MessageBox(window, string, 'Debuging', wx.OK)
+    wx.MessageBox(window, string, "Debuging", wx.OK)
 
 def OnAbout(DrFrame):
     NameAndVersion = "Python Checker Support:\n\nVersion: 0.0.3\n"

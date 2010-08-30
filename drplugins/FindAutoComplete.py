@@ -56,7 +56,7 @@
 #todo: comment this out again
 #for pychecker
 #import sys
-#sys.path.append('c:/Eigene Dateien/python/drpython')
+#sys.path.append('...')
 
 import wx
 import drFindReplaceDialog
@@ -113,23 +113,23 @@ class FindAutoCompletePrefsDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
-        self.theSizer.Add(wx.StaticText(self, -1, "Strong AutoComplete:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Strong AutoComplete:"), 1, wx.GROW)
         self.theSizer.Add(self.chkstrongautocomplete, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
-        #self.theSizer.Add(wx.StaticText(self, -1, "My Find From Cursor:"),1,wx.GROW)
+        #self.theSizer.Add(wx.StaticText(self, -1, "My Find From Cursor:"), 1, wx.GROW)
         #self.theSizer.Add(self.chkmyfromcursor, 1, wx.SHAPED)
         #self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
-        self.theSizer.Add(wx.StaticText(self, -1, "Enable Quick FindText:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Enable Quick FindText:"), 1, wx.GROW)
         self.theSizer.Add(self.chkquickfindtext, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
-        self.theSizer.Add(wx.StaticText(self, -1, "Use My Replace Dialog:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Use My Replace Dialog:"), 1, wx.GROW)
         self.theSizer.Add(self.chkusemyreplacedialog, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
-        self.theSizer.Add(wx.StaticText(self, -1, "Default Intelli Replace:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Default Intelli Replace:"), 1, wx.GROW)
         self.theSizer.Add(self.chkintellireplace, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
@@ -224,7 +224,7 @@ class ReplaceDialog (wx.Dialog):
         self.Bind(wx.EVT_BUTTON,  self.OnbtnSkip, id = self.parent.ID_BTNSKIP)
         self.Bind(wx.EVT_BUTTON,  self.OnbtnIntelliReplace, id = self.parent.ID_BTNINTELLIREPLACE)
         self.Bind(wx.EVT_BUTTON,  self.OnbtnUndo, id = self.parent.ID_BTNUNDO)
-        self.Bind(wx.EVT_CHECKBOX,self.OnIntelliCheckBox, id = -1)
+        self.Bind(wx.EVT_CHECKBOX, self.OnIntelliCheckBox, id = -1)
 
     def SetReplaceText(self, replacetext):
         self.replacetext.SetValue (replacetext)
@@ -306,7 +306,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
             self.txtReplaceWith = self.drFindTextAutoCompleteCtrl(self, -1, "", wx.DefaultPosition, (200, -1))
         self.btnPopUpSearchFor = wx.Button(self, self.ID_BTNSF, "&Edit")
         self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
-        self.theSizer.Add(self.txtSearchFor, 1 ,wx.SHAPED)
+        self.theSizer.Add(self.txtSearchFor, 1, wx.SHAPED)
         self.theSizer.Add(self.btnPopUpSearchFor, 1, wx.SHAPED)
 
         parent.FindAutoComplete_isGlobal = False
@@ -356,7 +356,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
             self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
 
             self.theSizer.Add(wx.StaticText(self, -1, "    "), 1, wx.SHAPED)
-            self.theSizer.Add(self.txtReplaceWith, 1 ,wx.SHAPED)
+            self.theSizer.Add(self.txtReplaceWith, 1, wx.SHAPED)
             self.theSizer.Add(self.btnPopUpReplaceWith, 1, wx.SHAPED)
 
             self.chkFindBackwards.Disable()
@@ -455,9 +455,9 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
         self.parent.ReplaceOptions = self.GetOptions()
         self.txtReplaceWith.AppendToHistory(self.parent.ReplaceHistory)
 
-        p = self.parent.txtDocument.FindText(self.targetStart , self.parent.txtDocument.GetTextLength(), findtext, flags)
+        p = self.parent.txtDocument.FindText(self.targetStart, self.parent.txtDocument.GetTextLength(), findtext, flags)
         if p == -1:
-            msgtext = 'Search string "' + findtext + '" not found.\n'
+            msgtext = "Search string '" + findtext + "' not found.\n"
             msgtext += "(From Line: %d, Col: %d)" % (self.parent.txtDocument.LineFromPosition(self.targetStart)+1, self.parent.txtDocument.GetColumn(self.targetStart) + 1)
             wx.MessageBox(msgtext, "My Replace", wx.ICON_EXCLAMATION)
             return
@@ -480,7 +480,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
             self.parent.txtDocument.SetTargetStart(p)
             self.parent.txtDocument.SetTargetEnd(p + len(findtext))
 
-            intellireplacetext = ''
+            intellireplacetext = ""
             foundtext = self.parent.txtDocument.GetTextRange(p, p + len (findtext))
             #preview intellireplace
             #all lowercase? yes => all replace lowercase
@@ -544,7 +544,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
                             self.parent.txtDocument.ReplaceTarget(self.oldfindtext)
                             p = self.oldreplacedstart - len(replacetext)
                     p = self.parent.txtDocument.FindText((p + len(replacetext)), self.targetEnd, findtext, flags)
-                    wx.CallAfter (self.parent.txtDocument.SetSelection,p, p + len(findtext))
+                    wx.CallAfter (self.parent.txtDocument.SetSelection, p, p + len(findtext))
 
                 #cancel
                 else:
@@ -853,8 +853,8 @@ def Plugin(DrFrame):
 
     ID_FIND_AUTOCOMPLETE = DrFrame.GetNewId()
     ID_SEARCH_AUTOCOMPLETE = DrFrame.GetNewId()
-    ID_NEXT_FINDTEXT= DrFrame.GetNewId()
-    ID_PREVIOUS_FINDTEXT= DrFrame.GetNewId()
+    ID_NEXT_FINDTEXT = DrFrame.GetNewId()
+    ID_PREVIOUS_FINDTEXT = DrFrame.GetNewId()
 
     prefsfile = os.path.join(DrFrame.pluginspreferencesdirectory, "FindAutoComplete.preferences.dat")
     if os.path.exists(prefsfile):
@@ -876,18 +876,18 @@ def Plugin(DrFrame):
 
     DrFrame.searchmenu.AppendSeparator()
 
-    DrFrame.LoadPluginShortcuts('FindAutoComplete')
+    DrFrame.LoadPluginShortcuts("FindAutoComplete")
 
     findautocompletemenu = wx.Menu()
     DrFrame.searchmenu.AppendMenu(DrFrame.GetNewId(), "Find AutoComplete", findautocompletemenu)
 
-    findautocompletemenu.Append(ID_FIND_AUTOCOMPLETE, DrFrame.GetPluginMenuLabel('FindAutoComplete', 'Find Autocomplete', 'Find Autocomplete...'))
-    findautocompletemenu.Append(ID_SEARCH_AUTOCOMPLETE, DrFrame.GetPluginMenuLabel('FindAutoComplete', 'Replace Autocomplete', 'Replace Autocomplete...'))
+    findautocompletemenu.Append(ID_FIND_AUTOCOMPLETE, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Find Autocomplete", "Find Autocomplete..."))
+    findautocompletemenu.Append(ID_SEARCH_AUTOCOMPLETE, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Replace Autocomplete", "Replace Autocomplete..."))
 
     #findautocompletemenu.Append(ID_SEARCH_AUTOCOMPLETE, getlabel ("Replace Autocomplete", True))
     if DrFrame.FindAutoComplete_quickfindtext:
-        findautocompletemenu.Append(ID_NEXT_FINDTEXT, DrFrame.GetPluginMenuLabel('FindAutoComplete', 'Next Find Text', 'Next Find Text'))
-        findautocompletemenu.Append(ID_PREVIOUS_FINDTEXT, DrFrame.GetPluginMenuLabel('FindAutoComplete', 'Previous Find Text', 'Previous Find Text'))
+        findautocompletemenu.Append(ID_NEXT_FINDTEXT, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Next Find Text", "Next Find Text"))
+        findautocompletemenu.Append(ID_PREVIOUS_FINDTEXT, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Previous Find Text", "Previous Find Text"))
 
 
     DrFrame.Bind(wx.EVT_MENU, OnFindAutoComplete, id = ID_FIND_AUTOCOMPLETE)

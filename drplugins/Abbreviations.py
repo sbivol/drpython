@@ -29,7 +29,7 @@
 
 #this is needed for PyChecker
 #import sys
-#sys.path.append('c:/Eigene Dateien/python/drpython')
+#sys.path.append("...")
 
 #example of definition
 # | is the cursor position
@@ -143,12 +143,12 @@ class ShowAbbreviationsDlg(wx.Dialog):
                 if choices [i][0].lower() >= suggest.lower():
                     if i > 0:
                         i -= 1
-                    self.list.SetItemState(i, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                    self.list.SetItemState(i, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                     break
             else:
-                self.list.SetItemState(len(choices) - 1, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                self.list.SetItemState(len(choices) - 1, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
         else:
-            self.list.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+            self.list.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
 
         self.list.SetFocus ()
         self.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OnbtnOk, id = 403)
@@ -194,7 +194,7 @@ def Plugin(DrFrame):
         if res:
             delimiter_pos = res.start() + 1
 
-        korr = text.count("\|", 0, delimiter_pos)
+        korr = text.count('\|', 0, delimiter_pos)
         text = text.replace ('\|', '|')
         if delimiter_pos != -1:
             if korr:
@@ -408,12 +408,12 @@ def Plugin(DrFrame):
     DrFrame.AddPluginFunction("Abbreviations", "Show Abbreviations", OnShowAbbreviations)
     DrFrame.AddPluginFunction("Abbreviations", "Edit Abbreviations", OnEditAbbreviations)
 
-    DrFrame.LoadPluginShortcuts('Abbreviations')
+    DrFrame.LoadPluginShortcuts("Abbreviations")
 
     abbreviationsmenu = wx.Menu()
-    abbreviationsmenu.Append(ID_INSERTABBREVIATION, DrFrame.GetPluginMenuLabel('Abbreviations', 'Insert Abbreviation', 'Insert Abbreviation'))
-    abbreviationsmenu.Append(ID_SHOWABBREVIATIONS, DrFrame.GetPluginMenuLabel('Abbreviations', 'Show Abbreviations', 'Show Abbreviations'))
-    abbreviationsmenu.Append(ID_EDITABBREVIATIONS, DrFrame.GetPluginMenuLabel('Abbreviations', 'Edit Abbreviations', 'Edit Abbreviations'))
+    abbreviationsmenu.Append(ID_INSERTABBREVIATION, DrFrame.GetPluginMenuLabel("Abbreviations", "Insert Abbreviation", "Insert Abbreviation"))
+    abbreviationsmenu.Append(ID_SHOWABBREVIATIONS, DrFrame.GetPluginMenuLabel("Abbreviations", "Show Abbreviations", "Show Abbreviations"))
+    abbreviationsmenu.Append(ID_EDITABBREVIATIONS, DrFrame.GetPluginMenuLabel("Abbreviations", "Edit Abbreviations", "Edit Abbreviations"))
     DrFrame.editmenu.AppendSeparator()
     DrFrame.editmenu.AppendMenu(DrFrame.GetNewId(), "Abbreviations", abbreviationsmenu)
 

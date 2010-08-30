@@ -148,7 +148,7 @@ class drDocsBookmarksMenu(wx.Menu):
 
 def Plugin(DrFrame):
 
-    DrFrame.LoadPluginShortcuts('DocumentationBookmarksMenu')
+    DrFrame.LoadPluginShortcuts("DocumentationBookmarksMenu")
     DrFrame.docbookmarksmenu = drDocsBookmarksMenu(DrFrame)
     DrFrame.helpmenu.AppendSeparator()
     DrFrame.helpmenu.AppendMenu(wx.NewId(), "Documentation Bookmarks", DrFrame.docbookmarksmenu)

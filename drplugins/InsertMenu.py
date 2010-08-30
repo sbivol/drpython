@@ -209,21 +209,21 @@ def Plugin(DrFrame):
     DrFrame.ID_INSERTMENU_BOOKMARK_MENU = 1500
     DrFrame.ID_INSERTMENU_BOOKMARK_BASE = 1530
 
-    DrFrame.LoadPluginShortcuts('InsertMenu')
+    DrFrame.LoadPluginShortcuts("InsertMenu")
 
     filenamemenu = wx.Menu()
     filenamemenu.Append
 
     insertmenu = wx.Menu()
-    insertmenu.Append(ID_INSERT_FILENAME, 'Current Document Filename')
-    insertmenu.Append(ID_INSERT_FILENAME_MENU, 'Document Filename >')
+    insertmenu.Append(ID_INSERT_FILENAME, "Current Document Filename")
+    insertmenu.Append(ID_INSERT_FILENAME_MENU, "Document Filename >")
     insertmenu.AppendSeparator()
-    insertmenu.Append(ID_INSERT_PATH, 'Current Document Path')
-    insertmenu.Append(ID_INSERT_PATH_MENU, 'Document Path >')
+    insertmenu.Append(ID_INSERT_PATH, "Current Document Path")
+    insertmenu.Append(ID_INSERT_PATH_MENU, "Document Path >")
     insertmenu.AppendSeparator()
-    insertmenu.Append(ID_INSERT_BOOKMARK, 'Bookmark >')
+    insertmenu.Append(ID_INSERT_BOOKMARK, "Bookmark >")
     insertmenu.AppendSeparator()
-    insertmenu.Append(ID_INSERT_CWD, 'Current Working Directory')
+    insertmenu.Append(ID_INSERT_CWD, "Current Working Directory")
 
     DrFrame.editmenu.InsertSeparator(9)
     DrFrame.editmenu.InsertMenu(10, ID_INSERT_MENU, "Insert", insertmenu)

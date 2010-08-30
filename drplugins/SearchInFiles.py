@@ -66,7 +66,7 @@
 
 #this is needed for PyChecker
 #import sys
-#sys.path.append('c:/Eigene Dateien/python/drpython')
+#sys.path.append('...')
 
 
 import wx
@@ -85,7 +85,7 @@ import  wx.gizmos   as  gizmos
 
 
 def OnAbout(DrFrame):
-    Version = '1.3.8'
+    Version = "1.3.8"
     NameAndVersion = "SearchInFiles:\n\nVersion: %s\n" % Version
     AboutString = NameAndVersion + \
     "Original (1.0.0) by Daniel Pozmanter\n\nReleased under the GPL.\n\
@@ -232,31 +232,31 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Regular Expression:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Regular Expression:"), 1, wx.GROW)
         self.theSizer.Add(self.chkregularexpression, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Match Case:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Match Case:"), 1, wx.GROW)
         self.theSizer.Add(self.chkmatchcase, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Subdirectories:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Subdirectories:"), 1, wx.GROW)
         self.theSizer.Add(self.chksubdirectories, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Word under Cursor:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Word under Cursor:"), 1, wx.GROW)
         self.theSizer.Add(self.chkwordundercursor, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Use Find History:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Use Find History:"), 1, wx.GROW)
         self.theSizer.Add(self.chkusefindhistory, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Put Search to history for Find:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Put Search to history for Find:"), 1, wx.GROW)
         self.theSizer.Add(self.chkputsearchtohistoryforfind, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Prompt O&n Replace:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Prompt O&n Replace:"), 1, wx.GROW)
         self.theSizer.Add(self.chkpromptonreplace, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Backup Before Replace:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Backup Before Replace:"), 1, wx.GROW)
         self.theSizer.Add(self.chkbackupbeforereplace, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
@@ -273,22 +273,22 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Append Dir on Browse:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Append Dir on Browse:"), 1, wx.GROW)
         self.theSizer.Add(self.chkappenddironbrowse, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Save LastResults:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Save LastResults:"), 1, wx.GROW)
         self.theSizer.Add(self.chkSaveLastResults, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Search In Thread:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Search In Thread:"), 1, wx.GROW)
         self.theSizer.Add(self.chkSearchInThread, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Sort Case Sensitive:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Sort Case Sensitive:"), 1, wx.GROW)
         self.theSizer.Add(self.chkSortCaseSensitive, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Save Sorting:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Save Sorting:"), 1, wx.GROW)
         self.theSizer.Add(self.chkSaveSorting, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Occurances:"),1,wx.GROW)
+        self.theSizer.Add(wx.StaticText(self, -1, "Occurances:"), 1, wx.GROW)
         self.theSizer.Add(self.chkOccurances, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
@@ -322,10 +322,10 @@ class SearchInFilesPrefsDialog(wx.Dialog):
 
     def OnSizePos (self, event):
         if event.GetSelection() == 0:
-            if os.path.exists (DrFrame.pluginsdatdirectory + 'searchinfiles.sizeposcolumn.dat'):
+            if os.path.exists (DrFrame.pluginsdatdirectory + "searchinfiles.sizeposcolumn.dat"):
                 answer = wx.MessageBox("Delete sizeandposition entries?", "Warning", wx.YES_NO | wx.ICON_QUESTION)
                 if answer == wx.YES:
-                    os.remove(DrFrame.pluginsdatdirectory + 'searchinfiles.sizeposcolumn.dat')
+                    os.remove(DrFrame.pluginsdatdirectory + "searchinfiles.sizeposcolumn.dat")
 
 
     def OnbtnClose(self, event):
@@ -472,7 +472,7 @@ class FilesListCtrl (wx.ListCtrl):
         sumall = reduce(lambda x, y: x + y, self.columndwithsabs)
         self.columndwithspercent = map(lambda x: x * 1000/ sumall, self.columndwithsabs)
         if self.drframe.SEARCHINFILESPREFScolumnwidths:
-            self.parent.LoadDialogColumnwidths(self, 'searchinfiles.sizeposcolumn.dat')
+            self.parent.LoadDialogColumnwidths(self, "searchinfiles.sizeposcolumn.dat")
 
         self.InsertColumn(0, "L",     wx.LIST_FORMAT_LEFT,  self.columndwithsabs[0])
         self.InsertColumn(1, "Path",  wx.LIST_FORMAT_LEFT,  self.columndwithsabs[1])
@@ -531,10 +531,10 @@ class FilesListCtrl (wx.ListCtrl):
                         index -= 1
                         if index < 0:
                             index = cnt - 1
-                    self.SetItemState(index, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                    self.SetItemState(index, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                     self.parent.parent.OnView(None, index)
                 self.UnSelectListCtrlItems()
-                self.SetItemState(index, wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED)
+                self.SetItemState(index, wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED | wx.LIST_STATE_FOCUSED)
 
 
             else:
@@ -567,7 +567,7 @@ class FilesListCtrl (wx.ListCtrl):
 
                     if found:
                         self.SetItemState(firstindex, 0, wx.LIST_STATE_SELECTED) #deselect
-                        self.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED) #select and focus
+                        self.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED) #select and focus
                         self.EnsureVisible(newindex)
         else:
             event.Skip()
@@ -584,11 +584,11 @@ class FilesListCtrl (wx.ListCtrl):
 class ComboBoxEditDialog(wx.Dialog):
 
     """ComboBoxEntryDialog."""
-    def __init__(self, parent, title='Edit Favorites', choices=[]):
+    def __init__(self, parent, title="Edit Favorites", choices=[]):
         """Create the ComboBoxEntryDialog."""
         wx.Dialog.__init__(self, parent, -1, title=title,
                            style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.THICK_FRAME|wx.RESIZE_BORDER)
-        elb = gizmos.EditableListBox(self, -1, "Edit List of Favorites", (50,50), (250, 250))
+        elb = gizmos.EditableListBox(self, -1, "Edit List of Favorites", (50, 0), (250, 250))
         elb.SetStrings(choices)
         #print self.GetParent().parent.SearchInFiles_favoritenames
 
@@ -660,10 +660,10 @@ class ViewStc(wx.stc.StyledTextCtrl):
         self.parent = parent
         self.filename = filename
         if self.panel.parent.parent.PLATFORM_IS_WIN:
-            self.face = 'Courier New'
+            self.face = "Courier New"
             self.pb = 10
         else:
-            self.face = 'Courier'
+            self.face = "Courier"
             self.pb = 10
 
         self.StyleSetSpec(wx.stc.STC_STYLE_DEFAULT, "size:%d,face:%s" % (self.pb, self.face))
@@ -1040,7 +1040,7 @@ class OnViewDlg(wx.Dialog):
         self.SetSizer(topSizer)
         self.SetSizeHints(400, 250)
         if self.parent.parent.SEARCHINFILESPREFSsavesizeposition:
-            self.parent.LoadDialogSizeAndPosition(self, 'searchinfiles.viewstcsizepos.dat')
+            self.parent.LoadDialogSizeAndPosition(self, "searchinfiles.viewstcsizepos.dat")
             self.Bind(wx.EVT_CLOSE, self.OnCloseViewStc)
 
         self.Bind(wx.EVT_BUTTON, self.OnNext, id = 5001)
@@ -1057,12 +1057,12 @@ class OnViewDlg(wx.Dialog):
 
     def OnCloseViewStc (self, event):
         if self.parent.parent.SEARCHINFILESPREFSsavesizeposition:
-            self.parent.parent.SaveDialogSizeAndPosition(self.parent.onviewdlg, 'searchinfiles.viewstcsizepos.dat',
+            self.parent.parent.SaveDialogSizeAndPosition(self.parent.onviewdlg, "searchinfiles.viewstcsizepos.dat",
                                                          self.parent.parent.pluginsdatdirectory)
         event.Skip()
 
     def OnSaveSize (self, event):
-        self.parent.parent.SaveDialogSizeAndPosition(self.parent.onviewdlg, 'searchinfiles.viewstcsizepos.dat',
+        self.parent.parent.SaveDialogSizeAndPosition(self.parent.onviewdlg, "searchinfiles.viewstcsizepos.dat",
                                                      self.parent.parent.pluginsdatdirectory)
         event.Skip()
 
@@ -1330,7 +1330,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                             self.Set ()
                             if self.listctrlresults.GetItemCount() > 0:
                                 self.SortHeader (True)
-                                self.listctrlresults.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                                self.listctrlresults.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                                 self.listctrlresults.SetFocus()
                                 focusonlistctrlresults = True
                                 self.OnSize (None)
@@ -1410,10 +1410,10 @@ class drFindReplaceInFilesPanel(wx.Panel):
         leftSizer.Add(self.listctrlresults, 1, wx.EXPAND | wx.ALL, 5)
 
         newSizer = wx.BoxSizer(wx.HORIZONTAL)
-        newSizer.Add(leftSizer,1, wx.EXPAND | wx.ALL, 10)
-        newSizer.Add(commandSizer,0, wx.ALIGN_TOP | wx.ALL, 10)
+        newSizer.Add(leftSizer, 1, wx.EXPAND | wx.ALL, 10)
+        newSizer.Add(commandSizer, 0, wx.ALIGN_TOP | wx.ALL, 10)
         lastSizer = wx.BoxSizer(wx.VERTICAL)
-        lastSizer.Add(newSizer,1, wx.EXPAND | wx.ALL, 0)
+        lastSizer.Add(newSizer, 1, wx.EXPAND | wx.ALL, 0)
         lastSizer.Add(self.statusBar, 0, wx.EXPAND | wx.ALL, 0)
         self.SetSizerAndFit(lastSizer)
 
@@ -1795,10 +1795,10 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 for i in range(self.listctrlresults.GetItemCount()):
                     if self.listctrlresults.GetItem(i, 1).GetText() == oldselectedpath and \
                        self.listctrlresults.GetItem(i, 2).GetText() == oldselectedfilename:
-                        self.listctrlresults.SetItemState(i, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                        self.listctrlresults.SetItemState(i, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                         break
                 else:
-                    self.listctrlresults.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                    self.listctrlresults.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
             nItem = self.listctrlresults.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
             if nItem != -1:
                 self.listctrlresults.EnsureVisible(nItem)
@@ -2160,14 +2160,14 @@ class drFindReplaceInFilesPanel(wx.Panel):
             try:
                 finder = re.compile(self.cBoxSearchFor.GetValue(), x)
             except:
-                self.grandparent.ShowMessage ('Problem compiling Regular Expression.', "Error")
+                self.grandparent.ShowMessage ("Problem compiling Regular Expression.", "Error")
                 return
 
             for i in self.directories:
                 if os.path.exists(i):
                     self.filelist += self.runDirRE(finder, i, os.listdir(i), self.q, self.subdir, self.cBoxSearchFor.GetValue())
                 else:
-                    self.grandparent.ShowMessage ('Directory %s does not exist.' % i, "Note")
+                    self.grandparent.ShowMessage ("Directory %s does not exist." % i, "Note")
                     self.should_append_history = False
 
         else:
@@ -2180,11 +2180,11 @@ class drFindReplaceInFilesPanel(wx.Panel):
                     dirname = i
                     if not os.path.isdir(i):
                         dirname = os.path.dirname(i)
-                        self.grandparent.ShowMessage ('Not a dir, use %s now.' % dirname, "Note")
+                        self.grandparent.ShowMessage ("Not a dir, use %s now." % dirname, "Note")
                         self.cBoxDirectory.SetValue(dirname)
                     self.filelist += self.runDir(findtext, dirname, os.listdir(dirname), self.q, self.subdir, case)
                 else:
-                    self.grandparent.ShowMessage ('Directory %s does not exist.' % i, "Note")
+                    self.grandparent.ShowMessage ("Directory %s does not exist." % i, "Note")
                     self.should_append_history = False
 
                 if not self.search_thread_run:
@@ -2237,7 +2237,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                 size = str(st.st_size)
                 size = self.thousand_separate(size)
 
-                mtime = time.strftime(self.timeformat ,time.localtime(st.st_mtime))
+                mtime = time.strftime(self.timeformat, time.localtime(st.st_mtime))
 
                 mmode = ''
                 if self.grandparent.PLATFORM_IS_WIN:
@@ -2305,7 +2305,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
             wx.EndBusyCursor()
 
         if self.listctrlresults.GetItemCount() > 0:
-            self.listctrlresults.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+            self.listctrlresults.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
 
             self.listctrlresults.SetFocus()
         else:
@@ -2696,7 +2696,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                         except:
                                             item = None
                                     d = drMultipleItemQuestionDialog(frameprompt, "Replace In " + filename +\
-                                        ' "'+ self.cBoxSearchFor.GetValue() + '" ' + 'with' + ' "' + replacetext + '" ' , results, items)
+                                        ' "'+ self.cBoxSearchFor.GetValue() + '" ' + "with" + ' "' + replacetext + '" ', results, items)
                                     d.ShowModal()
                                     answer = d.GetAnswer()
                                     if answer == 2:
@@ -2957,7 +2957,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
 class drFindReplaceInFilesFrame(wx.Frame):
 
-    def __init__(self, parent, id, title, IsReplace = 0, name =''):
+    def __init__(self, parent, id, title, IsReplace = 0, name =""):
 
         height = 440
         if not parent.PLATFORM_IS_WIN:
@@ -3001,13 +3001,13 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.panel.closing = 0
         self.SetSizeHints(355, height)
         if self.parent.SEARCHINFILESPREFSsavesizeposition:
-            self.panel.LoadDialogSizeAndPosition(self, 'searchinfiles.sizeposcolumn.dat')
+            self.panel.LoadDialogSizeAndPosition(self, "searchinfiles.sizeposcolumn.dat")
 
         self.menuBar = wx.MenuBar()
 
         self.filemenu = wx.Menu()
         self.filemenu.Append(self.ID_CLOSE, "&Exit")
-        self.menuBar.Append(self.filemenu,"F&ile")
+        self.menuBar.Append(self.filemenu, "F&ile")
 
         self.editmenu = wx.Menu()
         self.editmenu.Append(self.ID_EDIT, "&Current DocPath\tAlt-A")
@@ -3016,29 +3016,29 @@ class drFindReplaceInFilesFrame(wx.Frame):
         self.editmenu.Append(self.ID_INSERTFAVORIT, "Insert Favorit\tCtrl-I")
         self.editmenu.Append(self.ID_ADDTOFAVORIT, "Add to Favorits\tCtrl-A")
         self.editmenu.Append(self.ID_EDITFAVORITS, "Edit Favorits\tCtrl-E")
-        self.menuBar.Append(self.editmenu,"&Edit")
+        self.menuBar.Append(self.editmenu, "&Edit")
 
         self.viewmenu = wx.Menu()
         self.viewmenu.Append(self.ID_VIEW, "&Details")
         self.viewmenu.Append(self.ID_COPYCURRENTFILENAME, "&Copy Current Filename")
         self.viewmenu.Append(self.ID_DELETECURRENTFILE, "&Delete Current File")
-        self.menuBar.Append(self.viewmenu,"&View")
+        self.menuBar.Append(self.viewmenu, "&View")
 
         self.prefmenu = wx.Menu()
         self.prefmenu.Append(self.ID_PREFERENCES, "&Preferences")
         self.prefmenu.Append(self.ID_SAVESIZEPOS, "&Save Size/Pos/Columns Now")
         self.prefmenu.Enable(self.ID_SAVESIZEPOS, self.parent.SEARCHINFILESPREFSsavesizeposition)
-        self.menuBar.Append(self.prefmenu,"&Options")
+        self.menuBar.Append(self.prefmenu, "&Options")
 
         self.runningmenu = wx.Menu()
         self.runningmenu.Append(self.ID_STOP, "&Stop\tCtrl-S")
         self.runningmenu.Append(self.ID_STATUSBAR, "S&tatusbar On/Off\tCtrl-T")
-        self.menuBar.Append(self.runningmenu,"Runnin&g")
+        self.menuBar.Append(self.runningmenu, "Runnin&g")
 
         self.helpmenu = wx.Menu()
         self.helpmenu.Append(self.ID_ABOUT, "&About")
         self.helpmenu.Append(self.ID_HELP, "&Help")
-        self.menuBar.Append(self.helpmenu,"&Help")
+        self.menuBar.Append(self.helpmenu, "&Help")
 
         self.SetMenuBar(self.menuBar)
 
@@ -3120,7 +3120,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
             self.panel.cBoxDirectory.SetValue (d.GetStringSelection())
 
     def OnSaveColumnwidthsNow (self, event):
-        self.parent.Save(self, 'searchinfiles.sizeposcolumn.dat')
+        self.parent.Save(self, "searchinfiles.sizeposcolumn.dat")
 
     def OnPreferences(self, event):
         OnPreferences (self.parent)
@@ -3177,11 +3177,11 @@ class drFindReplaceInFilesFrame(wx.Frame):
                 dialog.SetSize((x, y))
                 dialog.Move(wx.Point(px, py))
         except:
-            self.parent.ShowMessage("Error Loading Dialog Size", 'Error')
+            self.parent.ShowMessage("Error Loading Dialog Size", "Error")
 
 
     def SaveDialogSizePosColumn(self):
-        self.panel.SaveDialogSizePosColumn (self, 'searchinfiles.sizeposcolumn.dat')
+        self.panel.SaveDialogSizePosColumn (self, "searchinfiles.sizeposcolumn.dat")
 
     def OnSaveSizePosNow(self, event):
         if self.parent.SEARCHINFILESPREFSsavesizeposition:
@@ -3247,7 +3247,7 @@ def Plugin(DrFrame):
         DrFrame.SEARCHINFILESPREFSsearchinthread = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSsearchinthread, text, "search.in.files.searinthread", True)
         DrFrame.SEARCHINFILESPREFSsortcasesensitive = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSsortcasesensitive, text, "search.in.files.sortcasesensitive", True)
         DrFrame.SEARCHINFILESPREFSsavesorting = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSsavesorting, text, "search.in.files.savesorting", True)
-        DrFrame.SEARCHINFILESPREFSoccurances = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSoccurances , text, "search.in.files.occurances", True)
+        DrFrame.SEARCHINFILESPREFSoccurances = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSoccurances, text, "search.in.files.occurances", True)
 
     #End Preferences
 
@@ -3256,7 +3256,7 @@ def Plugin(DrFrame):
             f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "SearchInFiles.preferences.dat"), 'r')
             text = f.read()
             f.close()
-            DrFrame.SEARCHINFILESPREFSoccurances = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSoccurances , text, "search.in.files.occurances", True)
+            DrFrame.SEARCHINFILESPREFSoccurances = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSoccurances, text, "search.in.files.occurances", True)
 
     def OnFindInFiles(event):
         window = DrFrame.FindWindowByName("Search In Files")
@@ -3300,7 +3300,7 @@ def Plugin(DrFrame):
     DrFrame.AddPluginFunction("SearchInFiles", "Replace In Files", OnReplaceInFiles)
     DrFrame.SearchInFiles_searchhistfile = os.path.join(DrFrame.pluginsdatdirectory, "SearchInFilesHistory.log")
 
-    DrFrame.LoadPluginShortcuts('SearchInFiles')
+    DrFrame.LoadPluginShortcuts("SearchInFiles")
     DrFrame.searchmenu.AppendSeparator()
-    DrFrame.searchmenu.Append(ID_FIND_IN_FILES, DrFrame.GetPluginMenuLabel('SearchInFiles', 'Find In Files', 'Find In Files'))
-    DrFrame.searchmenu.Append(ID_REPLACE_IN_FILES, DrFrame.GetPluginMenuLabel('SearchInFiles', 'Replace In Files', 'Replace In Files'))
+    DrFrame.searchmenu.Append(ID_FIND_IN_FILES, DrFrame.GetPluginMenuLabel("SearchInFiles", "Find In Files", "Find In Files"))
+    DrFrame.searchmenu.Append(ID_REPLACE_IN_FILES, DrFrame.GetPluginMenuLabel("SearchInFiles", "Replace In Files", "Replace In Files"))

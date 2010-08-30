@@ -102,8 +102,8 @@ def Plugin(DrFrame):
                         if Document.mtime > -1:
                             if current_mtime != Document.mtime:
                                 if Document.GetModify():
-                                  ok =  DrFrame.Ask('"%s" has been modified by an outside source.\nThe file is changed also.\n\
-                                                     Best to not reload, save to another filename and then compare it.\nWould you like to reload?',
+                                  ok =  DrFrame.Ask("'%s' has been modified by an outside source.\nThe file is changed also.\n\
+                                                     Best to not reload, save to another filename and then compare it.\nWould you like to reload?",
                                                      "Reload File?")
                                     #answer = wx.MessageBox('"%s" has been modified by an outside source.\nThe file is changed also.\n Best to not reload, save to another filename and then compare it.\nWould you like to reload?' \
                                     #    % (Document.filename), "Reload File?", wx.OK | wx.CANCEL | wx.ICON_QUESTION)
@@ -120,7 +120,7 @@ def Plugin(DrFrame):
                                     self.setDocumentTo(x)
                                     pos = self.txtDocument.GetCurrentPos()
                                     self.OpenFile(Document.filename, False)
-                                    self.txtDocument.SetSelection(pos,pos)
+                                    self.txtDocument.SetSelection(pos, pos)
                                 else:
                                     Document.mtime = current_mtime
                                     self.setDocumentTo(oldpos)

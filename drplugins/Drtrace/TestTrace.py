@@ -227,11 +227,11 @@ class MyApp(wx.App):
         menu = wx.Menu()
         i=0
         menu.Append(i, "TRACE:")
-        i+=1
+        i += 1
         for s in A:
             menu.Append(i, s)
             self.Bind(wx.EVT_MENU, m, id=i)
-            i+=1
+            i += 1
         try:
             obj.PopupMenu(menu, pos)
         except:

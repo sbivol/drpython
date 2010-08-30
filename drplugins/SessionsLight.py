@@ -628,8 +628,8 @@ def Plugin(DrFrame):
             f.close()
             LoadSession(text, False)
             #since 2.9.0, direct (immediatly) call of LoadSession isn't working anymore
-            #wx.FutureCall(500, LoadSession,text, False)
-            #wx.CallAfter(LoadSession,text, False)
+            #wx.FutureCall(500, LoadSession, text, False)
+            #wx.CallAfter(LoadSession, text, False)
         else:
             LoadSession(os.path.join(DrFrame.SessionsLight_PrefsDir, "Default.dsf"), False)
 
@@ -647,27 +647,27 @@ def Plugin(DrFrame):
     DrFrame.Bind(wx.EVT_MENU,  OnSaveSession, id=SESSIONSLIGHT_ID_SAVE_SESSION)
     DrFrame.Bind(wx.EVT_MENU,  OnClearRecentSessions, id=SESSIONSLIGHT_ID_CLEAR)
 
-    DrFrame.AddPluginFunction('SessionsLight', "Load Session", OnLoadSession)
-    DrFrame.AddPluginFunction('SessionsLight', "Save Session", OnSaveSession)
-    DrFrame.AddPluginFunction('SessionsLight', "Clear Recent Sessions", OnClearRecentSessions)
+    DrFrame.AddPluginFunction("SessionsLight", "Load Session", OnLoadSession)
+    DrFrame.AddPluginFunction("SessionsLight", "Save Session", OnSaveSession)
+    DrFrame.AddPluginFunction("SessionsLight", "Clear Recent Sessions", OnClearRecentSessions)
 
     DrFrame.SessionsLight_recentsessionmenu = wx.Menu()
     LoadRecentSessions()
     CreateRecentSessionMenu()
 
-    DrFrame.LoadPluginShortcuts('SessionsLight')
+    DrFrame.LoadPluginShortcuts("SessionsLight")
 
     DrFrame.sessionmenu = wx.Menu()
 
     DrFrame.sessionmenu.Append(SESSIONSLIGHT_ID_LOAD_SESSION,
-                               DrFrame.GetPluginMenuLabel('SessionsLight', 'Load Session', 'Load Session...'))
+                               DrFrame.GetPluginMenuLabel("SessionsLight", "Load Session", "Load Session..."))
     DrFrame.sessionmenu.Append(SESSIONSLIGHT_ID_SAVE_SESSION,
-                               DrFrame.GetPluginMenuLabel('SessionsLight', 'Save Session', 'Save Session...'))
+                               DrFrame.GetPluginMenuLabel("SessionsLight", "Save Session", "Save Session..."))
     DrFrame.sessionmenu.AppendMenu(DrFrame.GetNewId(),
                                    "Load Recent Session", DrFrame.SessionsLight_recentsessionmenu)
     DrFrame.sessionmenu.AppendSeparator()
     DrFrame.sessionmenu.Append(SESSIONSLIGHT_ID_CLEAR,
-                               DrFrame.GetPluginMenuLabel('SessionsLight', 'Clear Recent Sessions', 'Clear Recent Sessions'))
+                               DrFrame.GetPluginMenuLabel("SessionsLight", "Clear Recent Sessions", "Clear Recent Sessions"))
 
     DrFrame.filemenu.InsertSeparator(5)
 

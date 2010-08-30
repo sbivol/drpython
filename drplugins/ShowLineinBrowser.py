@@ -42,12 +42,12 @@ def Plugin(DrFrame):
                 break
         if i < 0:
             i = 0
-        treeindex=browsepanel.ItemsIndex[i]
+        treeindex = browsepanel.ItemsIndex[i]
         browsetree.SelectItem(treeindex, True)
 
     DrFrame.AddPluginFunction("ShowLineinBrowser", "Show Line in Browser", OnShowLineinBrowser)
 
-    DrFrame.LoadPluginShortcuts('ShowLineinBrowser')
+    DrFrame.LoadPluginShortcuts("ShowLineinBrowser")
 
     ID_MYLINE = DrFrame.GetNewId()
     DrFrame.viewmenu.Append(ID_MYLINE, DrFrame.GetPluginMenuLabel("ShowLineinBrowser", "Show Line in Browser", "Show Line in Browser"))

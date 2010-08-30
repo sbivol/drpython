@@ -71,15 +71,15 @@ def str2tuple(s):
 
 class CodeMarks:
     prefs = {
-        'PanelPosition': 0 # Left panel
-        ,'OpenOnStart': 0
-        ,'SaveOption': 0 # AutoSave 0=Not 1=Use Script name 2=Use project name
-        ,'FontName': 'Arial'
-        ,'FontSize': 8
-        ,'FontWeight': wx.NORMAL
-        ,'FontStyle': wx.NORMAL
-        ,'ForeColor': (0,0,0) # Foreground Color
-        ,'BackColor': (255,255,255) # Background Color
+        "PanelPosition": 0 # Left panel
+        ,"OpenOnStart": 0
+        ,"SaveOption": 0 # AutoSave 0=Not 1=Use Script name 2=Use project name
+        ,"FontName": "Arial"
+        ,"FontSize": 8
+        ,"FontWeight": wx.NORMAL
+        ,"FontStyle": wx.NORMAL
+        ,"ForeColor": (0,0,0) # Foreground Color
+        ,"BackColor": (255,255,255) # Background Color
     }
 
     def __init__(self, prefsfile):
@@ -91,11 +91,11 @@ class CodeMarks:
         try:
             text = open(self.prefsfile, 'r').read()
             for pref, value in self.prefs.items():
-                if type(value)==tuple:
-                    s=drPrefsFile.GetPrefFromText(value, text, pref, False)
+                if type(value) == tuple:
+                    s = drPrefsFile.GetPrefFromText(value, text, pref, False)
                     self.prefs[pref] = str2tuple(s)
                 else:
-                    self.prefs[pref] = drPrefsFile.GetPrefFromText(value, text, pref, type(value)==type(1))
+                    self.prefs[pref] = drPrefsFile.GetPrefFromText(value, text, pref, type(value) == type(1))
         except:
             print "ReadPrefs ERROR"
 
@@ -110,14 +110,14 @@ class CodeMarks:
             f.close()
 
 class PrefsDialog(wx.Dialog):
-    def __init__(self, parent, id=-1, title="CodeMarksPlus Prefs",style=wx.DEFAULT_DIALOG_STYLE):
-        wx.Dialog.__init__(self,parent,id, title)
+    def __init__(self, parent, id=-1, title="CodeMarksPlus Prefs", style=wx.DEFAULT_DIALOG_STYLE):
+        wx.Dialog.__init__(self, parent, id, title)
         self.parent=parent
         prefs = parent.CodeMarks.prefs
         sizer = wx.BoxSizer(wx.VERTICAL)
         self.rbPosition = wx.RadioBox(self, -1, "Panel Position:",
             wx.DefaultPosition, wx.DefaultSize,
-            ['Left', 'Right'], 2, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
+            ["Left", "Right"], 2, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
         sizer.Add(self.rbPosition, 0, wx.EXPAND|wx.ALL, 4)
 
 
@@ -129,10 +129,10 @@ class PrefsDialog(wx.Dialog):
         sizer.Add(self.chOpenOnStart, 0, wx.EXPAND|wx.ALL, 4)
 
         box = wx.BoxSizer(wx.HORIZONTAL)
-        btn1 = wx.Button(self ,-1,'Sel Font')
-        btn2 = wx.Button(self ,-1,'ForeColor')
-        btn3 = wx.Button(self ,-1,'BackColor')
-        self.edText = wx.TextCtrl(self, -1, " 1234:1: Sample Text",size=(40,-1),style=wx.NO_BORDER)
+        btn1 = wx.Button(self, -1, "Sel Font")
+        btn2 = wx.Button(self, -1, "ForeColor")
+        btn3 = wx.Button(self, -1, "BackColor")
+        self.edText = wx.TextCtrl(self, -1, " 1234:1: Sample Text", size=(40,-1), style=wx.NO_BORDER)
         sizer.Add(self.edText, 1, wx.GROW|wx.ALL, 4)
         box.Add(btn1, 0, wx.ALIGN_CENTRE|wx.ALL, 4)
         box.Add(btn2, 0, wx.ALIGN_CENTRE|wx.ALL, 4)
@@ -150,21 +150,21 @@ class PrefsDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnSelectFColor, btn2)
         self.Bind(wx.EVT_BUTTON, self.OnSelectBColor, btn3)
 
-        self.rbPosition.SetSelection(prefs['PanelPosition'])
-        self.chOpenOnStart.SetValue(prefs['OpenOnStart'])
-        self.rbSave.SetSelection(prefs['SaveOption'])
+        self.rbPosition.SetSelection(prefs["PanelPosition"])
+        self.chOpenOnStart.SetValue(prefs["OpenOnStart"])
+        self.rbSave.SetSelection(prefs["SaveOption"])
 
-        font=wx.Font(8,wx.NORMAL,wx.NORMAL,wx.NORMAL)
-        font.SetFaceName(prefs['FontName'])
-        font.SetPointSize(prefs['FontSize'])
-        font.SetWeight(prefs['FontWeight'])
-        font.SetStyle(prefs['FontStyle'])
+        font = wx.Font(8, wx.NORMAL, wx.NORMAL, wx.NORMAL)
+        font.SetFaceName(prefs["FontName"])
+        font.SetPointSize(prefs["FontSize"])
+        font.SetWeight(prefs["FontWeight"])
+        font.SetStyle(prefs["FontStyle"])
 
-        self.edText.SetForegroundColour(prefs['ForeColor'])
-        self.edText.SetBackgroundColour(prefs['BackColor'])
+        self.edText.SetForegroundColour(prefs["ForeColor"])
+        self.edText.SetBackgroundColour(prefs["BackColor"])
         self.edText.SetFont(font)
-        self.curFColor=prefs['ForeColor']
-        self.curBColor=prefs['BackColor']
+        self.curFColor = prefs["ForeColor"]
+        self.curBColor = prefs["BackColor"]
         self.curFont = self.edText.GetFont()
 
 
@@ -172,7 +172,7 @@ class PrefsDialog(wx.Dialog):
         dlg = wx.ColourDialog(self)
         if dlg.ShowModal() == wx.ID_OK:
             data = dlg.GetColourData()
-            self.curBColor=data.GetColour().Get()
+            self.curBColor = data.GetColour().Get()
         dlg.Destroy()
         self.DisplaySampleText()
 
@@ -180,7 +180,7 @@ class PrefsDialog(wx.Dialog):
         dlg = wx.ColourDialog(self)
         if dlg.ShowModal() == wx.ID_OK:
             data = dlg.GetColourData()
-            self.curFColor=data.GetColour().Get()
+            self.curFColor = data.GetColour().Get()
         dlg.Destroy()
         self.DisplaySampleText()
 
@@ -204,14 +204,14 @@ class PrefsDialog(wx.Dialog):
 
 
 class CodeMarksPanel(wx.Panel):
-    def __init__(self, parent,grandparent):
+    def __init__(self, parent, grandparent):
         try:
             wx.Panel.__init__(self, parent)
             self.grandparent = grandparent #DrFrame
-            self.prefs= grandparent.CodeMarks.prefs
+            self.prefs = grandparent.CodeMarks.prefs
             self.listCodeMarks = wx.ListBox(self)
             theSizer = wx.BoxSizer(wx.VERTICAL)
-            theSizer.Add(self.listCodeMarks, 1, wx.EXPAND,1)
+            theSizer.Add(self.listCodeMarks, 1, wx.EXPAND, 1)
 
             self.SetAutoLayout(True)
             self.SetSizer(theSizer)
@@ -219,35 +219,35 @@ class CodeMarksPanel(wx.Panel):
             self.listCodeMarks.Bind(wx.EVT_LISTBOX_DCLICK, self.OnCodemark)
             self.listCodeMarks.Bind( wx.EVT_RIGHT_DOWN, self.OnRightClick)
 
-            font=wx.Font(11,wx.NORMAL,wx.NORMAL,wx.NORMAL)
-            font.SetFaceName(self.prefs['FontName'])
-            font.SetPointSize(self.prefs['FontSize'])
-            font.SetWeight(self.prefs['FontWeight'])
-            font.SetStyle(self.prefs['FontStyle'])
-            self.listCodeMarks.SetForegroundColour(self.prefs['ForeColor'])
-            self.listCodeMarks.SetBackgroundColour(self.prefs['BackColor'])
+            font = wx.Font(11, wx.NORMAL, wx.NORMAL, wx.NORMAL)
+            font.SetFaceName(self.prefs["FontName"])
+            font.SetPointSize(self.prefs["FontSize"])
+            font.SetWeight(self.prefs["FontWeight"])
+            font.SetStyle(self.prefs["FontStyle"])
+            self.listCodeMarks.SetForegroundColour(self.prefs["ForeColor"])
+            self.listCodeMarks.SetBackgroundColour(self.prefs["BackColor"])
             self.listCodeMarks.SetFont(font)
             self._readCodeMarks()
         except:
             self.grandparent.ShowMessage("ERROR", "CODEMARKS")
 
     def AddCodemark(self, line, text):
-        page=self.grandparent.documentnotebook.GetSelection()
-        self.listCodeMarks.Append("%d:%d: %s" %(line+1,page,text))
+        page = self.grandparent.documentnotebook.GetSelection()
+        self.listCodeMarks.Append("%d:%d: %s" %(line+1, page, text))
         self._saveCodeMarks()
 
     def _saveCodeMarks(self):
         try:
-            if self.prefs['SaveOption']==0:
+            if self.prefs["SaveOption"] == 0:
                 return
-            if self.prefs['SaveOption']==1: #use name of 1st script
-                s=self.grandparent.txtDocumentArray[0].filename
-                fname =  s.split('.')[0]+'.marks'
+            if self.prefs["SaveOption"] == 1: #use name of 1st script
+                s = self.grandparent.txtDocumentArray[0].filename
+                fname =  s.split('.')[0]+".marks"
             else: #use project's name
                 s =  open(os.path.join(self.grandparent.pluginsdatdirectory, "myproject.log"), 'r').readline()
-                fname =  s.split('.')[0]+'.marks'
-            print '----->',fname
-            text=self.listCodeMarks .GetStrings()
+                fname =  s.split('.')[0]+".marks"
+            print "----->", fname
+            text = self.listCodeMarks .GetStrings()
             f = open(fname, 'w')
             for line in text:
                 f.write(line + "\n")
@@ -257,17 +257,17 @@ class CodeMarksPanel(wx.Panel):
 
     def _readCodeMarks(self):
         try:
-            if self.prefs['SaveOption']==0:
+            if self.prefs["SaveOption"] == 0:
                 return
-            if self.prefs['SaveOption']==1: #use name of 1st script
-                s=self.grandparent.txtDocumentArray[0].filename
-                fname =  s.split('.')[0]+'.marks'
+            if self.prefs["SaveOption"] == 1: #use name of 1st script
+                s = self.grandparent.txtDocumentArray[0].filename
+                fname =  s.split('.')[0]+".marks"
             else: #use project's name
                 s =  open(os.path.join(self.grandparent.pluginsdatdirectory, "myproject.log"), 'r').readline()
-                fname =  s.split('.')[0]+'.marks'
+                fname =  s.split('.')[0]+".marks"
             if not os.path.exists(fname):
                 return
-            text=self.listCodeMarks .GetStrings()
+            text = self.listCodeMarks .GetStrings()
             text = open(fname, 'r').readlines()
             self.listCodeMarks.Clear()
             for line in text:
@@ -275,15 +275,15 @@ class CodeMarksPanel(wx.Panel):
         except:
             self.grandparent.ShowMessage("READ ERROR", "CODEMARKS")
 
-    def OnClose(self,event):
+    def OnClose(self, event):
         self.GetGrandParent().GetGrandParent().ClosePanel(self.PanelPosition, self.PanelIndex)
 
     def OnShowPrefs(self, event):
         OnPreferences(self.grandparent)
 
     def OnRemoveLine(self, event):
-        i=self.listCodeMarks.GetSelection()
-        if i<0:
+        i = self.listCodeMarks.GetSelection()
+        if i < 0:
             return
         self.listCodeMarks.Delete(i)
         self._saveCodeMarks()
@@ -294,8 +294,8 @@ class CodeMarksPanel(wx.Panel):
 
     def OnCodemark(self, event):
         s = self.listCodeMarks.GetStringSelection().split(':')
-        line=int(s[0])-1
-        page=int(s[1])
+        line = int(s[0])-1
+        page = int(s[1])
         self.grandparent.documentnotebook.SetSelection(page)
         #self.grandparent.documentnotebook.SetTab()
         self.grandparent.txtDocument.ScrollToLine(line)
@@ -317,9 +317,9 @@ class CodeMarksPanel(wx.Panel):
         menu.Append(ID_CLEAR, "Clear List")
         self.grandparent.Bind(wx.EVT_MENU, self.OnClear, id=ID_CLEAR)
         menu.Append(ID_PREFS, "Show Prefs")
-        self.grandparent.Bind(wx.EVT_MENU,self.OnShowPrefs, id=ID_PREFS)
+        self.grandparent.Bind(wx.EVT_MENU, self.OnShowPrefs, id=ID_PREFS)
         menu.Append(ID_CLOSE, "Close")
-        self.grandparent.Bind(wx.EVT_MENU,self.OnClose, id=ID_CLOSE)
+        self.grandparent.Bind(wx.EVT_MENU, self.OnClose, id=ID_CLOSE)
 
         (x,y) = self.grandparent.ScreenToClient(wx.GetMousePosition())
         self.grandparent.PopupMenu(menu, (x,y+40))
@@ -329,15 +329,15 @@ def OnPreferences(DrFrame):
     dlg = PrefsDialog(DrFrame)
     if dlg.ShowModal() == wx.ID_OK:
         prefs = DrFrame.CodeMarks.prefs
-        prefs['PanelPosition'] = int(dlg.rbPosition.GetSelection())
-        prefs['OpenOnStart'] = int(dlg.chOpenOnStart.GetValue())
-        prefs['SaveOption'] = int(dlg.rbSave.GetSelection())
-        prefs['FontName'] = dlg.curFont.GetFaceName()
-        prefs['FontSize'] = dlg.curFont.GetPointSize()
-        prefs['FontWeight'] = dlg.curFont.GetWeight()
-        prefs['FontStyle'] = dlg.curFont.GetStyle()
-        prefs['ForeColor'] = dlg.curFColor
-        prefs['BackColor'] = dlg.curBColor
+        prefs["PanelPosition"] = int(dlg.rbPosition.GetSelection())
+        prefs["OpenOnStart"] = int(dlg.chOpenOnStart.GetValue())
+        prefs["SaveOption"] = int(dlg.rbSave.GetSelection())
+        prefs["FontName"] = dlg.curFont.GetFaceName()
+        prefs["FontSize"] = dlg.curFont.GetPointSize()
+        prefs["FontWeight"] = dlg.curFont.GetWeight()
+        prefs["FontStyle"] = dlg.curFont.GetStyle()
+        prefs["ForeColor"] = dlg.curFColor
+        prefs["BackColor"] = dlg.curBColor
         DrFrame.CodeMarks.writeprefs()
         panel = DrFrame.CodeMarks.panel
         if panel:
@@ -350,14 +350,14 @@ def ToggleCodeMarks(self):
     if panel:
         self.mainpanel.ClosePanel(panel.PanelPosition, panel.PanelIndex)
     else:
-        position = self.CodeMarks.prefs['PanelPosition']
+        position = self.CodeMarks.prefs["PanelPosition"]
         target, index = self.mainpanel.GetTargetNotebookPage(position, "CodeMarks")
-        panel = CodeMarksPanel(target,self)
+        panel = CodeMarksPanel(target, self)
         target.SetPanel(panel)
         self.mainpanel.ShowPanel(position, index)
         self.CodeMarks.panel = panel
-        panel.PanelPosition=position
-        panel.PanelIndex=index
+        panel.PanelPosition = position
+        panel.PanelIndex = index
 
 #--------------------------------------------------------------------------------------------------
 
@@ -376,7 +376,7 @@ def Plugin(DrFrame):
             DrFrame.CodeMarks.panel.AddCodemark(line, DrFrame.txtDocument.GetLine(line).strip())
         except:
             DrFrame.ShowMessage("ERROR", "ADD CODEMARKS")
-    if DrFrame.CodeMarks.prefs['OpenOnStart']:
+    if DrFrame.CodeMarks.prefs["OpenOnStart"]:
         onToggleCodeMarks(None)
 
 #--------------------------------------------------------------------------------------------------
@@ -391,7 +391,7 @@ def Plugin(DrFrame):
     DrFrame.AddPluginFunction("CodeMarksPlus", "Toggle CodeMarksPlus", onToggleCodeMarks)
     DrFrame.AddPluginFunction("CodeMarksPlus", "Add Codemark", OnAddCodemark)
 
-    DrFrame.LoadPluginShortcuts('CodeMarksPlus')
+    DrFrame.LoadPluginShortcuts("CodeMarksPlus")
 
     DrFrame.viewmenu.AppendSeparator()
     DrFrame.viewmenu.Append(ID_TOGGLE_CODEMARKS, DrFrame.GetPluginMenuLabel("CodeMarksPlus", "Toggle CodeMarksPlus", "Toggle CodeMarks"))

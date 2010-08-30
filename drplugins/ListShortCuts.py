@@ -415,6 +415,6 @@ def Plugin(DrFrame):
 
     DrFrame.AddPluginFunction("ListShortCuts", "List ShortCuts", OnListShortCuts)
 
-    DrFrame.LoadPluginShortcuts('ListShortCuts')
+    DrFrame.LoadPluginShortcuts("ListShortCuts")
     DrFrame.optionsmenu.AppendSeparator()
-    DrFrame.optionsmenu.Append(ID_LISTSHORTCUTS, DrFrame.GetPluginMenuLabel('ListShortCuts', 'List ShortCuts', 'List ShortCuts'))
+    DrFrame.optionsmenu.Append(ID_LISTSHORTCUTS, DrFrame.GetPluginMenuLabel("ListShortCuts", "List ShortCuts", "List ShortCuts"))

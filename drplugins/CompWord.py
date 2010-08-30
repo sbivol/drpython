@@ -62,7 +62,6 @@ def Plugin(DrFrame):
         listtemp = reg.findall(text[:curpos-1])
 
         DrFrame.CompWord_List = []
-        #iter = r.finditer('abdaertrtrreaew')
         #match = listtemp.next()
         #listtemp = []
         #while match is not None:
@@ -170,14 +169,14 @@ def Plugin(DrFrame):
 
     ID_COMPWORDNEXT = DrFrame.GetNewId()
     ID_COMPWORDPREVIOUS = DrFrame.GetNewId()
-    ID_COMPWORDLIST= DrFrame.GetNewId()
+    ID_COMPWORDLIST = DrFrame.GetNewId()
 
 
     DrFrame.CompWord_pos = -1
     DrFrame.CompWord_List = []
     DrFrame.CompWord_Len = -1
     DrFrame.CompWord_CurPos = -1
-    DrFrame.CompWord_part = ''
+    DrFrame.CompWord_part = ""
     DrFrame.CompWord_current_searchpos = -1
 
 
@@ -189,11 +188,11 @@ def Plugin(DrFrame):
     DrFrame.AddPluginFunction("CompWord", "CompWord Previous", OnCompWordPrevious)
     DrFrame.AddPluginFunction("CompWord", "CompWord List", OnCompWordList)
 
-    DrFrame.LoadPluginShortcuts('CompWord')
+    DrFrame.LoadPluginShortcuts("CompWord")
     compwordmenu = wx.Menu()
-    compwordmenu.Append(ID_COMPWORDNEXT, DrFrame.GetPluginMenuLabel('CompWord', 'CompWord Next', 'CompWord Next'))
-    compwordmenu.Append(ID_COMPWORDPREVIOUS, DrFrame.GetPluginMenuLabel('CompWord', 'CompWord Previous', 'CompWord Previous'))
-    compwordmenu.Append(ID_COMPWORDLIST, DrFrame.GetPluginMenuLabel('CompWord', 'CompWord List', 'CompWord List'))
+    compwordmenu.Append(ID_COMPWORDNEXT, DrFrame.GetPluginMenuLabel("CompWord", "CompWord Next", "CompWord Next"))
+    compwordmenu.Append(ID_COMPWORDPREVIOUS, DrFrame.GetPluginMenuLabel("CompWord", "CompWord Previous", "CompWord Previous"))
+    compwordmenu.Append(ID_COMPWORDLIST, DrFrame.GetPluginMenuLabel("CompWord", "CompWord List", "CompWord List"))
     #remove duplicates and sort
 
     DrFrame.editmenu.AppendSeparator()

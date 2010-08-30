@@ -1169,7 +1169,7 @@ class PyCompleter(object):
                         completions.append(comp)
                 except Exception, msg:
                     dbg("[pycomp][err] inner completion: %s [stmt='%s']:" % (msg, stmt))
-            #print "results: " , result, type (result), dir (result)
+            #print "results: ", result, type (result), dir (result)
             global result_autocompmanager
             result_autocompmanager = result
             #print "result_autocompmanager1: ", result_autocompmanager, dir (result_autocompmanager)
@@ -1485,7 +1485,7 @@ def ShowAutoCompOpt(DrFrame, command):
         #print symList
         #print
         #print symList[0], type (symList[0]), dir (symList[0]), symList[0].Name, symList[0].Type, symList[0]._Symbol__name, symList[0]._Symbol__type
-        #print symList[0], type (symList[0]), dir (symList[0]), symList[0].Name # , symList[0].Type, symList[0]._Symbol__name, symList[0]._Symbol__type
+        #print symList[0], type (symList[0]), dir (symList[0]), symList[0].Name #, symList[0].Type, symList[0]._Symbol__name, symList[0]._Symbol__type
         #print "result_autocompmanager2", result_autocompmanager, dir (result_autocompmanager)
 
 
@@ -1656,7 +1656,7 @@ class AutoCompFindTextCtrl (wx.TextCtrl):
                     index = self.parent.listctrl.GetNextItem(index, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
                     if index == -1:
                         break
-                    self.parent.listctrl.SetItemState(index, wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                    self.parent.listctrl.SetItemState(index, wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                     olditem = index
 
                 if itemcount > 0:
@@ -1690,7 +1690,7 @@ class AutoCompFindTextCtrl (wx.TextCtrl):
                                 newindex = itemcount - 1
                             else:
                                 newindex = 0
-                    self.parent.listctrl.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                    self.parent.listctrl.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                     self.parent.listctrl.EnsureVisible(newindex)
 
         else:
@@ -1997,7 +1997,7 @@ class AutoCompManager (wx.Dialog):
                 self.listctrl.SetItem(item)
         #print self.listctrl.GetItemCount()
         ##todo: accelerate output of wx namespace, but how? over 3000 entries
-        self.listctrl.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+        self.listctrl.SetItemState(0, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
         if self.oldsortcolumn != -1:
             self.SortHeader(False)
 
@@ -2011,7 +2011,7 @@ class AutoCompManager (wx.Dialog):
                     if txtFilePattern.lower() == teststr[:len(txtFilePattern)].lower():
                         foundindex = i
                         break
-                self.listctrl.SetItemState(foundindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+                self.listctrl.SetItemState(foundindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
                 self.listctrl.EnsureVisible(foundindex)
                 ##hack to bring the selected item to the middle of the display
 
@@ -2313,7 +2313,7 @@ def Plugin(DrFrame):
 
     def ShowCurrentCodeCompletionState():
         menubar = DrFrame.optionsmenu.GetMenuBar()
-        menubar.FindItemById(ID_ONACTIVATE_CODECOMPLETION).SetText(['Enable', 'Disable'][DrFrame.CodeCompletion] + " Automatic Code Completion")
+        menubar.FindItemById(ID_ONACTIVATE_CODECOMPLETION).SetText(["Enable", "Disable"][DrFrame.CodeCompletion] + " Automatic Code Completion")
         DrFrame.SetStatusText("Code Completition is now " + ["Disabled", "Enabled"] [DrFrame.CodeCompletion] + "!", 3)
 
     def OnToggleCodeCompletion(event):
@@ -2357,17 +2357,12 @@ def Plugin(DrFrame):
         DrFrame.AddPluginFunction("CodeCompletion", "Code Complete Manually", OnAutoCompleteManually)
         DrFrame.AddPluginFunction("CodeCompletion", "Call Tip Manually", OnCallTipManually)
 
-        DrFrame.LoadPluginShortcuts('CodeCompletion')
-
-        #menutext = DrFrame.GetPluginMenuLabel('CodeCompletion', 'Toggle Code Completion', menutext)
-
-        #DrFrame.togglecodecompletion = wx.MenuItem(DrFrame.optionsmenu, ID_TOGGLE_CODE_COMPLETION, menutext)
+        DrFrame.LoadPluginShortcuts("CodeCompletion")
 
         DrFrame.optionsmenu.AppendSeparator()
-        #DrFrame.optionsmenu.AppendItem(DrFrame.togglecodecompletion)
-        DrFrame.optionsmenu.Append(ID_ONACTIVATE_CODECOMPLETION, DrFrame.GetPluginMenuLabel('CodeCompletion', 'Toggle Code Completion', 'Toggle Code Completion'))
-        DrFrame.optionsmenu.Append(ID_ONSHOW_CODECOMPLETION, DrFrame.GetPluginMenuLabel('CodeCompletion', 'Code Complete Manually', 'Code Complete Manually'))
-        DrFrame.optionsmenu.Append(ID_ONSHOW_CALLTIPS, DrFrame.GetPluginMenuLabel('CodeCompletion', 'Call Tip Manually', 'Call Tip Manually'))
+        DrFrame.optionsmenu.Append(ID_ONACTIVATE_CODECOMPLETION, DrFrame.GetPluginMenuLabel("CodeCompletion", "Toggle Code Completion", "Toggle Code Completion"))
+        DrFrame.optionsmenu.Append(ID_ONSHOW_CODECOMPLETION, DrFrame.GetPluginMenuLabel("CodeCompletion", "Code Complete Manually", "Code Complete Manually"))
+        DrFrame.optionsmenu.Append(ID_ONSHOW_CALLTIPS, DrFrame.GetPluginMenuLabel("CodeCompletion", "Call Tip Manually", "Call Tip Manually"))
 
         ShowCurrentCodeCompletionState()
 

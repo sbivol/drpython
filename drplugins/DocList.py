@@ -41,7 +41,7 @@
 
 #this is needed for PyChecker
 #import sys
-#sys.path.append('c:/Eigene Dateien/python/drpython')
+#sys.path.append('...')
 
 import wx
 import cStringIO
@@ -132,7 +132,7 @@ class DocListPrefsDialog(wx.Dialog):
 
     def OnSizePos (self, event):
         if event.GetSelection() == 0:
-            sizeposfile = os.path.join(parent.pluginsdatdirectory, 'DocList.sizepos.dat')
+            sizeposfile = os.path.join(parent.pluginsdatdirectory, "DocList.sizepos.dat")
             if os.path.exists (sizeposfile):
                 answer = wx.MessageBox("Delete sizeandposition entries?", "Warning", wx.YES_NO | wx.ICON_QUESTION)
                 if answer == wx.YES:
@@ -185,7 +185,7 @@ def Plugin(DrFrame):
 
             if found:
                 self.SetItemState(firstindex, 0, wx.LIST_STATE_SELECTED) #deselect
-                self.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED) #select and focus
+                self.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED) #select and focus
                 self.EnsureVisible(newindex)
 
     class drDocumentListDialog(wx.Dialog):
@@ -299,7 +299,7 @@ def Plugin(DrFrame):
 
             self.OkBtn.SetDefault()
             self.lastselected = DrFrame.txtDocument.targetPosition
-            self.ResultList.SetItemState(DrFrame.txtDocument.targetPosition, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+            self.ResultList.SetItemState(DrFrame.txtDocument.targetPosition, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
             self.ResultList.EnsureVisible(DrFrame.txtDocument.targetPosition)
             self.ResultList.SetFocus()
             self.oldsortcolumn = -1
@@ -323,17 +323,17 @@ def Plugin(DrFrame):
             self.Bind(wx.EVT_LIST_COL_CLICK, self.OnHeaderClick, id = -1)
             self.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OnbtnOK, id = -1)
             if self.parent.DocList_savesizeposition:
-                self.parent.LoadDialogSizeAndPosition(self, 'DocList.sizepos.dat', self.parent.pluginsdatdirectory)
+                self.parent.LoadDialogSizeAndPosition(self, "DocList.sizepos.dat", self.parent.pluginsdatdirectory)
 
         def OnCloseW (self, event):
             if self.parent.DocList_savesizeposition == 2:
-                self.parent.SaveDialogSizeAndPosition(self, 'DocList.sizepos.dat', self.parent.pluginsdatdirectory)
+                self.parent.SaveDialogSizeAndPosition(self, "DocList.sizepos.dat", self.parent.pluginsdatdirectory)
             if event is not None:
                 event.Skip()
 
         def OnSaveSizePos (self, event):
             if self.parent.DocList_savesizeposition == 1:
-                self.parent.SaveDialogSizeAndPosition(self, 'DocList.sizepos.dat', self.parent.pluginsdatdirectory)
+                self.parent.SaveDialogSizeAndPosition(self, "DocList.sizepos.dat", self.parent.pluginsdatdirectory)
 
 
         def OnAbout(self, event):
@@ -400,7 +400,7 @@ def Plugin(DrFrame):
             self.ResultList.SetStringItem(newindex, 1, b)
             self.ResultList.SetStringItem(newindex, 2, c)
             self.ResultList.SetStringItem(newindex, 3, d)
-            self.ResultList.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+            self.ResultList.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
             self.ResultList.SetFocus()
 
         def OnDown(self, event):
@@ -432,7 +432,7 @@ def Plugin(DrFrame):
             self.ResultList.SetStringItem(newindex, 1, b)
             self.ResultList.SetStringItem(newindex, 2, c)
             self.ResultList.SetStringItem(newindex, 3, d)
-            self.ResultList.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+            self.ResultList.SetItemState(newindex, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
             self.ResultList.SetFocus()
 
 
@@ -479,7 +479,7 @@ def Plugin(DrFrame):
             if firstindex >= cnt:
                 to_select = cnt -1
 
-            self.ResultList.SetItemState(to_select, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED , wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
+            self.ResultList.SetItemState(to_select, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED, wx.LIST_STATE_SELECTED|wx.LIST_STATE_FOCUSED)
 
             #document position should comply with listctrl
             DrFrame.documentnotebook.SetSelection (to_select)
@@ -862,16 +862,10 @@ def Plugin(DrFrame):
         DrFrame.menuBar.Insert(8, DrFrame.miscmenu, menuBarName)
 
     doclistmenu = wx.Menu()
-    doclistmenu.Append(ID_DOCUMENTLIST, DrFrame.GetPluginMenuLabel('DocList', 'Document List', 'Document List...'))
-    doclistmenu.Append(ID_MOVEDOCUMENTLEFT, DrFrame.GetPluginMenuLabel('DocList', 'Move Document Left', 'Move Document Left'))
-    doclistmenu.Append(ID_MOVEDOCUMENTRIGHT, DrFrame.GetPluginMenuLabel('DocList', 'Move Document Right', 'Move Document Right'))
-    doclistmenu.Append(ID_TOGGLEDOCUMENTS, DrFrame.GetPluginMenuLabel('DocList', 'Toggle Documents', 'Toggle Documents'))
+    doclistmenu.Append(ID_DOCUMENTLIST, DrFrame.GetPluginMenuLabel("DocList", "Document List", "Document List..."))
+    doclistmenu.Append(ID_MOVEDOCUMENTLEFT, DrFrame.GetPluginMenuLabel("DocList", "Move Document Left", "Move Document Left"))
+    doclistmenu.Append(ID_MOVEDOCUMENTRIGHT, DrFrame.GetPluginMenuLabel("DocList", "Move Document Right", "Move Document Right"))
+    doclistmenu.Append(ID_TOGGLEDOCUMENTS, DrFrame.GetPluginMenuLabel("DocList", "Toggle Documents", "Toggle Documents"))
 
     DrFrame.miscmenu.AppendMenu(DrFrame.GetNewId(), "DocList", doclistmenu)
 
-    #DrFrame.documentsmenu.InsertSeparator(6)
-    #DrFrame.documentsmenu.Insert(7, ID_DOCUMENTLIST, DrFrame.GetPluginMenuLabel('DocList', 'Document List', 'Document List...'))
-    #DrFrame.documentsmenu.Insert(8, ID_MOVEDOCUMENTLEFT, DrFrame.GetPluginMenuLabel('DocList', 'Move Document Left', 'Move Document Left'))
-    #DrFrame.documentsmenu.Insert(9, ID_MOVEDOCUMENTRIGHT, DrFrame.GetPluginMenuLabel('DocList', 'Move Document Right', 'Move Document Right'))
-    #DrFrame.documentsmenu.Insert(10, ID_TOGGLEDOCUMENTS, DrFrame.GetPluginMenuLabel('DocList', 'Toggle Documents', 'Toggle Documents'))
-    #DrFrame.menuBar.Append(DrFrame.miscmenu,"&Misc")

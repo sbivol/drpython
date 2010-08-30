@@ -59,7 +59,7 @@ def Plugin(DrFrame):
     DrFrame.InPromptCommand = ""
     DrFrame.ShellCommand = ""
 
-    DrFrame.LoadPluginShortcuts('ShellMenu')
+    DrFrame.LoadPluginShortcuts("ShellMenu")
 
     shellmenu = wx.Menu()
     shellmenu.Append(ID_IN_PROMPT, "Run In Prompt")

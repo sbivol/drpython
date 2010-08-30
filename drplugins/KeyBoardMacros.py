@@ -48,7 +48,7 @@
 
 #this is needed for PyChecker
 import sys
-#sys.path.append('c:/Eigene Dateien/python/drpython')
+#sys.path.append('...')
 
 
 import wx
@@ -118,7 +118,7 @@ class LoadMacroSelectiondlg(wx.Dialog):
 #this function should be in Plugin, its only because of wanting to use lambda functions
 def OnMacroDisplayName(DrFrame, event):
     #DrFrame=wx.GetApp().GetTopWindow()
-    if DrFrame.KeyBoardMacros_CurrentMacroName == '':
+    if DrFrame.KeyBoardMacros_CurrentMacroName == "":
         DrFrame.ShowMessage("No Macro", "Current Macro")
     else:
         DrFrame.ShowMessage(DrFrame.KeyBoardMacros_CurrentMacroName, "Current Macro")
@@ -170,7 +170,7 @@ def Plugin(DrFrame):
     def OnMacroLoad(event):
         #temporary macro save?
         if DrFrame.KeyBoardMacros_macro_recorded:
-            answer = wx.MessageBox('Would you like to save current Keystroke macro?', "Macros", wx.YES_NO | wx.ICON_QUESTION)
+            answer = wx.MessageBox("Would you like to save current Keystroke macro?", "Macros", wx.YES_NO | wx.ICON_QUESTION)
             if answer == wx.YES:
                 OnMacroSave(event)
 
@@ -199,7 +199,7 @@ def Plugin(DrFrame):
         if answer in [wx.ID_OK, wx.ID_EDIT]:
             macroname = dlg.GetStringSelection()
             DrFrame.KeyboardMacrosLoadLastPointer= dlg.GetSelection()
-            DrFrame.KeyBoardMacros_macrofilename = os.path.join(DrFrame.KeyBoardMacros_MacroDir, macroname + '.dma')
+            DrFrame.KeyBoardMacros_macrofilename = os.path.join(DrFrame.KeyBoardMacros_MacroDir, macroname + ".dma")
 
             if answer == wx.ID_OK:
                 OnMacroLoadFile()
@@ -214,12 +214,12 @@ def Plugin(DrFrame):
             return
 
         if not DrFrame.KeyBoardMacros_macrofilename:
-            wx.MessageBox('No macro was loaded before', "Keyboard Macros")
+            wx.MessageBox("No macro was loaded before", "Keyboard Macros")
             return
 
         if DrFrame.KeyBoardMacros_macro_recorded:
             #for the case, the user has recored in the meantime other keyboard macros
-            answer = wx.MessageBox('Would you like to save current Keystroke macro?', "Keyboard Macros", wx.YES_NO | wx.ICON_QUESTION)
+            answer = wx.MessageBox("Would you like to save current Keystroke macro?", "Keyboard Macros", wx.YES_NO | wx.ICON_QUESTION)
             if answer == wx.YES:
                 OnMacroSave(event)
         DrFrame.OpenOrSwitchToFile(DrFrame.KeyBoardMacros_macrofilename)
@@ -266,7 +266,7 @@ def Plugin(DrFrame):
 
     def OnMacroReload(event):
         if DrFrame.KeyBoardMacros_macro_recorded:
-            answer = wx.MessageBox('Would you like to save current Keystroke macro?', "Keyboard Macros", wx.YES_NO | wx.ICON_QUESTION)
+            answer = wx.MessageBox("Would you like to save current Keystroke macro?", "Keyboard Macros", wx.YES_NO | wx.ICON_QUESTION)
             if answer == wx.YES:
                 OnMacroSave(event)
 
@@ -274,7 +274,7 @@ def Plugin(DrFrame):
         f = open(DrFrame.txtDocument.filename, "r")
         line = f.readline()
         if line.strip() != DrFrame.KeyBoardMacros_FileSignature:
-            answer = wx.MessageBox('No valid macro file', "Keyboard Macros")
+            answer = wx.MessageBox("No valid macro file", "Keyboard Macros")
             return
         f.close()
 
@@ -318,8 +318,8 @@ def Plugin(DrFrame):
             dlg.SetFilename(os.path.basename(DrFrame.KeyBoardMacros_macrofilename))
         if dlg.ShowModal() == wx.ID_OK:
             fname = dlg.GetPath().replace('\\', '/')
-            if fname.lower()[-4:] != '.dma':
-                fname += '.dma'
+            if fname.lower()[-4:] != ".dma":
+                fname += ".dma"
             DrFrame.KeyBoardMacros_CurrentMacroName = os.path.splitext (os.path.basename(fname)) [0]
             DrFrame.KeyBoardMacros_macrofilename = fname
         else:
@@ -444,7 +444,7 @@ def Plugin(DrFrame):
         DrFrame.Bind(wx.EVT_MENU, OnMacroLoad, id=ID_MACRO_LOAD)
         DrFrame.Bind(wx.EVT_MENU, OnMacroSave, id=ID_MACRO_SAVE)
         #DrFrame.Bind(wx.EVT_MENU, OnMacroDisplayName, id=ID_MACRO_DISPLAY_NAME)
-        DrFrame.Bind(wx.EVT_MENU,lambda evt:OnMacroDisplayName(DrFrame,evt),id=ID_MACRO_DISPLAY_NAME)
+        DrFrame.Bind(wx.EVT_MENU, lambda evt:OnMacroDisplayName(DrFrame,evt), id=ID_MACRO_DISPLAY_NAME)
         DrFrame.Bind(wx.EVT_MENU, OnMacroReload, id=ID_MACRO_RELOAD)
         DrFrame.Bind(wx.EVT_MENU, OnMacroLoadCurrent, id=ID_MACRO_LOAD_CURRENT)
 
@@ -454,18 +454,18 @@ def Plugin(DrFrame):
         DrFrame.AddPluginFunction("KeyBoardMacros", "Reload Macro", OnMacroReload)
         DrFrame.AddPluginFunction("KeyBoardMacros", "Open Current Macro as File", OnMacroLoadCurrent)
 
-    DrFrame.LoadPluginShortcuts('KeyBoardMacros')
+    DrFrame.LoadPluginShortcuts("KeyBoardMacros")
 
     kbmacrosmenu = wx.Menu()
-    kbmacrosmenu.Append(ID_MACRO_START_STOP_RECORDING, DrFrame.GetPluginMenuLabel('KeyBoardMacros', 'Start/Stop Macro Recording', '&Start/Stop Macro Recording'))
-    kbmacrosmenu.Append(ID_MACRO_REPLAY, DrFrame.GetPluginMenuLabel('KeyBoardMacros', 'Macro Replay', '&Macro Replay'))
+    kbmacrosmenu.Append(ID_MACRO_START_STOP_RECORDING, DrFrame.GetPluginMenuLabel("KeyBoardMacros", "Start/Stop Macro Recording", "&Start/Stop Macro Recording"))
+    kbmacrosmenu.Append(ID_MACRO_REPLAY, DrFrame.GetPluginMenuLabel("KeyBoardMacros", "Macro Replay", "&Macro Replay"))
 
     if DrFrame.KeyBoardMacros_ExtendedFunctions:
-        kbmacrosmenu.Append(ID_MACRO_LOAD, DrFrame.GetPluginMenuLabel('KeyBoardMacros', 'Load/Edit Macro', '&Load/Edit Macro...'))
-        kbmacrosmenu.Append(ID_MACRO_SAVE, DrFrame.GetPluginMenuLabel('KeyBoardMacros', 'Save Macro', 'S&ave Macro...'))
-        kbmacrosmenu.Append(ID_MACRO_DISPLAY_NAME, DrFrame.GetPluginMenuLabel('KeyBoardMacros', 'Display Macro Name', '&Display Macro Name'))
-        kbmacrosmenu.Append(ID_MACRO_RELOAD, DrFrame.GetPluginMenuLabel('KeyBoardMacros', 'Reload Macro', '&Reload Macro'))
-        kbmacrosmenu.Append(ID_MACRO_LOAD_CURRENT, DrFrame.GetPluginMenuLabel('KeyBoardMacros', 'Open Current Macro as File', 'O&pen Current Macro as File'))
+        kbmacrosmenu.Append(ID_MACRO_LOAD, DrFrame.GetPluginMenuLabel("KeyBoardMacros", "Load/Edit Macro", "&Load/Edit Macro..."))
+        kbmacrosmenu.Append(ID_MACRO_SAVE, DrFrame.GetPluginMenuLabel("KeyBoardMacros", "Save Macro", "S&ave Macro..."))
+        kbmacrosmenu.Append(ID_MACRO_DISPLAY_NAME, DrFrame.GetPluginMenuLabel("KeyBoardMacros", "Display Macro Name", "&Display Macro Name"))
+        kbmacrosmenu.Append(ID_MACRO_RELOAD, DrFrame.GetPluginMenuLabel("KeyBoardMacros", "Reload Macro", "&Reload Macro"))
+        kbmacrosmenu.Append(ID_MACRO_LOAD_CURRENT, DrFrame.GetPluginMenuLabel("KeyBoardMacros", "Open Current Macro as File", "O&pen Current Macro as File"))
 
     DrFrame.editmenu.AppendSeparator()
     DrFrame.editmenu.AppendMenu(DrFrame.GetNewId(), "&Keyboard macros", kbmacrosmenu)

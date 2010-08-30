@@ -98,12 +98,12 @@ def Plugin(DrFrame):
     DrFrame.AddPluginFunction("PluginTemplate", "Show PluginTemplate", OnShowPluginTemplate)
     DrFrame.AddPluginFunction("PluginTemplate", "Edit PluginTemplate", OnEditPluginTemplate)
 
-    DrFrame.LoadPluginShortcuts('PluginTemplate')
+    DrFrame.LoadPluginShortcuts("PluginTemplate")
 
     PluginTemplatemenu = wx.Menu()
-    PluginTemplatemenu.Append(ID_INSERTPLUGINTEMPLATE, DrFrame.GetPluginMenuLabel('PluginTemplate', 'Insert PluginTemplate', 'Insert PluginTemplate'))
-    PluginTemplatemenu.Append(ID_SHOWPLUGINTEMPLATE, DrFrame.GetPluginMenuLabel('PluginTemplate', 'Show PluginTemplate', 'Show PluginTemplate'))
-    PluginTemplatemenu.Append(ID_EDITPLUGINTEMPLATE, DrFrame.GetPluginMenuLabel('PluginTemplate', 'Edit PluginTemplate', 'Edit PluginTemplate'))
+    PluginTemplatemenu.Append(ID_INSERTPLUGINTEMPLATE, DrFrame.GetPluginMenuLabel("PluginTemplate", "Insert PluginTemplate", "Insert PluginTemplate"))
+    PluginTemplatemenu.Append(ID_SHOWPLUGINTEMPLATE, DrFrame.GetPluginMenuLabel("PluginTemplate", "Show PluginTemplate", "Show PluginTemplate"))
+    PluginTemplatemenu.Append(ID_EDITPLUGINTEMPLATE, DrFrame.GetPluginMenuLabel("PluginTemplate", "Edit PluginTemplate", "Edit PluginTemplate"))
     DrFrame.editmenu.AppendSeparator()
     DrFrame.editmenu.AppendMenu(DrFrame.GetNewId(), "PluginTemplate", PluginTemplatemenu)
 

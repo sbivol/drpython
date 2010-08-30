@@ -79,13 +79,13 @@ def UnInstall(DrFrame):
         os.remove(os.path.join(plugindir, "SimpleDebugger/drPythonDebugger.py"))
         os.rmdir(os.path.join(plugindir, "SimpleDebugger"))
 
-    checkandremove(plugindir, 'debug')
-    checkandremove(plugindir, 'continue')
-    checkandremove(plugindir, 'down')
-    checkandremove(plugindir, 'next')
-    checkandremove(plugindir, 'step')
-    checkandremove(plugindir, 'toggledebuggerpanel')
-    checkandremove(plugindir, 'up')
+    checkandremove(plugindir, "debug")
+    checkandremove(plugindir, "continue")
+    checkandremove(plugindir, "down")
+    checkandremove(plugindir, "next")
+    checkandremove(plugindir, "step")
+    checkandremove(plugindir, "toggledebuggerpanel")
+    checkandremove(plugindir, "up")
 
     DrFrame.RemovePluginIcon("Debug The Current Document")
 
@@ -244,7 +244,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(wx.StaticText(self, -1, "Pdb Documentation:"),1,wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "Pdb Documentation:"), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
@@ -256,7 +256,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
-        self.theSizer.Add(self.positionchooser ,1,wx.SHAPED)
+        self.theSizer.Add(self.positionchooser, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
         self.buttonSizer = wx.BoxSizer(wx.HORIZONTAL)
@@ -384,7 +384,7 @@ def Plugin(DrFrame):
             var = d.GetValue()
             DrFrame.Watches.append(var)
             try:
-                DrFrame.DebuggerPanel.AddWatch(var, '<No Value>')
+                DrFrame.DebuggerPanel.AddWatch(var, "<No Value>")
             except:
                 pass
 
@@ -487,7 +487,7 @@ def Plugin(DrFrame):
                     DrFrame.txtDocument.SetMarginWidth(0, 0)
 
     def OnRemoveWatch(event):
-        d = wx.SingleChoiceDialog(DrFrame, 'Remove Watch:', "SimpleDebugger", DrFrame.Watches, wx.CHOICEDLG_STYLE)
+        d = wx.SingleChoiceDialog(DrFrame, "Remove Watch:", "SimpleDebugger", DrFrame.Watches, wx.CHOICEDLG_STYLE)
         d.SetSize((250, 250))
         answer = d.ShowModal()
         d.Destroy()
@@ -511,9 +511,9 @@ def Plugin(DrFrame):
         DrFrame.txtDocument.debugfile = DrFrame.txtDocument.filename
         largs = ""
         if (len(DrFrame.lastprogargs) > 0):
-            largs = ' ' + DrFrame.lastprogargs
+            largs = " " + DrFrame.lastprogargs
 
-        HOST = 'localhost'
+        HOST = "localhost"
         PORT = 59000 + DrFrame.docPosition
 
         DrFrame.txtPrompt.DebuggerSocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -565,7 +565,7 @@ def Plugin(DrFrame):
         except:
             DrFrame.DebuggerPanel = None
         if not (DrFrame.DebuggerPanel):
-            target, i = DrFrame.mainpanel.GetTargetNotebookPage(DrFrame.DebuggerPanelPositon,"SimpleDebugger")
+            target, i = DrFrame.mainpanel.GetTargetNotebookPage(DrFrame.DebuggerPanelPositon, "SimpleDebugger")
             DrFrame.DebuggerPanel = DebuggerPanel(target, -1, DrFrame.DebuggerPanelPositon)
             target.SetPanel(DrFrame.DebuggerPanel )
             DrFrame.mainpanel.ShowPanel(DrFrame.DebuggerPanelPositon, i)
@@ -592,7 +592,7 @@ def Plugin(DrFrame):
         except:
             DrFrame.DebuggerPanel = None
         if not (DrFrame.DebuggerPanel):
-            target, i = DrFrame.mainpanel.GetTargetNotebookPage(DrFrame.DebuggerPanelPositon,"SimpleDebugger")
+            target, i = DrFrame.mainpanel.GetTargetNotebookPage(DrFrame.DebuggerPanelPositon, "SimpleDebugger")
             DrFrame.DebuggerPanel = DebuggerPanel(target, -1, DrFrame.DebuggerPanelPositon)
             target.SetPanel(DrFrame.DebuggerPanel )
             DrFrame.mainpanel.ShowPanel(DrFrame.DebuggerPanelPositon, i)
@@ -606,7 +606,7 @@ def Plugin(DrFrame):
         except:
             pass
         for Watch in DrFrame.Watches:
-            DrFrame.DebuggerPanel.AddWatch(Watch, '<No Value>')
+            DrFrame.DebuggerPanel.AddWatch(Watch, "<No Value>")
 
     def UpdatePosition(text):
         fnmatch = DrFrame.reDebugLine.search(text)

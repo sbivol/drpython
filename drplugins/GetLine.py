@@ -71,7 +71,7 @@ def Plugin(DrFrame):
                 self.parent.txtDocument.StartStyling(self.parent.GetLine_oldstylepos, wx.stc.STC_INDIC2_MASK)
                 self.parent.txtDocument.SetStyling(self.parent.GetLine_oldstylelen, 0) #clear style
                 self.parent.GetLine_oldstylepos = -1
-        
+
         def OnChar(self, event):
             key = event.GetKeyCode()
             if key == wx.WXK_ESCAPE:
@@ -112,7 +112,7 @@ def Plugin(DrFrame):
             event.Skip()
 
     def OnGetLine (event):
-        DrFrame.txtDocument.MarkerDefine(DrFrame.GetLine_BOOKMARKNUMBER, wx.stc.STC_MARK_MINUS, 'black', 'white')
+        DrFrame.txtDocument.MarkerDefine(DrFrame.GetLine_BOOKMARKNUMBER, wx.stc.STC_MARK_MINUS, "black", "white")
         DrFrame.GetLine_oldstylepos = -1
         DrFrame.txtDocument.IndicatorSetStyle(2, 0x06)
         dlg = GetLineDialog(DrFrame, -1, "GetLine")
@@ -130,6 +130,6 @@ def Plugin(DrFrame):
 
     DrFrame.AddPluginFunction("GetLine", "Get Line", OnGetLine)
 
-    DrFrame.LoadPluginShortcuts('GetLine')
+    DrFrame.LoadPluginShortcuts("GetLine")
     DrFrame.editmenu.AppendSeparator()
-    DrFrame.editmenu.Append(ID_GETLINE, DrFrame.GetPluginMenuLabel('GetLine', 'Get Line', 'Get Line'))
+    DrFrame.editmenu.Append(ID_GETLINE, DrFrame.GetPluginMenuLabel("GetLine", "Get Line", "Get Line"))

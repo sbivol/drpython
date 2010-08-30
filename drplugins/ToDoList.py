@@ -74,19 +74,19 @@ class PrefsDialog(wx.Dialog):
 
         w = wx.RadioBox(self, -1, "Panel Position:",
             wx.DefaultPosition, wx.DefaultSize,
-            ['Left', 'Right'], 2, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
-        w.SetSelection(prefs['position'])
+            ["Left", "Right"], 2, wx.RA_SPECIFY_COLS | wx.NO_BORDER)
+        w.SetSelection(prefs["position"])
         self.position = w
         s2.Add(w, 1, wx.EXPAND)
 
         w = wx.StaticBox(self, -1, "ToDo label:")
         s3 = wx.StaticBoxSizer(w, wx.VERTICAL)
         w = wx.TextCtrl(self, -1, "TODO", size=(40,-1))
-        w.SetValue(prefs['label'])
+        w.SetValue(prefs["label"])
         self.label = w
         s3.Add(w, 1, wx.EXPAND|wx.ALL, 4)
         w = wx.CheckBox(self, -1, "case sensitive")
-        w.SetValue(prefs['Case'])
+        w.SetValue(prefs["Case"])
         self.case = w
         s3.Add(w, 0, wx.ALL, 4)
         s2.Add(s3)
@@ -96,15 +96,15 @@ class PrefsDialog(wx.Dialog):
         w = wx.StaticBox(self, -1, "Priority:")
         s2 = wx.StaticBoxSizer(w, wx.VERTICAL)
         w = wx.CheckBox(self, -1, "show")
-        w.SetValue(prefs['ShowPrio'])
+        w.SetValue(prefs["ShowPrio"])
         self.showprio = w
         s2.Add(w, 0, wx.ALL, 4)
         w = wx.CheckBox(self, -1, "highlight top")
-        w.SetValue(prefs['MarkPrio'])
+        w.SetValue(prefs["MarkPrio"])
         self.markprio = w
         s2.Add(w, 0, wx.ALL, 4)
         w = wx.CheckBox(self, -1, "order by")
-        w.SetValue(prefs['SortPrio'])
+        w.SetValue(prefs["SortPrio"])
         self.sortprio = w
         s2.Add(w, 0, wx.ALL, 4)
 
@@ -131,12 +131,12 @@ def OnPreferences(DrFrame):
     d = PrefsDialog(DrFrame, -1)
     if d.ShowModal() == wx.ID_OK:
         prefs = DrFrame.ToDoList.prefs
-        prefs['position'] = int(d.position.GetSelection())
-        prefs['label'] = d.label.GetValue()
-        prefs['Case'] = int(d.case.GetValue())
-        prefs['ShowPrio'] = int(d.showprio.GetValue())
-        prefs['MarkPrio'] = int(d.markprio.GetValue())
-        prefs['SortPrio'] = int(d.sortprio.GetValue())
+        prefs["position"] = int(d.position.GetSelection())
+        prefs["label"] = d.label.GetValue()
+        prefs["Case"] = int(d.case.GetValue())
+        prefs["ShowPrio"] = int(d.showprio.GetValue())
+        prefs["MarkPrio"] = int(d.markprio.GetValue())
+        prefs["SortPrio"] = int(d.sortprio.GetValue())
         d.Destroy()
         DrFrame.ToDoList.writeprefs()
         panel = DrFrame.ToDoList.panel
@@ -168,7 +168,7 @@ class ToDoPanel(wx.Panel):
         w = wx.ListCtrl(self, self.ID_LIST,
             style=wx.LC_REPORT|wx.LC_SINGLE_SEL)
         w.InsertColumn(0, '', width=0)
-        w.InsertColumn(1, 'Line',
+        w.InsertColumn(1, "Line",
             format=wx.LIST_FORMAT_RIGHT, width=48)
         if self.ShowPrio:
             w.InsertColumn(2, '!',
@@ -176,7 +176,7 @@ class ToDoPanel(wx.Panel):
             self.taskcol = 3
         else:
             self.taskcol = 2
-        w.InsertColumn(self.taskcol, 'Task',
+        w.InsertColumn(self.taskcol, "Task",
             format=wx.LIST_FORMAT_LEFT, width=wx.LIST_AUTOSIZE)
         self.taskcolwidth = w.GetColumnWidth(self.taskcol)
         self.todolist = w
@@ -229,7 +229,7 @@ class ToDoPanel(wx.Panel):
             self.tododata[0].append(lineNum)
             self.tododata[1].append(-prio)
             self.tododata[2].append(Line)
-            item = self.todolist.InsertStringItem(index, '')
+            item = self.todolist.InsertStringItem(index, "")
             self.todolist.SetStringItem(index, 1, str(lineNum))
             if self.ShowPrio:
                 self.todolist.SetStringItem(index, 2, str(prio))
@@ -292,7 +292,7 @@ def ToggleToDo(self):
             panel.Refresh()
         self.mainpanel.TogglePanel(panel.position, panel.Index)
     else:
-        position = self.ToDoList.prefs['position']
+        position = self.ToDoList.prefs["position"]
         target, Index = self.mainpanel.GetTargetNotebookPage(position, "ToDo List")
         panel = ToDoPanel(target, -1, Index)
         target.SetPanel(panel)
@@ -302,12 +302,12 @@ def ToggleToDo(self):
 class ToDoList:
 
     prefs = {
-        'position': 1, # right panel
-        'label': 'TODO', # ToDo label
-        'Case': 1, # case sensitive
-        'ShowPrio': 1, # show priority
-        'MarkPrio': 1, # highlight priority
-        'SortPrio': 0 # order by priority
+        "position": 1, # right panel
+        "label": "TODO", # ToDo label
+        "Case": 1, # case sensitive
+        "ShowPrio": 1, # show priority
+        "MarkPrio": 1, # highlight priority
+        "SortPrio": 0 # order by priority
     }
 
     def __init__(self, prefsfile):
@@ -346,7 +346,7 @@ def Plugin(DrFrame):
         DrFrame.ToDoListLoadFlag
     except:
         DrFrame.ToDoListLoadFlag = 0
-        DrFrame.LoadPluginShortcuts('ToDoList')
+        DrFrame.LoadPluginShortcuts("ToDoList")
 
         ID_TOGGLE_TODO = DrFrame.GetNewId()
         DrFrame.viewmenu.AppendSeparator()
