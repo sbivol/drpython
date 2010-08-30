@@ -195,7 +195,7 @@ class DrText(drSTC.DrStyledTextControl):
             return os.path.split(self.filename)[1]
         return "Untitled " + str(self.untitlednumber)
 
-    def OnChar (self, event):
+    def OnChar(self, event):
         self.grandparent.currentevent = event
         self.grandparent.PPost(self.grandparent.EVT_DRPY_DRTEXT_ONCHAR_START)
         event.Skip()
@@ -433,7 +433,7 @@ class DrText(drSTC.DrStyledTextControl):
         elif self.indentationtype == -1:
             self.indentationstring = "->SPACES"
 
-    def SetText (self, text):
+    def SetText(self, text):
         self.grandparent.PPost(self.grandparent.EVT_DRPY_SETTEXT_START)
         super(DrText, self).SetText(text)
         self.grandparent.PPost(self.grandparent.EVT_DRPY_SETTEXT_END)

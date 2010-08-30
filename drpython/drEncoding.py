@@ -30,14 +30,14 @@ import wx, re
 
 def utf8Detect(text):
     """Detect if a string is utf-8 encoding"""
-    lastch=0
-    begin=0
-    BOM=True
-    BOMchs=(0xEF, 0xBB, 0xBF)
-    good=0
-    bad=0
+    lastch = 0
+    begin = 0
+    BOM = True
+    BOMchs = (0xEF, 0xBB, 0xBF)
+    good = 0
+    bad = 0
     for char in text:
-        ch=ord(char)
+        ch = ord(char)
         if begin < 3:
             BOM = (BOMchs[begin]==ch) and BOM
             begin += 1
@@ -122,7 +122,7 @@ def DecodeTextWith(text, encoding):
           errstring = str(sys.exc_info()[1])
           findstring = "in position "
           l = len (findstring)
-          pos=errstring.find(findstring)
+          pos = errstring.find(findstring)
           posnumber = errstring[pos+l:errstring[pos:].find(':')+pos]
           charpos = int (posnumber)
           wx.MessageBox("pos: %d text(middle): ['%s']" % (charpos, text[charpos-10:charpos+10]), "Decode Text Error pos")
@@ -180,7 +180,7 @@ def EncodeTextWith(text, encoding):
     try:
         #AB, 25.02.2007:
         import types
-        if type(text)==types.UnicodeType:
+        if type(text) == types.UnicodeType:
             return text
         text = unicode(text, encoding)
         return text

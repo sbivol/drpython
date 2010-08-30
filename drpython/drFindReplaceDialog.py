@@ -663,7 +663,7 @@ class drFinder:
             if x == 0:
                 drScrolledMessageDialog.ShowMessage(self.parent, "Regular Expression: '" + findtext + "' not found - Nothing replaced", "DrPython Regular Expression Replace")
             else:
-                self.parent.SetStatusText( str(x) + " times  regular expresions replaced", 2)
+                self.parent.SetStatusText(str(x) + " times  regular expresions replaced", 2)
 
             self.stc.SetText(oldtext[0:self.findpos] + newtext + oldtext[self.targetEnd:])
             self.stc.SetSelection(pos, pos)

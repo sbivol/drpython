@@ -82,7 +82,7 @@ class drColorPanel(wx.Panel):
             sr = sr.upper()
             text = self.txtColor.GetValue()
             if len(text) != 7:
-                drScrolledMessageDialog.ShowMessage(self, ("The text box above should be formatted as follows:\n#0033AA,\nStart with the # character, followed by 6 characters which can be 0-9 or a-f.\nDrPython will ignore any changes to the color until this is fixed."), "Error")
+                drScrolledMessageDialog.ShowMessage(self, "The text box above should be formatted as follows:\n#0033AA,\nStart with the # character, followed by 6 characters which can be 0-9 or a-f.\nDrPython will ignore any changes to the color until this is fixed.", "Error")
                 return
             self.txtColor.SetValue(text[0:1] + sr + text[3:])
         elif i == self.ID_GREEN:
@@ -94,7 +94,7 @@ class drColorPanel(wx.Panel):
             sr = sr.upper()
             text = self.txtColor.GetValue()
             if len(text) != 7:
-                drScrolledMessageDialog.ShowMessage(self, ("The text box above should be formatted as follows:\n#0033AA,\nStart with the # character, followed by 6 characters which can be 0-9 or a-f.\nDrPython will ignore any changes to the color until this is fixed."), "Error")
+                drScrolledMessageDialog.ShowMessage(self, "The text box above should be formatted as follows:\n#0033AA,\nStart with the # character, followed by 6 characters which can be 0-9 or a-f.\nDrPython will ignore any changes to the color until this is fixed.", "Error")
                 return
             self.txtColor.SetValue(text[0:3] + sr + text[5:])
         elif i == self.ID_BLUE:
@@ -106,7 +106,7 @@ class drColorPanel(wx.Panel):
             sr = sr.upper()
             text = self.txtColor.GetValue()
             if len(text) != 7:
-                drScrolledMessageDialog.ShowMessage(self, ("The text box above should be formatted as follows:\n#0033AA,\nStart with the # character, followed by 6 characters which can be 0-9 or a-f.\nDrPython will ignore any changes to the color until this is fixed."), "Error")
+                drScrolledMessageDialog.ShowMessage(self, "The text box above should be formatted as follows:\n#0033AA,\nStart with the # character, followed by 6 characters which can be 0-9 or a-f.\nDrPython will ignore any changes to the color until this is fixed.", "Error")
                 return
             self.txtColor.SetValue(text[0:5] + sr + text[7:])
         event.Skip()
@@ -359,12 +359,12 @@ class drSimpleStyleDialog(wx.Dialog):
                 self.foreground = getStyleProperty("fore", defaultstylestring)
 
         if self.font not in self.FontList:
-            old=self.font
+            old = self.font
             self.size = '12'
-            options=["Courier","Courier 10 Pitch","Monospace","Sans",""]
+            options = ["Courier","Courier 10 Pitch","Monospace","Sans",""]
             for font in options:
                 if font in self.FontList:
-                    self.font=font
+                    self.font = font
                     break
             drScrolledMessageDialog.ShowMessage(self, ("Default font [%s] not found! \nChoosed [%s] instead." %(old,self.font)), "Error")
 
@@ -386,9 +386,9 @@ class drSimpleStyleDialog(wx.Dialog):
 
         try:
             #self.boxFonts.SetStringSelection(self.font)
-            i=self.boxFonts.FindString(self.font)
-            if i<0:
-                i=0
+            i = self.boxFonts.FindString(self.font)
+            if i < 0:
+                i = 0
             self.boxFonts.Select(i)
             #self.boxFonts.EnsureVisible(i) # Bug: Doesn't work
             self.boxFonts.SetFirstItem(i)
@@ -885,12 +885,12 @@ class drStyleDialog(wx.Dialog):
                 self.font = f2
 
         if self.font not in self.FontList:
-            old=self.font
+            old = self.font
             self.size = '12'
-            options=["Courier","Courier 10 Pitch","Monospace","Sans",""]
+            options = ["Courier","Courier 10 Pitch","Monospace","Sans",""]
             for font in options:
                 if font in self.FontList:
-                    self.font=font
+                    self.font = font
                     break
             #I don't know why this a traceback: no foreground !!!
             #drScrolledMessageDialog.ShowMessage(self, ("Default font [%s] not found! \nChoosed [%s] instead." %(old,self.font)), "Error")
@@ -903,9 +903,9 @@ class drStyleDialog(wx.Dialog):
 
         try:
             #self.boxFonts.SetStringSelection(self.font)
-            i=self.boxFonts.FindString(self.font)
-            if i<0:
-                i=0
+            i = self.boxFonts.FindString(self.font)
+            if i < 0:
+                i = 0
             self.boxFonts.Select(i)
             #self.boxFonts.EnsureVisible(i) # Bug: Doesn't work
             self.boxFonts.SetFirstItem(i)

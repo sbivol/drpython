@@ -63,7 +63,7 @@ class drPluginConfigureMenu(drMenu):
         installWizard = drPluginInstallWizard(self.parent, "Install DrPython Plugin(s)", wx.BitmapFromImage(img))
         installWizard.Run()
 
-    def OnInstallFromPy (self, event):
+    def OnInstallFromPy(self, event):
         dlg = drFileDialog.FileDialog(self.parent, "Select Plugin to Install", self.wildcard)
         if self.parent.pluginsdirectory:
             try:
@@ -216,8 +216,8 @@ class drPluginIndexMenu(wx.Menu):
         if self.indexes and loadpluginsfromindexfiles:
             loadpluginsfromindexfiles, self.indexes = zip(*sorted(zip(loadpluginsfromindexfiles,self.indexes)))
 
-        loadpluginsfromindexfiles=list(loadpluginsfromindexfiles)
-        self.indexes=list(self.indexes)
+        loadpluginsfromindexfiles = list(loadpluginsfromindexfiles)
+        self.indexes = list(self.indexes)
 
         x = 0
         for f in loadpluginsfromindexfiles:

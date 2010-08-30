@@ -49,7 +49,7 @@ You can get the latest wxPython version from http://www.wxpython.org."""
 from drpython import DRPY_VER
 
 # version (should be imported from drpython.py or __init__.py)
-MY_VER=DRPY_VER
+MY_VER = DRPY_VER
 
 # package name, do not change
 MY_NAME = "drpython"
@@ -84,7 +84,7 @@ Topic :: Text Editors :: Integrated Development Environments (IDE)
 
 # take name and description from setup.py docstring
 description = __doc__.split('\n\n', 1)
-name=description[0].split(" ", 1)[0]
+name = description[0].split(" ", 1)[0]
 
 # please add every package data file to be installed to the list
 DATA = [

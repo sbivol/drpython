@@ -1540,7 +1540,7 @@ class drEditIndexDialog(wx.Dialog):
         except:
             drScrolledMessageDialog.ShowMessage(self.parent, ("Error Reading Index File: " + self.indexname), "Open Error")
 
-    def SetNotInIndex (self):
+    def SetNotInIndex(self):
         #Written By Franz
         #AB: Modified to keep old selection
         sel = self.boxNotInIndex.GetSelection()
@@ -1549,8 +1549,8 @@ class drEditIndexDialog(wx.Dialog):
             if i not in self.indexplugins:
                 nlist.append (i)
         self.boxNotInIndex.Set (nlist)
-        if sel<0:
-            sel=0
-        if sel>=len(nlist):
-            sel=len(nlist)-1
+        if sel < 0:
+            sel = 0
+        if sel >= len(nlist):
+            sel = len(nlist) - 1
         self.boxNotInIndex.SetSelection(sel)

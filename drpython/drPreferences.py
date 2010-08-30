@@ -342,19 +342,19 @@ class drPreferences:
         self.HTMLStyleDictionary = dict(map(_stringify, range(23)))
 
         if self.platform_is_windows:
-            defaultfont0="Courier" #monospaced
-            defaultfont1="MS Sans Serif" #proportional
+            defaultfont0 = "Courier" #monospaced
+            defaultfont1 = "MS Sans Serif" #proportional
         else:
-            defaultfont0="Courier 10 Pitch" #monospaced
-            defaultfont1="Sans" #proportional
+            defaultfont0 = "Courier 10 Pitch" #monospaced
+            defaultfont1 = "Sans" #proportional
 
         #check if those fonts exists, else use system default
         FontList = wx.FontEnumerator().GetFacenames()
         defaultfont = self.frame.GetFont().GetFaceName()
         if defaultfont0 not in FontList:
-            defaultfont0=defaultfont
+            defaultfont0 = defaultfont
         if defaultfont1 not in FontList:
-            defaultfont1=defaultfont
+            defaultfont1 = defaultfont
 
         self.PythonStyleDictionary[0] = "fore:#000000,back:#FFFFFF,size:10,face:%s" %defaultfont0
         self.PythonStyleDictionary[1] = "fore:#000000,back:#82AEE3,size:10,face:%s" %defaultfont1

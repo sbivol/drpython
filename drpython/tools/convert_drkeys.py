@@ -19,18 +19,18 @@ It should be wise to make backups of those files :)
 import os
 import wxversion
 import re
-fname1="keys_2.6.txt"
-fname2="keys_2.8.txt"
-Dict1={}
-Dict2={}
+fname1 = "keys_2.6.txt"
+fname2 = "keys_2.8.txt"
+Dict1 = {}
+Dict2 = {}
 
-drFiles=["shortcuts.dat","stcshortcuts.dat","drscript.shortcuts.dat"]
+drFiles = ["shortcuts.dat","stcshortcuts.dat","drscript.shortcuts.dat"]
 userpreferencesdirectory = os.path.join(os.environ["APPDATA"].replace('\\', '/'), 'drpython')
 
 
 def convert(filename):
 	print 'Converting: ',filename
-	text='#version=%s\n' %wx.VERSION_STRING
+	text = '#version=%s\n' %wx.VERSION_STRING
 	f = open(os.path.join(userpreferencesdirectory, filename), 'rb')
 	line = f.readline()
 	if line.find("version")>0:
@@ -40,18 +40,18 @@ def convert(filename):
 	while len(line) > 0:
 		p0 = line.find("<keycode>")
 		p1 = line.find("</keycode>")
-		if p0>=0 and p1>p0:
-			s0=line[:p0+len("<keycode>")]
-			s1=line[p1:]
-			key=line[p0+len("<keycode>"):p1]
+		if p0 >= 0 and p1 > p0:
+			s0 = line[:p0+len("<keycode>")]
+			s1 = line[p1:]
+			key = line[p0+len("<keycode>"):p1]
 			if len(key):
-				#a=int(key)
+				#a = int(key)
 				if Dict1.has_key(key):
-					a=Dict1[key]
-					key=Dict2[a]
-			text+=s0+key+s1
+					a = Dict1[key]
+					key = Dict2[a]
+			text += s0 + key + s1
 		else:
-			text+=line
+			text += line
 		line = f.readline()
 	f.close()
 	f = open(os.path.join(userpreferencesdirectory, filename), 'w')
@@ -63,11 +63,11 @@ def convert(filename):
 def save_key_codes(fname):
 	print 'saving ',fname
 	fragment = "WXK_"
-	f=open (fname,'w')
+	f = open (fname,'w')
 	for elem in dir(wx):
 		if elem.isupper() and fragment in elem:
 			#print elem,getattr(wx,elem)
-			f.write( '%s\t%s\n' %(elem,getattr(wx,elem)))
+			f.write('%s\t%s\n' %(elem,getattr(wx,elem)))
 	f.close()
 
 
@@ -86,17 +86,17 @@ else:                              #second run
 	#Creating dicts:
 	f1 = open(fname1, 'r')
 	for line in f1:
-		s=line.strip().split('\t')
-		Dict1[s[1]]=s[0] #Value:Name
+		s = line.strip().split('\t')
+		Dict1[s[1]] = s[0] #Value:Name
 	f1.close()
 	f2 = open(fname2, 'r')
 	for line in f2:
-		s=line.strip().split('\t')
-		Dict2[s[0]]=s[1] #Name:Value
+		s = line.strip().split('\t')
+		Dict2[s[0]] = s[1] #Name:Value
 	f2.close()
 	#And finally, converting shortcuts files
 	for file in drFiles:
 		print "Process %s? (y/n)" %file,
-		s=raw_input()
-		if s=='y':
+		s = raw_input()
+		if s == 'y':
 			convert(file)

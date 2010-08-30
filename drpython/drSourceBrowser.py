@@ -366,31 +366,32 @@ class drSourceBrowserPanel(wx.Panel):
         return wasnotmixed
 
     def OnedSearch(self, event): #search on tree
-        o=event.GetEventObject()
-        s=o.GetValue().lower()
-        if len(s)<2: return
+        o = event.GetEventObject()
+        s = o.GetValue().lower()
+        if len(s) < 2:
+            return
         #s=self.classtree.GetItemText(self.classtree.GetSelection())
-        sel=self.classtree.GetSelection()
-        found=False
-        start=False
+        sel = self.classtree.GetSelection()
+        found = False
+        start = False
         #First try after selected item:
         for item in self.ItemsIndex:
             if start:
-                z=self.classtree.GetItemText(item).lower()
-                if z.find(s)>0:
+                z = self.classtree.GetItemText(item).lower()
+                if z.find(s) > 0:
                     self.classtree.SelectItem(item,True)
                     self.classtree.OnItemActivated(None)
                     o.SetFocus()
                     o.SetInsertionPointEnd()
-                    found=True
+                    found = True
                     break
-            if item==sel:
-                start=True
+            if item == sel:
+                start = True
         #Second try from start
         if not found:
             for item in self.ItemsIndex:
-                z=self.classtree.GetItemText(item).lower()
-                if z.find(s)>0:
+                z = self.classtree.GetItemText(item).lower()
+                if z.find(s) > 0:
                     self.classtree.SelectItem(item,True)
                     self.classtree.OnItemActivated(None)
                     o.SetFocus()

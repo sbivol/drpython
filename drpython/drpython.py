@@ -2056,8 +2056,8 @@ class DrFrame(wx.Frame):
         s_i = cl
         e_i = cl
         sorted_text = ""
-        while (s_i>=0) or (e_i < len(text_lines)):
-            if s_i>=0 :
+        while (s_i >= 0) or (e_i < len(text_lines)):
+            if s_i >= 0 :
                 sorted_text += text_lines[s_i] + eol
                 s_i = s_i - 1
             if e_i < len(text_lines) :
