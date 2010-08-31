@@ -27,7 +27,7 @@ def Plugin(DrFrame):
 
     def OnShowLineinBrowser(event):
         if not DrFrame.SourceBrowser:
-            return
+            DrFrame.ShowSourceBrowser()
         browsepanel = DrFrame.SourceBrowser
         browsetree = browsepanel.classtree
         currentline = DrFrame.txtDocument.GetCurrentLine()
