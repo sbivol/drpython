@@ -488,7 +488,7 @@ def Plugin(DrFrame):
             topSizer.AddGrowableCol(1)
             topSizer.Add(wx.StaticText(self, -1, "Director&y:"), flag = wx.ALIGN_CENTRE_VERTICAL)
             topSizer.Add(self.txtDirectory, 1, wx.GROW)
-            topSizer.Add(wx.StaticText(self, -1, "Filename: "), flag = wx.ALIGN_CENTRE_VERTICAL)
+            topSizer.Add(wx.StaticText(self, -1, "File&name: "), flag = wx.ALIGN_CENTRE_VERTICAL)
             topSizer.Add(self.txtFileName, 1, wx.GROW)
 
             leftSizer = wx.BoxSizer(wx.VERTICAL)
