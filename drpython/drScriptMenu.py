@@ -482,11 +482,22 @@ class drScriptMenu(drMenu):
         else:
             drScrolledMessageDialog.ShowMessage(self.parent, ("There aren't any scripts to edit.\nTry \"New Script\" or \"Add Script\" Instead."), "Error")
 
+    def SaveScriptFileIfModified(self, testscriptfname):
+        alreadyopen = map(lambda x: x.filename, self.parent.txtDocumentArray)
+        if testscriptfname in alreadyopen:
+            i = alreadyopen.index(testscriptfname)
+            if self.parent.txtDocumentArray[i].GetModify():
+                self.parent.SaveFile(i)
+
     def RunScript(self, scriptfname):
         #relativ path? => complete script filename
         self.parent.SetStatusText("", 3) #clear last status line
         if not os.path.isabs(scriptfname):
             scriptfname = os.path.join(self.parent.drscriptsdirectory, scriptfname)
+
+        #if script file is loaded and modified: save it
+        self.SaveScriptFileIfModified(scriptfname.replace('\\', '/'))
+
         self.scriptfname = scriptfname
 
         #replaced by better code: thanks BlackJack, from german python forum

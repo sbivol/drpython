@@ -403,6 +403,7 @@ class drSourceBrowserPanel(wx.Panel):
     def OnbtnClose(self, event):
         self.parent.PUnbind(self.parent.EVT_DRPY_DOCUMENT_CHANGED, self.OnbtnRefresh)
         self.parent.SourceBrowser = None
+        self.parent.txtDocument.SetFocus()
         self.panelparent.ClosePanel(self.position, self.Index)
 
     def OnbtnRefresh(self, event):

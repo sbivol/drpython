@@ -1276,6 +1276,7 @@ class drEditIndexDialog(wx.Dialog):
 
         self.indexname = ""
         self.indexplugins = []
+        self.dirtyflag = False
 
         for p in plist:
             i = p.find(".py")
@@ -1379,6 +1380,7 @@ class drEditIndexDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnbtnDelete, self.btnDelete)
         self.Bind(wx.EVT_BUTTON, self.OnbtnSaveAs, self.btnSaveAs)
         self.Bind(wx.EVT_BUTTON, self.OnbtnNew, self.btnNew)
+        self.Bind(wx.EVT_BUTTON, self.OnCloseW, self.btnClose)
 
         self.Bind(wx.EVT_CHOICE, self.OnOpen, self.cboIndex)
 
@@ -1388,10 +1390,15 @@ class drEditIndexDialog(wx.Dialog):
 
     def OnCloseW(self, event):
         self.parent.SaveDialogSizeAndPosition(self, "plugindialog.sizeandposition.dat")
-        if event is not None:
-            event.Skip()
+        if self.dirtyflag:
+            answer = wx.MessageBox("You haven't save your index file\nSave now?", "Edit Indexes?", wx.YES_NO | wx.ICON_QUESTION)
+            if answer == wx.YES:
+                self.OnbtnSave(None)
+        wx.MessageBox("To update the loaded plugins, please restart DrPython", "Edit Indexes", wx.ICON_EXCLAMATION)
+        self.EndModal(0)
 
     def OnbtnAdd(self, event):
+        self.dirtyflag = True
         tselection = self.boxNotInIndex.GetStringSelection()
         try:
             self.indexplugins.index(tselection)
@@ -1410,6 +1417,7 @@ class drEditIndexDialog(wx.Dialog):
             self.SetNotInIndex()
 
     def OnbtnDelete(self, event):
+        self.dirtyflag = True
         indexname = self.cboIndex.GetStringSelection()
         if indexname == "default.idx":
             drScrolledMessageDialog.ShowMessage(self, "You Cannot Delete the Default Index", "Error")
@@ -1434,6 +1442,7 @@ class drEditIndexDialog(wx.Dialog):
                 drScrolledMessageDialog.ShowMessage(self, "Successfully Removed '%s'." % indexfile, "Deleted Index")
 
     def OnbtnDown(self, event):
+        self.dirtyflag = True
         sel = self.boxInIndex.GetSelection()
         if sel < self.boxInIndex.GetCount() - 1 and sel > -1:
             txt = self.boxInIndex.GetString(sel)
@@ -1465,6 +1474,7 @@ class drEditIndexDialog(wx.Dialog):
             self.OnOpen(None)
 
     def OnbtnRemove(self, event):
+        self.dirtyflag = True
         sel = self.boxInIndex.GetSelection()
         if sel == -1:
             drScrolledMessageDialog.ShowMessage(self, "Nothing Selected to Remove", "Mistake")
@@ -1476,6 +1486,7 @@ class drEditIndexDialog(wx.Dialog):
         self.SetNotInIndex()
 
     def OnbtnSave(self, event):
+        self.dirtyflag = False
         f = open(self.indexname, 'w')
         for plugin in self.indexplugins:
             f.write(plugin + "\n")

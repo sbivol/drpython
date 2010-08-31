@@ -1,6 +1,15 @@
 <Release Number=3.11.4>
   - internal: changed path concatenation to os.path.join
   - added more Information about operating system into AboutDialog
+  - warning, if prompt all is switched off replace (sometimes, it is hit by accident, so a mess is afterwards in the file)
+  - new replacedialog during replaces for faster access ('s' simply skips the current occurance)
+  - new back button  in replacedialog (if a lot of replaces happens, one can go often one or two times to far, with
+      back, it jumps backward and undo the last replace (if one happened)
+  - plugin dialog (edit indexes) warning, if the user choose close and have changed some plugins
+  - plugin dialog: info, that restart is needed to take effect of newly arranged plugins
+  - run script: if the current script is opened and modified, it will be saved automatically befor running the script
+      (practically to minimize save run cycle)
+  - small "annoying bug" fixed: if source browser is closed, the focus was not in the textdocument (one has to press the mouse button into the document to get it again)
 </Release>
 <Release Number=3.11.3>
   - corrected search with '^' in regex search

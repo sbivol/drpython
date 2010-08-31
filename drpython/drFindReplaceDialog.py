@@ -52,6 +52,12 @@ class drFinder:
             #copy old finder limodou 2004/04/19
             self.docEnd = self.stc.GetTextLength()
             self.SetTargetRange(0, self.docEnd)
+
+            self.replace_findtext = finder.replace_findtext
+            self.replace_replacetext = finder.replace_replacetext
+            self.replace_flags = finder.replace_flags
+            self.replace_prompt = finder.replace_prompt
+
             #end limodou
     #end limodou
 
@@ -599,11 +605,24 @@ class drFinder:
         return y
 
     def ReplaceAll(self, findtext, replacetext, flags, prompt = 0):
+        #store last replace settings
+        self.replace_findtext = findtext
+        self.replace_replacetext = replacetext
+        self.replace_flags = flags
+        self.replace_prompt = prompt
+
         p = self.stc.FindText(self.findpos, self.targetEnd, findtext, flags)
         diff = len(replacetext) - len(findtext)
         x = 0
         notfirst = 0
         favpos = wx.Point(5, 5)
+
+        if not prompt:
+            answer = wx.MessageBox("Do you want to replace all occurances?", "Replace All?", wx.YES_NO | wx.ICON_QUESTION)
+            #its very annoying, is by accicent or by change everything is replaced, which is not wanted
+            if answer != wx.YES:
+                p = -1
+
         while p != -1:
             if self.parent.prefs.docfolding:
                 self.stc.EnsureVisible(self.stc.LineFromPosition(p))
@@ -613,10 +632,11 @@ class drFinder:
             self.stc.SetTargetEnd(p + len(findtext))
             if prompt:
                 self.stc.SetSelection(p, (p + len(findtext)))
-                d = wx.SingleChoiceDialog(self.parent, ("Found \"" + findtext + "\" at Line: " \
-                + str(self.stc.LineFromPosition(p)+1) + \
-                " Col: " + str(self.stc.GetColumn(p))
-                + "\n(Hit Cancel to Stop)"), "Replace", ["Replace", "Skip"], wx.CHOICEDLG_STYLE)
+                d = ReplaceDialog(self.parent, "Found '" + findtext + "' at Line: " \
+                                    + str(self.stc.LineFromPosition(p)+1) \
+                                    + " Col: " + str(self.stc.GetColumn(p)) \
+                                    + " - Replace by '" + str(replacetext) + "'" \
+                                    + "\n(Hit Cancel to Stop)")
                 if notfirst:
                     d.Move(favpos)
                 else:
@@ -624,17 +644,26 @@ class drFinder:
                 answer = d.ShowModal()
                 favpos = d.GetPosition()
                 d.Destroy()
-                if answer == wx.ID_OK:
-                    if d.GetStringSelection() == "Replace":
-                        self.stc.ReplaceTarget(replacetext)
-                        self.targetEnd = self.targetEnd + diff
-                    else:
-                        x = x - 1
-                        p = p + 1
-                    p = self.stc.FindText((p + len(replacetext)), self.targetEnd, findtext, flags)
-                else:
+                if answer == wx.ID_REPLACE:
+                    self.stc.ReplaceTarget(replacetext)
+                    self.targetEnd = self.targetEnd + diff
+                elif answer == wx.ID_IGNORE:
+                    x = x - 1
+                    p = p + 1
+                elif answer == wx.ID_CANCEL:
                     p = -1
                     x = x - 1
+                else:
+                    oldfindstring = self.findtext #borrow findstring
+                    self.findtext = findtext
+                    self.stc.Undo()
+                    self.DoFindPrevious()
+                    p = self.findpos + 1
+                    self.stc.GotoPos(p)
+                    x = x - 1
+                    self.findtext = oldfindstring
+                if answer in [wx.ID_REPLACE, wx.ID_IGNORE]:
+                    p = self.stc.FindText(p + len(replacetext), self.targetEnd, findtext, flags)
             else:
                 self.stc.ReplaceTarget(replacetext)
                 self.targetEnd = self.targetEnd + diff
@@ -643,6 +672,7 @@ class drFinder:
         return x
 
     def REReplaceAll(self, findtext, replacetext, matchcase, prompt = 0):
+
         case = 0
         if not matchcase:
             case = re.IGNORECASE
@@ -731,6 +761,10 @@ class drFinder:
         self.docEnd = 0
         self.RE = 0
         self.rectanglefind = 0
+        self.replace_findtext = ""
+        self.replace_replacetext = ""
+        self.replace_flags = 0
+        self.replace_prompt = 0
 
     def searchInArray(self, regularexpression, arrayposition, position):
         l = len(self.Lines)
@@ -948,6 +982,68 @@ class drFindTextCtrl(wx.ComboBox):
             x = x - 1
         if l > 0:
             self.SetMark(0, len(history[l-1]))
+
+class ReplaceDialog(wx.Dialog):
+    def __init__(self, parent, text=""):
+        wx.Dialog.__init__(self, parent, -1, title="Replace",
+                           style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.THICK_FRAME|wx.RESIZE_BORDER)
+
+        statictext = wx.StaticText(self, -1, text)
+
+        btnCancel = wx.Button(self, wx.ID_CANCEL, "&Cancel")
+        btnBack = wx.Button(self, wx.ID_BACKWARD, "&Back")
+        btnSkip = wx.Button(self, wx.ID_IGNORE, "&Skip")
+        btnReplace = wx.Button(self, wx.ID_REPLACE, "&Replace")
+
+        v_sizer = wx.BoxSizer (wx.VERTICAL)
+
+        v_sizer.Add (statictext, wx.ID_ANY, wx.GROW|wx.ALL, 5)
+
+        line = wx.StaticLine (self, wx.ID_ANY,
+          size = (20, -1), style = wx.LI_HORIZONTAL)
+
+        v_sizer.Add (line, 0, wx.GROW|wx.ALL, 5)
+
+        btn_sizer = wx.BoxSizer(wx.HORIZONTAL)
+
+        btn_sizer.Add(btnCancel, wx.ID_ANY, wx.GROW|wx.ALL, 5)
+        btn_sizer.Add(btnBack, wx.ID_ANY, wx.GROW|wx.ALL, 5)
+        btn_sizer.Add(btnSkip, wx.ID_ANY, wx.GROW|wx.ALL, 5)
+        btn_sizer.Add(btnReplace, wx.ID_ANY, wx.GROW|wx.ALL, 5)
+
+        v_sizer.Add (btn_sizer, 0, wx.ALIGN_CENTER_HORIZONTAL|wx.ALL, 5)
+
+        self.SetSizer (v_sizer)
+        v_sizer.Fit (self)
+
+        self.Bind(wx.EVT_BUTTON,  self.OnbtnCancel, id=wx.ID_CANCEL)
+        self.Bind(wx.EVT_BUTTON,  self.OnbtnBack, id=wx.ID_BACKWARD)
+        self.Bind(wx.EVT_BUTTON,  self.OnbtnSkip, id=wx.ID_IGNORE)
+        self.Bind(wx.EVT_BUTTON,  self.OnbtnReplace, id=wx.ID_REPLACE)
+
+        tbl = wx.AcceleratorTable(
+            [(wx.ACCEL_NORMAL, ord('c'), wx.ID_CANCEL),
+            (wx.ACCEL_NORMAL, ord('b'), wx.ID_BACKWARD),
+            (wx.ACCEL_NORMAL, ord('s'), wx.ID_IGNORE),
+            (wx.ACCEL_NORMAL, ord('r'), wx.ID_REPLACE),
+             ])
+
+        self.SetAcceleratorTable(tbl)
+        self.SetFocus() #needed for gtk, else it has no default focus (user must first click onto the dialog) and the esc key is not working
+        btnReplace.SetDefault()
+        btnReplace.SetFocus()
+
+    def OnbtnCancel(self, event):
+        self.EndModal(wx.ID_CANCEL)
+
+    def OnbtnBack(self, event):
+        self.EndModal(wx.ID_BACKWARD)
+
+    def OnbtnSkip(self, event):
+        self.EndModal(wx.ID_IGNORE)
+
+    def OnbtnReplace(self, event):
+        self.EndModal(wx.ID_REPLACE)
 
 class drFindReplaceDialog(wx.Dialog):
 
