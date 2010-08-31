@@ -415,11 +415,11 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
         self.Bind(wx.EVT_MENU, self.OnSearchForFocus, id = self.ID_SEARCH_TXT_FOCUS)
         self.Bind(wx.EVT_MENU, self.OnReplaceWithFocus, id = self.ID_REPLACEWITH_TXT_FOCUS)
 
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnCancel, id = wx.ID_CANCEL)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnFind, id=self.ID_FIND)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnCreateRE, id=self.ID_CREATERE)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnPopUp, id=self.ID_BTNSF)
-        self.Bind(wx.EVT_CHECKBOX,  self.OnCheckAllWords, id=self.ID_CHK_ALLWORDS)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnCancel, id = wx.ID_CANCEL)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnFind, id=self.ID_FIND)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnCreateRE, id=self.ID_CREATERE)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnPopUp, id=self.ID_BTNSF)
+        self.Bind(wx.EVT_CHECKBOX, self.OnCheckAllWords, id=self.ID_CHK_ALLWORDS)
 
         self.Bind(wx.EVT_CHECKBOX,  self.OnCheckRegularExpression, id=self.ID_CHK_REGEX)
         self.Bind(wx.EVT_CHECKBOX,  self.OnCheckInSelection, id=self.ID_CHK_IN_SELECTION)
@@ -796,6 +796,7 @@ def Plugin(DrFrame):
         #d.ShowModal()
 
     def OnReplaceAutoComplete(event):
+        #basically the same as in drpyhton.py (one can expand the functionality)
         d = drFindAutoCompleteDialog(DrFrame, -1, "Replace Autocomplete", DrFrame.GetActiveSTC(), 1)
         d.SetOptions(DrFrame.ReplaceOptions)
         if DrFrame.txtDocument.GetSelectionStart() < DrFrame.txtDocument.GetSelectionEnd():
@@ -815,6 +816,22 @@ def Plugin(DrFrame):
 
         #todo: insert regular expressions is not working aoutherwise
         #d.ShowModal()
+
+    def OnResumeLastReplace(event):
+        # only for "normal" replace (not re replace), otherwise this isn't need so often
+        if not DrFrame.txtDocument.Finder.replace_findtext:
+            wx.MessageBox("Not possible!\nNo previous replace was started yet", "Resume Last Replace")
+            answer = wx.MessageBox("Do you want to open the replace dialog?", "Resume Last Replace", wx.YES_NO | wx.ICON_QUESTION)
+            if answer == wx.YES:
+                OnReplaceAutoComplete(None)
+            return
+            #one could run a new replace cycle by calling frame.replace, so the user don't need to start again
+        DrFrame.txtDocument.Finder.SetFindPos(DrFrame.txtDocument.GetCurrentPos())
+
+        DrFrame.txtDocument.Finder.ReplaceAll(DrFrame.txtDocument.Finder.replace_findtext,
+                                                DrFrame.txtDocument.Finder.replace_replacetext,
+                                                DrFrame.txtDocument.Finder.replace_flags,
+                                                DrFrame.txtDocument.Finder.replace_prompt)
 
     def OnNextFindText(event):
         if DrFrame.FindAutoComplete_lastcursorpos != DrFrame.txtDocument.GetCurrentPos():
@@ -852,7 +869,9 @@ def Plugin(DrFrame):
     #DrFrame.FindAutoComplete_ReorderHistory = False
 
     ID_FIND_AUTOCOMPLETE = DrFrame.GetNewId()
-    ID_SEARCH_AUTOCOMPLETE = DrFrame.GetNewId()
+    ID_REPLACE_AUTOCOMPLETE = DrFrame.GetNewId()
+    ID_RESUME_LAST_AUTOCOMPLETE = DrFrame.GetNewId()
+
     ID_NEXT_FINDTEXT = DrFrame.GetNewId()
     ID_PREVIOUS_FINDTEXT = DrFrame.GetNewId()
 
@@ -870,6 +889,7 @@ def Plugin(DrFrame):
 
     DrFrame.AddPluginFunction("FindAutoComplete", "Find Autocomplete", OnFindAutoComplete)
     DrFrame.AddPluginFunction("FindAutoComplete", "Replace Autocomplete", OnReplaceAutoComplete)
+    DrFrame.AddPluginFunction("FindAutoComplete", "Resume Last Replace", OnResumeLastReplace)
     if DrFrame.FindAutoComplete_quickfindtext:
         DrFrame.AddPluginFunction("FindAutoComplete", "Next Find Text", OnNextFindText)
         DrFrame.AddPluginFunction("FindAutoComplete", "Previous Find Text", OnPreviousFindText)
@@ -882,16 +902,18 @@ def Plugin(DrFrame):
     DrFrame.searchmenu.AppendMenu(DrFrame.GetNewId(), "Find AutoComplete", findautocompletemenu)
 
     findautocompletemenu.Append(ID_FIND_AUTOCOMPLETE, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Find Autocomplete", "Find Autocomplete..."))
-    findautocompletemenu.Append(ID_SEARCH_AUTOCOMPLETE, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Replace Autocomplete", "Replace Autocomplete..."))
+    findautocompletemenu.Append(ID_REPLACE_AUTOCOMPLETE, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Replace Autocomplete", "Replace Autocomplete..."))
+    findautocompletemenu.Append(ID_RESUME_LAST_AUTOCOMPLETE, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Resume Last Replace", "Resume Last Replace..."))
 
-    #findautocompletemenu.Append(ID_SEARCH_AUTOCOMPLETE, getlabel ("Replace Autocomplete", True))
     if DrFrame.FindAutoComplete_quickfindtext:
         findautocompletemenu.Append(ID_NEXT_FINDTEXT, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Next Find Text", "Next Find Text"))
         findautocompletemenu.Append(ID_PREVIOUS_FINDTEXT, DrFrame.GetPluginMenuLabel("FindAutoComplete", "Previous Find Text", "Previous Find Text"))
 
 
     DrFrame.Bind(wx.EVT_MENU, OnFindAutoComplete, id = ID_FIND_AUTOCOMPLETE)
-    DrFrame.Bind(wx.EVT_MENU, OnReplaceAutoComplete, id = ID_SEARCH_AUTOCOMPLETE)
+    DrFrame.Bind(wx.EVT_MENU, OnReplaceAutoComplete, id = ID_REPLACE_AUTOCOMPLETE)
+    DrFrame.Bind(wx.EVT_MENU, OnResumeLastReplace, id = ID_RESUME_LAST_AUTOCOMPLETE)
+
     if DrFrame.FindAutoComplete_quickfindtext:
         DrFrame.Bind(wx.EVT_MENU, OnNextFindText, id = ID_NEXT_FINDTEXT)
         DrFrame.Bind(wx.EVT_MENU, OnPreviousFindText, id = ID_PREVIOUS_FINDTEXT)
