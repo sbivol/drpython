@@ -57,7 +57,7 @@ class DrStyledTextControl(wx.stc.StyledTextCtrl):
         self.stclabelarray = drShortcutsFile.GetSTCShortcutList()
         self.stcactionarray = drShortcuts.GetSTCCommandList()
 
-        self.ID_POPUP_BASE = 33000
+        self.ID_POPUP_BASE = 1000
 
         #Speed Optimization Submitted by Franz
         self.SetModEventMask(wx.stc.STC_PERFORMED_UNDO | wx.stc.STC_PERFORMED_REDO |\
