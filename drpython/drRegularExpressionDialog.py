@@ -50,39 +50,6 @@ class drRegularExpressionDialog(wx.Frame):
 
         wx.Frame.__init__(self, parent, id, title, wx.DefaultPosition, wx.DefaultSize, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
-        self.ID_OK = 1001
-        self.ID_CANCEL = 1002
-
-        self.ID_LOAD = 1003
-        self.ID_SAVE = 1004
-
-        self.ID_ANYCHARACTER = 1010
-        self.ID_ANYCHARACTERD = 10101
-        self.ID_ANYCHARACTERND = 10102
-        self.ID_ANYCHARACTERW = 10103
-        self.ID_ANYCHARACTERNW = 10104
-        self.ID_ANYCHARACTERA = 10105
-        self.ID_ANYCHARACTERNA = 10106
-        self.ID_SETOFCHARACTERS = 10107
-        self.ID_START = 1011
-        self.ID_END = 1012
-        self.ID_STARTD = 1111
-        self.ID_ENDD = 1112
-        self.ID_EDGEW = 1211
-        self.ID_EDGENW = 1212
-        self.ID_REPSZEROPLUS = 1013
-        self.ID_REPSONEPLUS = 1014
-        self.ID_REPSZEROORONE = 1015
-        self.ID_REPSN = 1016
-        self.ID_GROUP = 1017
-        self.ID_OR = 10171
-        self.ID_POSITIVE_LOOKAHEAD = 1018
-        self.ID_NEGATIVE_LOOKAHEAD = 1019
-        self.ID_POSITIVE_LOOKBEHIND = 1118
-        self.ID_NEGATIVE_LOOKBEHIND = 1119
-
-        self.ID_INSERT_NORMAL_TEXT = 1050
-
         self.insert = (title == "Insert Regular Expression")
 
         self.theSizer = wx.FlexGridSizer(0, 1, 5, 10)
@@ -110,47 +77,47 @@ class drRegularExpressionDialog(wx.Frame):
         #end of uglpy part of code
 
         FileMenu = wx.Menu()
-        FileMenu.Append(self.ID_LOAD, "&Load", " Load Regular Expression")
-        FileMenu.Append(self.ID_SAVE, "&Save", " Save Regular Expression")
+        FileMenu.Append(wx.ID_OPEN)
+        FileMenu.Append(wx.ID_SAVE)
 
         TextMenu = wx.Menu()
-        TextMenu.Append(self.ID_INSERT_NORMAL_TEXT, "Normal Text")
-        TextMenu.Append(self.ID_ANYCHARACTER, "Any Character  \".\"")
-        TextMenu.Append(self.ID_ANYCHARACTERD, "Any Decimal Digit  \"\\d\"")
-        TextMenu.Append(self.ID_ANYCHARACTERND, "Any Non Digit  \"\\D\"")
-        TextMenu.Append(self.ID_ANYCHARACTERW, "Any Whitespace Character  \"\\s\"")
-        TextMenu.Append(self.ID_ANYCHARACTERNW, "Any Non Whitespace Character  \"\\S\"")
-        TextMenu.Append(self.ID_ANYCHARACTERA, "Any AlphaNumeric Character  \"\\w\"")
-        TextMenu.Append(self.ID_ANYCHARACTERNA, "Any Non AlphaNumeric Character  \"\\W\"")
-        TextMenu.Append(self.ID_SETOFCHARACTERS, "A Set of Characters  \"[ ]\"")
+        mnuNormalText = TextMenu.Append(wx.ID_ANY, "Normal Text")
+        mnuAnyChar = TextMenu.Append(wx.ID_ANY, 'Any Character  "."')
+        mnuAnyDigit = TextMenu.Append(wx.ID_ANY, 'Any Decimal Digit  "\\d"')
+        mnuAnyNonDigit = TextMenu.Append(wx.ID_ANY, 'Any Non Digit  "\\D"')
+        mnuAnyWS = TextMenu.Append(wx.ID_ANY, 'Any Whitespace Character  "\\s"')
+        mnuAnyNonWS = TextMenu.Append(wx.ID_ANY, 'Any Non Whitespace Character  "\\S"')
+        mnuAnyAlphaNum = TextMenu.Append(wx.ID_ANY, 'Any AlphaNumeric Character  "\\w"')
+        mnuAnyNonAlphaNum = TextMenu.Append(wx.ID_ANY, 'Any Non AlphaNumeric Character  "\\W"')
+        mnuCharSet = TextMenu.Append(wx.ID_ANY, 'A Set of Characters  "[]"')
 
         RepetitionsMenu = wx.Menu()
-        RepetitionsMenu.Append(self.ID_REPSZEROPLUS, "0 Or More  \"*\"")
-        RepetitionsMenu.Append(self.ID_REPSONEPLUS, "1 Or More  \"+\"")
-        RepetitionsMenu.Append(self.ID_REPSZEROORONE, "0 Or 1  \"?\"")
-        RepetitionsMenu.Append(self.ID_REPSN, "n  \"{n}\"")
+        mnuZeroOrMore = RepetitionsMenu.Append(wx.ID_ANY, "0 Or More  \"*\"")
+        mnuOneOrMore = RepetitionsMenu.Append(wx.ID_ANY, "1 Or More  \"+\"")
+        mnuZeroOrOne = RepetitionsMenu.Append(wx.ID_ANY, "0 Or 1  \"?\"")
+        mnuRepeat = RepetitionsMenu.Append(wx.ID_ANY, "n  \"{n}\"")
 
         LimitMenu = wx.Menu()
-        LimitMenu.Append(self.ID_START, "The Start Of Each Line  \"^\"")
-        LimitMenu.Append(self.ID_END, "The End Of Each Line  \"$\"")
-        LimitMenu.Append(self.ID_STARTD, "The Start of the Document  \"\\A\"")
-        LimitMenu.Append(self.ID_ENDD, "The End of the Document  \"\\Z\"")
-        LimitMenu.Append(self.ID_EDGEW, "The Start or End of a Word  \"\\b\"")
-        LimitMenu.Append(self.ID_EDGENW, "Text That is Not at Either End of a Word  \"\\B\"")
+        mnuStartOfLine = LimitMenu.Append(wx.ID_ANY, 'The Start Of Each Line  "^"')
+        mnuEndOfLine = LimitMenu.Append(wx.ID_ANY, 'The End Of Each Line  "$"')
+        mnuStartOfDoc = LimitMenu.Append(wx.ID_ANY, 'The Start of the Document  "\\A"')
+        mnuEndOfDoc = LimitMenu.Append(wx.ID_ANY, 'The End of the Document  "\\Z"')
+        mnuWordBoundary = LimitMenu.Append(wx.ID_ANY, 'The Start or End of a Word  "\\b"')
+        mnuNonWordBoundary = LimitMenu.Append(wx.ID_ANY, 'Text That is Not at Either End of a Word  "\\B"')
 
         lookMenu = wx.Menu()
-        lookMenu.Append(self.ID_POSITIVE_LOOKAHEAD, "Lookahead: Positive  \"(?=)\"")
-        lookMenu.Append(self.ID_NEGATIVE_LOOKAHEAD, "Lookahead: Negative  \"(?!)\"")
-        lookMenu.Append(self.ID_POSITIVE_LOOKBEHIND, "Lookbehind: Positive  \"(?<=)\"")
-        lookMenu.Append(self.ID_NEGATIVE_LOOKBEHIND, "Lookbehind: Negative  \"(?<!)\"")
+        mnuPositiveLookahead = lookMenu.Append(wx.ID_ANY, "Lookahead: Positive  \"(?=)\"")
+        mnuNegativeLookahead = lookMenu.Append(wx.ID_ANY, "Lookahead: Negative  \"(?!)\"")
+        mnuPositiveLookbehind = lookMenu.Append(wx.ID_ANY, "Lookbehind: Positive  \"(?<=)\"")
+        mnuNegativeLookbehind = lookMenu.Append(wx.ID_ANY, "Lookbehind: Negative  \"(?<!)\"")
 
         InsertMenu = wx.Menu()
-        InsertMenu.AppendMenu(3001, "&Text", TextMenu)
-        InsertMenu.AppendMenu(3002, "&Repetitions", RepetitionsMenu)
-        InsertMenu.AppendMenu(3003, "&Match", LimitMenu)
-        InsertMenu.AppendMenu(3004, "&Assertions", lookMenu)
-        InsertMenu.Append(self.ID_OR, "&Or  \"|\"")
-        InsertMenu.Append(self.ID_GROUP, "&Group  \"( )\"")
+        InsertMenu.AppendMenu(wx.ID_ANY, "&Text", TextMenu)
+        InsertMenu.AppendMenu(wx.ID_ANY, "&Repetitions", RepetitionsMenu)
+        InsertMenu.AppendMenu(wx.ID_ANY, "&Match", LimitMenu)
+        InsertMenu.AppendMenu(wx.ID_ANY, "&Assertions", lookMenu)
+        mnuOr = InsertMenu.Append(wx.ID_ANY, "&Or  \"|\"")
+        mnuGroup = InsertMenu.Append(wx.ID_ANY, "&Group  \"( )\"")
 
         menuBar = wx.MenuBar()
         menuBar.Append(FileMenu, "&File")
@@ -160,8 +127,8 @@ class drRegularExpressionDialog(wx.Frame):
 
         self.txtRE = drRETextCtrl(self, -1, "", wx.DefaultPosition, (500, -1))
 
-        self.btnOk = wx.Button(self, self.ID_OK, "&Ok")
-        self.btnCancel = wx.Button(self, self.ID_CANCEL, "&Cancel")
+        self.btnOk = wx.Button(self, wx.ID_OK)
+        self.btnCancel = wx.Button(self, wx.ID_CANCEL)
 
         okcancelSizer.Add(self.btnOk, 1, wx.SHAPED)
         okcancelSizer.Add(self.btnCancel, 1, wx.SHAPED)
@@ -176,37 +143,37 @@ class drRegularExpressionDialog(wx.Frame):
         self.btnOk.SetDefault()
         self.txtRE.SetFocus()
 
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnCancel, id=self.ID_CANCEL)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnOk, id=self.ID_OK)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnCancel, self.btnCancel)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnOk, self.btnOk)
 
-        self.Bind(wx.EVT_MENU,  self.OnLoad, id=self.ID_LOAD)
-        self.Bind(wx.EVT_MENU,  self.OnSave, id=self.ID_SAVE)
-        self.Bind(wx.EVT_MENU,  self.OnbtnAnyCharacter, id=self.ID_ANYCHARACTER)
-        self.Bind(wx.EVT_MENU,  self.OnbtnAnyCharacterD, id=self.ID_ANYCHARACTERD)
-        self.Bind(wx.EVT_MENU,  self.OnbtnAnyCharacterND, id=self.ID_ANYCHARACTERND)
-        self.Bind(wx.EVT_MENU,  self.OnbtnAnyCharacterW, id=self.ID_ANYCHARACTERW)
-        self.Bind(wx.EVT_MENU,  self.OnbtnAnyCharacterNW, id=self.ID_ANYCHARACTERNW)
-        self.Bind(wx.EVT_MENU,  self.OnbtnAnyCharacterA, id=self.ID_ANYCHARACTERA)
-        self.Bind(wx.EVT_MENU,  self.OnbtnAnyCharacterNA, id=self.ID_ANYCHARACTERNA)
-        self.Bind(wx.EVT_MENU,  self.OnbtnSetOfCharacters, id=self.ID_SETOFCHARACTERS)
-        self.Bind(wx.EVT_MENU,  self.OnbtnStart, id=self.ID_START)
-        self.Bind(wx.EVT_MENU,  self.OnbtnEnd, id=self.ID_END)
-        self.Bind(wx.EVT_MENU,  self.OnbtnStartD, id=self.ID_STARTD)
-        self.Bind(wx.EVT_MENU,  self.OnbtnEndD, id=self.ID_ENDD)
-        self.Bind(wx.EVT_MENU,  self.OnbtnEdgeW, id=self.ID_EDGEW)
-        self.Bind(wx.EVT_MENU,  self.OnbtnEdgeNW, id=self.ID_EDGENW)
-        self.Bind(wx.EVT_MENU,  self.OnbtnRepsZeroPlus, id=self.ID_REPSZEROPLUS)
-        self.Bind(wx.EVT_MENU,  self.OnbtnRepsOnePlus, id=self.ID_REPSONEPLUS)
-        self.Bind(wx.EVT_MENU,  self.OnbtnRepsZeroOrOne, id=self.ID_REPSZEROORONE)
-        self.Bind(wx.EVT_MENU,  self.OnbtnRepsN, id=self.ID_REPSN)
-        self.Bind(wx.EVT_MENU,  self.OnbtnOr, id=self.ID_OR)
-        self.Bind(wx.EVT_MENU,  self.OnbtnGroup, id=self.ID_GROUP)
-        self.Bind(wx.EVT_MENU,  self.OnbtnLookPositiveA, id=self.ID_POSITIVE_LOOKAHEAD)
-        self.Bind(wx.EVT_MENU,  self.OnbtnLookNegativeA, id=self.ID_NEGATIVE_LOOKAHEAD)
-        self.Bind(wx.EVT_MENU,  self.OnbtnLookPositiveB, id=self.ID_POSITIVE_LOOKBEHIND)
-        self.Bind(wx.EVT_MENU,  self.OnbtnLookNegativeB, id=self.ID_NEGATIVE_LOOKBEHIND)
+        self.Bind(wx.EVT_MENU, self.OnLoad, id=wx.ID_OPEN)
+        self.Bind(wx.EVT_MENU, self.OnSave, id=wx.ID_SAVE)
+        self.Bind(wx.EVT_MENU, self.OnbtnAnyCharacter, mnuAnyChar)
+        self.Bind(wx.EVT_MENU, self.OnbtnAnyCharacterD, mnuAnyDigit)
+        self.Bind(wx.EVT_MENU, self.OnbtnAnyCharacterND, mnuAnyNonDigit)
+        self.Bind(wx.EVT_MENU, self.OnbtnAnyCharacterW, mnuAnyWS)
+        self.Bind(wx.EVT_MENU, self.OnbtnAnyCharacterNW, mnuAnyNonWS)
+        self.Bind(wx.EVT_MENU, self.OnbtnAnyCharacterA, mnuAnyAlphaNum)
+        self.Bind(wx.EVT_MENU, self.OnbtnAnyCharacterNA, mnuAnyNonAlphaNum)
+        self.Bind(wx.EVT_MENU, self.OnbtnSetOfCharacters, mnuCharSet)
+        self.Bind(wx.EVT_MENU, self.OnbtnStart, mnuStartOfLine)
+        self.Bind(wx.EVT_MENU, self.OnbtnEnd, mnuEndOfLine)
+        self.Bind(wx.EVT_MENU, self.OnbtnStartD, mnuStartOfDoc)
+        self.Bind(wx.EVT_MENU, self.OnbtnEndD, mnuEndOfDoc)
+        self.Bind(wx.EVT_MENU, self.OnbtnEdgeW, mnuWordBoundary)
+        self.Bind(wx.EVT_MENU, self.OnbtnEdgeNW, mnuNonWordBoundary)
+        self.Bind(wx.EVT_MENU, self.OnbtnRepsZeroPlus, mnuZeroOrMore)
+        self.Bind(wx.EVT_MENU, self.OnbtnRepsOnePlus, mnuOneOrMore)
+        self.Bind(wx.EVT_MENU, self.OnbtnRepsZeroOrOne, mnuZeroOrOne)
+        self.Bind(wx.EVT_MENU, self.OnbtnRepsN, mnuRepeat)
+        self.Bind(wx.EVT_MENU, self.OnbtnOr, mnuOr)
+        self.Bind(wx.EVT_MENU, self.OnbtnGroup, mnuGroup)
+        self.Bind(wx.EVT_MENU, self.OnbtnLookPositiveA, mnuPositiveLookahead)
+        self.Bind(wx.EVT_MENU, self.OnbtnLookNegativeA, mnuNegativeLookahead)
+        self.Bind(wx.EVT_MENU, self.OnbtnLookPositiveB, mnuPositiveLookbehind)
+        self.Bind(wx.EVT_MENU, self.OnbtnLookNegativeB, mnuNegativeLookbehind)
 
-        self.Bind(wx.EVT_MENU,  self.OnbtnInsertNormalText, id=self.ID_INSERT_NORMAL_TEXT)
+        self.Bind(wx.EVT_MENU, self.OnbtnInsertNormalText, mnuNormalText)
 
         if self.drpyframe.PLATFORM_IS_WIN:
             size = (500, 160)
