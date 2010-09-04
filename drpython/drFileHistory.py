@@ -19,8 +19,9 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 #DrFileHistory
-
+from __future__ import with_statement
 import wx
+
 
 class DrFileHistory(wx.FileHistory):
     """Subclass of `wx.FileHistory` acting more like a Python sequence.
