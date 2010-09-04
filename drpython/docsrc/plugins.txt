@@ -98,13 +98,13 @@ make sure that:
 The first thing you need to do is import the relevant
 wxWidgets modules (usually just "wx").
 
-.. code-block:: Python
+.. code-block:: python
 
   import wx
 
 Next, you need to define the "Plugin" function.
 
-.. code-block:: Python
+.. code-block:: python
 
   def Plugin(DrFrame):
 
@@ -115,7 +115,7 @@ Now you can add something to the interface simply by using the
 underlying code in DrPython. To bind a function to an event,
 there are two ways. Let's take a look at the following code.
 
-.. code-block:: Python
+.. code-block:: python
 
   #Example Plugin
 
@@ -175,13 +175,13 @@ have several options. You can specify each separately
 (or choose only one or two methods), or you can specify all
 at once.
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.AddPluginFunction(NameOfTheCurrentPlugin, FunctionLabel, FunctionYouWantToAdd)
 
 Here is a brief code example.
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.AddPluginShortcutFunction("SearchInFiles", "Find In Files", OnFindInFiles)
 
@@ -193,7 +193,7 @@ For more info on what this means for each method, see below.
 To add a keyboard shortcut, you have two options. You can
 simply use "AddKeyEvent". It takes the following arguments.
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.AddKeyEvent(FunctionYouWantToAdd, Keycode, Control, Shift, Alt, Meta)
 
@@ -205,13 +205,13 @@ Add Shift=1 if you want to use uppercase.
 
 **Target**: Uppercase 'A'
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.AddKeyEvent(FunctionYouWantToAdd, ord('A'), 0, 1)
 
 **Target**: Lowercase 'a'
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.AddKeyEvent(FunctionYouWantToAdd, ord('A'))
 
@@ -219,13 +219,13 @@ This will make the shortcut set in stone.
 
 If you want to let the user configure the shortcut:
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.AddPluginShortcutFunction(NameOfTheCurrentPlugin, FunctionLabel, FunctionYouWantToAdd)
 
 For example:
 
-.. code-block:: Python
+.. code-block:: python
 
   #Example Plugin
   #This file is called "examplenumber2.py"
@@ -262,7 +262,7 @@ Pop up menu
 To allow the user to add to the pop up menu, use
 ``AddPluginPopUpMenuFunction``.
 
-.. code-block:: Python
+.. code-block:: python
 
   AddPluginPopUpMenuFunction(NameOfTheCurrentPlugin, FunctionLabel, FunctionYouWantToAdd)
 
@@ -288,7 +288,7 @@ Toolbar
 To allow the user to add to the ToolBar, use
 ``AddPluginToolBarFunction``.
 
-.. code-block:: Python
+.. code-block:: python
 
   AddPluginToolBarFunction(FunctionLabel, FunctionYouWantToAdd)
 
@@ -314,17 +314,17 @@ The other is to let the user set the icons manually.
 To add entries, you can either do so manually, or use the
 following built in functions.
 
-.. code-block:: Python
+.. code-block:: python
 
   AddPluginIcon(Label, LocationOf16x16File, LocationOf24x24File)
 
-.. code-block:: Python
+.. code-block:: python
 
   RemovePluginIcon(Label)
 
 Here is an example.
 
-.. code-block:: Python
+.. code-block:: python
 
   plugindir = DrFrame.GetPluginsDirectory()
   DrFrame.AddPluginIcon("Find In Files", "", os.path.join(plugindir, "bitmaps/24/Find In Files.png"))
@@ -341,7 +341,7 @@ is best called in a ``.install`` script.
 function, and removes the entry in question from the custom
 icon data file.
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.RemovePluginIcon("Find In Files")
 
@@ -355,7 +355,7 @@ If the you want to set and load preferences in your plugin,
 all you have to do to edit those preferences is define a
 function.
 
-.. code-block:: Python
+.. code-block:: python
 
   def OnPreferences(DrFrame):
 
@@ -368,11 +368,11 @@ About Dialog
 
 If you want to have an About dialog, or a Help dialog, use:
 
-.. code-block:: Python
+.. code-block:: python
 
   def OnAbout(DrFrame):
 
-.. code-block:: Python
+.. code-block:: python
 
   def OnHelp(DrFrame):
 
@@ -430,7 +430,7 @@ EVT_DRPY_DRTEXT_ONCHAR_START
 
 Usage is as below:
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.PBind(DrFrame.EVT_DRPY_FILE_OPENED, CustomFunction)
 
@@ -440,7 +440,7 @@ call event.Skip()).
 
 You can change this as follows:
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.PBind(DrFrame.EVT_DRPY_FILE_OPENED, CustomFunction, None)
 
@@ -455,13 +455,13 @@ member of a deleted object.**
 For example:
 If you have:
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.PBind(DrFrame.EVT_DRPY_NEW, MyPanel.OnButtonPress, None)
 
 and you want to call
 
-.. code-block:: Python
+.. code-block:: python
 
   DrFrame.ClosePanel(MyPanel.Position, MyPanel.Index)
 
@@ -483,7 +483,7 @@ Adding to Panels
 Want to write a panel to access from the main window? Here
 is what the code looks like for the creation of a Panel.
 
-.. code-block:: Python
+.. code-block:: python
 
   if self.SourceBrowser is None:
       target, i = self.mainpanel.GetTargetNotebookPage(self.prefs.sourcebrowserpanel, "Source Browser")
@@ -536,7 +536,7 @@ There are several important things to note:
 
 Here is the code for destroying the Panel.
 
-.. code-block:: Python
+.. code-block:: python
 
   def OnbtnClose(self, event):
       self.parent.PUnbind(self.parent.EVT_DRPY_DOCUMENT_CHANGED, self.OnbtnRefresh)
@@ -575,7 +575,7 @@ hard drive (eg, bitmaps for the toolbar).
 
 Here is an example.
 
-.. code-block:: Python
+.. code-block:: python
 
   #Example Plugin Install Script
   #This file is called "example.py.install"
@@ -623,7 +623,7 @@ Uninstall Script
 If you want specific behaviour on uninstall, write a method
 in your plugin file called ``UnInstall``.
 
-.. code-block:: Python
+.. code-block:: python
 
   #Example Plugin
 
@@ -655,7 +655,7 @@ Useful Methods
 Here are a few useful methods, and what they do:
 (They are all members of DrFrame)
 
-.. code-block:: Python
+.. code-block:: python
 
   Ask(question, title='DrPython')
 
@@ -663,20 +663,20 @@ Asks a yes or no question, with an optional title.
 Returns True if the user selects 'Yes',
 False otherwise.
 
-.. code-block:: Python
+.. code-block:: python
 
   Execute(command, statustext='')
 
 Executes a raw command in the prompt, displaying optional
 statustext.
 
-.. code-block:: Python
+.. code-block:: python
 
   ExecutePython()
 
 Runs the python interpreter in the prompt.
 
-.. code-block:: Python
+.. code-block:: python
 
   ExecuteWithPython(command, statustext='', pythonargs='')
 
@@ -685,32 +685,32 @@ displaying optional statustext, and using optional additional
 arguments to the python interpreter (in addition to those set
 in preferences).
 
-.. code-block:: Python
+.. code-block:: python
 
   GetActiveSTC()
 
 Returns the active Styled Text Control (Document or Prompt).
 
-.. code-block:: Python
+.. code-block:: python
 
   GetAlreadyOpen()
 
 Returns a tuple of the filenames of each open Document.
 
-.. code-block:: Python
+.. code-block:: python
 
   GetNewId()
 
 Returns a new wx Id, making sure the value is not anywhere
 near constants used by drpython.
 
-.. code-block:: Python
+.. code-block:: python
 
   GetPluginsDirectory()
 
 Returns the directory where the user's plugins are stored.
 
-.. code-block:: Python
+.. code-block:: python
 
   GetPluginMenuLabel(plugin, functionlabel, menulabel='')
 
@@ -725,7 +725,7 @@ the corresponding shortcut.
 'menulabel' (optional) lets you specify a specific label to append the shortcut to
 (like adding '...' or and Ampersand).
 
-.. code-block:: Python
+.. code-block:: python
 
   GetPreference(pref, key=None)
 
@@ -733,14 +733,14 @@ Returns the value of preference 'pref', using the optional
 key 'key'. pref should be a string. key should be either a
 string or an integer as appropriate.
 
-.. code-block:: Python
+.. code-block:: python
 
   GetPreferencesDirectory()
 
 Returns the directory where the user's preferences, shortcuts,
 pop up menu, toolbar settings, etc, are stored.
 
-.. code-block:: Python
+.. code-block:: python
 
   LoadPluginShortcuts(plugin)
 
@@ -753,20 +753,20 @@ initialization.
 
 It can only be called once for each plugin.
 
-.. code-block:: Python
+.. code-block:: python
 
   ShowMessage(msg, title='DrPython')
 
 Shows a message, with an optional title.  If there are any
 tracebacks to be had, shows them too.
 
-.. code-block:: Python
+.. code-block:: python
 
   ShowPrompt(Visible=True)
 
 Either shows or hides the prompt.
 
-.. code-block:: Python
+.. code-block:: python
 
   ViewURLInBrowser(url)
 

@@ -125,7 +125,7 @@ If you are having trouble running DrPython on Linux/Unix,
 run the file ``drpython.lin``, or edit the first line of 
 ``drpython.pyw`` or ``drpython.py`` to read:
 
-.. code-block:: Python
+.. code-block:: python
 
   #![PATH/TO/PYTHON]/python
 
@@ -207,7 +207,7 @@ If you want to use a specific encoding, you have two options.
    and the encoding used in the prompt and file dialog.
 2. For Opening and Saving files, if you use the special python comment:
 
-.. code-block:: Python
+.. code-block:: python
 
     # -*- coding: xyz -*-
 
@@ -262,7 +262,7 @@ characters (in addition to whitespace)::
 
 This means:
 
-.. code-block:: Python
+.. code-block:: python
 
   tree
   dog(threat)
@@ -272,7 +272,7 @@ This means:
 
 searching at ``dog(tre`` will yield ``tree, treat``. However:
 
-.. code-block:: Python
+.. code-block:: python
 
   tree
   dog(treat
@@ -292,7 +292,7 @@ Go To Block / Class / Def
 
 A few notes. In the code:
 
-.. code-block:: Python
+.. code-block:: python
 
   if True:
       print "Hallo"

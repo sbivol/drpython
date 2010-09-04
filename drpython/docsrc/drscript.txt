@@ -45,7 +45,9 @@ seen in the customize shortcuts dialog, and you can bind keys
 to your custom scripts.
 
 Now you are ready to script! It is advisable to make the
-first line or so read.. code-block:: Python
+first line or so read
+
+.. code-block:: python
 
   #drscript
 
@@ -54,7 +56,7 @@ just as a reminder.
 Now let's look at an example DrScript. Let's say you want to
 write a script which adds "with ducks" to the selected text.
 
-.. code-block:: Python
+.. code-block:: python
 
   #drscript
   DrDocument.SetSelectedText(DrDocument.GetSelectedText() + " with ducks!")
@@ -80,7 +82,9 @@ DrPrompt          gives access to the Prompt wxStyledTextControl
 ================ ==============================
 
 You could choose DrFrame for several reasons. If you want a
-dialog, all you have to do is.. code-block:: Python
+dialog, all you have to do is
+
+.. code-block:: python
 
   wx.TextEntryDialog(DrFrame, "Replace What?:", "Replace All In Selection", "")
 
@@ -89,20 +93,20 @@ wxFrame as an argument.
 
 You can also access DrPython internals
 
-.. code-block:: Python
+.. code-block:: python
 
   Frame.txtDocument.GetTextLength()
 
 Of course, you could also write
 
-.. code-block:: Python
+.. code-block:: python
 
   DrDocument.GetTextLength()
 
 Now if you wanted to set a variable in one script, then use
 it in another, you would write in the first:
 
-.. code-block:: Python
+.. code-block:: python
 
   #drscript
   #SetWhoRoars
@@ -115,12 +119,12 @@ it in another, you would write in the first:
 
 and in the second:
 
-.. code-block:: Python
+.. code-block:: python
 
   #drscript
   #AddRoar
 
-if hasattr(DrScript, "WhoRoars"):
+  if hasattr(DrScript, "WhoRoars"):
       DrDocument.SetSelectedText(DrDocument.GetSelectedText() + " roared the " + DrScript.WhoRoars)
   else:
       DrDocument.SetSelectedText(DrDocument.GetSelectedText() + " roared the Mouse")
@@ -132,7 +136,7 @@ if hasattr(DrScript, "WhoRoars"):
 You can also set the text for either the Prompt or Document.
 For example:
 
-.. code-block:: Python
+.. code-block:: python
 
   #drscript
   #AddWithDucks

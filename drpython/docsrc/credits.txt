@@ -31,7 +31,7 @@ Bjorn Breid                      1 bug-report with fix.
 Bo Jangeborg                     3 bug-reports.
 bugmenot                         1 bug-report.
 Carsten Eckelmann                Linux/UNIX documentation note.
-Cédric Delfosse                  Debian Packager, 1 bug report with fix.
+CÃ©dric Delfosse                  Debian Packager, 1 bug report with fix.
 Chris McDonough                  | Initialized CVS Repository,
                                  | Submitted Long Line Indicator
                                  | Code for Preferences.
