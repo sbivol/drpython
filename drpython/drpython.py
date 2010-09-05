@@ -40,8 +40,9 @@
 #   Replaced all rstrip('\n') with rstrip(), thanks Christof Ecker: (drpython.py and DrPrefs.py).
 #
 
-#franz: stat is not used
 from __future__ import with_statement
+import atexit
+import logging
 import sys, os, shutil, re, string, traceback
 #import wxversion
 #wxversion.select('2.8')
@@ -72,12 +73,14 @@ from drStyleDialog import drSeparatorDialog
 from drSingleChoiceDialog import drSingleChoiceDialog
 from drMenu import drMenu
 from drFileHistory import *
+import drLogging
 import pydoc
 import tempfile
 import time
 import warnings
 
 DRPY_VER = "3.11.4"
+LOG = logging.getLogger()
 
 logdir = os.path.expanduser("~").replace('\\', '/')
 if sys.platform == "win32":
@@ -4067,9 +4070,11 @@ class DrFrame(wx.Frame):
         d.Destroy()
         return dir
 
+
 class SysOutListener:
     def __init__(self):
         self.first = True
+    
     def write(self, string):
         f=open(out_file, 'a')
         if self.first:
@@ -4078,16 +4083,18 @@ class SysOutListener:
         f.write(string)
         f.flush()
         f.close()
-        #sys.__stdout__.write(string)
-        #evt = wxStdOut(text=string)
-        #wx.PostEvent(wx.GetApp().frame.output_window, evt)
+
+    def flush(self):
+        # `write()` always opens and closes the file.  Nothing to flush here.
+        pass
+
 
 class SysErrListener:
     def __init__(self):
         self.first = True
+    
     def write(self, string):
         if len(string) > 1:
-            #print "write", string, len(string)
             did_not_exist = False
             if not os.path.exists(err_file):
                 did_not_exist = True
@@ -4101,9 +4108,11 @@ class SysErrListener:
             f.write(string)
             f.flush()
             f.close()
-        #sys.__stderr__.write(string)
-        #evt = wxStdOut(text=string)
-        #wx.PostEvent(wx.GetApp().frame.output_window, evt)
+    
+    def flush(self):
+        # `write()` always opens and closes the file.  Nothing to flush here.
+        pass
+
 
 def ShowErrAndRemoveErrFile(end=True):
     import wx
@@ -4156,12 +4165,17 @@ class DrApp(wx.App):
 
 
     def OnInit(self):
-        #print "oninit"
-        #self.initready = False
-        #lc = wx.Locale(wx.LANGUAGE_DEFAULT)
-        #_ = wx.GetTranslation
-        #lc.AddCatalogLookupPathPrefix('locale')
-        #lc.AddCatalog('drpython')
+        """Initializes the application and checks if the user wants to open a
+        file in an existing instance.
+        
+        :todo: Get rid of the magic 101 ID in creating the frame.
+        :todo: Maybe expand the *--s* option to more than one file or even
+            add a remote interface so that commands like "open file" can be
+            send to a running DrPython instance.
+        """
+        LOG.info('Starting up DrPython %s', DRPY_VER)
+        atexit.register(LOG.info, 'Shutting down DrPython.')
+        
         self.idlecnt = 0
         self.name = "SingleApp-%s" % (wx.GetUserId())
         self.instance = wx.SingleInstanceChecker(self.name)
@@ -4175,22 +4189,13 @@ class DrApp(wx.App):
             del self.instance
             sys.exit(1)
 
-        frame = self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
-
+        self.frame = DrFrame(None, 101, "DrPython - Untitled 1")
         self.frame.Show(True)
-
-        # import wx.py as py
-        # pyCrust = py.crust.Crust(self.frame)
-        # pyCrust.SetSize((400, 300))
-        # pyCrust.Show()
-
         self.SetTopWindow(self.frame)
 
         self.Bind(wx.EVT_ACTIVATE_APP, self.OnActivate)
-        self.Bind (wx.EVT_IDLE, self.OnIdle)
+        self.Bind(wx.EVT_IDLE, self.OnIdle)
 
-        #print "oninit - end"
-        #self.initready = True
         return True
 
     def OnActivate(self, event):
@@ -4259,6 +4264,7 @@ def main():
     if useredirecttofile:
         sys.stdout = SysOutListener()
         sys.stderr = SysErrListener()
+    drLogging.init(sys.stdout)
     app = DrApp(0)
     if os.path.exists(firsterr_file):
         os.remove (firsterr_file)
