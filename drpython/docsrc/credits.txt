@@ -2,12 +2,6 @@
  Credits
 ================
 
-.. _Help: help.html
-
-Back to Help_
-
-.. _Top:
-
 .. image:: montypythonMOLDoctorAndSupport.jpg
 
 This section is for people who have contributed to DrPython.

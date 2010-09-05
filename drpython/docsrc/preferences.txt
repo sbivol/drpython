@@ -2,12 +2,6 @@
  Preferences
 ================
 
-.. _Help: help.html
-
-Back to Help_
-
-.. _Top:
-
 There are several things you need to know about how preferences
 behave.
 
@@ -16,7 +10,6 @@ text format. This means if new preferences are added in future
 versions, you will not need to change the format, or run some 
 utility on your preferences file. 
 
-.. contents::
 
 Import/Export
 ==============
@@ -54,7 +47,6 @@ structure will mirror the menu. This means that when you
 then import drscripts, they will be physically located in 
 your preferences directory, under 'drscripts'.
 
-Back to the Top_
 
 Bookmarks
 ==========
@@ -68,7 +60,6 @@ Style
 This sets how the Edit Bookmarks Dialog appears (foreground 
 and background color, font, size, underline/bold/italics).
 
-Back to the Top_
 
 Document
 =========
@@ -198,7 +189,6 @@ and background color, font, size, underline/bold/italics).
 You can choose to Not use styles at all, use them, or use 
 only "Normal" and "Caret Foreground"
 
-Back to the Top_
 
 Documentation
 ==============
@@ -228,8 +218,6 @@ Regular Expression Howto
 
 A guide to regular expressions for Python programmers.
 
-Back to the Top_
-
 
 Drag and Drop
 ==============
@@ -255,7 +243,6 @@ Sets the whether Dragging and Dropping Text within DrPython
 is by default a cut or a copy operation. The secondary 
 behaviour can be executed when the control key is down.
 
-Back to the Top_
 
 DrScript
 =========
@@ -284,7 +271,6 @@ Note that disabling this option will remove any Shortcuts
 for these Scripts. (If you subsequently update DrScript 
 Shortcuts)
 
-Back to the Top_
 
 File Dialog
 ============
@@ -350,7 +336,6 @@ was ``/mnt/win_&``, it would yield ``/mnt/win_C``.
 
 Any valid regular expression will work for the Windows Pattern. 
 
-Back to the Top_
 
 File Types
 ===========
@@ -402,7 +387,6 @@ Line Ending Format
 The default is UNIX (``\n``). You can also select Windows
 (``\r\n``) or Mac (``\r``).
 
-Back to the Top_
 
 Find/Replace
 =============
@@ -462,7 +446,6 @@ Under Cursor
 The Find/Replace Dialog sets the word under the cursor as 
 the findtext if no text is selected.
 
-Back to the Top_
 
 General
 ========
@@ -601,7 +584,6 @@ Whenever you save a file, before DrPython writes to the file,
 it will make a renamed copy (the filename with .bak attached)
 in the same folder.
 
-Back to the Top_
 
 Plugins
 ========
@@ -614,7 +596,6 @@ Default Directory
 The default directory for installing plugins and plugin 
 indexes.
 
-Back to the Top_
 
 Print
 ======
@@ -640,7 +621,6 @@ This tells DrPython how big to make tabs look (``\t``) when
 printing. For example, 5 will make a single tab look like 
 5 spaces.
 
-Back to the Top_
 
 Prompt
 =======
@@ -712,7 +692,6 @@ and background color, font, size, underline/bold/italics).
 You can choose to not use styles at all, use them, or use 
 only "Normal" and "Caret Foreground". 
 
-Back to the Top_
 
 Startup Script
 ---------------
@@ -722,7 +701,6 @@ after launching the python interpreter.
 
 Simply leave it blank to disable.
 
-Back to the Top_
 
 Side Panels
 ============
@@ -747,7 +725,6 @@ Top Panel Size
 The default size (percentage of the total window) for the 
 top panel. 
 
-Back to the Top_
 
 Source Browser
 ===============
@@ -797,5 +774,3 @@ Auto Refresh
 Automatically refreshes the source browser whenever the 
 document is modified. (This can severely impact performance
 for large files.) 
-    
-Back to the Top_

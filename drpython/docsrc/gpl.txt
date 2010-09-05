@@ -1,8 +1,8 @@
+.. _gpl:
+
 ================
  GPL
 ================
-.. _Top:
-.. contents::
 
 GNU GENERAL PUBLIC LICENSE
 ===========================
@@ -16,7 +16,6 @@ Version 2, June 1991
   Everyone is permitted to copy and distribute verbatim copies
   of this license document, but changing it is not allowed.
   
-Back to the Top_
 
 Preamble
 ---------
@@ -74,8 +73,6 @@ everyone's free use or not licensed at all.
 
 The precise terms and conditions for copying, distribution 
 and modification follow.
-
-Back to the Top_
 
 
 TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
@@ -345,5 +342,3 @@ TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
     BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
 **END OF TERMS AND CONDITIONS**
-
-Back to Top_

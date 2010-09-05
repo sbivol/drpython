@@ -2,12 +2,6 @@
  DrScript
 ================
 
-.. _Help: help.html
-
-Back to Help_
-
-.. _Top:
-
 DrScript is vaguely modeled after Script-Fu in The Gimp
 (a *VERY* powerful open source image manipulation program,
 used on the images in DrPython).

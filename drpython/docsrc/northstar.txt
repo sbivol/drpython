@@ -2,13 +2,7 @@
  North Star
 ================
 
-.. _Help: help.html
-
-Back to Help_
-
-.. _Top:
-
-.. image:: NorthStarLogoSmall_top.gif 
+.. image:: NorthStarLogoSmall_top.gif
 
 `North Star <http://www.northstarteens.org/>`_ is a center for 
 self-directed learners. Kids who choose not to go to school and pursue 

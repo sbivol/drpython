@@ -2,37 +2,16 @@
  DrPython: Help
 ================
 
-.. _Credits: credits.html
-.. _Thanks: thanks.html
-.. _DrScript: drscript.html
-.. _Plugins: plugins.html
-.. _Preferences: preferences.html
-.. _GPL: gpl.html
-
 :Author: Daniel Pozmanter
 :Contact: drpython@bluebottle.com
 :Web site: http://drpython.sourceforge.net/
 :Copyright: 2003-2010 Daniel Pozmanter
-:License: GPL_
+:License: :ref:`gpl`
 
-.. _Top:
-
-Credits_
-
-Thanks_
-
-.. contents::
-
-**Customize and Extend:**
-
-- Preferences_
-
-- DrScript_
-
-- Plugins_
 
 Introduction
 =============
+
 *Just what is DrPython?*
 
 To start with, DrPython is a Development Environment. It is essentially
@@ -109,8 +88,6 @@ way. A single dollar would be delicious and nutritious:
 
 `Donate to North Star <http://sourceforge.net/donate/index.php?group_id=83074>`_
 
-Back to the Top_.
-
 
 Installation
 =============
@@ -178,7 +155,6 @@ To move a Bookmark or a Bookmark Folder (and all it's contents):
 4. Dragging it to a folder will cause it to be the first 
    item in that folder.
 
-Back to the Top_
 
 Check Syntax
 -------------
@@ -225,7 +201,6 @@ will go through the following steps:
 
 To disable default encoding, leave it blank.
 
-Back to the Top_
 
 Find/Replace
 --------------
@@ -239,7 +214,6 @@ operations, or clear the text.
 
 You can also access Find/Replace History via the combobox. 
 
-Back to the Top_
 
 Find and Complete
 ------------------
@@ -285,7 +259,6 @@ searching at ``dog(`` will yield ``dog(threat, dogs``.
 
 Note: Find And Complete is case sensitive.
 
-Back to the Top_
 
 Go To Block / Class / Def
 --------------------------
@@ -320,7 +293,6 @@ line in the example below)::
 will tell DrPython to open '/home/user/Desktop/test.py' and 
 go to line 6.
 
-Back to the Top_
 
 Indentation and Tabs
 ---------------------
@@ -357,7 +329,6 @@ NOTE: If the line endings are mixed, DrPython will not be
 able to properly fix the indentation. Always set the line 
 endings before setting the indentation type. 
 
-Back to the Top_
 
 Shortcuts
 ----------
@@ -481,7 +452,6 @@ Ctrl + Shift + U     Uppercase
 Ctrl + U             Lowercase
 =================== ==================
 
-Back to the Top_
 
 Line Endings
 -------------
@@ -498,7 +468,6 @@ default (Windows seems to be fine with it.)
 Note: Setting the Line Endings in Preferences does not 
 affect the current open file! 
 
-Back to the Top_
 
 Menu And Focus (Toggling)
 --------------------------
@@ -513,7 +482,6 @@ visible or invisible in that control.
 If the focus is on the prompt, then the whitespace will be 
 toggled in the prompt. 
 
-Back to the Top_
 
 Open Imported Module
 ----------------------
@@ -531,7 +499,6 @@ If you type, the typed text is used as a filter for the
 matching modules. (Use backspace to backtrack). Only matches
 that contain the typed text will be shown. (Case insensitive.) 
 
-Back to the Top_
 
 Pop Up Menu
 -------------
@@ -543,7 +510,6 @@ this menu to handle DrPython functions, DrScripts, or plugins.
 Note that each item on the Pop Up Menu must have a distinct 
 name for everything to work properly.
 
-Back to the Top_
 
 Rectangular Selection
 -----------------------
@@ -558,7 +524,6 @@ by line.
 **In Replace**: the above applies. Also, 'Prompt On Replace'
 is not supported.
 
-Back to the Top_
 
 Regular Expressions
 --------------------
@@ -571,7 +536,6 @@ method for matching patterns of text. These can be quite
 useful in programs you write, or simply to find and/or 
 replace text in a given file.
 
-Back to the Top_
 
 Running a Python Program
 -------------------------
@@ -589,7 +553,6 @@ When the program has ended, the right status bar field
 goes blank, "End" is disabled, and "Run", "Set Arguments",
 and "Python Debugger" are enabled.
 
-Back to the Top_
 
 Shell Commands
 ---------------
@@ -597,7 +560,6 @@ Shell Commands
 To add a shell command, go to the DrScript menu, under 
 Add Script, and select "Shell Command".
 
-Back to the Top_
 
 Source Browser
 ---------------
@@ -610,7 +572,6 @@ Separators (Labels) can be added manually
 #---YourLabelHere
 or via the Insert Seperators Dialog.
 
-Back to the Top_
 
 Source Browser Go To
 ---------------------
@@ -626,7 +587,6 @@ two text controls shows the line number of the selected
 item, as well as the class or function the item is defined in.
 (The filename is used if no class or function is found).
 
-Back to the Top_
 
 Status Bar
 -----------
@@ -635,7 +595,6 @@ Status Bar
 | [*current line*] [*current column*] [*line ending type*] [*insert/overtype*] [*indentation type*]
 | The right bar displays program/Python status, for example ``Running Python Interpreter``. 
 
-Back to the Top_
 
 Tool Bar
 ---------
@@ -651,7 +610,6 @@ A few notes on customizing the toolbar.
    selected size (16x16, 24x24), the toolbar will not display
    correctly.
 
-Back to the Top_
 
 Tracebacks
 -----------
@@ -673,7 +631,6 @@ bug it is easier to report it, and if you are working on a
 DrScript or a Plugin, this makes it easier to figure out 
 what is going on.
 
-Back to the Top_
 
 View In Panel
 --------------
@@ -688,7 +645,6 @@ There are two notes.
 2. If you view document 1 in document 2, then close document
    1, you need to close the panel in document 2 manually.
 
-Back to the Top_
 
 Notes
 ======
@@ -715,5 +671,3 @@ properly formated ('#' followed by 6 characters), the
 sliders will be disabled. Upon hitting OK, any invalid 
 color string will be ignored, and DrPython will revert
 to the last value for that color string.
-
-Back to the Top_

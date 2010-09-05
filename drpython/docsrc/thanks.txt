@@ -2,12 +2,7 @@
  Thank You
 ================
 
-.. _Help: help.html
 .. _NorthStar: northstar.html
-
-Back to Help_
-
-.. _Top:
 
 .. image:: montypythonMOLDoctor.jpg 
 

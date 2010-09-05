@@ -2,14 +2,6 @@
  Plugins
 ================
 
-.. _Help: help.html
-
-Back to Help_
-
-.. _Top:
-
-.. contents::
-
 Plugins provide a method of adding functionality to DrPython.
 
 Installing a Plugin
