@@ -612,6 +612,8 @@ class drFinder:
         self.replace_prompt = prompt
 
         p = self.stc.FindText(self.findpos, self.targetEnd, findtext, flags)
+        if p == -1:
+            self.parent.SetStatusText("Replace: NOT FOUND: " + findtext, 2)
         diff = len(replacetext) - len(findtext)
         x = 0
         notfirst = 0
@@ -693,7 +695,7 @@ class drFinder:
             if x == 0:
                 drScrolledMessageDialog.ShowMessage(self.parent, "Regular Expression: '" + findtext + "' not found - Nothing replaced", "DrPython Regular Expression Replace")
             else:
-                self.parent.SetStatusText(str(x) + " times  regular expresions replaced", 2)
+                self.parent.SetStatusText(str(x) + " times regular expresions replaced", 2)
 
             self.stc.SetText(oldtext[0:self.findpos] + newtext + oldtext[self.targetEnd:])
             self.stc.SetSelection(pos, pos)
