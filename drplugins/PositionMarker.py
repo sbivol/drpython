@@ -134,7 +134,10 @@ def Plugin(DrFrame):
         DrFrame.txtDocument.EnsureCaretVisible()
 
     def OnClearAllPositionMarkers (event):
-        DrFrame.txtDocument.MarkerDeleteAll(DrFrame.PositionMarker_BOOKMARKNUMBER)
+        answer = wx.MessageBox("Are you sure?", "Clear All Positionmarkers", wx.YES_NO | wx.ICON_QUESTION)
+        if answer == wx.YES:
+            DrFrame.txtDocument.MarkerDeleteAll(DrFrame.PositionMarker_BOOKMARKNUMBER)
+            DrFrame.SetStatusText("Cleared all Positionmarkers", 2)
 
     def SwitchToPositionMarker(entry):
         findrightindex = entry.rfind(" ")
