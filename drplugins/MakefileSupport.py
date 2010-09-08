@@ -50,7 +50,7 @@
 import sys, os.path
 import wx, wx.lib.dialogs
 import drPrefsFile
-from drPreferences import drPreferences
+#from drPreferences import drPreferences
 
 def MsgBox (window, string):
     wx.MessageBox(window, string, 'Makefile Support', wx.OK)
@@ -69,15 +69,93 @@ def OnHelp(DrFrame):
     d.ShowModal()
     d.Destroy()
 
-def OnPreferences(DrFrame):
-    DrFrame.ShowMessage('Current Makefile is: %s' % DrFrame.makefilelocation)
-    dlg = wx.DirDialog(DrFrame, "Select Makefile Path")
-    if dlg.ShowModal() == wx.ID_OK:
-        DrFrame.makefilelocation = dlg.GetPath()
-        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "Makefile.preferences.dat"), 'w')
-        f.write("<Makefile.Location>" + DrFrame.makefilelocation + "</Makefile.Location>")
-        f.close()
-    dlg.Destroy()
+#def OnPreferences(DrFrame):
+#    DrFrame.ShowMessage('Current Makefile is: %s' % DrFrame.makefilelocation)
+#    dlg = wx.DirDialog(DrFrame, "Select Makefile Path")
+#    if dlg.ShowModal() == wx.ID_OK:
+#        DrFrame.MakefileSupport_makefilelocation = dlg.GetPath()
+#        f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "Makefile.preferences.dat"), 'w')
+#        f.write("<Makefile.Location>" + DrFrame.MakefileSupport_makefilelocation + "</Makefile.Location>")
+#        f.close()
+#    dlg.Destroy()
+
+class ComboBoxEntryDialog(wx.Dialog):
+
+    """ComboBoxEntryDialog."""
+    def __init__(self, parent, title="ComboBoxEntryDialog", size=wx.DefaultSize, choices=[]):
+        """Create the ComboBoxEntryDialog."""
+        wx.Dialog.__init__(self, parent, -1, title=title,
+                           style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.THICK_FRAME|wx.RESIZE_BORDER)
+        self.cb = cb = wx.ComboBox(self, choices=choices)
+        btnCancel = wx.Button(self, wx.ID_CANCEL, "&Cancel")
+        #btnEdit = wx.Button(self, wx.ID_EDIT, "&Edit")
+        btnOk = wx.Button(self, wx.ID_OK, "&Ok")
+        self.Bind(wx.EVT_BUTTON, self.OnbtnClose, id=wx.ID_CANCEL)
+        #self.Bind(wx.EVT_BUTTON, self.OnbtnEdit, id=wx.ID_EDIT)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnOk, id=wx.ID_OK)
+
+        #save history button
+        v_sizer = wx.BoxSizer (wx.VERTICAL)
+        v_sizer.Add (cb, wx.ID_ANY, wx.GROW|wx.ALL, 5)
+
+        line = wx.StaticLine (self, wx.ID_ANY,
+          size=(20, -1), style=wx.LI_HORIZONTAL)
+
+        v_sizer.Add (line, 0, wx.GROW|wx.ALL, 5)
+
+        btn_sizer = wx.BoxSizer(wx.HORIZONTAL)
+
+        btn_sizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_RIGHT)
+        btn_sizer.Add(btnCancel, 0, wx.SHAPED | wx.ALIGN_LEFT)
+        #btn_sizer.Add(wx.StaticText(self, -1, "  "), 1, wx.SHAPED | wx.ALIGN_RIGHT)
+        #btn_sizer.Add(btnEdit, 0, wx.SHAPED | wx.ALIGN_LEFT)
+        btn_sizer.Add(wx.StaticText(self, -1, "  "), 1, wx.EXPAND)
+        btn_sizer.Add(btnOk, 0, wx.SHAPED | wx.ALIGN_RIGHT)
+        btn_sizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_RIGHT)
+
+        btnOk.SetDefault()
+
+#        btn_sizer = wx.StdDialogButtonSizer()
+#        btn_sizer.AddButton(btnEdit)
+#        btn_sizer.AddButton(btnCancel)
+#        btn_sizer.AddButton(btnOk)
+#        btn_sizer.Realize()
+
+        v_sizer.Add(btn_sizer, 0, wx.ALIGN_CENTER_HORIZONTAL|wx.ALL, 5)
+
+
+        self.SetSizer(v_sizer)
+        v_sizer.Fit(self)
+        self.SetSize(size)
+        self.SetFocus() #important gtk
+
+    def OnbtnEdit(self, event):
+        """Close the dialog."""
+        self.EndModal(wx.ID_EDIT)
+
+    def OnbtnClose(self, event):
+        """Close the dialog."""
+        self.EndModal(wx.ID_CANCEL)
+
+    def OnbtnOk (self, event):
+        """Close the dialog."""
+        self.EndModal(wx.ID_OK)
+
+    def SetHistory(self, items):
+        self.cb.SetItems(items)
+
+    def AppendHistory(self, newitem, items):
+        print "1:", items
+        while newitem in items:
+            ind = items.index(newitem)
+            items.pop(ind)
+        items.insert(0, newitem)
+        if len(items) > 20:
+            items = items[:20]
+        #print "2:", items, type (items)
+        self.cb.SetItems(items)
+
+
 
 def Plugin(DrFrame):
 
@@ -88,7 +166,7 @@ def Plugin(DrFrame):
         text = DrFrame.txtPrompt.GetText()
         errors = text.count(": error: ")
         warnings = text.count(": warning: ")
-        DrFrame.SetStatusText ("Errors: %d Warnings: %d; Current Makefile is in '%s'." % (errors, warnings, DrFrame.makefilelocation), 2)
+        DrFrame.SetStatusText ("Errors: %d Warnings: %d; Current Makefile is in '%s'." % (errors, warnings, DrFrame.MakefileSupport_makefilelocation), 3)
 
         pos = line.find (': error: ')
         if pos == -1:
@@ -105,7 +183,7 @@ def Plugin(DrFrame):
             DrFrame.txtPrompt.gotofilename = os.path.join(os.getcwd(), fn)
 
             targets = []
-            f = open(os.path.join(DrFrame.makefilelocation, 'Makefile'))
+            f = open(os.path.join(DrFrame.MakefileSupport_makefilelocation, 'Makefile'))
             mlines = f.readlines()
             f.close()
             for l in mlines:
@@ -120,49 +198,93 @@ def Plugin(DrFrame):
                 #print targets
                 foundfile = False
                 for trg in targets:
-                    testfile = os.path.join(DrFrame.makefilelocation, trg, fn)
+                    testfile = os.path.join(DrFrame.MakefileSupport_makefilelocation, trg, fn)
                     if os.path.exists(testfile):
                         DrFrame.txtPrompt.gotofilename = testfile
                         break
             #print DrFrame.txtPrompt.gotofilename
 
-    def OnGetMakfileDir():
-        if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "Makefile.preferences.dat")):
-            plugfile = os.path.join(DrFrame.pluginspreferencesdirectory, "Makefile.preferences.dat")
-            f = open(plugfile, 'r')
-            text = f.read()
-            f.close()
-            DrFrame.makefilelocation = drPrefsFile.ExtractPreferenceFromText(text, "Makefile.Location")
-            return True
-        return False
-
     def OnMakefileSupport(event):
 
-        if OnGetMakfileDir():
-            if not os.path.exists(DrFrame.makefilelocation):
-                wx.MessageBox("Location of Makefile does not exist.\nPlease set it up first.", "DrPython", wx.OK | wx.ICON_EXCLAMATION)
-            else:
-                DrFrame.OnSaveAll(None)
-                saveddir = os.getcwd()
-
-                os.chdir(DrFrame.makefilelocation) #fetch current path
-                DrFrame.runcommand("make") #run make
-                os.chdir(saveddir)
-                DrFrame.SetStatusText(DrFrame.makefilelocation, 2)
+        if not os.path.exists(DrFrame.MakefileSupport_makefilelocation):
+            wx.MessageBox("Location of Makefile does not exist.\nPlease set it up first.", "DrPython", wx.OK | wx.ICON_EXCLAMATION)
         else:
-            wx.MessageBox("Location of Makefile has not been set up.\nPlease set it up first.", "DrPython", wx.OK | wx.ICON_EXCLAMATION)
+            DrFrame.OnSaveAll(None)
+            saveddir = os.getcwd()
+
+            os.chdir(DrFrame.MakefileSupport_makefilelocation) #fetch current path
+            DrFrame.runcommand("make") #run make
+            os.chdir(saveddir)
+            DrFrame.SetStatusText("Make: " + DrFrame.MakefileSupport_makefilelocation, 3)
+
+#    def OnMakefileCurrentDir(event):
+#        curdir = os.path.dirname(DrFrame.txtDocument.filename)
+#        makefile = os.path.join(curdir, "Makefile")
+#        if not os.path.exists(makefile):
+#            wx.MessageBox("Makefile in %s does not exist." % curdir, "DrPython", wx.OK | wx.ICON_EXCLAMATION)
+#        else:
+#            DrFrame.OnSaveAll(None)
+#            #saveddir = os.getcwd()
+#
+#            #os.chdir(DrFrame.MakefileSupport_makefilelocation) #fetch current path
+#            DrFrame.runcommand("make") #run make
+#            #os.chdir(saveddir)
+#            DrFrame.SetStatusText(makefile, 3)
+
+    def OnMakefileSelect(event):
+        dlg = ComboBoxEntryDialog(DrFrame, "Select Makefile", size=(400, -1))
+        if os.path.exists(DrFrame.MakefileSupport_datfile):
+            f = open(DrFrame.MakefileSupport_datfile, 'r')
+            text = f.read()
+            f.close()
+
+            DrFrame.MakefileSupport_makefilehistory = text.split('\n')
+            if not DrFrame.MakefileSupport_makefilehistory[-1]:
+                DrFrame.MakefileSupport_makefilehistory.pop()
+            DrFrame.MakefileSupport_makefilelocation = DrFrame.MakefileSupport_makefilehistory[0]
+        #    return True
+        #else:
+        dlg.SetHistory(DrFrame.MakefileSupport_makefilehistory)
+        newval = DrFrame.MakefileSupport_makefilelocation
+        dlg.cb.SetValue(newval)
+        dlg.cb.SetMark(0, len(newval))
+        result = dlg.ShowModal()
+        if result == wx.ID_OK:
+            DrFrame.MakefileSupport_makefilelocation = dlg.cb.GetValue()
+
+            oldmakefilehistory = DrFrame.MakefileSupport_makefilehistory[:]
+            dlg.AppendHistory(DrFrame.MakefileSupport_makefilelocation, DrFrame.MakefileSupport_makefilehistory)
+            #save history
+            if oldmakefilehistory != DrFrame.MakefileSupport_makefilehistory:
+                f = file(DrFrame.MakefileSupport_datfile, 'w')
+                for i in DrFrame.MakefileSupport_makefilehistory:
+                    text = f.write(i + '\n')
+                f.close()
+            #return False
+        dlg.Destroy()
 
     ID_MAKEFILE_SUPPORT = DrFrame.GetNewId()
+#    ID_MAKEFILE_CURRENT_DIR = DrFrame.GetNewId()
+    ID_MAKEFILE_SELECT = DrFrame.GetNewId()
 
     DrFrame.Bind(wx.EVT_MENU, OnMakefileSupport, id=ID_MAKEFILE_SUPPORT)
+#    DrFrame.Bind(wx.EVT_MENU, OnMakefileCurrentDir, id=ID_MAKEFILE_CURRENT_DIR)
+    DrFrame.Bind(wx.EVT_MENU, OnMakefileSelect, id=ID_MAKEFILE_SELECT)
+
 
     DrFrame.AddPluginFunction("MakefileSupport", "MakefileSupport", OnMakefileSupport)
+#    DrFrame.AddPluginFunction("MakefileSupport", "MakefileCurrentDir", OnMakefileCurrentDir)
+    DrFrame.AddPluginFunction("MakefileSupport", "MakefileSelect", OnMakefileSelect)
 
     DrFrame.LoadPluginShortcuts("MakefileSupport")
+
     DrFrame.programmenu.AppendSeparator()
     DrFrame.programmenu.Append(ID_MAKEFILE_SUPPORT, DrFrame.GetPluginMenuLabel("MakefileSupport", "MakefileSupport", "MakefileSupport"))
+#    DrFrame.programmenu.Append(ID_MAKEFILE_CURRENT_DIR, DrFrame.GetPluginMenuLabel("MakefileSupport", "MakefileCurrentDir", "MakefileCurrentDir"))
+    DrFrame.programmenu.Append(ID_MAKEFILE_SELECT, DrFrame.GetPluginMenuLabel("MakefileSupport", "MakefileSelect", "MakefileSelect"))
 
     DrFrame.PBind(DrFrame.EVT_DRPY_PROMPT_GOTO, OnMakeFileGotoSelectedLine)
 
-    DrFrame.makefilelocation = ""
-    OnGetMakfileDir()
+    DrFrame.MakefileSupport_makefilelocation = ""
+    DrFrame.MakefileSupport_makefilehistory = list()
+    DrFrame.MakefileSupport_datfile = os.path.join(DrFrame.pluginsdatdirectory, "Makefilehistory.dat")
