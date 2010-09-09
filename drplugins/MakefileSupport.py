@@ -199,12 +199,23 @@ def Plugin(DrFrame):
                 foundfile = False
                 for trg in targets:
                     testfile = os.path.join(DrFrame.MakefileSupport_makefilelocation, trg, fn)
+                    #print testfile
                     if os.path.exists(testfile):
                         DrFrame.txtPrompt.gotofilename = testfile
                         break
             #print DrFrame.txtPrompt.gotofilename
+                    else:
+                        for root, dirs, names in os.walk(os.path.join(DrFrame.MakefileSupport_makefilelocation, trg)):
+                            if fn in names:
+                                DrFrame.txtPrompt.gotofilename = os.path.join(root, fn)
+                                print DrFrame.txtPrompt.gotofilename
+                                break
+                                #return os.path.join(root, filename)
 
     def OnMakefileSupport(event):
+
+        if not DrFrame.MakefileSupport_makefilelocation:
+            GetMakeFilesHistory()
 
         if not os.path.exists(DrFrame.MakefileSupport_makefilelocation):
             wx.MessageBox("Location of Makefile does not exist.\nPlease set it up first.", "DrPython", wx.OK | wx.ICON_EXCLAMATION)
@@ -231,8 +242,7 @@ def Plugin(DrFrame):
 #            #os.chdir(saveddir)
 #            DrFrame.SetStatusText(makefile, 3)
 
-    def OnMakefileSelect(event):
-        dlg = ComboBoxEntryDialog(DrFrame, "Select Makefile", size=(400, -1))
+    def GetMakeFilesHistory():
         if os.path.exists(DrFrame.MakefileSupport_datfile):
             f = open(DrFrame.MakefileSupport_datfile, 'r')
             text = f.read()
@@ -242,6 +252,10 @@ def Plugin(DrFrame):
             if not DrFrame.MakefileSupport_makefilehistory[-1]:
                 DrFrame.MakefileSupport_makefilehistory.pop()
             DrFrame.MakefileSupport_makefilelocation = DrFrame.MakefileSupport_makefilehistory[0]
+
+    def OnMakefileSelect(event):
+        dlg = ComboBoxEntryDialog(DrFrame, "Select Makefile", size=(400, -1))
+        GetMakeFilesHistory()
         #    return True
         #else:
         dlg.SetHistory(DrFrame.MakefileSupport_makefilehistory)
