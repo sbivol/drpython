@@ -23,31 +23,30 @@
 # drStyleDialog
 
 import string, os.path
+import logging
+import warnings
 import wx
 import wx.stc
 from drProperty import *
 import drScrolledMessageDialog
 from drPrefsFile import ExtractPreferenceFromText
 
+LOG = logging.getLogger(__name__)
+
 class drColorPanel(wx.Panel):
 
     def __init__(self, parent, id, point, size, fg):
         wx.Panel.__init__(self, parent, id, point, size)
 
-        self.ID_COLOR = 105
-        self.ID_RED = 106
-        self.ID_GREEN = 107
-        self.ID_BLUE = 108
-
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
-        self.txtColor = wx.TextCtrl(self, self.ID_COLOR, "", wx.Point(0, 10), (100, -1))
+        self.txtColor = wx.TextCtrl(self, wx.ID_ANY, "", wx.Point(0, 10), (100, -1))
 
         self.isForeground = fg
 
-        self.red = wx.Slider(self, self.ID_RED, 0, 0, 255, wx.Point(0, 40), (100, 35), wx.SL_HORIZONTAL | wx.SL_LABELS)
-        self.green = wx.Slider(self, self.ID_GREEN, 0, 0, 255, wx.Point(0, 70), (100, 35), wx.SL_HORIZONTAL | wx.SL_LABELS)
-        self.blue = wx.Slider(self, self.ID_BLUE, 0, 0, 255, wx.Point(0, 100), (100, 35), wx.SL_HORIZONTAL | wx.SL_LABELS)
+        self.red = wx.Slider(self, wx.ID_ANY, 0, 0, 255, wx.Point(0, 40), (100, 35), wx.SL_HORIZONTAL | wx.SL_LABELS)
+        self.green = wx.Slider(self, wx.ID_ANY, 0, 0, 255, wx.Point(0, 70), (100, 35), wx.SL_HORIZONTAL | wx.SL_LABELS)
+        self.blue = wx.Slider(self, wx.ID_ANY, 0, 0, 255, wx.Point(0, 100), (100, 35), wx.SL_HORIZONTAL | wx.SL_LABELS)
 
         self.theSizer.Add(self.txtColor, 0, wx.SHAPED)
         self.theSizer.Add(self.red, 0, wx.SHAPED)
@@ -61,7 +60,7 @@ class drColorPanel(wx.Panel):
         self.red.Bind(wx.EVT_LEFT_UP, self.OnLeftUp)
         self.green.Bind(wx.EVT_LEFT_UP, self.OnLeftUp)
         self.blue.Bind(wx.EVT_LEFT_UP, self.OnLeftUp)
-        self.Bind(wx.EVT_TEXT,  self.OnTextChange, id=self.ID_COLOR)
+        self.Bind(wx.EVT_TEXT, self.OnTextChange, self.txtColor)
 
     def GetValue(self):
         return self.txtColor.GetValue()
@@ -72,8 +71,8 @@ class drColorPanel(wx.Panel):
 
     def OnScroll(self, event):
         self.txtColor.SetEditable(False)
-        i = event.GetId()
-        if i == self.ID_RED:
+        widget = event.GetEventObject()
+        if widget is self.red:
             r = self.red.GetValue()
             sr = ''
             if r < 16:
@@ -85,7 +84,7 @@ class drColorPanel(wx.Panel):
                 drScrolledMessageDialog.ShowMessage(self, "The text box above should be formatted as follows:\n#0033AA,\nStart with the # character, followed by 6 characters which can be 0-9 or a-f.\nDrPython will ignore any changes to the color until this is fixed.", "Error")
                 return
             self.txtColor.SetValue(text[0:1] + sr + text[3:])
-        elif i == self.ID_GREEN:
+        elif widget is self.green:
             g = self.green.GetValue()
             sr = ''
             if g < 16:
@@ -97,7 +96,7 @@ class drColorPanel(wx.Panel):
                 drScrolledMessageDialog.ShowMessage(self, "The text box above should be formatted as follows:\n#0033AA,\nStart with the # character, followed by 6 characters which can be 0-9 or a-f.\nDrPython will ignore any changes to the color until this is fixed.", "Error")
                 return
             self.txtColor.SetValue(text[0:3] + sr + text[5:])
-        elif i == self.ID_BLUE:
+        elif widget is self.blue:
             b = self.blue.GetValue()
             sr = ''
             if b < 16:
@@ -163,10 +162,6 @@ class drSeparatorDialog(wx.Dialog):
 
         self.parent = parent
 
-        self.ID_CANCEL = 101
-        self.ID_OK = 102
-        self.ID_SAVE = 103
-
         self.favorites = {0:('#000000', '#CAFFFF'), 1:('#000000', '#FFFFC6'), 2:('#000000', '#BEFFC6'),
         3:('#000000', '#FFA400'), 4:('#00FF00', '#000000')}
 
@@ -182,7 +177,7 @@ class drSeparatorDialog(wx.Dialog):
         self.btn3 = wx.Button(self, 3, '&3', style=wx.BU_EXACTFIT)
         self.btn4 = wx.Button(self, 4, '&4', style=wx.BU_EXACTFIT)
 
-        self.btnSave = wx.Button(self, self.ID_SAVE, "&Save Favorite")
+        self.btnSave = wx.Button(self, wx.ID_SAVE, "&Save Favorite")
 
         self.fgPanel = drColorPanel(self, -1, wx.Point(10, 200), (400, 350), True)
 
@@ -191,8 +186,8 @@ class drSeparatorDialog(wx.Dialog):
         self.fgPanel.SetValue('#000000')
         self.bgPanel.SetValue('#FFFFFF')
 
-        self.btnCancel = wx.Button(self, self.ID_CANCEL, "&Cancel", wx.Point(5, 0), (-1, -1))
-        self.btnOk = wx.Button(self, self.ID_OK, "&Ok", wx.Point(400, 0), (-1, -1))
+        self.btnCancel = wx.Button(self, wx.ID_CANCEL)
+        self.btnOk = wx.Button(self, wx.ID_OK)
 
         self.LoadFavorites()
 
@@ -233,14 +228,12 @@ class drSeparatorDialog(wx.Dialog):
 
         #End Sizer
 
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnCancel, id=self.ID_CANCEL)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnOk, id=self.ID_OK)
-        self.Bind(wx.EVT_BUTTON,  self.OnFavorite, id=0)
-        self.Bind(wx.EVT_BUTTON,  self.OnFavorite, id=1)
-        self.Bind(wx.EVT_BUTTON,  self.OnFavorite, id=2)
-        self.Bind(wx.EVT_BUTTON,  self.OnFavorite, id=3)
-        self.Bind(wx.EVT_BUTTON,  self.OnFavorite, id=4)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnSave, id=self.ID_SAVE)
+        self.Bind(wx.EVT_BUTTON, self.OnFavorite, id=0)
+        self.Bind(wx.EVT_BUTTON, self.OnFavorite, id=1)
+        self.Bind(wx.EVT_BUTTON, self.OnFavorite, id=2)
+        self.Bind(wx.EVT_BUTTON, self.OnFavorite, id=3)
+        self.Bind(wx.EVT_BUTTON, self.OnFavorite, id=4)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnSave, self.btnSave)
         self.Bind(wx.EVT_CHAR, self.OnChar)
         self.txtLabel.Bind(wx.EVT_CHAR, self.OnChar)
         if parent.PLATFORM_IS_GTK: #does not get initially the focus (bug tracker #1903778, "Open Imported Module: focus problem", 29.02.2008: from Jon White, thanks.
@@ -265,12 +258,6 @@ class drSeparatorDialog(wx.Dialog):
             except:
                 self.parent.ShowMessage("Error Loading Favorite Colours", "Error")
 
-    def OnbtnCancel(self, event):
-        self.EndModal(wx.ID_CANCEL)
-
-    def OnbtnOk(self, event):
-        self.EndModal(wx.ID_OK)
-
     def OnbtnSave(self, event):
         d = wx.SingleChoiceDialog(self, "Store Current Colour in Which Slot?", "Save Favorite", ['0', '1', '2', '3', '4'], wx.OK|wx.CANCEL)
         answer = d.ShowModal()
@@ -289,12 +276,9 @@ class drSeparatorDialog(wx.Dialog):
             except:
                 self.parent.ShowMessage("Error Saving Favorite Colours", "Error")
 
-
     def OnChar(self, event):
-        if event.GetKeyCode() == wx.WXK_ESCAPE:
-            self.OnbtnCancel(event)
-        elif event.GetKeyCode() == wx.WXK_RETURN:
-            self.OnbtnOk(event)
+        if event.GetKeyCode() == wx.WXK_RETURN:
+            self.EndModal(wx.ID_OK)
         else:
             event.Skip()
 
@@ -316,16 +300,7 @@ class drSimpleStyleDialog(wx.Dialog):
 
         wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (-1, -1))
 
-        self.ID_CANCEL = 101
-        self.ID_OK = 102
-
-        self.ID_FONTS = 103
-        self.ID_SIZE = 104
-
-        self.ID_BOLD = 109
-        self.ID_ITALIC = 110
-        self.ID_UNDERLINE = 111
-
+        LOG.debug('init')
         self.Enum = wx.FontEnumerator()
         self.Enum.EnumerateFacenames()
         self.FontList = self.Enum.GetFacenames()
@@ -348,7 +323,7 @@ class drSimpleStyleDialog(wx.Dialog):
         self.bold = getStyleProperty("bold", stylestring)
         self.italic = getStyleProperty("italic", stylestring)
         self.underline = getStyleProperty("underline", stylestring)
-        self.txtPreview = wx.stc.StyledTextCtrl(self, id, wx.Point(225, 15), (225, 150))
+        self.txtPreview = wx.stc.StyledTextCtrl(self, wx.ID_ANY, wx.Point(225, 15), (225, 150))
 
         if ChangeSpec > 0:
             self.font = getStyleProperty("face", defaultstylestring)
@@ -382,38 +357,32 @@ class drSimpleStyleDialog(wx.Dialog):
 
         self.txtPreview.StartStyling(0, 0xff)
 
-        self.boxFonts = wx.ListBox(self, self.ID_FONTS, wx.Point(10, 10), (250, 250), self.FontList)
+        self.boxFonts = wx.ListBox(self, wx.ID_ANY, wx.Point(10, 10), (250, 250), self.FontList)
 
         try:
-            #self.boxFonts.SetStringSelection(self.font)
             i = self.boxFonts.FindString(self.font)
             if i < 0:
                 i = 0
             self.boxFonts.Select(i)
-            #self.boxFonts.EnsureVisible(i) # Bug: Doesn't work
             self.boxFonts.SetFirstItem(i)
-
-
-
-
         except:
             drScrolledMessageDialog.ShowMessage(self, ("Something awful happened trying to \nset the font to the default."), "Error")
             self.boxFonts.SetSelection(0)
 
-        self.boxSize = wx.ComboBox(self, self.ID_SIZE, self.size, wx.Point(10, 175), (150, 50), ['8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'])
-
-        self.fgPanel = drColorPanel(self, id, wx.Point(10, 200), (400, 225), True)
+        self.boxSize = wx.ComboBox(self, wx.ID_ANY, self.size, wx.Point(10, 175), (150, 50), map(str, xrange(8, 31)))
+        
+        self.fgPanel = drColorPanel(self, wx.ID_ANY, wx.Point(10, 200), (400, 225), True)
         self.fgPanel.SetValue(self.foreground)
-        self.bgPanel = drColorPanel(self, id, wx.Point(220, 200), (400, 225), False)
+        self.bgPanel = drColorPanel(self, wx.ID_ANY, wx.Point(220, 200), (400, 225), False)
         self.bgPanel.SetValue(self.background)
 
-        self.chkBold = wx.CheckBox(self, self.ID_BOLD, "Bold", wx.Point(10, 345))
+        self.chkBold = wx.CheckBox(self, wx.ID_BOLD, "Bold", wx.Point(10, 345))
         if self.bold:
             self.chkBold.SetValue(1)
-        self.chkItalic = wx.CheckBox(self, self.ID_ITALIC, "Italic", wx.Point(110, 345))
+        self.chkItalic = wx.CheckBox(self, wx.ID_ITALIC, "Italic", wx.Point(110, 345))
         if self.italic:
             self.chkItalic.SetValue(1)
-        self.chkUnderline = wx.CheckBox(self, self.ID_UNDERLINE, "Underline", wx.Point(210, 345))
+        self.chkUnderline = wx.CheckBox(self, wx.ID_UNDERLINE, "Underline", wx.Point(210, 345))
         if self.underline:
             self.chkUnderline.SetValue(1)
 
@@ -428,8 +397,8 @@ class drSimpleStyleDialog(wx.Dialog):
             elif ChangeSpec == 3:
                 self.fgPanel.Enable(False)
 
-        self.btnCancel = wx.Button(self, self.ID_CANCEL, "&Cancel", wx.Point(5, 0), (-1, -1))
-        self.btnOk = wx.Button(self, self.ID_OK, "&Ok", wx.Point(300, 0), (-1, -1))
+        self.btnCancel = wx.Button(self, wx.ID_CANCEL)
+        self.btnOk = wx.Button(self, wx.ID_OK)
 
         #Sizer:
 
@@ -437,21 +406,21 @@ class drSimpleStyleDialog(wx.Dialog):
         self.styleSizerLeft = wx.BoxSizer(wx.VERTICAL)
         self.styleSizerRight = wx.BoxSizer(wx.VERTICAL)
 
-        self.styleSizerLeft.Add(wx.StaticText(self, -1, "Font:"), 0, wx.ALL|wx.SHAPED, 4)
+        self.styleSizerLeft.Add(wx.StaticText(self, wx.ID_ANY, "Font:"), 0, wx.ALL|wx.SHAPED, 4)
         self.styleSizerLeft.Add(self.boxFonts, 0, wx.ALL|wx.SHAPED, 4)
-        self.styleSizerLeft.Add(wx.StaticText(self, -1, "Size:"), 0, wx.ALL|wx.SHAPED, 4)
+        self.styleSizerLeft.Add(wx.StaticText(self, wx.ID_ANY, "Size:"), 0, wx.ALL|wx.SHAPED, 4)
         self.styleSizerLeft.Add(self.boxSize, 0, wx.ALL|wx.SHAPED, 4)
 
         self.styleSizerLeft.Add(self.chkBold, 0, wx.ALL|wx.SHAPED, 4)
-        self.styleSizerLeft.Add(wx.StaticText(self, -1, "   "), 0, wx.ALL|wx.SHAPED, 4)
+        self.styleSizerLeft.Add(wx.StaticText(self, wx.ID_ANY, "   "), 0, wx.ALL|wx.SHAPED, 4)
         self.styleSizerLeft.Add(self.chkItalic, 0, wx.ALL|wx.SHAPED, 4)
-        self.styleSizerLeft.Add(wx.StaticText(self, -1, "   "), 0, wx.ALL|wx.SHAPED, 4)
+        self.styleSizerLeft.Add(wx.StaticText(self, wx.ID_ANY, "   "), 0, wx.ALL|wx.SHAPED, 4)
         self.styleSizerLeft.Add(self.chkUnderline, 0, wx.ALL|wx.SHAPED, 4)
 
         self.styleSizerRight.Add(self.txtPreview, 0, wx.ALL|wx.SHAPED, 4)
-        self.styleSizerRight.Add(wx.StaticText(self, -1, "Foreground:"), 0, wx.ALL|wx.SHAPED, 4)
+        self.styleSizerRight.Add(wx.StaticText(self, wx.ID_ANY, "Foreground:"), 0, wx.ALL|wx.SHAPED, 4)
         self.styleSizerRight.Add(self.fgPanel, 0, wx.ALL|wx.SHAPED, 4)
-        self.styleSizerRight.Add(wx.StaticText(self, -1, "Background:"), 0, wx.ALL|wx.SHAPED, 4)
+        self.styleSizerRight.Add(wx.StaticText(self, wx.ID_ANY, "Background:"), 0, wx.ALL|wx.SHAPED, 4)
         self.styleSizerRight.Add(self.bgPanel, 1, wx.ALL|wx.SHAPED, 4)
 
         self.theSizer.Add(self.styleSizerLeft, 0, wx.ALL|wx.SHAPED, 4)
@@ -466,14 +435,13 @@ class drSimpleStyleDialog(wx.Dialog):
 
         #End Sizer
 
-        self.Bind(wx.EVT_LISTBOX,  self.OnFontSelect, id=self.ID_FONTS)
-        self.Bind(wx.EVT_COMBOBOX,  self.OnSizeSelect, id=self.ID_SIZE)
-        self.Bind(wx.EVT_TEXT,  self.OnChangeSize, id=self.ID_SIZE)
-        self.Bind(wx.EVT_CHECKBOX,  self.OnBold, id=self.ID_BOLD)
-        self.Bind(wx.EVT_CHECKBOX,  self.OnItalic, id=self.ID_ITALIC)
-        self.Bind(wx.EVT_CHECKBOX,  self.OnUnderline, id=self.ID_UNDERLINE)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnCancel, id=self.ID_CANCEL)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnOk, id=self.ID_OK)
+        self.Bind(wx.EVT_LISTBOX, self.OnFontSelect, self.boxFonts)
+        self.Bind(wx.EVT_COMBOBOX, self.OnSizeSelect, self.boxSize)
+        self.Bind(wx.EVT_TEXT, self.OnChangeSize, self.boxSize)
+        self.Bind(wx.EVT_CHECKBOX, self.OnBold, self.chkBold)
+        self.Bind(wx.EVT_CHECKBOX, self.OnItalic, self.chkItalic)
+        self.Bind(wx.EVT_CHECKBOX, self.OnUnderline, self.chkUnderline)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnOk, self.btnOk)
 
     def OnChangeSize(self, event):
         self.size = self.boxSize.GetValue()
@@ -528,14 +496,17 @@ class drSimpleStyleDialog(wx.Dialog):
         self.txtPreview.StyleClearAll()
         self.txtPreview.StartStyling(0, 0xff)
 
-    def OnbtnCancel(self, event):
-        self.EndModal(0)
-
     def OnbtnOk(self, event):
+        """
+        :todo: Remove this method when `ClickedOk()` is gone.
+        """
         self.OK = True
-        self.EndModal(0)
+        self.EndModal(wx.ID_OK)
 
     def ClickedOk(self):
+        warnings.warn("`ClickedOk` is deprecated."
+                      " Use the return value of `ShowModal()` instead",
+                      DeprecationWarning, 2)
         return self.OK
 
     def GetBackground(self):
@@ -557,20 +528,6 @@ class drStyleDialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (640, 480))
 
         self.ancestor = parent.grandparent.parent
-
-        self.ID_CANCEL = 101
-        self.ID_OK = 102
-
-        self.ID_FONTS = 103
-        self.ID_SIZE = 104
-
-        self.ID_BOLD = 109
-        self.ID_ITALIC = 110
-        self.ID_UNDERLINE = 111
-
-        self.ID_STYLE = 121
-        self.ID_LANGUAGE = 122
-
         self.last = 0
 
         if isPrompt:
@@ -589,7 +546,7 @@ class drStyleDialog(wx.Dialog):
         self.FontList = self.Enum.GetFacenames()
         self.FontList.sort()
 
-        self.txtPreview = wx.stc.StyledTextCtrl(self, id, wx.Point(225, 15), (225, 125))
+        self.txtPreview = wx.stc.StyledTextCtrl(self, wx.ID_ANY, wx.Point(225, 15), (225, 125))
 
         self.Ok = False
 
@@ -598,7 +555,7 @@ class drStyleDialog(wx.Dialog):
         i = self.ancestor.txtDocument.filetype
         if i > 2:
             i = 0
-        self.boxLanguage = wx.Choice(self, self.ID_LANGUAGE, wx.Point(150, 135), (-1, -1), ["Python", "C/C++", "HTML"])
+        self.boxLanguage = wx.Choice(self, wx.ID_ANY, wx.Point(150, 135), (-1, -1), ["Python", "C/C++", "HTML"])
         self.boxLanguage.SetSelection(i)
 
         if isPrompt:
@@ -613,22 +570,22 @@ class drStyleDialog(wx.Dialog):
 
         self.txtPreview.SetReadOnly(1)
 
-        self.boxFonts = wx.ListBox(self, self.ID_FONTS, wx.DefaultPosition, (200, 250), self.FontList)
+        self.boxFonts = wx.ListBox(self, wx.ID_ANY, wx.DefaultPosition, (200, 250), self.FontList)
 
-        self.boxSize = wx.ComboBox(self, self.ID_SIZE, "10", wx.DefaultPosition, (150, 50), ['8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'])
+        self.boxSize = wx.ComboBox(self, wx.ID_ANY, "10", wx.DefaultPosition, (150, 50), map(str, xrange(8, 31)))
 
-        self.fgPanel = drColorPanel(self, id, wx.DefaultPosition, (400, 225), True)
-        self.bgPanel = drColorPanel(self, id, wx.DefaultPosition, (400, 225), False)
+        self.fgPanel = drColorPanel(self, wx.ID_ANY, wx.DefaultPosition, (400, 225), True)
+        self.bgPanel = drColorPanel(self, wx.ID_ANY, wx.DefaultPosition, (400, 225), False)
 
-        self.chkBold = wx.CheckBox(self, self.ID_BOLD, "Bold")
-        self.chkItalic = wx.CheckBox(self, self.ID_ITALIC, "Italic")
-        self.chkUnderline = wx.CheckBox(self, self.ID_UNDERLINE, "Underline")
+        self.chkBold = wx.CheckBox(self, wx.ID_BOLD, "Bold")
+        self.chkItalic = wx.CheckBox(self, wx.ID_ITALIC, "Italic")
+        self.chkUnderline = wx.CheckBox(self, wx.ID_UNDERLINE, "Underline")
 
-        self.btnCancel = wx.Button(self, self.ID_CANCEL, "&Cancel")
+        self.btnCancel = wx.Button(self, wx.ID_CANCEL)
         self.btnCancel.SetDefault()
-        self.btnOk = wx.Button(self, self.ID_OK, "&Ok")
+        self.btnOk = wx.Button(self, wx.ID_OK)
 
-        self.boxStyle = wx.ListBox(self, self.ID_STYLE, wx.DefaultPosition, (150, 350), "")
+        self.boxStyle = wx.ListBox(self, wx.ID_ANY, wx.DefaultPosition, (150, 350), "")
 
         #Sizer:
 
@@ -638,43 +595,43 @@ class drStyleDialog(wx.Dialog):
         self.styleSizerLeft = wx.BoxSizer(wx.VERTICAL)
         self.styleSizerRight = wx.BoxSizer(wx.VERTICAL)
 
-        self.styleSizerLeft.Add(wx.StaticText(self, -1, "Font:"), 0, wx.SHAPED)
+        self.styleSizerLeft.Add(wx.StaticText(self, wx.ID_ANY, "Font:"), 0, wx.SHAPED)
         self.styleSizerLeft.Add(self.boxFonts, 0, wx.SHAPED)
-        self.styleSizerLeft.Add(wx.StaticText(self, -1, "Size:"), 0, wx.SHAPED)
+        self.styleSizerLeft.Add(wx.StaticText(self, wx.ID_ANY, "Size:"), 0, wx.SHAPED)
         self.styleSizerLeft.Add(self.boxSize, 0, wx.SHAPED)
 
         self.styleSizerLeft.Add(self.chkBold, 0, wx.SHAPED)
-        self.styleSizerLeft.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
+        self.styleSizerLeft.Add(wx.StaticText(self, wx.ID_ANY, "   "), 0, wx.SHAPED)
         self.styleSizerLeft.Add(self.chkItalic, 0, wx.SHAPED)
-        self.styleSizerLeft.Add(wx.StaticText(self, -1, "   "), 0, wx.SHAPED)
+        self.styleSizerLeft.Add(wx.StaticText(self, wx.ID_ANY, "   "), 0, wx.SHAPED)
         self.styleSizerLeft.Add(self.chkUnderline, 0, wx.SHAPED)
 
         self.styleSizerRight.Add(self.txtPreview, 0, wx.SHAPED)
-        self.styleSizerRight.Add(wx.StaticText(self, -1, "Foreground:"), 0, wx.SHAPED)
+        self.styleSizerRight.Add(wx.StaticText(self, wx.ID_ANY, "Foreground:"), 0, wx.SHAPED)
         self.styleSizerRight.Add(self.fgPanel, 0, wx.SHAPED)
-        self.styleSizerRight.Add(wx.StaticText(self, -1, "Background:"), 0, wx.SHAPED)
+        self.styleSizerRight.Add(wx.StaticText(self, wx.ID_ANY, "Background:"), 0, wx.SHAPED)
         self.styleSizerRight.Add(self.bgPanel, 1, wx.SHAPED)
 
-        self.listSizer.Add(wx.StaticText(self, -1, "Language: "), 0, wx.ALIGN_CENTER | wx.SHAPED)
+        self.listSizer.Add(wx.StaticText(self, wx.ID_ANY, "Language: "), 0, wx.ALIGN_CENTER | wx.SHAPED)
         self.listSizer.Add(self.boxLanguage, 0, wx.ALIGN_CENTER | wx.SHAPED)
 
-        self.selectSizer.Add(wx.StaticText(self, -1, ""), 0, wx.ALIGN_LEFT | wx.SHAPED)
+        self.selectSizer.Add(wx.StaticText(self, wx.ID_ANY, ""), 0, wx.ALIGN_LEFT | wx.SHAPED)
         self.selectSizer.Add(self.listSizer, 0, wx.ALIGN_LEFT | wx.SHAPED)
-        self.selectSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_LEFT | wx.SHAPED)
+        self.selectSizer.Add(wx.StaticText(self, wx.ID_ANY, "   "), 0, wx.ALIGN_LEFT | wx.SHAPED)
 
-        self.selectSizer.Add(wx.StaticText(self, -1, ""), 0, wx.ALIGN_LEFT | wx.SHAPED)
-        self.selectSizer.Add(wx.StaticText(self, -1, "Text Type:"), 0, wx.ALIGN_LEFT | wx.SHAPED)
-        self.selectSizer.Add(wx.StaticText(self, -1, "   "), 0, wx.ALIGN_LEFT | wx.SHAPED)
+        self.selectSizer.Add(wx.StaticText(self, wx.ID_ANY, ""), 0, wx.ALIGN_LEFT | wx.SHAPED)
+        self.selectSizer.Add(wx.StaticText(self, wx.ID_ANY, "Text Type:"), 0, wx.ALIGN_LEFT | wx.SHAPED)
+        self.selectSizer.Add(wx.StaticText(self, wx.ID_ANY, "   "), 0, wx.ALIGN_LEFT | wx.SHAPED)
 
-        self.selectSizer.Add(wx.StaticText(self, -1, ""), 0, wx.ALIGN_CENTER | wx.SHAPED)
+        self.selectSizer.Add(wx.StaticText(self, wx.ID_ANY, ""), 0, wx.ALIGN_CENTER | wx.SHAPED)
         self.selectSizer.Add(self.boxStyle, 1, wx.SHAPED | wx.ALIGN_CENTER)
-        self.selectSizer.Add(wx.StaticText(self, -1, ""), 1,  wx.SHAPED | wx.ALIGN_CENTER)
+        self.selectSizer.Add(wx.StaticText(self, wx.ID_ANY, ""), 1,  wx.SHAPED | wx.ALIGN_CENTER)
 
         self.theSizer.Add(self.selectSizer, 0, wx.SHAPED)
         self.theSizer.Add(self.styleSizerLeft, 0, wx.SHAPED)
         self.theSizer.Add(self.styleSizerRight, 0, wx.SHAPED)
         self.theSizer.Add(self.btnCancel, 0, wx.SHAPED | wx.ALIGN_CENTER)
-        self.theSizer.Add(wx.StaticText(self, -1, ""), 0, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, wx.ID_ANY, ""), 0, wx.SHAPED)
         self.theSizer.Add(self.btnOk, 1, wx.SHAPED | wx.ALIGN_CENTER)
 
         self.SetAutoLayout(True)
@@ -684,16 +641,15 @@ class drStyleDialog(wx.Dialog):
 
         self.OnSelectLanguage(None)
 
-        self.Bind(wx.EVT_LISTBOX,  self.OnFontSelect, id=self.ID_FONTS)
-        self.Bind(wx.EVT_LISTBOX,  self.OnSelectStyle, id=self.ID_STYLE)
-        self.Bind(wx.EVT_CHOICE,  self.OnSelectLanguage, id=self.ID_LANGUAGE)
-        self.Bind(wx.EVT_COMBOBOX,  self.OnSizeSelect, id=self.ID_SIZE)
-        self.Bind(wx.EVT_TEXT,  self.OnChangeSize, id=self.ID_SIZE)
-        self.Bind(wx.EVT_CHECKBOX,  self.OnBold, id=self.ID_BOLD)
-        self.Bind(wx.EVT_CHECKBOX,  self.OnItalic, id=self.ID_ITALIC)
-        self.Bind(wx.EVT_CHECKBOX,  self.OnUnderline, id=self.ID_UNDERLINE)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnCancel, id=self.ID_CANCEL)
-        self.Bind(wx.EVT_BUTTON,  self.OnbtnOk, id=self.ID_OK)
+        self.Bind(wx.EVT_LISTBOX, self.OnFontSelect, self.boxFonts)
+        self.Bind(wx.EVT_LISTBOX, self.OnSelectStyle, self.boxStyle)
+        self.Bind(wx.EVT_CHOICE, self.OnSelectLanguage, self.boxLanguage)
+        self.Bind(wx.EVT_COMBOBOX, self.OnSizeSelect, self.boxSize)
+        self.Bind(wx.EVT_TEXT, self.OnChangeSize, self.boxSize)
+        self.Bind(wx.EVT_CHECKBOX, self.OnBold, self.chkBold)
+        self.Bind(wx.EVT_CHECKBOX, self.OnItalic, self.chkItalic)
+        self.Bind(wx.EVT_CHECKBOX, self.OnUnderline, self.chkUnderline)
+        self.Bind(wx.EVT_BUTTON, self.OnbtnOk, self.btnOk)
 
     def OnChangeSize(self, event):
         self.size = self.boxSize.GetValue()
@@ -748,9 +704,6 @@ class drStyleDialog(wx.Dialog):
         self.txtPreview.StyleClearAll()
         self.txtPreview.StartStyling(0, 0xff)
 
-    def OnbtnCancel(self, event):
-        self.EndModal(0)
-
     def OnbtnOk(self, event):
 
         if self.ChangeSpec == 0:
@@ -763,8 +716,7 @@ class drStyleDialog(wx.Dialog):
             self.targetArray[self.last] = self.GetBackground()
 
         self.Ok = True
-
-        self.EndModal(0)
+        self.EndModal(wx.ID_OK)
 
     def ClickedOk(self):
         return self.Ok

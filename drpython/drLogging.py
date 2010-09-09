@@ -52,5 +52,5 @@ def init(stream):
             Where the log messages go.
     """
     log_format = '%(asctime)s %(module)s:%(lineno)s: %(message)s'
-    logging.basicConfig(stream=stream, format=log_format, level=logging.INFO)
+    logging.basicConfig(stream=stream, format=log_format, level=logging.DEBUG)
     atexit.register(logging.shutdown)
