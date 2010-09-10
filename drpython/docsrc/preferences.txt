@@ -28,7 +28,9 @@ This is to facilitate setting up a specific environment.
 preferences, plugins, and drscripts you want all recipients 
 to have installed.)
 
-**WARNING: Importing Will Overwrite!**
+.. warning::
+
+    Importing Will Overwrite!
 
 DrPython will overwrite any duplicates on import. This means:
 
@@ -82,12 +84,12 @@ Autoindent
 
 Chooses the auto indentation method:
 
-| **None**: Leave Well Enough Alone!
-| **Normal**:  Adds the number of tabs up to the first n
-  on-whitespace character in the previous line on every 
+:None: Leave Well Enough Alone!
+:Normal:  Adds the number of tabs up to the first
+  non-whitespace character in the previous line on every 
   new line.
-| **Context Sensitive**:  Same as Normal, but adds an extra 
-  indent after ':', and dedents after the following 
+:Context Sensitive:  Same as Normal, but adds an extra 
+  indent after '``:``', and dedents after the following 
   statements: ``return``, ``break``, ``pass``, ``continue``,
   ``raise``.
   
@@ -103,7 +105,7 @@ Update Indentation
 -------------------
 
 Updates indentation type whenever the document is modified.
-Displays the type in the status bar. (->Type)
+Displays the type in the status bar. (→Type)
 
 Use File's Indentation
 -----------------------
@@ -118,7 +120,7 @@ documents.
 Use Tabs
 ---------
 
-If checked, uses tabs '\t' when you hit the tab key, and for
+If checked, uses tabs '``\\t``' when you hit the tab key, and for
 autoindent. If not, uses the number of spaces specified in 
 tabwidth.
 
@@ -200,7 +202,7 @@ Browser
 --------
 
 The preferred browser for viewing the documentation. 
-(On Windows, the default is "<os.startfile>", which uses the 
+(On Windows, the default is "``<os.startfile>``", which uses the 
 default Windows browser).
 
 Python Docs
@@ -228,13 +230,14 @@ Drag and Drop Mode
 -------------------
 
 This can be set to one of three values:
- **Drag: Files Only, Drop: Files and Text**
-   Turns off Text Drag, but allows you to drag text 
-   from outside of the program.
- **Drag: Files and Text, Drop: Files and Text**
-   Turns on Text Drag and Drop
- **Drag and Drop Files Only**
-   Completely Turns off Text Drag and Drop.
+
+**Drag: Files Only, Drop: Files and Text**
+    Turns off Text Drag, but allows you to drag text 
+    from outside of the program.
+**Drag: Files and Text, Drop: Files and Text**
+    Turns on Text Drag and Drop
+**Drag and Drop Files Only**
+    Completely Turns off Text Drag and Drop.
 
 Drag and Drop Text Mode
 ------------------------
@@ -277,10 +280,10 @@ File Dialog
 
 This sets the behaviour of file dialogs in DrPython.
 
-Default Extension (".py")
---------------------------
+Default Extension ("``.py``")
+-----------------------------
 
-If no extension is given, append '.py' onto the end.
+If no extension is given, append ``.py`` onto the end.
 (Enabled by default).
 
 Use wx.FileDialog
@@ -297,7 +300,7 @@ This is the string used by wxPython to determine what file
 types to show. The format is 
 ``DescriptionA|ExtensionPatternA1;ExtensionPatternA2|DescriptionB|ExtensionPatternB1;ExtensionPatternB2``
 
-'|' separates File Types. Here is an example:
+'``|``' separates File Types. Here is an example:
 ``Python Files (*.py *.pyw)|*.py;*.pyw|All Files (*)|*``
 
 You can use the editor to add entries to the wildcard string.
@@ -319,7 +322,7 @@ This is only needed/used on non-Windows systems.
 
 This contains info for replacing strings found in Windows
 shortcuts (\*.lnk) with the correct paths. So for example,
-if your ``C:`` drive is mounted on ``/mnt/win_c``,
+if your :file:`C:` drive is mounted on :file:`/mnt/win_c`,
 you could enter "C" for Windows Pattern, and "/mnt/win_c"
 for Replace String.
 
@@ -330,9 +333,9 @@ So the entry:
 | ``Windows Pattern: "[A-D]"``
 | ``Replace String: "/mnt/win/@"``
 
-would replace any drive A-D (eg ``C:`` with ``/mnt/win/c``)
+would replace any drive A-D (eg :file:`C:` with :file:`/mnt/win/c`)
 with the lowercase matching string. If the Replace String 
-was ``/mnt/win_&``, it would yield ``/mnt/win_C``.
+was :file:`/mnt/win_&`, it would yield :file:`/mnt/win_C`.
 
 Any valid regular expression will work for the Windows Pattern. 
 
