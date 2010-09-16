@@ -2493,7 +2493,10 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
                     try:
                         if self.chkFilenameSearch.GetValue():
-                            if os.path.basename(filename).find(findtext) > -1:
+                            sfilename = filename
+                            if not case:
+                                sfilename = filename.lower()
+                            if os.path.basename(sfilename).find(findtext) > -1:
                                 self.SearchInFiles_find_count += 1
                                 if self.grandparent.SEARCHINFILESPREFSoccurances:
                                     matches.append([filename, 0])
