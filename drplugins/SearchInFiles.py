@@ -926,6 +926,11 @@ class ViewStc(wx.stc.StyledTextCtrl):
             line = self.GetCurrentLine()
         self.parent.Destroy()
         self.panel.JumpToFileAndLine = line
+        self.panel.parent.Close()
+
+        #wx.CallAfter(self.grandparent.Raise)
+        #wx.CallAfter(grandparent.SetFocus)
+        #wx.CallAfter(grandparent.txtDocument.SetFocus)
 
     def GetLineNr(self):
         line =  self.GetCurLine()[0]
