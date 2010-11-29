@@ -1,8 +1,4 @@
-#   Programmer: Daniel Pozmanter
-#   E-mail:     drpython@bluebottle.com
-#   Note:       You must reply to the verification e-mail to get through.
-#
-#   Copyright 2003-2004 Daniel Pozmanter
+#   Programmer: Franz Steinhaeusler
 #
 #   Distributed under the terms of the GPL (GNU Public License)
 #
@@ -25,8 +21,7 @@
 #Version: 0.0.0, 29.11.2010:
 
 import wx, wx.lib.dialogs
-import os.path, re
-import drFindReplaceDialog
+import os.path
 import drPrefsFile
 
 def OnAbout(DrFrame):
@@ -53,9 +48,8 @@ class FileExplorerPanel(wx.Panel):
 
     self.theSizer = wx.BoxSizer(wx.VERTICAL)
 
-#    self.dirControl = wx.GenericDirCtrl(self, self.ID_GENERICDIRCONTROL, size=(200,225), style=0)
     self.dirControl = wx.GenericDirCtrl(self, self.ID_GENERICDIRCONTROL, size=(200,225), style=wx.DIRCTRL_SHOW_FILTERS,
-                                filter="All files (*.*)|*.*|cpp files (*.cpp  *.h)|*.cpp;*.h;*.c")
+                                filter="All files (*.*)|*.*|python files (*.py)|*.py|cpp files (*.cpp *.h *.c)|*.cpp;*.h;*.c")
 
     self.theSizer.Add(self.dirControl, 9, wx.EXPAND)
 
@@ -77,7 +71,6 @@ class FileExplorerPanel(wx.Panel):
     self.SetSizer(self.theSizer)
 
     self.Bind(wx.EVT_BUTTON, self.OnbtnClose, id=self.ID_CLOSE)
-    #self.Bind(wx.EVT_LISTBOX_DCLICK, self.OnResult, id=self.ID_RESULTS)
     self.dirControl.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self.OnResult)#, id=self.ID_GENERICDIRCONTROL)
 
   def ClrOldResults(self):
@@ -89,14 +82,9 @@ class FileExplorerPanel(wx.Panel):
     self.panelparent.ClosePanel(self.position, self.Index)
 
   def OnResult(self, event):
-    #print self.dirControl.GetDefaultPath()
     file = self.dirControl.GetPath()
-    #print file
     if os.path.isfile(file):
       self.drframe.OpenOrSwitchToFile(file)
-
-    #print self.dirControl.GetFilePath()
-#        self.OpenOrSwitchToFile(pluginfile)
 
 def OnPreferences(DrFrame):
   d = wx.SingleChoiceDialog(DrFrame, "Select default position:", "Preferences: File Explorer", ["Left Panel", "Right Panel", "Top Panel", "Bottom Panel"], wx.CHOICEDLG_STYLE)
@@ -140,13 +128,8 @@ def Plugin(DrFrame):
       stc.FileExplorer.dirControl.ShowHidden(True)
       fname = DrFrame.txtDocument.filename
       if fname:
-        #stc.FileExplorer.dirControl.SetDefaultPath(fname)
-        print fname
         stc.FileExplorer.dirControl.SetPath(fname)
-        #stc.FileExplorer.dirControl.GetTreeCtrl().ScrollTo(stc.FileExplorer.dirControl.GetTreeCtrl().GetSelection())
-        #stc.FileExplorer.dirControl.GetTreeCtrl().EnsureVisible(stc.FileExplorer.dirControl.GetTreeCtrl().GetSelection())
         wx.CallAfter(stc.FileExplorer.dirControl.GetTreeCtrl().ScrollTo, stc.FileExplorer.dirControl.GetTreeCtrl().GetSelection())
-        #wx.CallAfter(stc.FileExplorer.dirControl.GetTreeCtrl().EnsureVisible, stc.FileExplorer.dirControl.GetTreeCtrl().GetSelection())
 
   ID_FIND_ALL = DrFrame.GetNewId()
 
