@@ -215,7 +215,7 @@ def OnPreferences(DrFrame):
   d = wx.SingleChoiceDialog(DrFrame, "Select default position:", "Preferences: Find All", ["Left Panel", "Right Panel", "Top Panel", "Bottom Panel"], wx.CHOICEDLG_STYLE)
   d.SetSize((250, 250))
   if d.ShowModal() == wx.ID_OK:
-    DrFrame.CodemarksPanelPositon = d.GetSelection()
+    DrFrame.FindAllPanelPositon = d.GetSelection()
     f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "FindAll.preferences.dat"), 'w')
     f.write("<findall.position>" + str(DrFrame.FindAllPanelPositon) + "</findall.position>")
     f.close()
