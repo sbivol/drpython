@@ -1743,6 +1743,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
             if sort_column != -1:
                 self.nCol = sort_column
                 self.SortHeader()
+        event.Skip()
 
     def OnHeaderClick(self, event):
         self.nCol = event.GetColumn()
