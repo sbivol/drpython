@@ -1161,10 +1161,11 @@ class drFindReplaceInFilesPanel(wx.Panel):
 
         c = locale.getdefaultlocale()[0]
         self.timeformat = '%m/%d/%Y %H:%M:%S'
-        #german format?
-        if len(c) >= 2:
-            if "de" == c[:2]:
-                self.timeformat = '%d.%m.%Y %H:%M:%S'
+        #german (or other) format?
+        if c is not None:
+            if len(c) >= 2:
+                if "de" == c[:2]:
+                    self.timeformat = '%d.%m.%Y %H:%M:%S'
 
         self.cBoxSearchFor = drFindTextCtrl(self, self.ID_CBOXSEARCHFOR, "", wx.DefaultPosition, (350, -1), None, True)
         self.cBoxSearchFor.SetBackgroundColour(wx.Colour(231, 239, 239))
