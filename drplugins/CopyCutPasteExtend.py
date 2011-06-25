@@ -41,6 +41,9 @@
 #Version: 1.0.7, 16.12.2004:
 #Version: 1.0.8, 21.01.2005:
 #Version: 1.0.8, 07.04.2007:
+#Version: 1.0.9, 02.08.2009:
+#Version: 1.0.10, 25.06.2011:
+#workaround for not always put text into the clipboard
 
 #for changes please see ChangeLog,txt
 
@@ -62,9 +65,10 @@ import drPrefsFile
 import drScrolledMessageDialog
 import re
 import string
+import time
 
 def OnAbout(DrFrame):
-    Version = "CopyCutPasteExtend: Version: 1.0.9\n"
+    Version = "CopyCutPasteExtend: Version: 1.0.10\n"
     AboutString = Version + "By Franz Steinhaeusler\n\nReleased under the GPL."
     drScrolledMessageDialog.ShowMessage(DrFrame, AboutString, "About")
 
@@ -203,6 +207,40 @@ def Plugin(DrFrame):
                 f.close()
 
 
+    def TextIntoClipBoardWorkAround(text):
+        #Workaround for regulary not copying text into the clipboard
+
+        #try to save first time
+        wx.TheClipboard.Open()
+        #do = wx.TextDataObject()
+        wx.TheClipboard.SetData(wx.TextDataObject(text))
+        #DrFrame.ShowMessage(text, "Text copied in clipboard:") #debug
+        wx.TheClipboard.Close()
+
+        #some delay for checking
+        time.sleep(0.05)
+
+        #read the text back and check again
+        wx.TheClipboard.Open()
+        do = wx.TextDataObject()
+        tmp = wx.TheClipboard.GetData(do)
+        checktext = ""
+        if tmp:
+            checktext = do.GetText()
+        else:
+            #DrFrame.ShowMessage(text, "No Text in Clipboard:") #debug
+            pass
+
+        wx.TheClipboard.Close()
+
+        #DrFrame.ShowMessage(text + "  " + checktext, "Text copied in clipboard:") #debug
+
+        #compare text and try again to save into the clipboard
+        if checktext != text:
+            #DrFrame.ShowMessage(text, "try again") #debug
+            wx.TheClipboard.Open()
+            wx.TheClipboard.SetData(wx.TextDataObject(text))
+            wx.TheClipboard.Close()
 
 
     def OnCopySpecial (event):
@@ -229,13 +267,12 @@ def Plugin(DrFrame):
                     beglinepos = DrFrame.txtDocument.GetLineEndPosition(lin-1)+GetEolLen()
                 DrFrame.txtDocument.SetSelection(beglinepos, endlinepos)
 
-            wx.TheClipboard.Open()
-            do = wx.TextDataObject()
-            wx.TheClipboard.SetData(wx.TextDataObject(text))
-            wx.TheClipboard.Close()
-            DrFrame.SetStatusText("Copy Special", 2)
+            TextIntoClipBoardWorkAround(text)
+
+            DrFrame.SetStatusText("Copy Special" + text, 2)
         else:
-            DrFrame.txtDocument.CmdKeyExecute(wx.stc.STC_CMD_COPY)
+            TextIntoClipBoardWorkAround(DrFrame.txtDocument.GetSelectedText())
+            #DrFrame.txtDocument.CmdKeyExecute(wx.stc.STC_CMD_COPY)
             DrFrame.CopyCutPasteExtend_sel_is_rectangle = DrFrame.txtDocument.SelectionIsRectangle()
         AppendMultiClip (0)
         DrFrame.CopyCutPasteExtend_newcliptext = ""
@@ -265,16 +302,23 @@ def Plugin(DrFrame):
                 else:
                     beglinepos = DrFrame.txtDocument.GetLineEndPosition(lin-1)+GetEolLen()
                 DrFrame.txtDocument.SetSelection(beglinepos, endlinepos+offset)
-            wx.TheClipboard.Open()
-            do = wx.TextDataObject()
-            wx.TheClipboard.SetData(wx.TextDataObject(text))
-            wx.TheClipboard.Close()
+
+            TextIntoClipBoardWorkAround(text)
+
+            #wx.TheClipboard.Open()
+            ##do = wx.TextDataObject()
+            #wx.TheClipboard.SetData(wx.TextDataObject(text))
+            #wx.TheClipboard.Close()
+
             DrFrame.txtDocument.ReplaceSelection('')
             if not DrFrame.CopyCutPasteExtend_PutCursorToFirstRow:
                 DrFrame.txtDocument.GotoPos (DrFrame.txtDocument.GetCurrentPos() + posinline)
             DrFrame.SetStatusText("Cut Special", 2)
         else:
-            DrFrame.txtDocument.CmdKeyExecute(wx.stc.STC_CMD_CUT)
+            TextIntoClipBoardWorkAround(DrFrame.txtDocument.GetSelectedText())
+            DrFrame.txtDocument.ReplaceSelection ('')
+
+            #DrFrame.txtDocument.CmdKeyExecute(wx.stc.STC_CMD_CUT)
         AppendMultiClip (0)
         DrFrame.CopyCutPasteExtend_newcliptext = ""
 
@@ -409,13 +453,41 @@ def Plugin(DrFrame):
         return string.join(new_lines, eol)
 
     def OnAlternativePaste (event):
+#        ##### test debug
+#        wx.TheClipboard.Open()
+#        do = wx.TextDataObject()
+#        tmp = wx.TheClipboard.GetData(do)
+#        if tmp:
+#            text = do.GetText()
+#        else:
+#            text = ""
+#            DrFrame.ShowMessage(text, "Noooo  Paste text:") #debug
+#        DrFrame.ShowMessage(text, "Paste text:") #debug
+#        if DrFrame.CopyCutPasteExtend_SelectAfterPaste == 2:
+#            DrFrame.txtDocument.AddText(text)
+#        else:
+#            DrFrame.txtDocument.InsertText(DrFrame.txtDocument.GetCurrentPos(), text)
+#
+#        if DrFrame.CopyCutPasteExtend_SelectAfterPaste == 2:
+#            pass
+#        elif DrFrame.CopyCutPasteExtend_SelectAfterPaste == 1:
+#            DrFrame.txtDocument.SetSelection(DrFrame.txtDocument.GetCurrentPos(), DrFrame.txtDocument.GetCurrentPos())
+#        else:
+#            DrFrame.txtDocument.SetSelection(DrFrame.txtDocument.GetCurrentPos() + len (text), DrFrame.txtDocument.GetCurrentPos())
+#        wx.TheClipboard.Close()
+#        return
+#        ##### end test debug
+
         #"\t".expandtabs(self.tabwidth)
         if DrFrame.CopyCutPasteExtend_UseMultipleClipBoards:
             if DrFrame.CopyCutPasteExtend_newcliptext != '':
-                wx.TheClipboard.Open()
-                do = wx.TextDataObject()
-                wx.TheClipboard.SetData(wx.TextDataObject(DrFrame.CopyCutPasteExtend_newcliptext))
-                wx.TheClipboard.Close()
+
+                TextIntoClipBoardWorkAround(DrFrame.CopyCutPasteExtend_newcliptext)
+
+                #wx.TheClipboard.Open()
+                ##do = wx.TextDataObject()
+                #wx.TheClipboard.SetData(wx.TextDataObject(DrFrame.CopyCutPasteExtend_newcliptext))
+                #wx.TheClipboard.Close()
 
                 #reorder
                 if DrFrame.CopyCutPasteExtend_newcliptext in DrFrame.CopyCutPasteExtend_multiclipbuffer:
@@ -571,10 +643,14 @@ def Plugin(DrFrame):
         if st != end:
             DrFrame.CopyCutPasteExtend_sel_is_rectangle = False
             DrFrame.txtDocument.SetSelection(st, end)
-            wx.TheClipboard.Open()
-            do = wx.TextDataObject()
-            wx.TheClipboard.SetData(wx.TextDataObject(DrFrame.txtDocument.GetSelectedText()))
-            wx.TheClipboard.Close()
+
+            TextIntoClipBoardWorkAround(DrFrame.txtDocument.GetSelectedText())
+
+            ##DrFrame.txtDocument.CopyText(len(DrFrame.txtDocument.GetSelectedText()), DrFrame.txtDocument.GetSelectedText())
+            #wx.TheClipboard.Open()
+            ##do = wx.TextDataObject()
+            #wx.TheClipboard.SetData(wx.TextDataObject(DrFrame.txtDocument.GetSelectedText()))
+            #wx.TheClipboard.Close()
             DrFrame.SetStatusText("Copied word under cursor: '%s'" % DrFrame.txtDocument.GetSelectedText(), 2)
             AppendMultiClip (0)
             DrFrame.CopyCutPasteExtend_newcliptext = ""
