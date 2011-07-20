@@ -173,7 +173,7 @@ def Plugin(DrFrame):
             pos = line.find (': warning: ')
         if pos > -1:
             DrFrame.txtPrompt.foundvalidline = True
-            fn, ln = line[:pos].split(':')
+            fn, ln, int_code = line[:pos].split(':')
 
             try:
                 DrFrame.txtPrompt.gotolinenumber = int(ln) - 1
