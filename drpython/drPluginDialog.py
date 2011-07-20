@@ -1032,7 +1032,8 @@ class drPluginUnInstallSelectPage(wx.wizard.WizardPageSimple):
         self.Bind(wx.EVT_BUTTON, self.OnRemove, self.btnRemove)
 
     def OnAdd(self, event):
-        plist = os.listdir(self.parent.pluginsdirectory)
+
+        plist = os.listdir(self.parent.GetParent().pluginsdirectory)
 
         PluginList = []
 
@@ -1136,8 +1137,8 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
         self.SetSizer(self.theSizer)
 
     def RemoveDatFiles(self, plugin):
-        pluginpreferencesfilebase = os.path.join(self.parent.pluginsdirectory, plugin)
-        pluginshortcutsfilebase = os.path.join(self.parent.pluginsshortcutsdirectory, plugin)
+        pluginpreferencesfilebase = os.path.join(self.parent.GetParent().pluginsdirectory, plugin)
+        pluginshortcutsfilebase = os.path.join(self.parent.GetParent().pluginsshortcutsdirectory, plugin)
         try:
             if os.path.exists(pluginpreferencesfilebase + ".preferences.dat"):
                 os.remove(pluginpreferencesfilebase + ".preferences.dat")
@@ -1147,7 +1148,8 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
             drScrolledMessageDialog.ShowMessage(self.parent, "Error Removing Plugin Preference Files", "Uninstall Error")
 
     def RemoveFromIndex(self, idx):
-        idxfile = os.path.join(self.parent.pluginsdirectory, idx)
+        idxfile = os.path.join(self.parent.GetParent().pluginsdirectory, idx)
+
 
         f = open(idxfile, 'r')
         plugins = f.read().strip().split('\n')
@@ -1159,13 +1161,14 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
                 pluginstowrite.append(plugin)
 
         if not pluginstowrite:
-            f = open(idxfile, 'w')
-            for plugin in pluginstowrite:
-                f.write(plugin + '\n')
-            f.close()
+            os.remove(idxfile)
+            #f = open(idxfile, 'w')
+            #for plugin in pluginstowrite:
+            #    f.write(plugin + '\n')
+            #f.close()
         else:
             if idx != "default.idx":
-                os.remove(idxfile)
+                pass #os.remove(idxfile)
 
     def Run(self):
         #UnInstall Plugins
@@ -1186,7 +1189,7 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
         #Remove Plugins from any index files.
         self.stxtUnIndexing.SetForegroundColour(self.GetForegroundColour())
 
-        plist = os.listdir(self.parent.pluginsdirectory)
+        plist = os.listdir(self.parent.GetParent().pluginsdirectory)
 
         IndexList = []
 
@@ -1210,7 +1213,7 @@ class drPluginUnInstallUnInstallPage(wx.wizard.WizardPageSimple):
         self.stxtDone.SetForegroundColour(self.GetForegroundColour())
 
     def UnInstall(self, plugin):
-        pluginfile = os.path.join(self.parent.pluginsdirectory, plugin) + ".py"
+        pluginfile = os.path.join(self.parent.GetParent().pluginsdirectory, plugin) + ".py"
         try:
             continueuninstall = True
             try:

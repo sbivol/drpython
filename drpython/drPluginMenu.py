@@ -41,7 +41,8 @@ class drPluginConfigureMenu(drMenu):
 
         self.wildcard = "DrPython Plugin (*.py)|*.py"
 
-        self.Append(self.ID_INSTALL, "&Install...")
+        #self.Append(self.ID_INSTALL, "&Install...") #install from sourceforge is not working anymore
+        #todo: rework if possible
         self.Append(self.ID_INSTALL_PY, "Install From Py...")
         self.Append(self.ID_UNINSTALL, "&UnInstall...")
         self.Append(self.ID_INDEX, "&Edit Indexes...")
