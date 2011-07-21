@@ -1068,7 +1068,7 @@ class drPluginUnInstallDataPage(wx.wizard.WizardPageSimple):
         self.parent = parent
 
         title = wx.StaticText(self, -1, "Remove Preferences and Shortcuts?:")
-        title.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
+        title.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
         self.chklData = wx.CheckListBox(self, wx.ID_ANY, wx.DefaultPosition, (200, 200), self.parent.pluginstoremove)
 
