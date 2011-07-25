@@ -168,7 +168,8 @@ class DrStyledTextControl(wx.stc.StyledTextCtrl):
         #fast context #ugly hack franz
         if event.ControlDown():
             import drAboutDialog
-            dlg = drAboutDialog.drAboutDialog(self.grandparent)
+            from drpython import DRPY_VER
+            dlg = drAboutDialog.drAboutDialog(self.grandparent, DRPY_VER)
             dlg.notebook.SetSelection(2)
             dlg.ShowModal()
         else:
