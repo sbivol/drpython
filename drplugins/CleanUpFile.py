@@ -183,11 +183,11 @@ def Plugin(DrFrame):
         if os.access(self.txtDocument.filename, os.W_OK) or userinvoked:
             ext = os.path.splitext(self.txtDocument.filename)
             #print ext
-            #if ext[1] in ('.txt', '.pyw', '.py', '.h', '.cpp'):
             #manuell (auch settings ignorieren)
             #if ext[1] in ('.pyw', '.py') or userinvoked:
             #if ext[1] in ('.pyw', '.py', '.txt') or userinvoked:
-            if ext[1] in (".pyw", ".py") or userinvoked:
+            if ext[1] in ('.txt', '.pyw', '.py', '.h', '.cpp'):
+            #if ext[1] in (".pyw", ".py") or userinvoked:
                 indentation = self.txtDocument.CheckIndentation(self.txtDocument.GetText())
                 if self.CleanUpFile_CheckIndentation or userinvoked: #self.prefs.checkindentation: #todo: replace with my preferences
                 #todo fileextensionmask
