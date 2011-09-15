@@ -330,6 +330,7 @@ def Plugin(DrFrame):
         tmp = wx.TheClipboard.GetData(do)
         if tmp:
             cur_clip_data = do.GetText()
+        wx.TheClipboard.Close()
         x, y = DrFrame.txtDocument.GetSelection()
         to_append = True
         if x == y and DrFrame.CopyCutPasteExtend_CopyCutAppendWholeLine:
@@ -354,10 +355,10 @@ def Plugin(DrFrame):
         else:
             cur_clip_data += DrFrame.txtDocument.GetSelectedText()
         if to_append:
-            wx.TheClipboard.SetData(wx.TextDataObject(cur_clip_data))
+            TextIntoClipBoardWorkAround(cur_clip_data)
+            #wx.TheClipboard.SetData(wx.TextDataObject(cur_clip_data))
             DrFrame.SetStatusText("Copy/Append", 2)
             AppendMultiClip (1)
-        wx.TheClipboard.Close()
         DrFrame.CopyCutPasteExtend_newcliptext = ""
 
     def OnCutAppend (event):
@@ -368,6 +369,7 @@ def Plugin(DrFrame):
         tmp = wx.TheClipboard.GetData(do)
         if tmp:
             cur_clip_data = do.GetText()
+        wx.TheClipboard.Close()
         x, y = DrFrame.txtDocument.GetSelection()
         to_append = True
         line_cut = False
@@ -401,13 +403,13 @@ def Plugin(DrFrame):
         else:
             cur_clip_data += DrFrame.txtDocument.GetSelectedText()
         if to_append:
-            wx.TheClipboard.SetData(wx.TextDataObject(cur_clip_data))
+            #wx.TheClipboard.SetData(wx.TextDataObject(cur_clip_data))
+            TextIntoClipBoardWorkAround(cur_clip_data)
             DrFrame.txtDocument.ReplaceSelection ('')
             if not DrFrame.CopyCutPasteExtend_PutCursorToFirstRow and line_cut:
                 DrFrame.txtDocument.GotoPos (DrFrame.txtDocument.GetCurrentPos() + posinline)
             DrFrame.SetStatusText("Cut/Append", 2)
             AppendMultiClip (1)
-        wx.TheClipboard.Close()
         DrFrame.CopyCutPasteExtend_newcliptext = ""
 
     #code from drpython.py
