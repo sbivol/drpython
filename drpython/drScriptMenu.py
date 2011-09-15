@@ -489,6 +489,9 @@ class drScriptMenu(drMenu):
             if self.parent.txtDocumentArray[i].GetModify():
                 self.parent.SaveFile(i)
 
+    def SetLastScriptFName(self, lastscript):
+        self.lastscriptfname = lastscript
+
     def RunScript(self, scriptfname):
         #relativ path? => complete script filename
         self.parent.SetStatusText("", 3) #clear last status line
@@ -519,7 +522,7 @@ class drScriptMenu(drMenu):
         try:
             with open(scriptfname) as script_file:
                 exec script_file in namespace
-            self.lastscriptfname = scriptfname
+            self.SetLastScriptFName(scriptfname)
             self.parent.SetStatusText("Executed Script: " + scriptdescription, 2)
         except Exception, error:
             drScrolledMessageDialog.ShowMessage(self.parent, "Error running script: ", "Error: " + str(error), wx.DefaultPosition, (550, 300))
