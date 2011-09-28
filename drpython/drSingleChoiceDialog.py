@@ -28,7 +28,7 @@ import wx
 
 
 class drSingleChoiceDialog(wx.Dialog):
-    def __init__(self, parent, title, choices, sort=True, point=wx.DefaultPosition, size=(250, 300), SetSizer=True, header="", editbutton=""):
+    def __init__(self, parent, title, choices, sort=True, point=wx.DefaultPosition, size=(250, 300), SetSizer=True, header="", editbutton="", sortbutton=""):
         wx.Dialog.__init__(self, parent, -1, title, point, size, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
@@ -41,6 +41,9 @@ class drSingleChoiceDialog(wx.Dialog):
         self.ID_CANCEL = 112
         if editbutton:
             self.ID_EDIT = 113
+        if sortbutton:
+            self.ID_SORT = 114
+            self.sortcaption = sortbutton
 
         #/Constants
 
@@ -52,10 +55,12 @@ class drSingleChoiceDialog(wx.Dialog):
             self.txtHeader = wx.StaticText(self, self.ID_TXT_STATIC, header, (0, 0), (300, -1))
         self.txtChoice = wx.TextCtrl (self, self.ID_TXT_CHOICE, "", (0, 0), (250, -1), style=wx.TE_READONLY)
 
+        self.origchoices = choices[:]
         self.choices = choices[:]
 
         self.listChoices.InsertColumn(0, "Choices")
 
+        self.sortstate = sort
         if sort:
             self.choices.sort()
             #self.choices.sort(lambda x,y: cmp(x.lower(), y.lower())) #case insensitve
@@ -71,6 +76,11 @@ class drSingleChoiceDialog(wx.Dialog):
         self.btnCancel = wx.Button(self, self.ID_CANCEL, "  &Cancel  ")
         if editbutton:
             self.btnEdit = wx.Button(self, self.ID_EDIT, editbutton)
+        if sortbutton:
+            caption = self.sortcaption
+            if sort:
+                caption = "  Un&sort  "
+            self.btnSort = wx.Button(self, self.ID_SORT, caption)
 
         #/Components
 
@@ -105,6 +115,9 @@ class drSingleChoiceDialog(wx.Dialog):
         if editbutton:
             self.commandSizer.Add(wx.StaticText(self, -1, "  "), 1, wx.SHAPED | wx.ALIGN_RIGHT)
             self.commandSizer.Add(self.btnEdit, 0, wx.SHAPED | wx.ALIGN_LEFT)
+        if sortbutton:
+            self.commandSizer.Add(wx.StaticText(self, -1, "  "), 1, wx.SHAPED | wx.ALIGN_RIGHT)
+            self.commandSizer.Add(self.btnSort, 0, wx.SHAPED | wx.ALIGN_LEFT)
         self.commandSizer.Add(wx.StaticText(self, -1, "  "), 1, wx.EXPAND)
         self.commandSizer.Add(self.btnOk, 0, wx.SHAPED | wx.ALIGN_RIGHT)
         self.commandSizer.Add(wx.StaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_RIGHT)
@@ -133,6 +146,8 @@ class drSingleChoiceDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnbtnOk, id=self.ID_OK)
         if editbutton:
             self.Bind(wx.EVT_BUTTON, self.OnbtnEdit, id=self.ID_EDIT)
+        if sortbutton:
+            self.Bind(wx.EVT_BUTTON, self.OnbtnSort, id=self.ID_SORT)
 
         self.listChoices.Bind(wx.EVT_LEFT_DCLICK, self.OnbtnOk)
         self.txtChoice.Bind(wx.EVT_CHAR, self.OnChar)
@@ -164,6 +179,23 @@ class drSingleChoiceDialog(wx.Dialog):
             self.EndModal(wx.ID_EDIT)
         else:
             self.EndModal(wx.ID_CANCEL)
+
+    def OnbtnSort(self, event):
+        #if self.listChoices.GetItemCount() > 0:
+        self.sortstate = not self.sortstate
+        self.choices = self.origchoices[:]
+        if self.sortstate:
+            self.btnSort.SetLabel("  Un&sort  ")
+            self.choices.sort()
+        else:
+            self.btnSort.SetLabel(self.sortcaption)
+        self.setupchoices()
+        self.listChoices.Select(0)
+        self.listChoices.Focus(0)
+        self.UpdateTypedChoice()
+        self.txtChoice.SetFocus()
+        #else:
+        #    pass
 
     def OnbtnCancel(self, event):
         self.EndModal(wx.ID_CANCEL)
