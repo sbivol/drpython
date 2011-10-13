@@ -930,10 +930,10 @@ class drFileDialog(wx.Dialog):
             filename = self.HandleLnk(filename)
             if filename is None:
                 return
-        elif filename.find(".desktop") > -1:
-            filename = self.HandleDesktop(filename)
-            if filename is None:
-                return
+        #elif filename.find(".desktop") > -1:
+        #    filename = self.HandleDesktop(filename)
+        #    if filename is None:
+        #        return
         if not self.IsASaveDialog:
             if not os.path.exists(filename):
                 self.parent.ShowMessage("'" + filename + "' does not exist.", "Error")
