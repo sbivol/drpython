@@ -218,7 +218,13 @@ class DrFrame(wx.Frame):
         self.prefdialogposition = 0
 
         icon = wx.EmptyIcon()
-        icon.CopyFromBitmap(wx.BitmapFromImage(wx.Image(os.path.join(self.bitmapdirectory, "drpython.png"), wx.BITMAP_TYPE_PNG)))
+
+        iconname = "drpython.png"
+        if self.PLATFORM_IS_GTK:
+            if os.getuid() == 0:
+                iconname = "drpython_root.png"
+
+        icon.CopyFromBitmap(wx.BitmapFromImage(wx.Image(os.path.join(self.bitmapdirectory, iconname), wx.BITMAP_TYPE_PNG)))
         self.SetIcon(icon)
 
         self.txtDocumentArray = []
@@ -4074,7 +4080,7 @@ class DrFrame(wx.Frame):
 class SysOutListener:
     def __init__(self):
         self.first = True
-    
+
     def write(self, string):
         f=open(out_file, 'a')
         if self.first:
@@ -4092,7 +4098,7 @@ class SysOutListener:
 class SysErrListener:
     def __init__(self):
         self.first = True
-    
+
     def write(self, string):
         if len(string) > 1:
             did_not_exist = False
@@ -4108,7 +4114,7 @@ class SysErrListener:
             f.write(string)
             f.flush()
             f.close()
-    
+
     def flush(self):
         # `write()` always opens and closes the file.  Nothing to flush here.
         pass
@@ -4167,7 +4173,7 @@ class DrApp(wx.App):
     def OnInit(self):
         """Initializes the application and checks if the user wants to open a
         file in an existing instance.
-        
+
         :todo: Get rid of the magic 101 ID in creating the frame.
         :todo: Maybe expand the *--s* option to more than one file or even
             add a remote interface so that commands like "open file" can be
@@ -4175,7 +4181,7 @@ class DrApp(wx.App):
         """
         LOG.info('Starting up DrPython %s', DRPY_VER)
         atexit.register(LOG.info, 'Shutting down DrPython.')
-        
+
         self.idlecnt = 0
         self.name = "SingleApp-%s" % (wx.GetUserId())
         self.instance = wx.SingleInstanceChecker(self.name)

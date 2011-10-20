@@ -205,7 +205,14 @@ class drAboutDialog(wx.Dialog):
 
         self.btnClose = wx.Button(self, 101, "&Close")
 
-        stext = wx.lib.stattext.GenStaticText(self, -1, "DrPython - " + app_version)
+        rootmode = False
+        additional_info = ""
+        if parent.PLATFORM_IS_GTK:
+            if os.getuid() == 0:
+                rootmode = True
+                additional_info = " (root mode)"
+
+        stext = wx.lib.stattext.GenStaticText(self, -1, "DrPython - " + app_version + additional_info)
         stext.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD))
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
@@ -214,8 +221,11 @@ class drAboutDialog(wx.Dialog):
 
         self.topSizer.Add(wx.lib.stattext.GenStaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
 
+        iconname = "drpython.png"
+        if rootmode:
+            iconname = "drpython_root.png"
         self.topSizer.Add(wx.StaticBitmap(self, -1,
-            wx.BitmapFromImage(wx.Image(os.path.join(parent.bitmapdirectory, "drpython.png"), wx.BITMAP_TYPE_PNG))),
+            wx.BitmapFromImage(wx.Image(os.path.join(parent.bitmapdirectory, iconname), wx.BITMAP_TYPE_PNG))),
             0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
 
         self.topSizer.Add(wx.lib.stattext.GenStaticText(self, -1, "  "), 0, wx.SHAPED | wx.ALIGN_CENTER_VERTICAL)
