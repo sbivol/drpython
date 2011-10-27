@@ -370,7 +370,7 @@ class drSimpleStyleDialog(wx.Dialog):
             self.boxFonts.SetSelection(0)
 
         self.boxSize = wx.ComboBox(self, wx.ID_ANY, self.size, wx.Point(10, 175), (150, 50), map(str, xrange(8, 31)))
-        
+
         self.fgPanel = drColorPanel(self, wx.ID_ANY, wx.Point(10, 200), (400, 225), True)
         self.fgPanel.SetValue(self.foreground)
         self.bgPanel = drColorPanel(self, wx.ID_ANY, wx.Point(220, 200), (400, 225), False)
@@ -760,7 +760,7 @@ class drStyleDialog(wx.Dialog):
         else:
             if sel == 1:
                 self.targetArray = self.CPPStyleDictionary
-                array = ["Normal", "Line Number (Margin)", "Brace-Selected (Match)", "Brace-Selected (No Match)", "Character", "Preprocessor", "Comment", "Verbatim", "Keyword", "C Identifier", "Number", "Operator", "String", "String EOL", "Global Class", "Regex", "UUID", "Caret Foreground", "Selection", "Folding", "Long Line Indicator"]
+                array = ["Normal", "Line Number (Margin)", "Brace-Selected (Match)", "Brace-Selected (No Match)", "Character", "Preprocessor", "Comment", "Verbatim", "Keyword", "C Identifier", "Number", "Operator", "String", "String EOL", "Global Class", "Regex", "UUID", "Caret Foreground", "Selection", "Folding", "Long Line Indicator", "Current Line Highlight"]
             elif sel == 2:
                 self.targetArray = self.HTMLStyleDictionary
                 array = ["Normal", "Line Number (Margin)", "Brace-Selected (Match)", "Brace-Selected (No Match)", "Tag", "Unkown Tag", "Atrribute", "Unkown Attribute", "Number", "String", "Character (Single Quoted String)", "Comment", "Entity", "Tag End", "XML Start", "XML End", "Script", "Value", "Caret Foreground", "Selection", "Folding", "Long Line Indicator", "Current Line Highlight"]

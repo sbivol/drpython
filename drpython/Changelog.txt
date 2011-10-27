@@ -11,6 +11,7 @@
       (practically to minimize save run cycle)
   - small "annoying bug" fixed: if source browser is closed, the focus was not in the textdocument (one has to press the mouse button into the document to get it again)
   - gtk: if drpython is started in root mode, a red icon appears to show this (also in Aboutdialog (info and icon))
+  - in c++ styles, there was the current highlight line style missing
 </Release>
 <Release Number=3.11.3>
   - corrected search with '^' in regex search
