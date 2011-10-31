@@ -70,7 +70,7 @@ class drColorPanel(wx.Panel):
         event.Skip()
 
     def OnScroll(self, event):
-        self.txtColor.SetEditable(False)
+        #self.txtColor.SetEditable(False) # unnecessary and makes problems
         widget = event.GetEventObject()
         if widget is self.red:
             r = self.red.GetValue()
