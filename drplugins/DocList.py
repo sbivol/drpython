@@ -164,7 +164,8 @@ def Plugin(DrFrame):
             event.Skip()
             if event.GetKeyCode() > 255:
                 return
-            if not chr(event.GetKeyCode()).isalnum():
+            #if not chr(event.GetKeyCode()).isalnum():
+            if chr(event.GetKeyCode()).isspace():
                 return
             firstindex = self.GetNextItem(-1, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
             found = False
