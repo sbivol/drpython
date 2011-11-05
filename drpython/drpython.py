@@ -663,7 +663,14 @@ class DrFrame(wx.Frame):
         return self.refiletypeistxt.search(filename) is not None
 
     def checkiffileisPython(self, filename):
-        return self.refiletypeispy.search(filename) is not None
+        if self.refiletypeispy.search(filename) is not None:
+            return True
+        elif filename.find('.') in [0,-1]: #either like ".bashr" or "fstab"
+            # mostly configuration or python file; python highlighting better than no highlighting
+            return True
+        else:
+            return False
+
 
     def CheckKey(self,event):
         if self.GetActiveSTC().AutoCompActive():
@@ -2931,8 +2938,8 @@ class DrFrame(wx.Frame):
                     self.highlightmenu.Check(self.ID_HIGHLIGHT_PLAIN_TEXT, True)
                 else:
                     #Default
-                    self.txtDocument.filetype = 3
-                    self.highlightmenu.Check(self.ID_HIGHLIGHT_PLAIN_TEXT, True)
+                    self.txtDocument.filetype = 0
+                    self.highlightmenu.Check(self.ID_HIGHLIGHT_PYTHON, True)
                 self.txtDocument.SetupPrefsDocument()
 
             #Encoding
