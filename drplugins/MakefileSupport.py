@@ -194,12 +194,18 @@ def Plugin(DrFrame):
                   targets = targets.rstrip().split()
                   break
 
-            if targets:
-                #print targets
+            if not targets:
+                targets=[""]
+            #    targets.append(DrFrame.MakefileSupport_makefilelocation)
+            #    print DrFrame.MakefileSupport_makefilelocation
+
+#            if targets:
+            if 1:
+                print targets
                 foundfile = False
                 for trg in targets:
                     testfile = os.path.join(DrFrame.MakefileSupport_makefilelocation, trg, fn)
-                    #print testfile
+                    print testfile
                     if os.path.exists(testfile):
                         DrFrame.txtPrompt.gotofilename = testfile
                         break
