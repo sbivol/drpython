@@ -134,6 +134,7 @@ You can search all open files with Edit => Currently open files with \n\
 a hotkey Alt-O for faster access; idea and patch from Master_Jaf; thanks.\n\n\
 There are menu items in Edit for managing \"Favorites\". You can add you current search dir to favorites,\n\
 edit the favorites and insert the favorites.\n\
+SaveFilesNotFound (hack) prints files NOT found to stdout.\n\
 "
     drScrolledMessageDialog.ShowMessage(DrFrame, helpstring, "Help", size = (500, 500))
 
@@ -182,7 +183,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
 
         wx.Dialog.__init__(self, parent, id, "Search In Files Preferences", wx.Point(50, 50), \
-                        (282, 540), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (282, 700), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
 
         self.parent = parent
 
@@ -206,6 +207,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         self.chkSortCaseSensitive = wx.CheckBox(self, -1, "") #especially in windows, one don't care about case in filenames
         self.chkSaveSorting = wx.CheckBox(self, -1, "")
         self.chkOccurances = wx.CheckBox(self, -1, "")
+        self.chkSaveFilesNotFound = wx.CheckBox(self, -1, "")
 
         self.chkregularexpression.SetValue(self.parent.SEARCHINFILESPREFSregularexpression)
         self.chkmatchcase.SetValue(self.parent.SEARCHINFILESPREFSmatchcase)
@@ -224,6 +226,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         self.chkSortCaseSensitive.SetValue(self.parent.SEARCHINFILESPREFSsortcasesensitive)
         self.chkSaveSorting.SetValue(self.parent.SEARCHINFILESPREFSsavesorting)
         self.chkOccurances.SetValue(self.parent.SEARCHINFILESPREFSoccurances)
+        self.chkSaveFilesNotFound.SetValue(self.parent.SEARCHINFILESPREFSaveFilesNotFound)
 
         self.theSizer = wx.FlexGridSizer(0, 3, 3, 5)
 
@@ -291,6 +294,9 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         self.theSizer.Add(wx.StaticText(self, -1, "Occurances:"), 1, wx.GROW)
         self.theSizer.Add(self.chkOccurances, 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "Save Files not found:"), 1, wx.GROW)
+        self.theSizer.Add(self.chkSaveFilesNotFound, 1, wx.SHAPED)
+        self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
         self.theSizer.Add(wx.StaticText(self, -1, "   "), 1, wx.SHAPED)
 
@@ -347,6 +353,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         self.parent.SEARCHINFILESPREFSsearchinthread = int(self.chkSearchInThread.GetValue())
         self.parent.SEARCHINFILESPREFSsortcasesensitive = int(self.chkSortCaseSensitive.GetValue())
         self.parent.SEARCHINFILESPREFSsavesorting = int(self.chkSaveSorting.GetValue())
+        self.parent.SEARCHINFILESPREFSaveFilesNotFound = int(self.chkSaveFilesNotFound.GetValue())
         #Occurrances need restart
 
         preffile = os.path.join(self.parent.pluginspreferencesdirectory, "SearchInFiles.preferences.dat")
@@ -368,6 +375,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
         f.write("<search.in.files.sortcasesensitive>" + str(self.parent.SEARCHINFILESPREFSsortcasesensitive) + "</search.in.files.sortcasesensitive>\n")
         f.write("<search.in.files.savesorting>" + str(self.parent.SEARCHINFILESPREFSsavesorting) + "</search.in.files.savesorting>\n")
         f.write("<search.in.files.occurances>" + str(int(self.chkOccurances.GetValue())) + "</search.in.files.occurances>\n")
+        f.write("<search.in.files.savefilesnotfound>" + str(int(self.chkSaveFilesNotFound.GetValue())) + "</search.in.files.savefilesnotfound>\n")
 
         if int(self.chkOccurances.GetValue()) != self.parent.SEARCHINFILESPREFSoccurances:
             self.parent.ShowMessage("Occurances changed:\n You need to restart SearchInFiles!", "Changed Occurances")
@@ -818,27 +826,31 @@ class ViewStc(wx.stc.StyledTextCtrl):
 
     def JumpToNextFoundLine (self, down):
         line = self.GetCurrentLine()
-        if down:
-            if line >= self.expandmatchlines[-1]:
-                l = self.expandmatchlines[0]
-            else:
-                for l in self.expandmatchlines:
-                    if line < l:
-                        break
-        else:
-            if line <= self.expandmatchlines[0]:
-                l = self.expandmatchlines[-1]
-            else:
-                for i in range (len(self.expandmatchlines)):
-                    if self.expandmatchlines [i] >= line:
-                        l = self.expandmatchlines [i - 1]
-                        break
+        if self.expandmatchlines:
+            if down:
+                if line >= self.expandmatchlines[-1]:
+                    l = self.expandmatchlines[0]
                 else:
-                    #bug fix, 27.10.2004:
-                    l = self.expandmatchlines [len(self.expandmatchlines) - 1]
+                    for l in self.expandmatchlines:
+                        if line < l:
+                            break
+            else:
+                if line <= self.expandmatchlines[0]:
+                    l = self.expandmatchlines[-1]
+                else:
+                    for i in range (len(self.expandmatchlines)):
+                        if self.expandmatchlines [i] >= line:
+                            l = self.expandmatchlines [i - 1]
+                            break
+                    else:
+                        #bug fix, 27.10.2004:
+                        l = self.expandmatchlines [len(self.expandmatchlines) - 1]
 
-        self.GotoLine (l)
-        self.UpdateExpandedStatusText(l)
+            self.GotoLine (l)
+            self.UpdateExpandedStatusText(l)
+        else:
+            wx.MessageBox("no expanded match lines", "Warning", wx.ICON_EXCLAMATION)
+
 
     def UpdateExpandedStatusText (self, line):
         i = -1
@@ -2158,6 +2170,9 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.SearchInFiles_matchdirpattern_count = 0
         self.SearchInFiles_find_count = 0
         case = self.chkMatchCase.GetValue()
+        if self.grandparent.SEARCHINFILESPREFSaveFilesNotFound:
+            print
+            print "new search"
         if self.chkRegularExpression.GetValue():
             if case:
                 x = 0
@@ -2530,6 +2545,10 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                 if findtext == "" or occ > 0:
                                     matches.append([filename, occ])
                                     self.SearchInFiles_find_count += 1
+                                else:
+                                    if self.grandparent.SEARCHINFILESPREFSaveFilesNotFound:
+                                        print filename
+
                             else:
                                 if findtext == "" or text.find(findtext) > -1:
                                     matches.append(filename)
@@ -2599,6 +2618,9 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                 if y:
                                     matches.append([filename, len(y)])
                                     self.SearchInFiles_find_count += 1
+                                else:
+                                    if self.grandparent.SEARCHINFILESPREFSaveFilesNotFound:
+                                        print filename
                             else:
                                 matches.append([filename, 0])
                                 self.SearchInFiles_find_count += 1
@@ -3232,6 +3254,7 @@ def Plugin(DrFrame):
     DrFrame.SEARCHINFILESPREFSsortcasesensitive = 0
     DrFrame.SEARCHINFILESPREFSsavesorting = 0
     DrFrame.SEARCHINFILESPREFSoccurances = 0
+    DrFrame.SEARCHINFILESPREFSaveFilesNotFound = 0
     DrFrame.SEARCHINFILESPREFSappenddironbrowse = 0
     DrFrame.SEARCHINFILESPREFSusefindhistory = 0
     DrFrame.SEARCHINFILESPREFSputsearchtohistoryforfind = 1
@@ -3258,6 +3281,7 @@ def Plugin(DrFrame):
         DrFrame.SEARCHINFILESPREFSsortcasesensitive = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSsortcasesensitive, text, "search.in.files.sortcasesensitive", True)
         DrFrame.SEARCHINFILESPREFSsavesorting = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSsavesorting, text, "search.in.files.savesorting", True)
         DrFrame.SEARCHINFILESPREFSoccurances = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSoccurances, text, "search.in.files.occurances", True)
+        DrFrame.SEARCHINFILESPREFSaveFilesNotFound = drPrefsFile.GetPrefFromText(DrFrame.SEARCHINFILESPREFSaveFilesNotFound, text, "search.in.files.savefilesnotfound", True)
 
     #End Preferences
 

@@ -14,6 +14,10 @@ Thanks:
     * Version 1.3.0: three new options
     * bugreport in wxmsw-unicode (but I didn't find a solution)
 
+Version: 1.3.9:
+
+  - SaveFilesNotFound variable => print so stdout, files NOT containing certain text
+
 Version: 1.3.8:
   - its now possible to stop the current search (menu ctrl-s)
   - the statusbar is updated seldom (this speeds up search dramatically)
