@@ -1,5 +1,9 @@
 CTags:
 Changelog:
+
+Version 0.0.4, until 29.03.2012:
+  - split ctags file location and first search dir
+
 Version 0.0.3, until 08.04.2007:
   - Warning, if no word is under cursor
   - added Search for Tag manually
@@ -11,7 +15,7 @@ Version 0.0.2, until 21.01.2005:
   - LastPos is now saved properly
   - updated for DrPython 3.9.1
     (replaced homedirectory with userpreferencesdirectory,  .Finder with txtDocument.Finder)
-  
+
 Version 0.0.1, until 28.09.2004:
 	- added: cancel button for Multiple Tags Dialog
 			if cancelled => return
