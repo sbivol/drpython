@@ -3139,13 +3139,14 @@ class drFindReplaceInFilesFrame(wx.Frame):
     def OnEditFavorits(self, event):
         #print self.parent.SearchInFiles_favoritenames
         dlg = ComboBoxEditDialog(self, choices = self.parent.SearchInFiles_favoritenames)
+        dlg.SetSize((450, 300))
         if dlg.ShowModal() == wx.ID_OK:
             l = dlg.elb.GetListCtrl()
             self.panel.cBoxDirectory.SetValue(l.GetItemText(l.GetFirstSelected()))
 
     def OnInsertFavorit(self, event):
         d = wx.SingleChoiceDialog(self, "Select Favorit:", "Insert Favorit", self.parent.SearchInFiles_favoritenames, wx.CHOICEDLG_STYLE)
-        d.SetSize((250, 250))
+        d.SetSize((450, 300))
         answer = d.ShowModal()
         d.Destroy()
         if answer == wx.ID_OK:
