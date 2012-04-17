@@ -42,11 +42,11 @@ import logging
 
 def init(stream):
     """Sets up logging and registers shutdown cleanup.
-    
+
     If you use `atexit` yourself make sure to register cleanup code which might
     log something, *after* the call to this function.  Otherwise logging fails
     on the closed stream(s).
-    
+
     :parameters:
         stream : file like
             Where the log messages go.
