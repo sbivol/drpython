@@ -186,7 +186,7 @@ def Plugin(DrFrame):
             #manuell (auch settings ignorieren)
             #if ext[1] in ('.pyw', '.py') or userinvoked:
             #if ext[1] in ('.pyw', '.py', '.txt') or userinvoked:
-            if ext[1] in ('.txt', '.pyw', '.py', '.h', '.cpp'):
+            if ext[1] in ('.txt', '.pyw', '.py', '.h', '.cpp', '.xml'):
             #if ext[1] in (".pyw", ".py") or userinvoked:
                 indentation = self.txtDocument.CheckIndentation(self.txtDocument.GetText())
                 if self.CleanUpFile_CheckIndentation or userinvoked: #self.prefs.checkindentation: #todo: replace with my preferences
@@ -290,7 +290,7 @@ def Plugin(DrFrame):
                             emode = wx.stc.STC_EOL_LF
                         self.txtDocument.SetEOLMode(emode)
 
-                if self.CleanUpFile_CheckTrailingSpaces and ext[1] in (".txt") or userinvoked:
+                if self.CleanUpFile_CheckTrailingSpaces and ext[1] in ('.txt', '.xml') or userinvoked:
                 #print "remt"
                     if OnRemoveTrailingWhiteSpaces(DrFrame):
                         messedup = True
