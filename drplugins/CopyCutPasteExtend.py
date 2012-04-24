@@ -269,7 +269,7 @@ def Plugin(DrFrame):
 
             TextIntoClipBoardWorkAround(text)
 
-            DrFrame.SetStatusText("Copy Special" + text.strip(), 2)
+            DrFrame.SetStatusText("Copy Special: " + text.strip(), 2)
         else:
             TextIntoClipBoardWorkAround(DrFrame.txtDocument.GetSelectedText())
             #DrFrame.txtDocument.CmdKeyExecute(wx.stc.STC_CMD_COPY)
