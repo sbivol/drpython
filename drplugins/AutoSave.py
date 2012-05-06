@@ -30,6 +30,7 @@
 import wx
 import os
 import time
+import drPrefsFile
 
 def OnAbout(DrFrame):
     Version = "0.0.0"
@@ -185,15 +186,16 @@ def Plugin(DrFrame):
         #print "not allow autosave"
         event.Skip()
 
+    DrFrame.AutoSave_AllowAutoSave = True
+
     if os.path.exists(os.path.join(DrFrame.pluginspreferencesdirectory, "AutoSave.preferences.dat")):
         f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "AutoSave.preferences.dat"), 'r')
         text = f.read()
         f.close()
-        DrFrame.AutoSave_Active = drPrefsFile.GetPrefFromText(DrFrame.AutoSave_Active, text, "autosave.autosaveactive", True)
+        DrFrame.AutoSave_AllowAutoSave = drPrefsFile.GetPrefFromText(DrFrame.AutoSave_AllowAutoSave, text, "autosave.autosaveactive", True)
 
     app = wx.GetApp()
     app.OnActivate = OnMyActivate
-    DrFrame.AutoSave_AllowAutoSave = True
     DrFrame.OnSwitchOffAutoSave = OnSwitchOffAutoSave
 
     DrFrame.Bind(wx.EVT_CLOSE, DrFrame.OnSwitchOffAutoSave)
