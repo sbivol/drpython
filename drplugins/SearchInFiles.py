@@ -2611,29 +2611,33 @@ class drFindReplaceInFilesPanel(wx.Panel):
                         f = open(filename, 'r')
                         text = f.read()
                         f.close()
-
-                        if self.grandparent.SEARCHINFILESPREFSoccurances:
-                            if findtext != "":
-                                y = finder.findall(text)
-                                if y:
-                                    matches.append([filename, len(y)])
-                                    self.SearchInFiles_find_count += 1
-                                else:
-                                    if self.grandparent.SEARCHINFILESPREFSaveFilesNotFound:
-                                        print filename
-                            else:
-                                matches.append([filename, 0])
-                                self.SearchInFiles_find_count += 1
+                        if (text.find("\x00") != -1):
+                            #propably a binary file
+                            #print filename, " is propably a binary file, left out"
+                            pass
                         else:
-                            if findtext != "":
-                                y = finder.search(text)
-                                if y is not None:
-                                    if y.group():
-                                        matches.append(filename)
+                            if self.grandparent.SEARCHINFILESPREFSoccurances:
+                                if findtext != "":
+                                    y = finder.findall(text)
+                                    if y:
+                                        matches.append([filename, len(y)])
                                         self.SearchInFiles_find_count += 1
+                                    else:
+                                        if self.grandparent.SEARCHINFILESPREFSaveFilesNotFound:
+                                            print filename
+                                else:
+                                    matches.append([filename, 0])
+                                    self.SearchInFiles_find_count += 1
                             else:
-                                matches.append(filename)
-                                self.SearchInFiles_find_count += 1
+                                if findtext != "":
+                                    y = finder.search(text)
+                                    if y is not None:
+                                        if y.group():
+                                            matches.append(filename)
+                                            self.SearchInFiles_find_count += 1
+                                else:
+                                    matches.append(filename)
+                                    self.SearchInFiles_find_count += 1
 
                     except:
                         pass
@@ -2705,82 +2709,87 @@ class drFindReplaceInFilesPanel(wx.Panel):
                         f = open(filename, 'rb')
                         text = f.read()
                         f.close()
-                        y = finder.search(text)
-                        if y is not None:
-                            if y.group():
-                                t = re.finditer(finder, text)
-                                if frameprompt is not None:
-                                    try:
-                                        item = t.next()
-                                    except:
-                                        item = None
-                                    results = []
-                                    items = []
-                                    while item is not None:
-                                        if item.group():
-                                            #more expressive as findstring (what shold it be else and the filepos
-                                            linenr, line = self.GetLineAndLineNumber(text, item.start())
-                                            if linenr:
-                                                results.append(str(linenr) + ": " + "*"+ item.group() + "*"  + " - " + line)
-                                            items.append(item)
+                        if (text.find("\x00") != -1):
+                            #propably a binary file
+                            #print filename, " is propably a binary file, left out"
+                            pass
+                        else:
+                            y = finder.search(text)
+                            if y is not None:
+                                if y.group():
+                                    t = re.finditer(finder, text)
+                                    if frameprompt is not None:
                                         try:
                                             item = t.next()
                                         except:
                                             item = None
-                                    d = drMultipleItemQuestionDialog(frameprompt, "Replace In " + filename +\
-                                        ' "'+ self.cBoxSearchFor.GetValue() + '" ' + "with" + ' "' + replacetext + '" ', results, items)
-                                    d.ShowModal()
-                                    answer = d.GetAnswer()
-                                    if answer == 2:
-                                        self.replace_abort = True
-                                    results = d.GetResults()
-                                    d.Destroy()
-                                else:
-                                    try:
-                                        item = t.next()
-                                    except:
-                                        item = None
-                                    results = []
-                                    items = []
-                                    while item is not None:
-                                        if item.group():
-                                            results.append(str(item.start()) + ": " + item.group())
-                                            items.append(item)
+                                        results = []
+                                        items = []
+                                        while item is not None:
+                                            if item.group():
+                                                #more expressive as findstring (what shold it be else and the filepos
+                                                linenr, line = self.GetLineAndLineNumber(text, item.start())
+                                                if linenr:
+                                                    results.append(str(linenr) + ": " + "*"+ item.group() + "*"  + " - " + line)
+                                                items.append(item)
+                                            try:
+                                                item = t.next()
+                                            except:
+                                                item = None
+                                        d = drMultipleItemQuestionDialog(frameprompt, "Replace In " + filename +\
+                                            ' "'+ self.cBoxSearchFor.GetValue() + '" ' + "with" + ' "' + replacetext + '" ', results, items)
+                                        d.ShowModal()
+                                        answer = d.GetAnswer()
+                                        if answer == 2:
+                                            self.replace_abort = True
+                                        results = d.GetResults()
+                                        d.Destroy()
+                                    else:
                                         try:
                                             item = t.next()
                                         except:
                                             item = None
-                                    results = items
-                                if (frameprompt is None) or answer == 1:
-                                    if frameprompt is None:
-                                        text, pos = finder.subn(replacetext, text)
-                                        #todo append x and filename to list, to display at the end
-                                    else: # prompt with answer yes
-                                        starter = 0
-                                        for result in results:
-                                            #### orig
-                                            #text = text[:result.start()+starter] + replacetext + text[result.end()+starter:]
-                                            #starter = starter + len(replacetext) - (result.end() - result.start())
-                                            #### orig end
-                                            start = result.start()+starter
-                                            end = result.end()+starter
-                                            textbefore = text[:start]
-                                            textafter = text[end:]
-                                            origtext = text [start:end]
-                                            #newtext = re.sub(("ab", "de", origtext
-                                            newtext = finder.sub(replacetext, origtext)
-                                            diff = len(newtext) - len(origtext)
-                                            text = textbefore + newtext + textafter
+                                        results = []
+                                        items = []
+                                        while item is not None:
+                                            if item.group():
+                                                results.append(str(item.start()) + ": " + item.group())
+                                                items.append(item)
+                                            try:
+                                                item = t.next()
+                                            except:
+                                                item = None
+                                        results = items
+                                    if (frameprompt is None) or answer == 1:
+                                        if frameprompt is None:
+                                            text, pos = finder.subn(replacetext, text)
+                                            #todo append x and filename to list, to display at the end
+                                        else: # prompt with answer yes
+                                            starter = 0
+                                            for result in results:
+                                                #### orig
+                                                #text = text[:result.start()+starter] + replacetext + text[result.end()+starter:]
+                                                #starter = starter + len(replacetext) - (result.end() - result.start())
+                                                #### orig end
+                                                start = result.start()+starter
+                                                end = result.end()+starter
+                                                textbefore = text[:start]
+                                                textafter = text[end:]
+                                                origtext = text [start:end]
+                                                #newtext = re.sub(("ab", "de", origtext
+                                                newtext = finder.sub(replacetext, origtext)
+                                                diff = len(newtext) - len(origtext)
+                                                text = textbefore + newtext + textafter
 
-                                            starter = starter + diff
+                                                starter = starter + diff
 
-                                    if backupfiles:
-                                        shutil.copyfile(filename, filename+".bak")
-                                    f = open(filename, 'wb')
-                                    f.write(text)
-                                    f.close()
-                                    targets.append(results)
-                                    matches.append([filename, len(results)])
+                                        if backupfiles:
+                                            shutil.copyfile(filename, filename+".bak")
+                                        f = open(filename, 'wb')
+                                        f.write(text)
+                                        f.close()
+                                        targets.append(results)
+                                        matches.append([filename, len(results)])
 
 
                     except:
