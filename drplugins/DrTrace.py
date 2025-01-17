@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #   Programmer:  Antonio Barbosa
 #   E-mail:      antonio.a.barbosa@gmail.com
 #   Note:        Initial Release 20 Nov 2007

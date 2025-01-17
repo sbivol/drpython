@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #Boa:Frame:BikeFrame
 import bike
 from bike.query.findReferences import CouldntFindDefinitionException

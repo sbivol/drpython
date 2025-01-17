@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #   Distributed under the terms of the GPL (GNU Public License)
 #
 #   DrPython is free software; you can redistribute it and/or modify

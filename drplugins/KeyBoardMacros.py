@@ -1,4 +1,4 @@
-# -*- coding: iso-8859-1 -*-
+# -*- coding: utf-8 -*-
 #   Programmer: Franz Steinhaeusler
 #   E-mail:     francescoa@users.sourceforge.net
 #   Note:       You must reply to the verification e-mail to get through.

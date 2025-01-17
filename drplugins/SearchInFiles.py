@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #   Programmer: Daniel Pozmanter (modified by Franz Steinhaeusler)
 #   E-mail:     drpython@bluebottle.com
 #   Note:       You must reply to the verification e-mail to get through.

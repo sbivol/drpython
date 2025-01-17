@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #   Programmer:  Christoph Zwerschke
 #   E-mail:      cito@users.sourceforge.net
 #

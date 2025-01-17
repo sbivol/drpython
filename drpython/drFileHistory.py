@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #   Programmer: BlackJack
 #
 #   Copyright 2010 BlackJack

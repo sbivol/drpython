@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #  Programmer: Daniel Pozmanter, Franz Steinhaeusler
 #  Copyright 2003-2010 Daniel Pozmanter, Franz Steinhaeusler
 #

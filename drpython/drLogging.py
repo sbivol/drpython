@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """Logging for DrPython.
 
 The levels should be used in the following ways (from least important to most

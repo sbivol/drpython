@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #   Programmer:  <name>
 #   E-mail:      <email>
 #   Note:        Initial Release <date>

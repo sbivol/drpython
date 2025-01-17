@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #   Programmer:  Franz Steinhaeusler
 #   E-mail:      francescoa@users.sourceforge.net
 #   Note:        Initial Release 12/11/2004

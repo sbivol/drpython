@@ -1,5 +1,5 @@
 #!/usr/bin/python
-# -*- coding: iso-8859-1 -*
+# -*- coding: utf-8 -*-
 
 """
 convert_drkeys.py
@@ -7,8 +7,8 @@ Convert key codes of DrPython Shortcuts
 Antonio Barbosa 29 Dec 2006
 
 I must be run twice:
-In first run, creates a file with «old» keycodes
-In the second run, creates another file with «new» keycodes.
+In first run, creates a file with Â«oldÂ» keycodes
+In the second run, creates another file with Â«newÂ» keycodes.
 And then prompts for conversion of each shortcuts file of DrPython.
 
 It should be wise to make backups of those files :)

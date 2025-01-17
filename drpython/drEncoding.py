@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #***************************************************************************
 #   Programmer: limodou
 #   E-mail:     limodou@users.sourceforge.net

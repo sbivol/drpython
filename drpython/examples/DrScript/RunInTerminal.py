@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #drscript
 #This currently only works on linux (if you have xterm installed).
 #You will need to modify it otherwise.

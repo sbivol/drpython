@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 #
 # DrPython documentation build configuration file, created by
 # sphinx-quickstart on Sat Sep  4 16:08:48 2010.

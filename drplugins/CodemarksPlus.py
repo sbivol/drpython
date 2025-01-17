@@ -1,4 +1,4 @@
-# -*- coding: iso-8859-1 -*-
+# -*- coding: utf-8 -*-
 #   Programmer: Antonio Barbosa
 #   E-mail:     a_barbosa@users.sourceforge.net
 #
@@ -55,7 +55,7 @@ def OnHelp(DrFrame):
 Enhanced version of CodeMarks of Daniel Pozmanter.
 
     * Handles CodeMarks of multiple files.
-    * Best with «myProject» plugin
+    * Best with Â«myProjectÂ» plugin
     * With DoubleClick selects panel + code line
     * With RightClik: RemoveLine, Clear all, Close panel, show prefs, etc.
     * With Prefs: choose font and colors for display, panel position and

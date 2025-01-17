@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #   Programmer: Franz Steinhaeusler
 #
 #   Distributed under the terms of the GPL (GNU Public License)

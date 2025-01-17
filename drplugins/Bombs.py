@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import wx
 from random import random
 

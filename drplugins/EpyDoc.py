@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #   Programmer:  Antonio Barbosa
 #   E-mail:      ab@jn.pt
 #   Note:        Initial Release 08 Fev 2007
