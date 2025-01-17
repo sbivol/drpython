@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+# DrPython – highly customizable cross-platform IDE for Python.
+# Copyright © 2007 Daniel Pozmanter
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 #Boa:Frame:BikeFrame
 import bike
 from bike.query.findReferences import CouldntFindDefinitionException

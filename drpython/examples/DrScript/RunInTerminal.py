@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
+# Copyright © 2007 Daniel Pozmanter
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 #drscript
 #This currently only works on linux (if you have xterm installed).
 #You will need to modify it otherwise.
-
-#By Daniel Pozmanter
-#Released under the GPL
 
 import os, sys
 

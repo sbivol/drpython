@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-#drscript
+# Copyright © 2007 Daniel Pozmanter
+# SPDX-License-Identifier: GPL-2.0-or-later
 
-#By Daniel Pozmanter
-#Released under the GPL
+#drscript
 
 endOfLineChar = DrDocument.GetEndOfLineCharacter()
 targets = DrDocument.GetSelectedText().split(endOfLineChar)

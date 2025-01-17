@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# Copyright © 2007 Daniel Pozmanter
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 import os
 os.chdir('pycoutput')

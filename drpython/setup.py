@@ -1,24 +1,9 @@
 # -*- coding: utf-8 -*-
-#   Distributed under the terms of the GPL (GNU Public License)
-#
-#   DrPython is free software; you can redistribute it and/or modify
-#   it under the terms of the GNU General Public License as published by
-#   the Free Software Foundation; either version 2 of the License, or
-#   (at your option) any later version.
-#
-#   This program is distributed in the hope that it will be useful,
-#   but WITHOUT ANY WARRANTY; without even the implied warranty of
-#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#   GNU General Public License for more details.
-#
-#   You should have received a copy of the GNU General Public License
-#   along with this program; if not, write to the Free Software
-#   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-
-#setup.py
+# DrPython – highly customizable cross-platform IDE for Python.
+# Copyright © 2004 Radoslaw Stachowiak <radek@gentoo.org>
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 # DrPython installation script
-# Copyright (c) 2004 Radoslaw Stachowiak <radek@gentoo.org>
 # Last modification: 2004-10-12
 #
 #######################################
@@ -71,7 +56,7 @@ Intended Audience :: Information Technology
 Intended Audience :: Other Audience
 Intended Audience :: Science/Research
 Intended Audience :: System Administrators
-OSI Approved :: GNU General Public License (GPL)
+License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)
 Natural Language :: English
 Operating System :: MacOS :: MacOS X
 Operating System :: Microsoft :: Windows
@@ -109,7 +94,7 @@ setup(name=name,
     author_email=AUTHOR_EMAIL,
     url=URL,
     platforms = "any",
-    license = "GPL",
+    license = "GPL-2.0-or-later",
     packages=[ MY_NAME ],
     package_dir={ MY_NAME : '.' },
     package_data={ MY_NAME : DATA },

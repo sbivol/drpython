@@ -1,32 +1,9 @@
 # -*- coding: utf-8 -*-
-#   Programmer: Daniel Pozmanter
-#   E-mail:     drpython@bluebottle.com
+# DrPython – highly customizable cross-platform IDE for Python.
+# Copyright © 2004-2005 Daniel Pozmanter
+# Copyright © 2004 Tom De Muer <tomdemuer@users.sourceforge.net>
+# SPDX-License-Identifier: GPL-2.0-or-later
 
-#   Copyright 2004-2005
-
-#   Programmer: Tom De Muer
-#   E-mail:     tomdemuer@users.sourceforge.net
-#
-#   Copyright 2004 Tom De Muer
-#
-#   Distributed under the terms of the GPL (GNU Public License)
-#
-#   The DrPython License:
-#
-#    DrPython is free software; you can redistribute it and/or modify
-#    it under the terms of the GNU General Public License as published by
-#    the Free Software Foundation; either version 2 of the License, or
-#    (at your option) any later version.
-#
-#    This program is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU General Public License for more details.
-#
-#    You should have received a copy of the GNU General Public License
-#    along with this program; if not, write to the Free Software
-#    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-#
 # Credits :
 #    This code is based on the original AutoComplete code from
 #    Daniel Pozmanter released under the GPL.  You can find the original

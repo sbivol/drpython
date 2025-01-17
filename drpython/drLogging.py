@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+# DrPython – highly customizable cross-platform IDE for Python.
+# Copyright © 2010 Marc 'BlackJack' Rintsch
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 """Logging for DrPython.
 
 The levels should be used in the following ways (from least important to most

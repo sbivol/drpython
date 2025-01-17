@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+# DrPython – highly customizable cross-platform IDE for Python.
+# Copyright © 2007-2010 Franz Steinhäusler <francescoa@users.sourceforge.net>
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 import wx
 import os
 

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
+# Copyright © 2007 Daniel Pozmanter
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 #drscript
 #Updated to new namespace.
-
-#By Daniel Pozmanter
-#Released under the GPL
 
 import wx
 

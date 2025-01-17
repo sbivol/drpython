@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
-#   Programmer:  Antonio Barbosa
-#   E-mail:      antonio.a.barbosa@gmail.com
-#   Note:        Initial Release 20 Nov 2007
-#
+# DrPython – highly customizable cross-platform IDE for Python.
+# Copyright © 2007 Antonio Barbosa <antonio.a.barbosa@gmail.com>
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 #Plugin
 #DrTrace
