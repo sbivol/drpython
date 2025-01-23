@@ -1,10 +1,11 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
+# Copyright © 2006 Antonio Barbosa <antonio.a.barbosa@gmail.com>
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 """
 convert_drkeys.py
 Convert key codes of DrPython Shortcuts
-Antonio Barbosa 29 Dec 2006
 
 I must be run twice:
 In first run, creates a file with «old» keycodes
