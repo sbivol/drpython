@@ -41,6 +41,8 @@
 #import sys
 #sys.path.append('...')
 
+from __future__ import print_function
+
 import wx
 import drFindReplaceDialog
 import drScrolledMessageDialog
@@ -642,15 +644,15 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
 
             return
 
-            print "evt text"
+            print("evt text")
             #problem: kommt zweimal da herein; momentan keine Loesung
             if self._ignoreChange:
-                print "evt1"
+                print("evt1")
                 self._ignoreChange = False
                 #event.Skip()
                 return
             if self.delete:
-                print "evt2"
+                print("evt2")
                 event.Skip()
                 return
 
@@ -669,7 +671,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
                         self.firstbs = False
 
             cBoxLen = len (self.GetValue())
-            print cBoxLen
+            print(cBoxLen)
             if cBoxLen > 0:
                 cnt = self.GetCount()
                 for i in range (cnt):
@@ -679,7 +681,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
                     #if s[:cBoxLen].lower() == self.GetValue().lower():
                     if s[:cBoxLen] == self.GetValue():
                         self._ignoreChange = True
-                        print "Set Value", s
+                        print("Set Value", s)
                         self.SetValue(s)
                         self.SetInsertionPoint(cBoxLen)
                         #self.SetMark (cBoxLen, len (s))

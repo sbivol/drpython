@@ -9,6 +9,8 @@
 
 #Version: 0.0.2, 08.04.2007.
 
+from __future__ import print_function
+
 import sys, os.path
 import wx, wx.lib.dialogs
 import drPrefsFile
@@ -68,7 +70,7 @@ def Plugin(DrFrame):
                 wx.MessageBox("Location of Pychecker has not been set up.\nPlease set it up first.", "DrPython", wx.OK | wx.ICON_EXCLAMATION)
 
             if Location != "":
-                print '"' + Location + '" "' + DrFrame.txtDocument.filename + '"'
+                print('"' + Location + '" "' + DrFrame.txtDocument.filename + '"')
                 DrFrame.ExecuteWithPython('"' + Location + '" --limit=100 "' +
                 DrFrame.txtDocument.filename + '"') #todo make limit adjustable in preferences?
         else:

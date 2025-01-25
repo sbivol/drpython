@@ -21,6 +21,8 @@
 
 # (See pdb.doc for documentation.)
 
+from __future__ import print_function
+
 import sys
 import linecache
 import cmd
@@ -50,9 +52,9 @@ socketclient = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 socketclient.connect((HOST, PORT))
 
 def Close():
-  print "Closing Debugger Connection..."
+  print("Closing Debugger Connection...")
   socketclient.close()
-  print "Closed."
+  print("Closed.")
 
 atexit.register(Close)
 
@@ -1126,7 +1128,7 @@ if __name__=='__main__':
 
   mainpyfile = filename = sys.argv[1]    # Get script filename
   if not os.path.exists(filename):
-    print 'Error:', `filename`, 'does not exist'
+    print('Error:', `filename`, 'does not exist')
     sys.exit(1)
   mainmodule = os.path.basename(filename)
   del sys.argv[0]         # Hide "pdb.py" from argument list

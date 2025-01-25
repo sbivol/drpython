@@ -22,7 +22,8 @@
 #   Replaced all rstrip('\n') with rstrip(), thanks Christof Ecker: (drpython.py and DrPrefs.py).
 #
 
-from __future__ import with_statement
+from __future__ import print_function, with_statement
+
 import atexit
 import logging
 import sys, os, shutil, re, string, traceback
@@ -3159,7 +3160,7 @@ class DrFrame(wx.Frame):
             tracebackstring = "Traceback (most recent call last):\n" + rstring \
             + str(sys.exc_info()[0]).lstrip("exceptions.") + ": " + str(sys.exc_info()[1])
             message = "\n\n\n" + tracebackstring
-            print message
+            print(message)
 
     def PUnbind(self, eventtype, function):
         x = 0
@@ -4204,13 +4205,13 @@ class DrApp(wx.App):
 #{ Command line handling
 
 def print_help():
-    print "DrPython - " + DRPY_VER
-    print "usage: drpython [arguments] [files... ]"
-    print ""
-    print "arguments:"
-    print "--s: open as single instance"
-    print "--r: redirect to stdout"
-    print "--preferencespath: choose an alternative preferencesdirectory"
+    print("DrPython - " + DRPY_VER)
+    print("usage: drpython [arguments] [files... ]")
+    print("")
+    print("arguments:")
+    print("--s: open as single instance")
+    print("--r: redirect to stdout")
+    print("--preferencespath: choose an alternative preferencesdirectory")
 
 
 def get_option(name):

@@ -17,6 +17,8 @@ It should be wise to make backups of those files :)
 """
 
 
+from __future__ import print_function
+
 import os
 import wxversion
 import re
@@ -30,12 +32,12 @@ userpreferencesdirectory = os.path.join(os.environ["APPDATA"].replace('\\', '/')
 
 
 def convert(filename):
-	print 'Converting: ',filename
+	print('Converting: ', filename)
 	text = '#version=%s\n' %wx.VERSION_STRING
 	f = open(os.path.join(userpreferencesdirectory, filename), 'rb')
 	line = f.readline()
 	if line.find("version")>0:
-		print '------> allready converted!'
+		print('------> allready converted!')
 		f.close()
 		return
 	while len(line) > 0:
@@ -58,11 +60,11 @@ def convert(filename):
 	f = open(os.path.join(userpreferencesdirectory, filename), 'w')
 	f.write(text)
 	f.close()
-	print 'ok'
+	print('ok')
 
 
 def save_key_codes(fname):
-	print 'saving ',fname
+	print('saving ', fname)
 	fragment = "WXK_"
 	f = open (fname,'w')
 	for elem in dir(wx):
@@ -79,7 +81,7 @@ if not os.path.exists(fname1): #first run
 	wxversion.select("2.6")
 	import wx
 	save_key_codes(fname1)
-	print "please run this script again..."
+	print("please run this script again...")
 else:                              #second run
 	wxversion.select("2.8")
 	import wx
@@ -97,7 +99,7 @@ else:                              #second run
 	f2.close()
 	#And finally, converting shortcuts files
 	for file in drFiles:
-		print "Process %s? (y/n)" %file,
+		print("Process %s? (y/n)" % file)
 		s = raw_input()
 		if s == 'y':
 			convert(file)

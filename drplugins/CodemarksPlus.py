@@ -8,6 +8,8 @@
 #Version 0.0.2 Antonio Barbosa 17 Fev 2007
 
 
+from __future__ import print_function
+
 import wx, wx.lib.dialogs
 import os.path
 import drPrefsFile
@@ -80,7 +82,7 @@ class CodeMarks:
                 else:
                     self.prefs[pref] = drPrefsFile.GetPrefFromText(value, text, pref, type(value) == type(1))
         except:
-            print "ReadPrefs ERROR"
+            print("ReadPrefs ERROR")
 
     def writeprefs(self):
         try:
@@ -89,7 +91,7 @@ class CodeMarks:
                 f.write("<%s>%s</%s>\n" % (pref, str(value), pref))
             f.close()
         except:
-            print "writePrefs ERROR"
+            print("writePrefs ERROR")
             f.close()
 
 class PrefsDialog(wx.Dialog):
@@ -229,7 +231,7 @@ class CodeMarksPanel(wx.Panel):
             else: #use project's name
                 s =  open(os.path.join(self.grandparent.pluginsdatdirectory, "myproject.log"), 'r').readline()
                 fname =  s.split('.')[0]+".marks"
-            print "----->", fname
+            print("----->", fname)
             text = self.listCodeMarks .GetStrings()
             f = open(fname, 'w')
             for line in text:

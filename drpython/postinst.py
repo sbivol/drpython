@@ -12,6 +12,8 @@
 
 """DrPython postinstallation  script"""
 
+from __future__ import print_function
+
 import sys, os
 
 if sys.platform.startswith("win"):
@@ -34,7 +36,7 @@ def install():
         import wx
         wx = True
     except ImportError:
-        print "DrPython needs wxPython (http://www.wxpython.org)"
+        print("DrPython needs wxPython (http://www.wxpython.org)")
         wx = False
 
     if platform == "win": # Windows specific part of installation

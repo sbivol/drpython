@@ -9,6 +9,8 @@
 #Now takes raw encoding as arguments for Set/Get EncodedText.
 #Also removed some uneeded code.
 
+from __future__ import print_function
+
 import wx, re
 
 def utf8Detect(text):
@@ -168,7 +170,7 @@ def EncodeTextWith(text, encoding):
         text = unicode(text, encoding)
         return text
     except:
-        print "ERROR EncodeTextWith ",text,type(text)
+        print("ERROR EncodeTextWith ", text, type(text))
         return None
 
 

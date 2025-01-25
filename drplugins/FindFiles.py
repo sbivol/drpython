@@ -25,6 +25,8 @@
 #import sys
 #sys.path.append('...')
 
+from __future__ import print_function
+
 import wx
 import drScrolledMessageDialog
 import os
@@ -1043,7 +1045,7 @@ def Plugin(DrFrame):
                         break
                     selectedfile = self.results.GetItem(nItem, 2).GetText()
 
-                    print "%d. item: %s" % (cnt, selectedfile)
+                    print("%d. item: %s" % (cnt, selectedfile))
 
                     if action == 0:
                         self.OnItemSelected(None)

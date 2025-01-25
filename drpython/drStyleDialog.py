@@ -5,6 +5,8 @@
 
 # drStyleDialog
 
+from __future__ import print_function
+
 import string, os.path
 import logging
 import warnings
@@ -829,7 +831,7 @@ class drStyleDialog(wx.Dialog):
                     break
             #I don't know why this a traceback: no foreground !!!
             #drScrolledMessageDialog.ShowMessage(self, ("Default font [%s] not found! \nChoosed [%s] instead." %(old,self.font)), "Error")
-            print "Default font [%s] not found! \nChoosed [%s] instead." %(old,self.font)
+            print("Default font [%s] not found! \nChose [%s] instead." % (old,self.font))
 
         self.txtPreview.StyleResetDefault()
         self.txtPreview.StyleSetSpec(wx.stc.STC_STYLE_DEFAULT, ("fore:" + self.foreground + ",back:" + self.background + ",size:" + self.size + ",face:" + self.font + "," + self.bold + "," + self.italic + "," + self.underline))

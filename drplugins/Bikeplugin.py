@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 #Boa:Frame:BikeFrame
+from __future__ import print_function
+
 import bike
 from bike.query.findReferences import CouldntFindDefinitionException
 import sys
@@ -98,7 +100,7 @@ class BikeFrame(wx.MiniFrame):
                 #self.resultList.SetStringItem(index, 2, str(ref.colno))
                 #self.resultList.SetStringItem(index, 3, str(ref.colend))
                 self.resultList.SetStringItem(index, 2, str(ref.confidence))
-                print index
+                print(index)
                 self.results.append(ref)
             #['__doc__', '__eq__', '__module__', '__repr__', 'colend', 'colno', 'confidence', 'filename', 'lineno', 'sourcenode']
         except CouldntFindDefinitionException :
@@ -123,7 +125,7 @@ class BikeFrame(wx.MiniFrame):
                 #self.resultList.SetStringItem(index, 2, str(ref.colno))
                 #self.resultList.SetStringItem(index, 3, str(ref.colend))
                 self.resultList.SetStringItem(index, 2, str(ref.confidence))
-                print index
+                print(index)
                 self.results.append(ref)
         except CouldntFindDefinitionException :
             wx.MessageBox("Could not find Definition", "Find Definition", wx.OK | wx.ICON_ERROR)
@@ -160,7 +162,7 @@ class BikeFrame(wx.MiniFrame):
         event.Skip()
 
     def RenameCallback(self, filename, lineno, colbegin, colend) :
-        print "rename callback"
+        print("rename callback")
         return True
 
     def OnRenameBtn_Click(self, event):

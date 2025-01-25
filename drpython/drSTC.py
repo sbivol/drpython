@@ -5,6 +5,8 @@
 
 #The StyledTextControl Base Class
 
+from __future__ import print_function
+
 import re, string
 import wx
 import wx.stc
@@ -223,13 +225,13 @@ class DrStyledTextControl(wx.stc.StyledTextCtrl):
         self.ReplaceTarget(text)
 
     def SetToSpaces(self, tabwidth=-1, text=""):
-        print tabwidth
+        print(tabwidth)
         if tabwidth < 0:
             tabwidth = self.grandparent.prefs.doctabwidth[self.filetype]
         #eol = self.GetEndOfLineCharacter()
         #regex = re.compile('(\S)|' + eol)
         SetTheText = False
-        print "set", text
+        print("set", text)
         if not text:
             text = self.GetText()
             SetTheText = True
@@ -243,7 +245,7 @@ class DrStyledTextControl(wx.stc.StyledTextCtrl):
         #    else:
         #        new_lines.append(line)
         #newtext = string.join(new_lines, eol)
-        print "hi", tabwidth, text
+        print("hi", tabwidth, text)
         newtext = text.expandtabs(tabwidth)
 
         self.indentationtype = -1

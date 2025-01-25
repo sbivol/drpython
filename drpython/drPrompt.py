@@ -5,6 +5,8 @@
 
 #The Prompt
 
+from __future__ import print_function
+
 import os.path, re
 import wx
 import wx.stc
@@ -109,7 +111,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
             etext = drEncoding.EncodeText(self.grandparent, text)
             wx.stc.StyledTextCtrl.AddText(self, etext)
         except:
-            print "Error Encoding Text"
+            print("Error Encoding Text")
 
     def AddText(self, text):
         ro = self.GetReadOnly()
@@ -131,7 +133,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
             try:
                 etext = drEncoding.EncodeText(self.grandparent, command)
             except:
-                print "Error Encoding Text"
+                print("Error Encoding Text")
                 return
             self.outputstream.write(etext)
             self.GotoPos(self.GetLength())
@@ -149,7 +151,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
             etext = drEncoding.EncodeText(self.grandparent, text)
             wx.stc.StyledTextCtrl.InsertText(self, pos, etext)
         except:
-            print "Error Encoding Text"
+            print("Error Encoding Text")
 
     def InsertText(self, pos, text):
         ro = self.GetReadOnly()
@@ -284,7 +286,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
                     try:
                         etext = drEncoding.EncodeText(self.grandparent, text)
                     except:
-                        print "Error Encoding Text"
+                        print("Error Encoding Text")
                         return
 
                     #ugly hack, but otherwise, drpython crashes

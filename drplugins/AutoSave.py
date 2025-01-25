@@ -11,6 +11,8 @@
 
 
 #todo option active/not active
+from __future__ import print_function
+
 import wx
 import os
 import time
@@ -162,7 +164,7 @@ def Plugin(DrFrame):
                 OnDeActivate(event)
             DrFrame.ignore_activate_app_event = False
         else:
-            print "DrFrame.ignore_activate_app_event"
+            print("DrFrame.ignore_activate_app_event")
         event.Skip()
 
     def OnSwitchOffAutoSave (event):

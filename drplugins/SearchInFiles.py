@@ -53,6 +53,8 @@
 #sys.path.append('...')
 
 
+from __future__ import print_function
+
 import wx
 import wx.stc
 import os, re, shutil
@@ -1813,7 +1815,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         try:
             return self.listctrldata[index][col]
         except IndexError:
-            print "index error: ", index, col, self.listctrldata[index], self.listctrldata[506], self.listctrldata[507], self.listctrldata[508]
+            print("index error: ", index, col, self.listctrldata[index], self.listctrldata[506], self.listctrldata[507], self.listctrldata[508])
 
     def columnSorter(self, key1, key2):
         if not self.sort_asc:
@@ -2155,8 +2157,8 @@ class drFindReplaceInFilesPanel(wx.Panel):
         self.SearchInFiles_find_count = 0
         case = self.chkMatchCase.GetValue()
         if self.grandparent.SEARCHINFILESPREFSaveFilesNotFound:
-            print
-            print "new search"
+            print()
+            print("new search")
         if self.chkRegularExpression.GetValue():
             if case:
                 x = 0
@@ -2531,7 +2533,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                     self.SearchInFiles_find_count += 1
                                 else:
                                     if self.grandparent.SEARCHINFILESPREFSaveFilesNotFound:
-                                        print filename
+                                        print(filename)
 
                             else:
                                 if findtext == "" or text.find(findtext) > -1:
@@ -2608,7 +2610,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
                                         self.SearchInFiles_find_count += 1
                                     else:
                                         if self.grandparent.SEARCHINFILESPREFSaveFilesNotFound:
-                                            print filename
+                                            print(filename)
                                 else:
                                     matches.append([filename, 0])
                                     self.SearchInFiles_find_count += 1

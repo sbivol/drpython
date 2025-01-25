@@ -8,6 +8,8 @@
 #   Icons taken from "Noia Kde 100" by Carles Carbonell Bernado from the KDE-LOOK site (some edited a bit).
 #   An excellent artist.
 
+from __future__ import print_function
+
 import wx
 import drScrolledMessageDialog
 from drProperty import *
@@ -287,7 +289,7 @@ class drSourceBrowserPanel(wx.Panel):
                         self.classtree.SetItemTextColour(currentitem, convertColorPropertyToColorArray(colours[0]))
                         self.classtree.SetItemBackgroundColour(currentitem, convertColorPropertyToColorArray(colours[1]))
                     except Exception, e:
-                        print "Error Setting Label Colour:", e
+                        print("Error Setting Label Colour:", e)
                 self.classtree.SetItemImage(currentitem, 3, wx.TreeItemIcon_Normal)
                 self.classtree.SetItemImage(currentitem, 3, wx.TreeItemIcon_Expanded)
             else:
@@ -315,7 +317,7 @@ class drSourceBrowserPanel(wx.Panel):
                         self.classtree.SetItemTextColour(Roots[currentRoot], fg)
                         self.classtree.SetItemBackgroundColour(Roots[currentRoot], bg)
                     except Exception, e:
-                        print "Error Setting Class Colour:", e
+                        print("Error Setting Class Colour:", e)
                     self.classtree.SetItemImage(Roots[currentRoot], 0, wx.TreeItemIcon_Normal)
                     self.classtree.SetItemImage(Roots[currentRoot], 0, wx.TreeItemIcon_Expanded)
                 elif matchedtext[0] == 'd':
@@ -324,7 +326,7 @@ class drSourceBrowserPanel(wx.Panel):
                         self.classtree.SetItemTextColour(Roots[currentRoot], fg)
                         self.classtree.SetItemBackgroundColour(Roots[currentRoot], bg)
                     except Exception, e:
-                        print "Error Setting Def Colour:", e
+                        print("Error Setting Def Colour:", e)
                     self.classtree.SetItemImage(Roots[currentRoot], 1, wx.TreeItemIcon_Normal)
                     self.classtree.SetItemImage(Roots[currentRoot], 1, wx.TreeItemIcon_Expanded)
                 else:

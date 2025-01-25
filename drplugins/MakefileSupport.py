@@ -34,6 +34,8 @@
 
 #Version: 0.0.1, 21.07.2009:
 
+from __future__ import print_function
+
 import sys, os.path
 import wx, wx.lib.dialogs
 import drPrefsFile
@@ -132,7 +134,7 @@ class ComboBoxEntryDialog(wx.Dialog):
         self.cb.SetItems(items)
 
     def AppendHistory(self, newitem, items):
-        print "1:", items
+        print("1:", items)
         while newitem in items:
             ind = items.index(newitem)
             items.pop(ind)
@@ -188,11 +190,11 @@ def Plugin(DrFrame):
 
 #            if targets:
             if 1:
-                print targets
+                print(targets)
                 foundfile = False
                 for trg in targets:
                     testfile = os.path.join(DrFrame.MakefileSupport_makefilelocation, trg, fn)
-                    print testfile
+                    print(testfile)
                     if os.path.exists(testfile):
                         DrFrame.txtPrompt.gotofilename = testfile
                         break
@@ -201,7 +203,7 @@ def Plugin(DrFrame):
                         for root, dirs, names in os.walk(os.path.join(DrFrame.MakefileSupport_makefilelocation, trg)):
                             if fn in names:
                                 DrFrame.txtPrompt.gotofilename = os.path.join(root, fn)
-                                print DrFrame.txtPrompt.gotofilename
+                                print(DrFrame.txtPrompt.gotofilename)
                                 break
                                 #return os.path.join(root, filename)
 
