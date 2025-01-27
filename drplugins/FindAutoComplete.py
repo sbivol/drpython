@@ -77,7 +77,7 @@ class FindAutoCompletePrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
 
         wx.Dialog.__init__(self, parent, id, "FindAutoComplete Preferences", wx.Point(50, 50), \
-                        (300, 196), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (300, 196), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
 
@@ -177,7 +177,7 @@ class ReplaceDialog (wx.Dialog):
     def __init__(self, parent, id, findtext, line, col):
 
         wx.Dialog.__init__(self, parent, id, "Intelli Replace", wx.DefaultPosition, \
-                        (540, 155), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (540, 155), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
         self.findtext = wx.StaticText(self, -1, "Found at line: %d, col: %d" % (line, col), pos = (20, 10))
@@ -250,10 +250,7 @@ class drFindAutoCompleteDialog(drFindReplaceDialog.drFindReplaceDialog):
 
         #drFindReplaceDialog.drFindReplaceDialog.__init__(self, parent, id, title, stc)
         wx.Dialog.__init__(self, parent, id, title, wx.Point(50, 50), (375, 300),
-            wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
-        #if wx.VERSION_STRING <= "2.7":
-        #    wx.Dialog.__init__(self, parent, id, title, wx.Point(50, 50), (375, 300), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
-        #alas, much duplicated code from the core
+            wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
         self.ID_FIND = 1001
         self.ID_CANCEL = 1002
 

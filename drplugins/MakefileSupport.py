@@ -74,7 +74,7 @@ class ComboBoxEntryDialog(wx.Dialog):
     def __init__(self, parent, title="ComboBoxEntryDialog", size=wx.DefaultSize, choices=[]):
         """Create the ComboBoxEntryDialog."""
         wx.Dialog.__init__(self, parent, -1, title=title,
-                           style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.THICK_FRAME|wx.RESIZE_BORDER)
+                           style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.RESIZE_BORDER)
         self.cb = cb = wx.ComboBox(self, choices=choices)
         btnCancel = wx.Button(self, wx.ID_CANCEL, "&Cancel")
         #btnEdit = wx.Button(self, wx.ID_EDIT, "&Edit")

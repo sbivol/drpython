@@ -14,7 +14,7 @@ import wx.grid
 class MyDialog1(wx.Dialog):
     def __init__(self, *args, **kwds):
         # begin wxGlade: MyDialog1.__init__
-        kwds["style"] = wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX|wx.THICK_FRAME
+        kwds["style"] = wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX
         wx.Dialog.__init__(self, *args, **kwds)
         self.button_1 = wx.Button(self, -1, "button_1")
         self.button_2 = wx.Button(self, -1, "button_2")
@@ -133,7 +133,7 @@ class MyDialog1(wx.Dialog):
 class MyDialog2(wx.Dialog):
     def __init__(self, *args, **kwds):
         # begin wxGlade: MyDialog2.__init__
-        kwds["style"] = wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX|wx.THICK_FRAME
+        kwds["style"] = wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX
         wx.Dialog.__init__(self, *args, **kwds)
         self.button_5 = wx.Button(self, -1, "button_5")
         self.label_1 = wx.StaticText(self, -1, "label_1")

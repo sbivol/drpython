@@ -199,7 +199,7 @@ class SimpleDebuggerPrefsDialog(wx.Dialog):
 
     def __init__(self, parent, id):
 
-        wx.Dialog.__init__(self, parent, id, "Simple Debugger Preferences", wx.Point(50, 50), (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, id, "Simple Debugger Preferences", wx.Point(50, 50), (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
 

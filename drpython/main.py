@@ -4059,7 +4059,7 @@ class DrFrame(wx.Frame):
 
     def promptDir(self, msg):
         """ open a directory browser and return the directory chosen """
-        d = wx.DirDialog(self, msg, style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.THICK_FRAME)
+        d = wx.DirDialog(self, msg, style=wx.DD_DEFAULT_STYLE | wx.DD_NEW_DIR_BUTTON | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
         dir = ""
         if d.ShowModal() == wx.ID_OK:
             dir = d.GetPath()

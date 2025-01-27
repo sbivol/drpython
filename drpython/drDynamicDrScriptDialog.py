@@ -13,7 +13,7 @@ from drText import DrText
 class drDynamicDrScriptDialog(wx.Dialog):
 
     def __init__(self, parent, text):
-        wx.Dialog.__init__(self, parent, -1, ("Dynamic DrScript"), wx.DefaultPosition, (600, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, ("Dynamic DrScript"), wx.DefaultPosition, (600, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 

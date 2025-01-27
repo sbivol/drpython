@@ -29,7 +29,7 @@ def updatescripts(scriptfile, paths, titles):
 class drNewShellDialog(wx.Dialog):
 
     def __init__(self, parent, title):
-        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (375, 250), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (375, 250), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.ID_SAVE = 1005
 

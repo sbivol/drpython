@@ -2152,7 +2152,7 @@ class CodeCompletionPrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
 
         wx.Dialog.__init__(self, parent, id, "Code Completion", wx.Point(50, 50), \
-                        (200, 200), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (200, 200), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
 

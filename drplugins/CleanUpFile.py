@@ -31,7 +31,7 @@ class CleanUpPrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
 
         wx.Dialog.__init__(self, parent, id, "CleanUpFile", wx.Point(50, 50), \
-                        (300, 196), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (300, 196), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
 

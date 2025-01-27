@@ -25,7 +25,7 @@ class SessionPrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
         """Creates SessionsLight preferences dialog."""
         wx.Dialog.__init__(self, parent, id, "SessionsLight Preferences", wx.Point(50, 50), (350, 250),
-                           wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                           wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
 

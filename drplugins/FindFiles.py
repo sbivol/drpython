@@ -55,7 +55,7 @@ class FindFilesPrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
 
         wx.Dialog.__init__(self, parent, id, "FindFiles Preferences", wx.Point(50, 50), \
-                        (220, 160), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (220, 160), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
 
@@ -274,7 +274,7 @@ def Plugin(DrFrame):
     class EditDlg(wx.Dialog):
         def __init__(self, parent, id, title):
             wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (400, 400), #wx.DefaultSize,
-                wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
             self.parent = parent
 
@@ -375,7 +375,7 @@ def Plugin(DrFrame):
 
 
             wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (760, 438),\
-                wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
             self.txtDirectory = DirComboBox(self, 5001, "", wx.DefaultPosition, (550, -1))
             self.txtFileName = FileTextCtrl(self, 5002, "", wx.DefaultPosition, (550, -1))
             self.results = FileListCtrl (self, -1, wx.DefaultPosition, (620, 300), wx.LC_REPORT|wx.SUNKEN_BORDER )
@@ -662,7 +662,7 @@ def Plugin(DrFrame):
                 lastdir = paths.pop()
                 if os.path.exists(lastdir):
                     break
-            d = wx.DirDialog(self, "Add Directory:", lastdir, style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.THICK_FRAME)
+            d = wx.DirDialog(self, "Add Directory:", lastdir, style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.RESIZE_BORDER)
             if d.ShowModal() == wx.ID_OK:
                 if path:
                     path += ';'

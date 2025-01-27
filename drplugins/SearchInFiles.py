@@ -169,7 +169,7 @@ class SearchInFilesPrefsDialog(wx.Dialog):
     def __init__(self, parent, id):
 
         wx.Dialog.__init__(self, parent, id, "Search In Files Preferences", wx.Point(50, 50), \
-                        (282, 700), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                        (282, 700), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
 
@@ -389,7 +389,7 @@ class drMyRegularExpressionDialog(drRegularExpressionDialog):
 class drMultipleItemQuestionDialog(wx.Dialog):
 
     def __init__(self, parent, title, results, iteritems):
-        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (790, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, title, wx.Point(50, 50), (790, 400), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
         #proportional font would be better?
         #font f = wx.Font(9, wx.SWISS, wx.NORMAL, wx.NORMAL)
         #f.SetFaceName ("Courier")
@@ -581,7 +581,7 @@ class ComboBoxEditDialog(wx.Dialog):
     def __init__(self, parent, title="Edit Favorites", choices=[]):
         """Create the ComboBoxEntryDialog."""
         wx.Dialog.__init__(self, parent, -1, title=title,
-                           style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.THICK_FRAME|wx.RESIZE_BORDER)
+                           style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.RESIZE_BORDER)
         elb = gizmos.EditableListBox(self, -1, "Edit List of Favorites", (50, 0), (250, 250))
         elb.SetStrings(choices)
         #print self.GetParent().parent.SearchInFiles_favoritenames
@@ -2011,7 +2011,7 @@ class drFindReplaceInFilesPanel(wx.Panel):
         lastdir = path.split(';')[0]#[-1]#changed 09.03.2005
         if not os.path.exists(lastdir):
             path = ""
-        d = wx.DirDialog(self, "Add Directory:", lastdir, style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.THICK_FRAME)
+        d = wx.DirDialog(self, "Add Directory:", lastdir, style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.RESIZE_BORDER)
         if d.ShowModal() == wx.ID_OK:
             if path:
                 path += ';'
@@ -2995,7 +2995,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
             if not parent.PLATFORM_IS_WIN:
                 height = 640 #hope, this is sufficient for linux
 
-        wx.Frame.__init__(self, parent, id, title, wx.Point(50, 50), (740, height), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER | wx.MINIMIZE_BOX, name)
+        wx.Frame.__init__(self, parent, id, title, wx.Point(50, 50), (740, height), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER | wx.MINIMIZE_BOX, name)
         #(as option) call with parameter wx.FRAME_FLOAT_ON_PARENT (non modal frame)
         try:
             if os.path.exists (os.path.join(parent.pluginsdirectory, "bitmaps/drpython_searchinfiles.png")):
@@ -3176,7 +3176,7 @@ class drFindReplaceInFilesFrame(wx.Frame):
         if index != -1:
             fname = self.panel.GetFilenameFromIndex(index)
             self.onviewdlg = OnViewDlg (self, -1, "Quick View Filtered : " + fname, (800, 600)
-                ,wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER, fname, index)
+                ,wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER, fname, index)
             self.onviewdlg.ShowModal()
             if self.panel.JumpToFileAndLine is not None:
                 self.panel.OnActivateItem(None, self.panel.JumpToFileAndLine, fname)

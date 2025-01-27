@@ -51,7 +51,7 @@ class HtmlBrowser(wx.Dialog):
     def __init__(self,  parent, file, title):
         global note, dir
         dir = os.path.dirname(file)
-        wx.Dialog.__init__(self, parent, -1, title, size=(500, 600), style=wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+        wx.Dialog.__init__(self, parent, -1, title, size=(500, 600), style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         note = wx.Notebook(self, -1)
         history.clear()
         _AddPage(file)

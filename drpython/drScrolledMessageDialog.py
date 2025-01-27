@@ -10,7 +10,7 @@ import sys, traceback
 
 class ScrolledMessageDialog(wx.Dialog):
     def __init__(self, parent, message, title, position = wx.DefaultPosition, size = (400, 300)):
-        wx.Dialog.__init__(self, parent, -1, title, position, size, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, title, position, size, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.ID_CLOSE = 101
 

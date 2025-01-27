@@ -45,7 +45,7 @@ class CTagsPrefsDialog(wx.Dialog):
 
     def __init__(self, parent, id):
 
-        wx.Dialog.__init__(self, parent, id, "CTags Preferences", wx.Point(50, 50), (600, 130), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, id, "CTags Preferences", wx.Point(50, 50), (600, 130), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
 
@@ -111,7 +111,7 @@ def Plugin(DrFrame):
 
     class MulitpleSelectiondlg(wx.Dialog):
         def __init__ (self, parent, choices):
-            wx.Dialog.__init__ (self, parent, -1, "Multiple CTags", wx.DefaultPosition,  (600, 300), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+            wx.Dialog.__init__ (self, parent, -1, "Multiple CTags", wx.DefaultPosition,  (600, 300), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
             self.btnOk = wx.Button(self, wx.ID_OK, "&Ok", pos = (490, 50))
             self.btnCancel = wx.Button(self, wx.ID_CANCEL, "&Cancel", pos = (490, 100))
             self.list = wx.ListBox(self, 403, pos = (20, 35), size = (450, 200), choices = choices)

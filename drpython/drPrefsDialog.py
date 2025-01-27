@@ -447,7 +447,7 @@ class DrScriptPanel(PrefsPanel):
         self.chkloadexamples.SetValue(self.grandparent.prefs.drscriptloadexamples)
 
     def OnbtnDBrowse(self, event):
-        d = wx.DirDialog(self, "Select Default Directory For DrScript:", style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.THICK_FRAME)
+        d = wx.DirDialog(self, "Select Default Directory For DrScript:", style=wx.DD_DEFAULT_STYLE | wx.DD_NEW_DIR_BUTTON | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
         if d.ShowModal() == wx.ID_OK:
             self.txtdefaultdirectory.SetValue(d.GetPath())
         d.Destroy()
@@ -879,7 +879,7 @@ class PluginsPanel(PrefsPanel):
         self.txtdefaultdirectory.SetValue(self.grandparent.prefs.pluginsdirectory)
 
     def OnbtnPBrowse(self, event):
-        d = wx.DirDialog(self, "Select Default Directory For Plugins:", style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.THICK_FRAME)
+        d = wx.DirDialog(self, "Select Default Directory For Plugins:", style=wx.DD_DEFAULT_STYLE | wx.DD_NEW_DIR_BUTTON | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
         if d.ShowModal() == wx.ID_OK:
             self.txtdefaultdirectory.SetValue(d.GetPath())
         d.Destroy()
@@ -1168,7 +1168,7 @@ class drPrefsDialog(wx.Dialog):
 
     def __init__(self, parent, id, title):
 
-        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (640, 480), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (640, 480), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.parent = parent
 

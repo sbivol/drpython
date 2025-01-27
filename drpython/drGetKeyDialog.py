@@ -63,7 +63,7 @@ class drGetTextCtrl(wx.TextCtrl):
 class drGetKeyDialog(wx.Dialog):
 
     def __init__(self, parent, ignorestring, grandparent):
-        wx.Dialog.__init__(self, parent, -1, ("Hit A Key"), wx.DefaultPosition, (200, 200), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, -1, ("Hit A Key"), wx.DefaultPosition, (200, 200), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.theSizer = wx.BoxSizer(wx.VERTICAL)
 

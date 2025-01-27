@@ -31,7 +31,7 @@ class drRETextCtrl(wx.TextCtrl):
 class drRegularExpressionDialog(wx.Frame):
     def __init__(self, parent, id, title, prompthasfocus = 0, infiles = 0):
 
-        wx.Frame.__init__(self, parent, id, title, wx.DefaultPosition, wx.DefaultSize, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Frame.__init__(self, parent, id, title, wx.DefaultPosition, wx.DefaultSize, wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.insert = (title == "Insert Regular Expression")
 

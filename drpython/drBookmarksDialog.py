@@ -114,7 +114,7 @@ class drBookmarksDialog(drTreeDialog):
                         addentry =  d.GetValue().replace('\\', '/')
                     d.Destroy()
                 elif s == "Select Directory":
-                    d = wx.DirDialog(self, "Select Directory:", style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON|wx.MAXIMIZE_BOX|wx.THICK_FRAME)
+                    d = wx.DirDialog(self, "Select Directory:", style=wx.DD_DEFAULT_STYLE | wx.DD_NEW_DIR_BUTTON | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
                     if self.parent.ddirectory:
                         try:
                             d.SetPath(self.parent.ddirectory)

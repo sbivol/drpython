@@ -971,7 +971,7 @@ class drFindTextCtrl(wx.ComboBox):
 class ReplaceDialog(wx.Dialog):
     def __init__(self, parent, text=""):
         wx.Dialog.__init__(self, parent, -1, title="Replace",
-                           style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.THICK_FRAME|wx.RESIZE_BORDER)
+                           style=wx.DEFAULT_DIALOG_STYLE|wx.MAXIMIZE_BOX|wx.RESIZE_BORDER)
 
         statictext = wx.StaticText(self, -1, text)
 
@@ -1036,7 +1036,7 @@ class drFindReplaceDialog(wx.Dialog):
     ID_BTNRW = None
 
     def __init__(self, parent, id, title, stc, IsReplace = 0):
-        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (-1, -1), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         # TODO: This hack can be removed when all literal IDs are eliminated.
         get_new_id = wx.GetApp().GetTopWindow().GetNewId

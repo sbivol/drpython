@@ -129,7 +129,7 @@ def Plugin(DrFrame):
     class ListShortCutsDialog(wx.Dialog):
         def __init__(self, parent, id, title):
             wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (800, 438),\
-                wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+                wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
             self.results = wx.ListCtrl (self, -1, wx.DefaultPosition, (780, 400), wx.LC_REPORT|wx.SUNKEN_BORDER )
             self.results.InsertColumn(0, "Function",  wx.LIST_FORMAT_LEFT, 200)
             self.results.InsertColumn(1, "Ass.",  wx.LIST_FORMAT_LEFT, 40)

@@ -54,7 +54,7 @@ def UnInstall(DrFrame):
 
 class drSwitcherooDialog(wx.Dialog):
     def __init__(self, parent, id, title, stc):
-        wx.Dialog.__init__(self, parent, id, title, wx.Point(50, 50), (375, 275), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.THICK_FRAME | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(self, parent, id, title, wx.Point(50, 50), (375, 275), wx.DEFAULT_DIALOG_STYLE | wx.MAXIMIZE_BOX | wx.RESIZE_BORDER)
 
         self.stc = stc
 

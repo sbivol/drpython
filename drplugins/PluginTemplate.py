@@ -32,7 +32,7 @@ def OnHelp(DrFrame):
 
 def OnPreferences(DrFrame):
 
-    d = wx.Dialog(DrFrame, -1, "PluginTemplate Preferences", wx.DefaultPosition, (192, 120), wx.DEFAULT_DIALOG_STYLE | wx.THICK_FRAME)
+    d = wx.Dialog(DrFrame, -1, "PluginTemplate Preferences", wx.DefaultPosition, (192, 120), wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
 
     if d.ShowModal() == wx.ID_OK:
         f = open(os.path.join(DrFrame.pluginspreferencesdirectory, "PluginTemplate.preferences.dat"), 'w')
