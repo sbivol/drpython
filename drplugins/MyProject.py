@@ -75,7 +75,7 @@ def Plugin(DrFrame):
     def OnLoadProject(event, projectfilename=""):
         try:
             if projectfilename == "":
-                dlg = wx.FileDialog(DrFrame, "Load Project", "", "", cfg.projectwildcard, wx.OPEN|wx.HIDE_READONLY)
+                dlg = wx.FileDialog(DrFrame, "Load Project", "", "", cfg.projectwildcard, wx.OPEN)
                 if DrFrame.ddirectory:
                     try:
                         d = DrFrame.ddirectory

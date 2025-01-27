@@ -1009,8 +1009,8 @@ class drWxFileDialog(wx.FileDialog):
 def FileDialog(parent, title, wildcard, point=(0, 0), size=wx.DefaultSize, IsASaveDialog=0, MultipleSelection=0, ShowRecentFiles=0):
         if parent.prefs.usewxfiledialog:
             if IsASaveDialog:
-                return drWxFileDialog(parent, title, "", "", wildcard, wx.SAVE|wx.HIDE_READONLY|wx.OVERWRITE_PROMPT)
+                return drWxFileDialog(parent, title, "", "", wildcard, wx.SAVE|wx.OVERWRITE_PROMPT)
             else:
-                return drWxFileDialog(parent, title, "", "", wildcard, wx.OPEN|wx.HIDE_READONLY|wx.MULTIPLE)
+                return drWxFileDialog(parent, title, "", "", wildcard, wx.OPEN|wx.MULTIPLE)
         else:
             return drFileDialog(parent, title, wildcard, point, size, IsASaveDialog, MultipleSelection, ShowRecentFiles)

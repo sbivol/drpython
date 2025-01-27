@@ -441,8 +441,7 @@ def Plugin(DrFrame):
         """Manually Load session."""
         if not filename:
             dlg = wx.FileDialog(DrFrame, "Load Session: [Current: %s]" % os.path.split(DrFrame.SessionsLight_CurrentSession) [1],
-                                #"", "", DrFrame.sessionwildcard, wx.OPEN|wx.HIDE_READONLY)
-                                "", "", DrFrame.sessionwildcard, wx.OPEN) #|wx.HIDE_READONLY does noct exist anymore in wx 2.9(?)
+                                "", "", DrFrame.sessionwildcard, wx.OPEN)
             try:
 
                 dlg.SetDirectory(DrFrame.SessionsLight_PrefsDir)
