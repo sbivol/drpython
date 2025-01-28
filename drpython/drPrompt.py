@@ -67,7 +67,7 @@ class DrPrompt(drSTC.DrStyledTextControl):
         self.Bind(wx.EVT_LEFT_DCLICK, self.OnGotoSelectedLine)
 
     def _addoutput(self, checkinput=True):
-        wx.Usleep(25)
+        wx.MilliSleep(25)
         a = ""
         if checkinput and self.process.IsInputAvailable():
             a = self._getoutput(self.inputstream)
