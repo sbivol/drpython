@@ -509,12 +509,12 @@ class drPreferences:
         self.printtabwidth = 4
 
         #Documentation Settings
-        self.documentationbrowser = "firefox"
+        self.documentationbrowser = "xdg-open"
         if self.platform_is_windows:
             self.documentationbrowser = "<os.startfile>"
-        self.documentationpythonlocation = "http://www.python.org/doc/current/"
-        self.documentationwxwidgetslocation = "http://www.wxwidgets.org/docs.htm"
-        self.documentationrehowtolocation = "http://docs.python.org/howto/regex.html"
+        self.documentationpythonlocation = "https://docs.python.org/2/"
+        self.documentationwxwidgetslocation = "https://wxwidgets.org/docs/"
+        self.documentationrehowtolocation = "https://docs.python.org/2/howto/regex.html"
 
     def __getitem__(self, key):
         k = key.find('[')
