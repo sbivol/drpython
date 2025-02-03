@@ -510,7 +510,7 @@ class drStyleDialog(wx.Dialog):
 
     def __init__(self, parent, id, title, isPrompt = False):
 
-        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (640, 480))
+        wx.Dialog.__init__(self, parent, id, title, wx.DefaultPosition, (800, 600))
 
         self.ancestor = parent.grandparent.parent
         self.last = 0
